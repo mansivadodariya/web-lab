@@ -1,0 +1,259 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.whyPartner {
+    padding: 100px 0;
+    background-color: #F8F9FB;
+    position: relative;
+
+    @include respond-to('xl') {
+        padding: 90px 0;
+    }
+
+    @include respond-to('lg') {
+        padding: 80px 0;
+    }
+
+    @include respond-to('md') {
+        padding: 70px 0;
+    }
+
+    @include respond-to('tab') {
+        padding: 60px 0;
+    }
+
+    @include respond-to('sm') {
+        padding: 45px 0;
+    }
+
+    .title {
+        text-align: center;
+        padding-bottom: 64px;
+
+        @include respond-to('tab') {
+            padding-bottom: 36px;
+        }
+
+        @include respond-to('sm') {
+            padding-bottom: 24px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #5B8DEF;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            color: #0b1638;
+            font-size: 64px;
+            font-weight: 600;
+            line-height: 1.05;
+            letter-spacing: -1.2px;
+            margin: 0;
+
+            @include respond-to('xl') {
+                font-size: 56px;
+            }
+
+            @include respond-to('lg') {
+                font-size: 48px;
+            }
+
+            @include respond-to('md') {
+                font-size: 40px;
+            }
+
+            @include respond-to('tab') {
+                font-size: 34px;
+
+                br {
+                    display: none;
+                }
+            }
+
+            @include respond-to('sm') {
+                font-size: 26px;
+                line-height: 1.15;
+            }
+        }
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+
+        @include respond-to('xl') {
+            gap: 22px;
+        }
+
+        @include respond-to('lg') {
+            gap: 20px;
+        }
+
+        @include respond-to('md') {
+            gap: 18px;
+        }
+
+        @include respond-to('tab') {
+            grid-template-columns: 1fr;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 18px;
+        }
+
+        @include respond-to('sm') {
+            gap: 14px;
+            max-width: 100%;
+        }
+
+        .item {
+            background: #FFFFFF;
+            border: 1px solid rgba(11, 22, 56, 0.08);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 56px 24px 0;
+            box-shadow: 0 4px 18px rgba(11, 22, 56, 0.03);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            overflow: hidden;
+
+            &:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 18px 40px rgba(11, 22, 56, 0.08);
+                border-color: rgba(91, 141, 239, 0.25);
+
+                .img img {
+                    transform: scale(1.03);
+                }
+            }
+
+            @include respond-to('xl') {
+                padding: 48px 22px 0;
+            }
+
+            @include respond-to('lg') {
+                padding: 40px 20px 0;
+            }
+
+            @include respond-to('md') {
+                padding: 36px 18px 0;
+            }
+
+            @include respond-to('tab') {
+                border-radius: 20px;
+                padding: 32px 18px 0;
+            }
+
+            @include respond-to('sm') {
+                border-radius: 16px;
+                padding: 24px 14px 0;
+                gap: 16px;
+            }
+
+            .contentWrapper {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .iconCenter {
+                display: flex;
+                justify-content: center;
+                padding-bottom: 24px;
+
+                svg {
+                    width: 60px;
+                    height: 60px;
+                    transition: transform 0.3s;
+                }
+
+                @include respond-to('tab') {
+                    svg {
+                        width: 50px;
+                        height: 50px;
+                    }
+                }
+
+                @include respond-to('sm') {
+                    padding-bottom: 14px;
+
+                    svg {
+                        width: 42px;
+                        height: 42px;
+                    }
+                }
+            }
+
+            p {
+                color: #0b1638;
+                font-size: 19px;
+                font-weight: 500;
+                line-height: 1.45;
+                max-width: 430px;
+                margin: 0 auto;
+
+                @include respond-to('lg') {
+                    font-size: 17px;
+                }
+
+                @include respond-to('md') {
+                    font-size: 16px;
+                }
+
+                @include respond-to('tab') {
+                    max-width: 100%;
+                    font-size: 15.5px;
+                }
+
+                @include respond-to('sm') {
+                    font-size: 14px;
+                    line-height: 1.45;
+                    padding: 0 4px;
+                }
+            }
+
+            .img {
+                display: flex;
+                justify-content: center;
+                align-items: flex-end;
+                margin-top: auto;
+                width: 100%;
+
+                img {
+                    width: 100%;
+                    max-width: 420px;
+                    height: auto;
+                    object-fit: contain;
+                    display: block;
+                    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+                    filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.08));
+
+                    @include respond-to('lg') {
+                        max-width: 380px;
+                    }
+
+                    @include respond-to('md') {
+                        max-width: 350px;
+                    }
+
+                    @include respond-to('tab') {
+                        max-width: 320px;
+                    }
+
+                    @include respond-to('sm') {
+                        max-width: 240px;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,350 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.flexibleFunding {
+    padding: 110px 0 120px 0;
+    background-color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+
+    @include respond-to('lg') {
+        padding: 90px 0 100px 0;
+    }
+
+    @include respond-to('tab') {
+        padding: 70px 0 80px 0;
+    }
+
+    @include respond-to('sm') {
+        padding: 55px 0 65px 0;
+    }
+
+    .container {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 32px;
+
+        @include respond-to('sm') {
+            padding: 0 20px;
+        }
+    }
+
+    .sectionTitle {
+        text-align: center;
+        margin-bottom: 64px;
+
+        @include respond-to('md') {
+            margin-bottom: 50px;
+        }
+
+        @include respond-to('tab') {
+            margin-bottom: 44px;
+        }
+
+        @include respond-to('sm') {
+            margin-bottom: 32px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.12);
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 99px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+        }
+
+        h2 {
+            color: #111307;
+            font-size: clamp(34px, 4.4vw, 64px);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -1.2px;
+            margin: 0 0 14px 0;
+
+            @include respond-to('md') {
+                font-size: 40px;
+            }
+
+            @include respond-to('sm') {
+                font-size: 28px;
+            }
+        }
+
+        p {
+            color: #525252;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
+
+            @include respond-to('md') {
+                font-size: 16px;
+            }
+
+            @include respond-to('sm') {
+                font-size: 15px;
+            }
+        }
+    }
+
+    .tableCard {
+        background: #FAFAFA;
+        border: 1px solid #ECEEF3;
+        border-radius: 24px;
+        padding: 32px 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+
+        @include respond-to('md') {
+            padding: 28px 28px;
+        }
+
+        @include respond-to('tab') {
+            padding: 24px 20px;
+            border-radius: 20px;
+        }
+
+        @include respond-to('sm') {
+            padding: 20px 14px;
+        }
+    }
+
+    .tableWrapper {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+
+        &::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: rgba(17, 19, 7, 0.15);
+            border-radius: 4px;
+        }
+    }
+
+    .table {
+        width: 100%;
+        min-width: 680px;
+        border-collapse: collapse;
+
+        @include respond-to('sm') {
+            min-width: 580px;
+        }
+
+        thead tr {
+            border-bottom: 1px solid rgba(17, 19, 7, 0.12);
+
+            th {
+                color: #64748B;
+                text-align: left;
+                font-size: 13.5px;
+                font-weight: 700;
+                letter-spacing: 0.6px;
+                text-transform: uppercase;
+                padding: 16px 20px;
+
+                &:first-child {
+                    padding-left: 0;
+                    width: 36%;
+                }
+
+                &:nth-child(2) {
+                    width: 32%;
+                }
+
+                &:nth-child(3) {
+                    width: 32%;
+                    padding-right: 0;
+                }
+            }
+        }
+
+        tbody tr {
+            border-bottom: 1px solid rgba(17, 19, 7, 0.06);
+            transition: background-color 0.2s ease;
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            &:hover {
+                background-color: rgba(59, 130, 246, 0.05);
+
+                td:first-child .methodName {
+                    color: #111307;
+                }
+            }
+
+            td {
+                color: #111307;
+                text-align: left;
+                font-size: 16px;
+                font-weight: 600;
+                padding: 20px;
+
+                @include respond-to('sm') {
+                    padding: 16px 12px;
+                    font-size: 14.5px;
+                }
+
+                &:first-child {
+                    padding-left: 0;
+                    width: 36%;
+                }
+
+                &:nth-child(2) {
+                    width: 32%;
+                }
+
+                &:nth-child(3) {
+                    width: 32%;
+                    padding-right: 0;
+                }
+
+                .methodCol {
+                    display: flex;
+                    align-items: center;
+                    gap: 14px;
+
+                    .methodIcon {
+                        width: 36px;
+                        height: 36px;
+                        border-radius: 10px;
+                        background: #FFFFFF;
+                        border: 1px solid #ECEEF3;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: #111307;
+                        flex-shrink: 0;
+
+                        svg {
+                            width: 18px;
+                            height: 18px;
+                        }
+                    }
+
+                    .methodInfo {
+                        display: flex;
+                        flex-direction: column;
+
+                        .methodName {
+                            font-size: 16px;
+                            font-weight: 700;
+                            color: #111307;
+                        }
+
+                        .methodSub {
+                            font-size: 12.5px;
+                            color: #64748B;
+                            font-weight: 500;
+                        }
+                    }
+                }
+
+                .instantBadge {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    background: rgba(61, 219, 130, 0.15);
+                    color: #059669;
+                    font-size: 13px;
+                    font-weight: 700;
+                    padding: 4px 12px;
+                    border-radius: 99px;
+
+                    .dot {
+                        width: 6px;
+                        height: 6px;
+                        border-radius: 50%;
+                        background: #10B981;
+                    }
+                }
+
+                .noneBadge {
+                    display: inline-block;
+                    background: rgba(59, 130, 246, 0.12);
+                    color: #1d4ed8;
+                    font-size: 13px;
+                    font-weight: 700;
+                    padding: 4px 12px;
+                    border-radius: 99px;
+                }
+            }
+        }
+    }
+
+    // ── Withdrawal Note Banner ─────────────────────────────
+    .withdrawalNote {
+        background: #F7F7F7;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 40px;
+        padding: 18px 28px;
+        transition: transform 0.25s ease, border-color 0.25s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            border-color: #3b82f6;
+        }
+
+        @include respond-to('tab') {
+            margin-top: 32px;
+            padding: 16px 20px;
+        }
+
+        @include respond-to('sm') {
+            flex-direction: column;
+            text-align: center;
+            gap: 12px;
+            margin-top: 24px;
+            padding: 16px;
+        }
+
+        .iconWrap {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 1px solid #ECEEF3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #111307;
+
+            svg {
+                width: 22px;
+                height: 22px;
+            }
+        }
+
+        p {
+            color: #111307;
+            font-size: 16.5px;
+            font-weight: 600;
+            margin: 0;
+
+            strong {
+                color: #059669;
+            }
+
+            @include respond-to('sm') {
+                font-size: 14.5px;
+                line-height: 1.45;
+            }
+        }
+    }
+}

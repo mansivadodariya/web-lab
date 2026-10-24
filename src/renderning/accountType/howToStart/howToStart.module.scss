@@ -1,0 +1,391 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.cardSection {
+    position: relative;
+    padding: 110px 0 120px 0;
+    background-color: #FFFFFF;
+    color: #111307;
+    overflow: hidden;
+
+    @include respond-to('lg') {
+        padding: 90px 0 100px 0;
+    }
+
+    @include respond-to('tab') {
+        padding: 70px 0 80px 0;
+    }
+
+    @include respond-to('sm') {
+        padding: 55px 0 65px 0;
+    }
+
+    .container {
+        position: relative;
+        z-index: 2;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 32px;
+
+        @include respond-to('sm') {
+            padding: 0 20px;
+        }
+    }
+
+    // ── Section Header ─────────────────────────────────────
+    .sectionHeader {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 64px;
+
+        @include respond-to('tab') {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+            padding-bottom: 36px;
+        }
+
+        h2 {
+            font-size: clamp(38px, 4.8vw, 64px);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -1.2px;
+            color: #111307;
+
+            @include respond-to('sm') {
+                font-size: 32px;
+            }
+
+            .highlight {
+                color: inherit;
+                display: inline-block;
+            }
+        }
+    }
+
+    // ── Main Box Graphic (Hero Dark Container) ─────────────
+    .mainBox {
+        background: #05080e;
+        border-radius: 36px;
+        padding: 50px 60px 45px 60px;
+        position: relative;
+        overflow: hidden;
+        color: #FFFFFF;
+        box-shadow: 0 30px 70px -15px rgba(11, 22, 56, 0.35);
+
+        @include respond-to('md') {
+            border-radius: 28px;
+            padding: 40px 36px 35px 36px;
+        }
+
+        @include respond-to('tab') {
+            border-radius: 24px;
+            padding: 32px 22px 28px 22px;
+        }
+
+        @include respond-to('sm') {
+            border-radius: 20px;
+            padding: 24px 16px 20px 16px;
+        }
+
+        .ambientBackdrop {
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, transparent 70%);
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .screenContent {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+
+            @include respond-to('lg') {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .screenText {
+                .stepCounter {
+                    display: inline-block;
+                    color: #3b82f6;
+                    font-size: 13px;
+                    font-weight: 700;
+                    letter-spacing: 1.5px;
+                    text-transform: uppercase;
+                    margin-bottom: 12px;
+                }
+
+                h3 {
+                    font-size: clamp(26px, 3.2vw, 40px);
+                    font-weight: 800;
+                    color: #FFFFFF;
+                    margin: 0 0 16px 0;
+                    letter-spacing: -0.8px;
+
+                    span {
+                        color: #3b82f6;
+                    }
+                }
+
+                p {
+                    font-size: 17px;
+                    line-height: 1.6;
+                    color: rgba(255, 255, 255, 0.75);
+                    margin: 0 0 28px 0;
+                    max-width: 480px;
+
+                    @include respond-to('sm') {
+                        font-size: 15px;
+                    }
+                }
+
+                .stepBadges {
+                    display: flex;
+                    gap: 12px;
+                    flex-wrap: wrap;
+
+                    .badgeItem {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        font-size: 13px;
+                        font-weight: 600;
+                        color: rgba(255, 255, 255, 0.9);
+                        background: rgba(255, 255, 255, 0.08);
+                        border: 1px solid rgba(255, 255, 255, 0.15);
+                        padding: 7px 16px;
+                        border-radius: 99px;
+
+                        svg {
+                            color: #3b82f6;
+                            width: 14px;
+                            height: 14px;
+                        }
+                    }
+                }
+            }
+
+            .screenVisual {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                .mockupWindow {
+                    width: 100%;
+                    max-width: 480px;
+                    background: rgba(11, 22, 56, 0.65);
+                    border: 1px solid rgba(255, 255, 255, 0.14);
+                    border-radius: 22px;
+                    padding: 24px;
+                    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+                    backdrop-filter: blur(16px);
+                    -webkit-backdrop-filter: blur(16px);
+
+                    .windowTop {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        margin-bottom: 20px;
+                        padding-bottom: 14px;
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+                        .dot {
+                            width: 10px;
+                            height: 10px;
+                            border-radius: 50%;
+
+                            &.red {
+                                background: #FF5A5F;
+                            }
+                            &.yellow {
+                                background: #EBB305;
+                            }
+                            &.green {
+                                background: #3DDB82;
+                            }
+                        }
+
+                        .windowTitle {
+                            font-size: 12.5px;
+                            font-weight: 600;
+                            color: rgba(255, 255, 255, 0.65);
+                            margin-left: 6px;
+                            letter-spacing: 0.3px;
+                        }
+                    }
+
+                    .mockupCard {
+                        background: rgba(255, 255, 255, 0.04);
+                        border: 1px solid rgba(59, 130, 246, 0.35);
+                        border-radius: 16px;
+                        padding: 20px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 14px;
+
+                        .mockupRow {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            font-size: 13.5px;
+                            color: rgba(255, 255, 255, 0.8);
+
+                            .mockupHighlight {
+                                color: #3b82f6;
+                                font-weight: 700;
+                                background: rgba(59, 130, 246, 0.15);
+                                padding: 3px 10px;
+                                border-radius: 6px;
+                                font-size: 12px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // ── 4 Steps Grid ───────────────────────────────────────
+    .stepGrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        padding-top: 54px;
+
+        @include respond-to('lg') {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        @include respond-to('md') {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            padding-top: 40px;
+        }
+
+        @include respond-to('tab') {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        @include respond-to('sm') {
+            grid-template-columns: 1fr;
+            gap: 12px;
+            padding-top: 28px;
+        }
+
+        .stepItem {
+            background: #F7F7F7;
+            border: 1px solid #ECEEF3;
+            border-radius: 20px;
+            padding: 30px 24px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+
+            @include respond-to('md') {
+                padding: 24px 20px;
+            }
+
+            @include respond-to('sm') {
+                padding: 20px 16px;
+                border-radius: 16px;
+            }
+
+            &:hover {
+                transform: translateY(-4px);
+                border-color: #CBD5E1;
+            }
+
+            &.activeStep {
+                border-color: #111307;
+                background: #FFFFFF;
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+
+                .stepBtn {
+                    background: var(--Gradient-Button, linear-gradient(to right, #d9ab20, #d9ab20e6));
+                    color: #FFFFFF;
+                    box-shadow: 0 4px 14px rgba(217, 171, 32, 0.4);
+                }
+
+                h3 {
+                    color: #111307;
+                }
+
+                p {
+                    color: #111307;
+                    opacity: 0.9;
+                }
+            }
+
+            .stepBtn {
+                background: #E2E8F0;
+                border: none;
+                color: #111307;
+                padding: 7px 16px;
+                border-radius: 99px;
+                font-size: 13px;
+                font-weight: 800;
+                letter-spacing: 0.8px;
+                cursor: pointer;
+                transition: all 0.25s ease;
+                display: inline-block;
+                margin-bottom: 20px;
+
+                @include respond-to('sm') {
+                    margin-bottom: 14px;
+                    padding: 5px 12px;
+                    font-size: 12px;
+                }
+            }
+
+            h3 {
+                font-size: 24px;
+                font-weight: 700;
+                color: #111307;
+                margin: 0 0 12px 0;
+                transition: color 0.25s ease;
+
+                @include respond-to('md') {
+                    font-size: 22px;
+                }
+
+                @include respond-to('sm') {
+                    font-size: 20px;
+                    margin-bottom: 8px;
+                }
+            }
+
+            p {
+                font-size: 15px;
+                line-height: 1.55;
+                color: #525252;
+                margin: 0;
+                transition: color 0.25s ease;
+
+                @include respond-to('sm') {
+                    font-size: 13.5px;
+                }
+            }
+        }
+    }
+}
+
+
+.header-alignment {
+    display: flex;
+    align-items:center;
+    gap: 2px;
+
+}

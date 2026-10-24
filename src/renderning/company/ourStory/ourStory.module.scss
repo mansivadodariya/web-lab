@@ -1,0 +1,180 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.ourStory {
+    position: relative;
+    background: #FFFFFF;
+    padding: 100px 0;
+    overflow: hidden;
+    color: #0B1638;
+
+    @include respond-to('xl') {
+        padding: 95px 0 0;
+    }
+
+    @include respond-to('lg') {
+        padding: 80px 0 0;
+    }
+
+    @include respond-to('md') {
+        padding: 70px 0 0;
+    }
+
+    @include respond-to('tab') {
+        padding: 60px 0 0;
+    }
+
+    @include respond-to('sm') {
+        padding: 45px 0 0;
+    }
+
+    .ambientGlow {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 800px;
+        height: 380px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, rgba(11, 22, 56, 0.03) 60%, transparent 80%);
+        pointer-events: none;
+        filter: blur(80px);
+        z-index: 1;
+
+        @include respond-to('sm') {
+            width: 340px;
+            height: 220px;
+            filter: blur(50px);
+        }
+    }
+
+    .storyHeader {
+        position: relative;
+        z-index: 2;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-bottom: 20px;
+        padding-left: 32px;
+        padding-right: 32px;
+
+        @include respond-to('tab') {
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        @include respond-to('sm') {
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+    }
+
+    .storyBadge {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 18px;
+        border-radius: 100px;
+        background: #F4F4F6;
+        border: 1px solid #E5E7EB;
+        color: #0B1638;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        margin-bottom: 28px;
+
+        @include respond-to('sm') {
+            font-size: 11px;
+            padding: 5px 12px;
+            margin-bottom: 18px;
+        }
+    }
+
+    h2 {
+        color: #0B1638;
+        margin: 0 0 50px;
+        font-size: clamp(40px, 4.8vw, 68px);
+        font-weight: 700;
+        line-height: 0.95;
+        letter-spacing: -1.5px;
+
+        @include respond-to('lg') {
+            margin-bottom: 38px;
+            letter-spacing: -1px;
+        }
+
+        @include respond-to('tab') {
+            margin-bottom: 28px;
+            font-size: 38px;
+        }
+
+        @include respond-to('sm') {
+            margin-bottom: 20px;
+            font-size: 30px;
+        }
+    }
+
+    p {
+        margin: 0 0 44px;
+        font-size: clamp(20px, 2.3vw, 36px);
+        font-weight: 500;
+        line-height: 1.25;
+        letter-spacing: -0.5px;
+
+        @include respond-to('lg') {
+            margin-bottom: 34px;
+            line-height: 1.28;
+        }
+
+        @include respond-to('tab') {
+            margin-bottom: 28px;
+            font-size: 20px;
+            line-height: 1.35;
+        }
+
+        @include respond-to('sm') {
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.45;
+            letter-spacing: normal;
+        }
+    }
+
+    .leadParagraph {
+        color: #0B1638;
+    }
+
+    .secondaryParagraph {
+        color: #334155;
+    }
+
+    .tertiaryParagraph {
+        color: #64748B;
+        margin-bottom: 0;
+    }
+
+    .imgWrap {
+        position: relative;
+        z-index: 2;
+        margin-top: 45px;
+        display: flex;
+        justify-content: center;
+
+        @include respond-to('sm') {
+            margin-top: 24px;
+        }
+
+        .imgFrame {
+            width: 100%;
+            max-width: 1240px;
+            overflow: hidden;
+            border-radius: 12px;
+            border-bottom: none;
+
+            img {
+                width: 100%;
+                height: auto;
+                display: block;
+                object-fit: cover;
+            }
+        }
+    }
+}

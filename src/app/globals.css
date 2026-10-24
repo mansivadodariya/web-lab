@@ -1,0 +1,77 @@
+:root {
+  --Gradient-Primary: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  --Gradient-Button: linear-gradient(to right, #d9ab20, #d9ab20e6);
+  --color-primary: #3b82f6;
+  --color-primary-dark: #2563eb;
+  --color-primary-light: #60a5fa;
+  --color-gold: #d9ab20;
+  --color-gold-hover: #c49919;
+  --color-primary-glow: rgba(59, 130, 246, 0.25);
+  --color-gold-glow: rgba(217, 171, 32, 0.35);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-intertight-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+input,
+::placeholder,
+html,
+a {
+  font-family: var(--font-intertight-sans);
+}
+
+p:last-child {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.container-md {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.container-xl {
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 32px;
+}
+
+@media (max-width: 768px) {
+  .container-xl {
+    padding: 0 20px;
+  }
+}
+
+a {
+  text-decoration: none;
+}

@@ -1,0 +1,234 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.ourValues {
+    padding: 100px 0 110px;
+    background: #FFFFFF;
+    position: relative;
+
+    @include respond-to('xl') {
+        padding: 90px 0 100px;
+    }
+
+    @include respond-to('lg') {
+        padding: 80px 0 90px;
+    }
+
+    @include respond-to('md') {
+        padding: 70px 0 80px;
+    }
+
+    @include respond-to('tab') {
+        padding: 60px 0 70px;
+    }
+
+    @include respond-to('sm') {
+        padding: 45px 0 55px;
+    }
+
+    .titleWrap {
+        text-align: center;
+        padding-bottom: 60px;
+
+        @include respond-to('tab') {
+            padding-bottom: 40px;
+        }
+
+        @include respond-to('sm') {
+            padding-bottom: 28px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 18px;
+            background: #F4F4F6;
+            border: 1px solid #E5E7EB;
+            border-radius: 100px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #0B1638;
+
+            @include respond-to('sm') {
+                font-size: 11px;
+                padding: 5px 14px;
+                margin-bottom: 14px;
+            }
+        }
+
+        h2 {
+            color: #0B1638;
+            font-size: clamp(38px, 4.8vw, 68px);
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -1.5px;
+            margin: 0;
+
+            @include respond-to('lg') {
+                font-size: 48px;
+            }
+
+            @include respond-to('tab') {
+                font-size: 38px;
+                letter-spacing: -1px;
+            }
+
+            @include respond-to('sm') {
+                font-size: 28px;
+                letter-spacing: -0.5px;
+            }
+        }
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+
+        @include respond-to('xl') {
+            gap: 24px;
+        }
+
+        @include respond-to('lg') {
+            gap: 22px;
+        }
+
+        @include respond-to('md') {
+            gap: 20px;
+        }
+
+        @include respond-to('tab') {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @include respond-to('sm') {
+            gap: 16px;
+        }
+    }
+
+    .cardBox {
+        background: #F7F7F8;
+        border: 1px solid #ECEEF3;
+        border-radius: 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 48px 40px 0 40px;
+        overflow: hidden;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+        &:hover {
+            border-color: #CBD5E1;
+            box-shadow: 0 20px 45px rgba(11, 22, 56, 0.08);
+
+            .imgWrap img {
+                transform: translateY(-8px) scale(1.03);
+                filter: drop-shadow(0 25px 40px rgba(11, 22, 56, 0.16));
+            }
+        }
+
+        @include respond-to('lg') {
+            padding: 40px 32px 16px;
+            border-radius: 22px;
+        }
+
+        @include respond-to('md') {
+            padding: 34px 26px 14px;
+        }
+
+        @include respond-to('tab') {
+            padding: 32px 24px 14px;
+            border-radius: 20px;
+        }
+
+        @include respond-to('sm') {
+            padding: 24px 18px 12px;
+            border-radius: 18px;
+        }
+
+        .textWrap {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            .tag {
+                display: inline-block;
+                padding: 4px 12px;
+                background: #FFFFFF;
+                border: 1px solid #E5E7EB;
+                border-radius: 100px;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+                text-transform: uppercase;
+                color: #64748B;
+                margin-bottom: 16px;
+            }
+
+            h3 {
+                color: #0B1638;
+                font-size: clamp(26px, 2.5vw, 36px);
+                font-weight: 700;
+                line-height: 1.1;
+                margin: 0 0 16px;
+                letter-spacing: -0.5px;
+
+                @include respond-to('sm') {
+                    font-size: 22px;
+                    margin-bottom: 10px;
+                }
+            }
+
+            p {
+                max-width: 440px;
+                color: #4A5568;
+                font-size: 17px;
+                font-weight: 400;
+                line-height: 1.5;
+                margin: 0 auto 24px;
+
+                @include respond-to('tab') {
+                    font-size: 16px;
+                }
+
+                @include respond-to('sm') {
+                    font-size: 14px;
+                    margin-bottom: 18px;
+                }
+            }
+        }
+
+        .imgWrap {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-top: auto;
+            position: relative;
+            padding-top: 10px;
+
+            img {
+                width: 100%;
+                max-width: 480px;
+                object-fit: contain;
+                display: block;
+                filter: drop-shadow(0 15px 30px rgba(11, 22, 56, 0.1));
+                transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+
+                @include respond-to('tab') {
+                    height: 230px;
+                    max-width: 320px;
+                }
+
+                @include respond-to('sm') {
+                    height: 190px;
+                    max-width: 270px;
+                }
+            }
+        }
+    }
+}

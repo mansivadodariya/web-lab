@@ -1,0 +1,996 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+
+/* ── 1. Dark Mode Hero Banner ──────────────────────────────────────────── */
+.detailsHero {
+    position: relative;
+    background: #05080e;
+    padding: 160px 0 70px;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: -120px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 800px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(5, 8, 14, 0) 70%);
+        pointer-events: none;
+        z-index: 0;
+
+        @include respond-to('sm') {
+            width: 100%;
+            height: 320px;
+            filter: blur(60px);
+        }
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.4), transparent);
+    }
+
+    @include respond-to('xl') {
+        padding: 140px 0 60px;
+    }
+
+    @include respond-to('lg') {
+        padding: 125px 0 55px;
+    }
+
+    @include respond-to('md') {
+        padding: 110px 0 50px;
+    }
+
+    @include respond-to('tab') {
+        padding: 95px 0 45px;
+    }
+
+    @include respond-to('sm') {
+        padding: 80px 0 36px;
+    }
+}
+
+.backLinkWrap {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: flex-start;
+
+    @include respond-to('sm') {
+        margin-bottom: 20px;
+    }
+
+    .backLink {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.85);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 99px;
+        padding: 8px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        text-decoration: none;
+        transition: all 0.22s ease;
+
+        @include respond-to('sm') {
+            padding: 6px 14px;
+            font-size: 12px;
+        }
+
+        svg {
+            transition: transform 0.2s ease;
+        }
+
+        &:hover {
+            color: #3b82f6;
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.12);
+            transform: translateX(-2px);
+
+            svg {
+                transform: translateX(-3px);
+            }
+        }
+    }
+}
+
+.metaInfo {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75);
+    flex-wrap: wrap;
+
+    @include respond-to('tab') {
+        gap: 10px;
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    @include respond-to('sm') {
+        gap: 8px;
+        font-size: 11px;
+        margin-bottom: 16px;
+    }
+
+    .authorBadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 700;
+        color: #ffffff;
+
+        svg {
+            color: #3b82f6;
+        }
+    }
+
+    .dot {
+        color: #3b82f6;
+        font-size: 12px;
+    }
+
+    .date,
+    .readTime {
+        color: rgba(255, 255, 255, 0.75);
+    }
+
+    .categoryBadge {
+        display: inline-block;
+        padding: 5px 14px;
+        background: rgba(59, 130, 246, 0.12);
+        border: 1px solid rgba(59, 130, 246, 0.35);
+        color: #3b82f6;
+        border-radius: 99px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+
+        @include respond-to('sm') {
+            padding: 4px 10px;
+            font-size: 10px;
+        }
+    }
+}
+
+.title {
+    position: relative;
+    z-index: 1;
+    color: #ffffff;
+    text-align: center;
+    max-width: 980px;
+    margin: 0 auto 48px;
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+
+    @include respond-to('xl') {
+        font-size: 56px;
+    }
+
+    @include respond-to('lg') {
+        font-size: 46px;
+        margin-bottom: 38px;
+    }
+
+    @include respond-to('md') {
+        font-size: 40px;
+    }
+
+    @include respond-to('tab') {
+        font-size: 34px;
+        margin-bottom: 30px;
+    }
+
+    @include respond-to('sm') {
+        font-size: 26px;
+        margin-bottom: 22px;
+        letter-spacing: -0.5px;
+    }
+}
+
+.bannerWrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    .imageOverlayContainer {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        background: #0a0e17;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+
+        @include respond-to('tab') {
+            border-radius: 20px;
+        }
+
+        @include respond-to('sm') {
+            border-radius: 14px;
+        }
+    }
+
+    .bannerImage {
+        width: 100%;
+        height: auto;
+        max-height: 540px;
+        object-fit: cover;
+        display: block;
+
+        @include respond-to('md') {
+            max-height: 440px;
+        }
+
+        @include respond-to('tab') {
+            max-height: 360px;
+        }
+
+        @include respond-to('sm') {
+            max-height: 230px;
+        }
+    }
+
+    .ambientGlow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80%;
+        height: 80%;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, rgba(5, 8, 14, 0) 70%);
+        pointer-events: none;
+        z-index: -1;
+        filter: blur(50px);
+
+        @include respond-to('sm') {
+            filter: blur(30px);
+        }
+    }
+}
+
+/* ── 2. White Article Body ─────────────────────────────────────────────── */
+.detailsBody {
+    background: #ffffff;
+    padding: 70px 0 90px;
+    color: #0b1638;
+
+    @include respond-to('xl') {
+        padding: 60px 0 80px;
+    }
+
+    @include respond-to('lg') {
+        padding: 55px 0 75px;
+    }
+
+    @include respond-to('md') {
+        padding: 50px 0 65px;
+    }
+
+    @include respond-to('tab') {
+        padding: 45px 0 60px;
+    }
+
+    @include respond-to('sm') {
+        padding: 36px 0 45px;
+    }
+}
+
+.contentWrapper {
+    max-width: 860px;
+    margin: 0 auto;
+
+    .introParagraph {
+        font-size: clamp(18px, 2vw, 21px);
+        line-height: 1.65;
+        color: #0b1638;
+        font-weight: 400;
+        margin-bottom: 36px;
+        border-left: 3px solid #3b82f6;
+        padding-left: 20px;
+
+        @include respond-to('tab') {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        @include respond-to('sm') {
+            font-size: 16px;
+            line-height: 1.55;
+            margin-bottom: 22px;
+            padding-left: 14px;
+        }
+    }
+}
+
+/* ── Key Takeaways Card ────────────────────────────────────────────────── */
+.takeawaysBox {
+    background: #f7f8fa;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    border-radius: 20px;
+    padding: 32px 36px;
+    margin-bottom: 48px;
+    position: relative;
+    box-shadow: 0 8px 24px rgba(11, 22, 56, 0.04);
+
+    @include respond-to('tab') {
+        padding: 26px 28px;
+        border-radius: 18px;
+        margin-bottom: 38px;
+    }
+
+    @include respond-to('sm') {
+        padding: 20px 18px;
+        border-radius: 16px;
+        margin-bottom: 30px;
+    }
+
+    .takeawaysHeader {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 20px;
+
+        @include respond-to('sm') {
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .takeawayIconSquircle {
+            width: 36px;
+            height: 36px;
+            background: #05080e;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            @include respond-to('sm') {
+                width: 30px;
+                height: 30px;
+                border-radius: 8px;
+            }
+        }
+
+        h4 {
+            font-size: 19px;
+            font-weight: 700;
+            color: #0b1638;
+            margin: 0;
+
+            @include respond-to('sm') {
+                font-size: 17px;
+            }
+        }
+    }
+
+    .takeawaysList {
+        margin: 0;
+        padding-left: 20px;
+
+        @include respond-to('sm') {
+            padding-left: 18px;
+        }
+
+        li {
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(11, 22, 56, 0.85);
+            margin-bottom: 12px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            @include respond-to('sm') {
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+        }
+    }
+}
+
+/* ── Article Structured Sections ───────────────────────────────────────── */
+.articleSection {
+    margin-bottom: 44px;
+
+    @include respond-to('sm') {
+        margin-bottom: 32px;
+    }
+
+    h2 {
+        font-size: clamp(22px, 2.5vw, 28px);
+        font-weight: 600;
+        color: #0b1638;
+        margin: 0 0 18px;
+        line-height: 1.3;
+
+        @include respond-to('lg') {
+            font-size: 26px;
+        }
+
+        @include respond-to('tab') {
+            font-size: 23px;
+            margin-bottom: 14px;
+        }
+
+        @include respond-to('sm') {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+    }
+
+    p {
+        font-size: 17px;
+        line-height: 1.7;
+        color: rgba(11, 22, 56, 0.8);
+        margin: 0 0 20px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        @include respond-to('sm') {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+    }
+}
+
+.quoteBlock {
+    margin: 32px 0;
+    padding: 24px 32px;
+    background: #f7f8fa;
+    border-left: 4px solid #3b82f6;
+    border-radius: 0 16px 16px 0;
+
+    @include respond-to('tab') {
+        padding: 20px 24px;
+        margin: 26px 0;
+    }
+
+    @include respond-to('sm') {
+        padding: 16px 18px;
+        margin: 22px 0;
+        border-radius: 0 12px 12px 0;
+    }
+
+    p {
+        font-size: 19px;
+        font-style: italic;
+        color: #0b1638;
+        font-weight: 500;
+        line-height: 1.6;
+        margin: 0;
+
+        @include respond-to('sm') {
+            font-size: 15px;
+            line-height: 1.55;
+        }
+    }
+}
+
+.bulletList {
+    margin: 20px 0 24px;
+    padding-left: 24px;
+
+    @include respond-to('sm') {
+        padding-left: 18px;
+        margin: 16px 0 20px;
+    }
+
+    li {
+        font-size: 16px;
+        line-height: 1.65;
+        color: rgba(11, 22, 56, 0.8);
+        margin-bottom: 10px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        @include respond-to('sm') {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+    }
+}
+
+/* ── Tags and Share Row ────────────────────────────────────────────────── */
+.tagShareRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px 0;
+    border-top: 1px solid rgba(11, 22, 56, 0.1);
+    border-bottom: 1px solid rgba(11, 22, 56, 0.1);
+    margin-top: 48px;
+
+    @include respond-to('tab') {
+        margin-top: 40px;
+        padding: 24px 0;
+    }
+
+    @include respond-to('sm') {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        margin-top: 32px;
+        padding: 20px 0;
+    }
+
+    .tagList {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .tagPill {
+        display: inline-block;
+        padding: 6px 14px;
+        background: #f4f5f8;
+        border: 1px solid rgba(11, 22, 56, 0.1);
+        border-radius: 99px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #0b1638;
+        transition: all 0.2s ease;
+
+        @include respond-to('sm') {
+            padding: 5px 12px;
+            font-size: 11px;
+        }
+
+        &:hover {
+            background: #0b1638;
+            color: #3b82f6;
+            border-color: #0b1638;
+        }
+    }
+
+    .shareButtons {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        @include respond-to('sm') {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .shareLabel {
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(11, 22, 56, 0.5);
+            letter-spacing: 0.5px;
+        }
+
+        .shareBtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background: #ffffff;
+            border: 1px solid rgba(11, 22, 56, 0.2);
+            border-radius: 99px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #0b1638;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            @include respond-to('sm') {
+                padding: 7px 14px;
+                font-size: 12px;
+            }
+
+            &:hover {
+                background: #0b1638;
+                color: #3b82f6;
+                border-color: #0b1638;
+            }
+        }
+    }
+}
+
+/* ── CTA Box (Compare Account Types) ───────────────────────────────────── */
+.ctaBox {
+    background: #f7f8fa;
+    border: 1px solid rgba(11, 22, 56, 0.08);
+    border-radius: 30px;
+    margin-top: 64px;
+    padding: 72px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 300px;
+        height: 4px;
+        background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
+        border-radius: 0 0 99px 99px;
+    }
+
+    @include respond-to('xl') {
+        padding: 64px 40px;
+        margin-top: 56px;
+    }
+
+    @include respond-to('lg') {
+        padding: 56px 36px;
+    }
+
+    @include respond-to('md') {
+        padding: 48px 30px;
+    }
+
+    @include respond-to('tab') {
+        padding: 42px 24px;
+        border-radius: 22px;
+        margin-top: 44px;
+    }
+
+    @include respond-to('sm') {
+        padding: 36px 18px;
+        border-radius: 18px;
+        margin-top: 36px;
+    }
+
+    h3 {
+        color: #0b1638;
+        font-size: clamp(28px, 4vw, 54px);
+        font-weight: 600;
+        line-height: 1.1;
+        max-width: 680px;
+        margin: 0 auto;
+
+        @include respond-to('lg') {
+            font-size: 44px;
+        }
+
+        @include respond-to('md') {
+            font-size: 38px;
+        }
+
+        @include respond-to('tab') {
+            font-size: 32px;
+        }
+
+        @include respond-to('sm') {
+            font-size: 24px;
+            letter-spacing: -0.5px;
+        }
+    }
+
+    p {
+        color: rgba(11, 22, 56, 0.7);
+        font-size: 17px;
+        line-height: 1.6;
+        max-width: 520px;
+        margin: 20px auto 36px;
+
+        @include respond-to('tab') {
+            font-size: 16px;
+            margin: 16px auto 28px;
+        }
+
+        @include respond-to('sm') {
+            font-size: 14px;
+            margin: 14px auto 24px;
+        }
+    }
+
+    .center {
+        display: flex;
+        justify-content: center;
+
+        @include respond-to('sm') {
+            width: 100%;
+
+            button {
+                width: 100%;
+            }
+        }
+    }
+}
+
+/* ── Related Insights Section ──────────────────────────────────────────── */
+.insights {
+    background: #fcfdfe;
+    border-top: 1px solid rgba(11, 22, 56, 0.08);
+    padding: 90px 0;
+
+    @include respond-to('xl') {
+        padding: 80px 0;
+    }
+
+    @include respond-to('lg') {
+        padding: 70px 0;
+    }
+
+    @include respond-to('tab') {
+        padding: 55px 0;
+    }
+
+    @include respond-to('sm') {
+        padding: 40px 0;
+    }
+
+    .insightsHeader {
+        border-bottom: 1px solid rgba(11, 22, 56, 0.1);
+        padding-bottom: 20px;
+        margin-bottom: 36px;
+
+        @include respond-to('sm') {
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+        }
+
+        h2 {
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 600;
+            color: #0b1638;
+            margin: 0;
+
+            @include respond-to('lg') {
+                font-size: 40px;
+            }
+
+            @include respond-to('tab') {
+                font-size: 32px;
+            }
+
+            @include respond-to('sm') {
+                font-size: 24px;
+            }
+        }
+    }
+
+    .insightsGrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+
+        @include respond-to('xl') {
+            gap: 20px;
+        }
+
+        @include respond-to('md') {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        @include respond-to('tab') {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        @include respond-to('sm') {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+    }
+}
+
+.relatedCard {
+    background: #ffffff;
+    border: 1px solid rgba(11, 22, 56, 0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 36px rgba(11, 22, 56, 0.08);
+
+        .relatedThumb {
+            transform: scale(1.05);
+        }
+
+        .relatedTitle a {
+            color: #4a7de0;
+        }
+    }
+
+    .relatedThumbWrapper {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+        background: #05080e;
+
+        @include respond-to('tab') {
+            height: 180px;
+        }
+
+        @include respond-to('sm') {
+            height: 170px;
+        }
+
+        .relatedThumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .relatedBadge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 10px;
+            background: rgba(5, 8, 14, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #3b82f6;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    }
+
+    .relatedBody {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+
+        @include respond-to('sm') {
+            padding: 18px 16px;
+        }
+    }
+
+    .relatedMeta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: rgba(11, 22, 56, 0.5);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .relatedTitle {
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.35;
+        margin: 0 0 10px;
+
+        @include respond-to('sm') {
+            font-size: 16px;
+        }
+
+        a {
+            color: #0b1638;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    }
+
+    .relatedExcerpt {
+        font-size: 14px;
+        line-height: 1.6;
+        color: rgba(11, 22, 56, 0.7);
+        margin: 0 0 18px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        @include respond-to('sm') {
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+    }
+
+    .relatedDivider {
+        height: 1px;
+        background: rgba(11, 22, 56, 0.08);
+        margin-top: auto;
+        margin-bottom: 16px;
+    }
+
+    .relatedLink {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #0b1638;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        text-decoration: underline;
+        transition: all 0.2s ease;
+
+        svg {
+            transition: transform 0.2s ease;
+        }
+
+        &:hover {
+            color: #4a7de0;
+
+            svg {
+                transform: translateX(4px);
+            }
+        }
+    }
+}
+
+/* ── Not Found Fallback ─────────────────────────────────────────────────── */
+.notFoundWrapper {
+    background: #05080e;
+    padding: 180px 0 120px;
+    text-align: center;
+    color: #ffffff;
+
+    @include respond-to('tab') {
+        padding: 140px 0 90px;
+    }
+
+    @include respond-to('sm') {
+        padding: 110px 0 70px;
+    }
+
+    .notFoundBox {
+        max-width: 540px;
+        margin: 0 auto;
+
+        h2 {
+            font-size: 36px;
+            color: #ffffff;
+            margin-bottom: 16px;
+
+            @include respond-to('sm') {
+                font-size: 28px;
+            }
+        }
+
+        p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 32px;
+
+            @include respond-to('sm') {
+                font-size: 14px;
+            }
+        }
+    }
+}

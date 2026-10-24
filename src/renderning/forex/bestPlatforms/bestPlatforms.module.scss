@@ -1,0 +1,261 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.bestPlatforms {
+    position: relative;
+    padding: 120px 0 130px 0;
+    background-color: #05080e;
+    color: #FFFFFF;
+    overflow: hidden;
+
+    @include respond-to('xl') {
+        padding: 100px 0 110px 0;
+    }
+
+    @include respond-to('lg') {
+        padding: 85px 0 95px 0;
+    }
+
+    @include respond-to('tab') {
+        padding: 65px 0 75px 0;
+    }
+
+    @include respond-to('sm') {
+        padding: 50px 0 60px 0;
+    }
+
+    .glowAmbient {
+        position: absolute;
+        top: 30%;
+        right: -10%;
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 65%);
+        filter: blur(130px);
+        pointer-events: none;
+        z-index: 1;
+
+        @include respond-to('sm') {
+            width: 320px;
+            height: 320px;
+            filter: blur(70px);
+        }
+    }
+
+    .container {
+        position: relative;
+        z-index: 2;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 32px;
+
+        @include respond-to('tab') {
+            padding: 0 24px;
+        }
+
+        @include respond-to('sm') {
+            padding: 0 16px;
+        }
+    }
+
+    .platformsGrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 70px;
+        align-items: center;
+
+        @include respond-to('xl') {
+            gap: 50px;
+        }
+
+        @include respond-to('lg') {
+            grid-template-columns: 1fr;
+            gap: 44px;
+        }
+
+        @include respond-to('sm') {
+            gap: 32px;
+        }
+    }
+
+    // ── Left Title Column ──────────────────────────────────────────
+    .titleCol {
+        h2 {
+            font-size: clamp(38px, 4.8vw, 64px);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -1px;
+            color: #FFFFFF;
+            margin: 0 0 24px 0;
+
+            @include respond-to('lg') {
+                font-size: 48px;
+            }
+
+            @include respond-to('tab') {
+                font-size: 38px;
+            }
+
+            @include respond-to('sm') {
+                font-size: 28px;
+                letter-spacing: -0.5px;
+            }
+
+            .highlight {
+                color: #3b82f6;
+            }
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.75);
+            margin: 0 0 36px 0;
+            max-width: 500px;
+
+            @include respond-to('tab') {
+                font-size: 16px;
+                margin-bottom: 28px;
+                max-width: 100%;
+            }
+
+            @include respond-to('sm') {
+                font-size: 15px;
+                margin-bottom: 22px;
+            }
+        }
+
+        // Platform Switcher Tabs
+        .platformTabs {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+
+            @include respond-to('sm') {
+                gap: 8px;
+            }
+
+            .tab {
+                background: rgba(255, 255, 255, 0.06);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                color: rgba(255, 255, 255, 0.7);
+                font-size: 13px;
+                font-weight: 700;
+                padding: 10px 20px;
+                border-radius: 99px;
+                cursor: pointer;
+                transition: all 0.22s ease;
+
+                @include respond-to('sm') {
+                    padding: 8px 14px;
+                    font-size: 12px;
+                }
+
+                &:hover {
+                    background: rgba(255, 255, 255, 0.12);
+                    color: #fff;
+                }
+
+                &.activeTab {
+                    background: var(--Gradient-Button, linear-gradient(to right, #d9ab20, #d9ab20e6));
+                    border-color: #d9ab20;
+                    color: #111307;
+                    box-shadow: 0 4px 18px rgba(217, 171, 32, 0.4);
+                }
+            }
+        }
+    }
+
+    // ── Right Checklist Column ─────────────────────────────────────
+    .checklistCol {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+
+        @include respond-to('sm') {
+            gap: 12px;
+        }
+
+        .checkItem {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 18px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+            cursor: default;
+
+            &:hover {
+                transform: translateX(6px);
+                border-color: rgba(59, 130, 246, 0.5);
+                background: rgba(59, 130, 246, 0.08);
+
+                .iconWrapper {
+                    background: #3b82f6;
+                    color: #FFFFFF;
+                    transform: scale(1.1);
+                }
+
+                span {
+                    color: #FFFFFF;
+                }
+            }
+
+            @include respond-to('sm') {
+                padding: 14px 16px;
+                gap: 12px;
+                border-radius: 14px;
+            }
+
+            .iconWrapper {
+                width: 36px;
+                height: 36px;
+                min-width: 36px;
+                border-radius: 50%;
+                background: rgba(59, 130, 246, 0.15);
+                border: 1px solid rgba(59, 130, 246, 0.35);
+                color: #3b82f6;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                transition: all 0.25s ease;
+
+                @include respond-to('sm') {
+                    width: 30px;
+                    height: 30px;
+                    min-width: 30px;
+                }
+
+                svg {
+                    width: 16px;
+                    height: 16px;
+
+                    @include respond-to('sm') {
+                        width: 14px;
+                        height: 14px;
+                    }
+                }
+            }
+
+            span {
+                font-size: 18px;
+                font-weight: 600;
+                line-height: 1.4;
+                color: rgba(255, 255, 255, 0.88);
+                transition: color 0.2s ease;
+
+                @include respond-to('tab') {
+                    font-size: 16px;
+                }
+
+                @include respond-to('sm') {
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+}

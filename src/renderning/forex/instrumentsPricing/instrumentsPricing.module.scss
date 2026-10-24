@@ -1,0 +1,281 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.instrumentsPricing {
+    position: relative;
+    padding: 120px 0 0 0;
+    background-color: #FFFFFF;
+    color: #111307;
+    overflow: hidden;
+
+    @include respond-to('xl') {
+        padding: 100px 0 0 0;
+    }
+
+    @include respond-to('lg') {
+        padding: 85px 0 0 0;
+    }
+
+    @include respond-to('tab') {
+        padding: 65px 0 0 0;
+    }
+
+    @include respond-to('sm') {
+        padding: 50px 0 0 0;
+    }
+
+    .container {
+        position: relative;
+        z-index: 2;
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 32px;
+
+        @include respond-to('tab') {
+            padding: 0 24px;
+        }
+
+        @include respond-to('sm') {
+            padding: 0 16px;
+        }
+    }
+
+    .title {
+        text-align: center;
+        padding-bottom: 64px;
+
+        @include respond-to('lg') {
+            padding-bottom: 48px;
+        }
+
+        @include respond-to('tab') {
+            padding-bottom: 36px;
+        }
+
+        h2 {
+            font-size: clamp(38px, 4.8vw, 64px);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -1px;
+            color: #111307;
+
+            @include respond-to('lg') {
+                font-size: 48px;
+            }
+
+            @include respond-to('tab') {
+                font-size: 38px;
+            }
+
+            @include respond-to('sm') {
+                font-size: 28px;
+                letter-spacing: -0.5px;
+            }
+
+            .highlight {
+                color: inherit;
+                display: inline-block;
+            }
+        }
+    }
+
+    .tableUi {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        background: #F8F9FA;
+        border: 1px solid #ECEEF3;
+        border-radius: 24px;
+        padding: 8px 12px;
+        box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.05);
+
+        @include respond-to('tab') {
+            padding: 6px;
+            border-radius: 18px;
+        }
+
+        @include respond-to('sm') {
+            padding: 4px;
+            border-radius: 14px;
+        }
+
+        &::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: #F1F5F9;
+            border-radius: 99px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 99px;
+
+            &:hover {
+                background: #94A3B8;
+            }
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 680px;
+
+            thead tr {
+                border-bottom: 1px solid #E2E8F0;
+
+                th {
+                    color: #64748B;
+                    text-align: left;
+                    padding: 22px 28px;
+                    font-size: 15px;
+                    font-weight: 700;
+                    letter-spacing: 0.6px;
+                    text-transform: uppercase;
+
+                    @include respond-to('tab') {
+                        padding: 16px 18px;
+                        font-size: 13px;
+                    }
+
+                    @include respond-to('sm') {
+                        padding: 14px 14px;
+                        font-size: 12px;
+                    }
+                }
+            }
+
+            tbody tr {
+                border-bottom: 1px solid #ECEEF3;
+                transition: background-color 0.2s ease;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+
+                &:hover {
+                    background-color: #FFFFFF;
+                }
+
+                td {
+                    color: #111307;
+                    padding: 24px 28px;
+                    font-size: 17px;
+                    font-weight: 600;
+
+                    @include respond-to('tab') {
+                        padding: 18px 18px;
+                        font-size: 15px;
+                    }
+
+                    @include respond-to('sm') {
+                        padding: 14px 14px;
+                        font-size: 13px;
+                    }
+
+                    &.categoryCell {
+                        font-weight: 800;
+                        color: #111307;
+                    }
+
+                    &.examplesCell {
+                        color: #525252;
+                        font-weight: 500;
+                    }
+
+                    .spreadPill {
+                        background: rgba(59, 130, 246, 0.15);
+                        border: 1px solid #3b82f6;
+                        color: #1d4ed8;
+                        padding: 6px 14px;
+                        border-radius: 8px;
+                        font-weight: 800;
+                        font-size: 14px;
+                        display: inline-block;
+
+                        @include respond-to('sm') {
+                            padding: 4px 10px;
+                            font-size: 12px;
+                        }
+                    }
+
+                    &.leverageCell {
+                        color: #111307;
+                        font-weight: 700;
+                    }
+                }
+            }
+        }
+    }
+
+    .noteContainer {
+        background: #F4F5F7;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 40px;
+        padding: 18px 28px;
+
+        @include respond-to('tab') {
+            align-items: flex-start;
+            padding: 16px 20px;
+            margin-top: 28px;
+        }
+
+        @include respond-to('sm') {
+            gap: 12px;
+            padding: 14px 16px;
+            margin-top: 22px;
+            border-radius: 14px;
+        }
+
+        .iconCircle {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111307;
+
+            @include respond-to('sm') {
+                width: 30px;
+                height: 30px;
+                min-width: 30px;
+            }
+
+            svg {
+                width: 18px;
+                height: 18px;
+
+                @include respond-to('sm') {
+                    width: 15px;
+                    height: 15px;
+                }
+            }
+        }
+
+        .noteText {
+            color: #525252;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.5;
+
+            @include respond-to('sm') {
+                font-size: 13px;
+            }
+
+            span {
+                color: #111307;
+                font-weight: 700;
+            }
+        }
+    }
+}

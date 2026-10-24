@@ -1,0 +1,988 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.oneEcosystem {
+    padding: 0 0 120px 0;
+    background-color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+
+    @include respond-to('lg') {
+        padding: 0 0 100px 0;
+    }
+
+    @include respond-to('md') {
+        padding: 0 0 85px 0;
+    }
+
+    @include respond-to('tab') {
+        padding: 50px 0 70px 0;
+    }
+
+    @include respond-to('sm') {
+        padding: 40px 0 50px 0;
+    }
+
+    // ── Ambient Soft Background Glow ───────────────────────────
+    .glowTop {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 800px;
+        height: 350px;
+        background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+        filter: blur(50px);
+        pointer-events: none;
+        z-index: 0;
+
+        @include respond-to('tab') {
+            display: none;
+        }
+    }
+
+    .wrapper {
+        position: relative;
+        z-index: 1;
+    }
+
+    // ── Section Header ─────────────────────────────────────────
+    .header {
+        text-align: center;
+        max-width: 820px;
+        margin: 0 auto 60px auto;
+        padding: 0 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        @include respond-to('md') {
+            margin-bottom: 45px;
+        }
+
+        @include respond-to('tab') {
+            margin-bottom: 35px;
+        }
+
+        @include respond-to('sm') {
+            margin-bottom: 25px;
+            padding: 0 16px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 99px;
+            padding: 6px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+            letter-spacing: 0.2px;
+
+            @include respond-to('sm') {
+                font-size: 11.5px;
+                padding: 4px 12px;
+                margin-bottom: 14px;
+            }
+
+            .badgeDot {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #3b82f6;
+                box-shadow: 0 0 8px rgba(59, 130, 246, 0.8);
+                animation: pulseDot 2s infinite ease-in-out;
+            }
+        }
+
+        .title {
+            letter-spacing: -1px;
+            color: #111307;
+            transform-style: preserve-3d;
+            transform-origin: bottom;
+            margin: 0 0 16px;
+            font-size: clamp(34px, 5vw, 60px);
+            font-weight: 800;
+            line-height: 1.25;
+
+            @include respond-to('md') {
+                font-size: 42px;
+            }
+
+            @include respond-to('sm') {
+                font-size: 28px;
+                line-height: 1.2;
+                letter-spacing: -0.5px;
+                margin-bottom: 12px;
+            }
+
+            .breakLine {
+                color: #3b82f6;
+            }
+        }
+
+        .subtitle {
+            font-size: 18px;
+            line-height: 1.65;
+            color: #555860;
+            margin: 0 auto;
+            max-width: 680px;
+            font-weight: 450;
+
+            @include respond-to('md') {
+                font-size: 16px;
+            }
+
+            @include respond-to('sm') {
+                font-size: 14px;
+            }
+        }
+    }
+
+    // ── Bento Layout Container ─────────────────────────────────
+    .bentoContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        @include respond-to('sm') {
+            gap: 16px;
+        }
+    }
+
+    // Top Section (AI Trading + Right Column)
+    .topSection {
+        display: grid;
+        grid-template-columns: 400px 1fr;
+        gap: 20px;
+
+        @include respond-to('lg') {
+            grid-template-columns: 360px 1fr;
+        }
+
+        @include respond-to('md') {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @include respond-to('sm') {
+            gap: 16px;
+        }
+    }
+
+    .rightColumn {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        @include respond-to('sm') {
+            gap: 16px;
+        }
+    }
+
+    .midRow {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+
+        @include respond-to('tab') {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @include respond-to('sm') {
+            gap: 16px;
+        }
+    }
+
+    // Bottom Section (Crypto Card + RWA Tokenization)
+    .bottomSection {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+
+        @include respond-to('tab') {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @include respond-to('sm') {
+            gap: 16px;
+        }
+    }
+
+    // ── Shared Base Card ───────────────────────────────────────
+    .card {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 18px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+
+        @include respond-to('sm') {
+            border-radius: 16px;
+        }
+
+        &:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 36px rgba(59, 130, 246, 0.14), 0 4px 12px rgba(0, 0, 0, 0.04);
+            border-color: rgba(59, 130, 246, 0.6);
+        }
+
+        .cardHeader {
+            position: relative;
+            z-index: 3;
+            padding: 32px 32px 14px 32px;
+
+            @include respond-to('tab') {
+                padding: 24px 24px 12px 24px;
+            }
+
+            @include respond-to('sm') {
+                padding: 20px 18px 10px 18px;
+            }
+
+            .cardTag {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.6px;
+                color: #1d4ed8;
+                background: rgba(59, 130, 246, 0.12);
+                padding: 3px 10px;
+                border-radius: 99px;
+                margin-bottom: 12px;
+
+                @include respond-to('sm') {
+                    font-size: 10px;
+                    padding: 2px 8px;
+                    margin-bottom: 8px;
+                }
+            }
+
+            h3 {
+                font-size: 24px;
+                font-weight: 750;
+                color: #111307;
+                letter-spacing: -0.4px;
+                margin: 0 0 10px 0;
+
+                @include respond-to('tab') {
+                    font-size: 21px;
+                }
+
+                @include respond-to('sm') {
+                    font-size: 19px;
+                    margin-bottom: 6px;
+                }
+            }
+
+            p {
+                font-size: 14.5px;
+                line-height: 1.55;
+                color: #555860;
+                margin: 0;
+                font-weight: 450;
+
+                @include respond-to('sm') {
+                    font-size: 13.5px;
+                }
+            }
+        }
+    }
+
+    // ── 1. AI Trading (Tall Left Card) ─────────────────────────
+    .aiTradingCard {
+        min-height: 640px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        @include respond-to('md') {
+            min-height: 520px;
+        }
+
+        .aiVisualWrapper {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            min-height: 400px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: hidden;
+            background: transparent;
+
+            img {
+                width: 100%;
+                height: 100%;
+                max-height: 480px;
+                object-fit: cover;
+                object-position: bottom center;
+                // Seamless blend: eliminates white image box boundary completely!
+                mix-blend-mode: multiply;
+                mask-image: linear-gradient(to top, black 80%, transparent 100%);
+                -webkit-mask-image: linear-gradient(to top, black 80%, transparent 100%);
+                transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .floatingStatPill {
+                position: absolute;
+                bottom: 24px;
+                left: 24px;
+                background: rgba(255, 255, 255, 0.94);
+                backdrop-filter: blur(12px);
+                border: 1px solid rgba(0, 0, 0, 0.08);
+                border-radius: 99px;
+                padding: 7px 15px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+                z-index: 4;
+
+                .statDot {
+                    width: 7px;
+                    height: 7px;
+                    border-radius: 50%;
+                    background: #3b82f6;
+                    box-shadow: 0 0 8px rgba(59, 130, 246, 0.8);
+                }
+
+                span {
+                    font-size: 12px;
+                    font-weight: 700;
+                    color: #111307;
+                }
+            }
+        }
+
+        &:hover .aiVisualWrapper img {
+            transform: scale(1.04);
+        }
+    }
+
+    // ── 2. Alphine Chain (Wide Top Card) ───────────────────────
+    .alphineChainCard {
+        min-height: 290px;
+        display: flex;
+        flex-direction: column;
+
+        @include respond-to('tab') {
+            min-height: auto;
+        }
+
+        .alphineLayout {
+            display: flex;
+            align-items: stretch;
+            height: 100%;
+            min-height: 290px;
+            position: relative;
+
+            @include respond-to('tab') {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .cardHeader {
+                position: relative;
+                z-index: 2;
+                max-width: 390px;
+                padding: 32px 20px 32px 32px;
+
+                @include respond-to('tab') {
+                    max-width: 100%;
+                    padding: 24px 24px 10px 24px;
+                }
+
+                @include respond-to('sm') {
+                    padding: 20px 18px 8px 18px;
+                }
+            }
+
+            .alphineVisualWrapper {
+                position: absolute;
+                right: 0;
+                top: 0;
+                bottom: 0;
+                width: 62%;
+                height: 100%;
+                z-index: 1;
+                pointer-events: none;
+                overflow: hidden;
+
+                @include respond-to('tab') {
+                    position: relative;
+                    width: 100%;
+                    height: 220px;
+                }
+
+                @include respond-to('sm') {
+                    height: 170px;
+                }
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center right;
+                    // Seamless blend with gradient mask: melts into card background!
+                    mix-blend-mode: multiply;
+                    mask-image: linear-gradient(to right, transparent 0%, black 30%);
+                    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 30%);
+                    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+                }
+            }
+        }
+
+        &:hover .alphineVisualWrapper img {
+            transform: scale(1.05);
+        }
+    }
+
+    // ── 3. CEX Exchange (Mid Left Card) ────────────────────────
+    .cexExchangeCard {
+        min-height: 330px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        .cexVisualWrapper {
+            padding: 0 24px 24px 24px;
+
+            @include respond-to('tab') {
+                padding: 0 16px 20px 16px;
+            }
+
+            .cryptoContainer {
+                background: #F9FAFB;
+                border: 1px solid #EBECEF;
+                border-radius: 18px;
+                overflow: hidden;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.02);
+
+                .cryptoRow {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 12px 16px;
+                    border-bottom: 1px solid #F0F1F3;
+                    transition: background 0.2s ease;
+                    cursor: pointer;
+
+                    &:last-child {
+                        border-bottom: none;
+                    }
+
+                    &:hover {
+                        background: #F2F4F7;
+                    }
+
+                    .coinLeft {
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+
+                        .coinIcon {
+                            width: 36px;
+                            height: 36px;
+                            flex-shrink: 0;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+
+                            svg {
+                                width: 100%;
+                                height: 100%;
+                            }
+                        }
+
+                        .coinMeta {
+                            .coinName {
+                                font-size: 14.5px;
+                                font-weight: 750;
+                                color: #111307;
+                                line-height: 1.2;
+                            }
+
+                            .coinSymbol {
+                                font-size: 11px;
+                                font-weight: 600;
+                                color: #6B7280;
+                            }
+                        }
+                    }
+
+                    .priceRight {
+                        text-align: right;
+
+                        .priceValue {
+                            font-size: 14.5px;
+                            font-weight: 750;
+                            color: #111307;
+                            line-height: 1.2;
+                            font-variant-numeric: tabular-nums;
+                        }
+
+                        .changePos {
+                            font-size: 11.5px;
+                            font-weight: 700;
+                            color: #10B981;
+                            font-variant-numeric: tabular-nums;
+                        }
+
+                        .changeNeg {
+                            font-size: 11.5px;
+                            font-weight: 700;
+                            color: #EF4444;
+                            font-variant-numeric: tabular-nums;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // ── 4. Super App (Mid Right Card with Integrated Phone) ────
+    .superAppCard {
+        min-height: 330px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        .phoneMockupContainer {
+            padding: 0 24px 0 24px;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: auto;
+
+            @include respond-to('tab') {
+                padding: 0 16px 0 16px;
+            }
+
+            .phoneFrame {
+                width: 100%;
+                max-width: 290px;
+                background: #FFFFFF;
+                border: 4px solid #14171E;
+                border-bottom: none;
+                border-radius: 32px 32px 0 0;
+                box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
+                padding: 10px 14px 16px 14px;
+                margin-bottom: -15px; // Anchored cleanly into bottom of the card!
+                position: relative;
+                transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+
+                .phoneTopBar {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 0 4px 10px 4px;
+
+                    .phoneTime {
+                        font-size: 12px;
+                        font-weight: 750;
+                        color: #111307;
+                    }
+
+                    .dynamicIsland {
+                        width: 72px;
+                        height: 18px;
+                        background: #000000;
+                        border-radius: 12px;
+                    }
+
+                    .phoneStatusIcons {
+                        display: flex;
+                        align-items: center;
+                        gap: 4px;
+                        color: #111307;
+
+                        svg {
+                            width: 13px;
+                            height: 13px;
+                        }
+                    }
+                }
+
+                .userRow {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    margin-bottom: 12px;
+
+                    .userInfo {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+
+                        .avatar {
+                            width: 32px;
+                            height: 32px;
+                            border-radius: 50%;
+                            background: linear-gradient(135deg, #FFD5A5 0%, #FD9843 100%);
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 13px;
+                            font-weight: 750;
+                            color: #7A3500;
+                            border: 1px solid #FFE4C8;
+                        }
+
+                        .welcome {
+                            font-size: 10px;
+                            color: #8C8C8C;
+                            line-height: 1.1;
+                            display: block;
+                        }
+
+                        .userName {
+                            font-size: 12px;
+                            font-weight: 750;
+                            color: #111307;
+                            line-height: 1.2;
+                            margin: 0;
+                        }
+                    }
+
+                    .bellBadge {
+                        width: 24px;
+                        height: 24px;
+                        border-radius: 50%;
+                        background: #F3F4F6;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: #111307;
+                    }
+                }
+
+                .addressPill {
+                    background: #F8F9FA;
+                    border: 1px solid #EBECEF;
+                    border-radius: 99px;
+                    padding: 4px 10px;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    font-size: 10.5px;
+                    font-weight: 650;
+                    color: #555860;
+                    margin-bottom: 10px;
+
+                    .pillDot {
+                        width: 6px;
+                        height: 6px;
+                        border-radius: 50%;
+                        background: #10B981;
+                    }
+
+                    .chevron {
+                        color: #9CA3AF;
+                        font-size: 11px;
+                    }
+                }
+
+                .balanceRow {
+                    display: flex;
+                    align-items: baseline;
+                    gap: 8px;
+                    margin-bottom: 14px;
+
+                    .balance {
+                        font-size: 24px;
+                        font-weight: 800;
+                        color: #111307;
+                        letter-spacing: -0.5px;
+                    }
+
+                    .percentBadge {
+                        font-size: 10.5px;
+                        font-weight: 750;
+                        color: #7C3AED;
+                        background: rgba(124, 58, 237, 0.08);
+                        border-radius: 99px;
+                        padding: 2px 7px;
+                    }
+                }
+
+                .actionGrid {
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    gap: 8px;
+
+                    .actionItem {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        gap: 4px;
+                        cursor: pointer;
+
+                        .actionCircle {
+                            width: 38px;
+                            height: 38px;
+                            border-radius: 12px;
+                            background: #F4F5F7;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            color: #111307;
+                            transition: background 0.2s ease, transform 0.2s ease;
+
+                            svg {
+                                width: 16px;
+                                height: 16px;
+                            }
+                        }
+
+                        span {
+                            font-size: 10.5px;
+                            font-weight: 650;
+                            color: #555860;
+                        }
+
+                        &:hover .actionCircle {
+                            background: linear-gradient(to right, #d9ab20, #d9ab20e6);
+                            transform: translateY(-2px);
+                        }
+                    }
+                }
+            }
+        }
+
+        &:hover .phoneFrame {
+            transform: translateY(-10px);
+        }
+    }
+
+    // ── 5. Crypto Card (Bottom Left) ───────────────────────────
+    .cryptoCard {
+        min-height: 290px;
+        display: flex;
+        flex-direction: column;
+
+        @include respond-to('tab') {
+            min-height: auto;
+        }
+
+        .horizontalContent {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            min-height: 290px;
+            position: relative;
+
+            @include respond-to('tab') {
+                flex-direction: column;
+                align-items: flex-start;
+                min-height: auto;
+            }
+
+            .cardHeader {
+                position: relative;
+                z-index: 2;
+                max-width: 340px;
+                padding: 32px 20px 32px 32px;
+
+                @include respond-to('tab') {
+                    max-width: 100%;
+                    padding: 24px 24px 10px 24px;
+                }
+
+                @include respond-to('sm') {
+                    padding: 20px 18px 8px 18px;
+                }
+
+                .featuresList {
+                    margin-top: 14px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 6px;
+
+                    .featureItem {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        font-size: 12.5px;
+                        font-weight: 600;
+                        color: #111307;
+
+                        .checkIcon {
+                            color: #3b82f6;
+                            font-weight: 700;
+                        }
+                    }
+                }
+            }
+
+            .cardVisual {
+                position: absolute;
+                right: 0;
+                top: 0;
+                bottom: 0;
+                width: 58%;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                pointer-events: none;
+                z-index: 1;
+                overflow: hidden;
+
+                @include respond-to('tab') {
+                    position: relative;
+                    width: 100%;
+                    height: 220px;
+                }
+
+                @include respond-to('sm') {
+                    height: 170px;
+                }
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center right;
+                    // Seamless blend with multiply and gradient mask: zero rectangle box!
+                    mix-blend-mode: multiply;
+                    mask-image: linear-gradient(to right, transparent 0%, black 25%);
+                    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 25%);
+                    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+                }
+            }
+        }
+
+        &:hover .cardVisual img {
+            transform: scale(1.05) rotate(-1deg);
+        }
+    }
+
+    // ── 6. RWA Tokenization (Bottom Right) ─────────────────────
+    .rwaCard {
+        min-height: 290px;
+        display: flex;
+        flex-direction: column;
+
+        @include respond-to('tab') {
+            min-height: auto;
+        }
+
+        .horizontalContent {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            min-height: 290px;
+            position: relative;
+
+            @include respond-to('tab') {
+                flex-direction: column;
+                align-items: flex-start;
+                min-height: auto;
+            }
+
+            .cardHeader {
+                position: relative;
+                z-index: 2;
+                max-width: 340px;
+                padding: 32px 20px 32px 32px;
+
+                @include respond-to('tab') {
+                    max-width: 100%;
+                    padding: 24px 24px 10px 24px;
+                }
+
+                @include respond-to('sm') {
+                    padding: 20px 18px 8px 18px;
+                }
+
+                .featuresList {
+                    margin-top: 14px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 6px;
+
+                    .featureItem {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        font-size: 12.5px;
+                        font-weight: 600;
+                        color: #111307;
+
+                        .checkIcon {
+                            color: #3b82f6;
+                            font-weight: 700;
+                        }
+                    }
+                }
+            }
+
+            .cardVisual {
+                position: absolute;
+                right: 0;
+                top: 0;
+                bottom: 0;
+                width: 58%;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                pointer-events: none;
+                z-index: 1;
+                overflow: hidden;
+
+                @include respond-to('tab') {
+                    position: relative;
+                    width: 100%;
+                    height: 220px;
+                }
+
+                @include respond-to('sm') {
+                    height: 170px;
+                }
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center right;
+                    // Seamless blend with multiply and gradient mask: zero rectangle box!
+                    mix-blend-mode: multiply;
+                    mask-image: linear-gradient(to right, transparent 0%, black 25%);
+                    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 25%);
+                    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+                }
+            }
+        }
+
+        &:hover .cardVisual img {
+            transform: scale(1.05);
+        }
+    }
+}
+
+@keyframes pulseDot {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.85);
+    }
+}

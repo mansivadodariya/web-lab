@@ -1,0 +1,294 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.poweredTrading {
+    padding: 120px 0 110px 0;
+    background-color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+
+    @include respond-to('lg') {
+        padding: 95px 0 90px 0;
+    }
+
+    @include respond-to('md') {
+        padding: 80px 0 75px 0;
+    }
+
+    @include respond-to('tab') {
+        padding: 65px 0 70px 0;
+    }
+
+    @include respond-to('sm') {
+        padding: 48px 0 55px 0;
+    }
+
+    // ── Ambient Soft Glows ─────────────────────────────────────
+    .glowCenter {
+        position: absolute;
+        top: 25%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 800px;
+        height: 500px;
+        background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+        filter: blur(80px);
+        pointer-events: none;
+        z-index: 0;
+
+        @include respond-to('tab') {
+            display: none;
+        }
+    }
+
+    .wrapper {
+        position: relative;
+        z-index: 1;
+    }
+
+    // ── Section Header ─────────────────────────────────────────
+    .header {
+        text-align: center;
+        max-width: 920px;
+        margin: 0 auto 50px auto;
+        padding: 0 20px;
+
+        @include respond-to('md') {
+            margin-bottom: 35px;
+        }
+
+        @include respond-to('sm') {
+            margin-bottom: 24px;
+            padding: 0 16px;
+        }
+
+        .title {
+            font-size: clamp(34px, 4.5vw, 54px);
+            font-weight: 850;
+            line-height: 1.15;
+            letter-spacing: -1.2px;
+            color: #111307;
+            margin: 0 0 16px 0;
+
+            @include respond-to('md') {
+                font-size: 38px;
+            }
+
+            @include respond-to('sm') {
+                font-size: 28px;
+                line-height: 1.2;
+                letter-spacing: -0.6px;
+                margin-bottom: 10px;
+            }
+
+            .breakLine {
+                display: block;
+                color: #3b82f6;
+            }
+        }
+
+        .subtitle {
+            font-size: clamp(15.5px, 1.7vw, 17px);
+            line-height: 1.6;
+            color: #525252;
+            margin: 0 auto;
+            max-width: 680px;
+            font-weight: 450;
+
+            @include respond-to('sm') {
+                font-size: 14px;
+            }
+        }
+    }
+
+    // ── 3D Laptop Scroll Stage ─────────────────────────────────
+    .laptopStage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        perspective: 1400px;
+        perspective-origin: center 70%;
+        position: relative;
+        margin: 10px 0 50px 0;
+
+        @include respond-to('tab') {
+            perspective: 1000px;
+            margin: 0 0 35px 0;
+        }
+
+        @include respond-to('sm') {
+            margin: 0 0 24px 0;
+        }
+
+        .laptopContainer {
+            position: relative;
+            max-width: 1020px;
+            width: 100%;
+            transform-origin: bottom center;
+            transform-style: preserve-3d;
+            will-change: transform;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            .laptopImageWrapper {
+                position: relative;
+                width: 100%;
+                user-select: none;
+
+                img {
+                    width: 100%;
+                    height: auto;
+                    display: block;
+                    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.1));
+                }
+
+                // Dynamic screen glare reflection as lid opens
+                .screenGlareOverlay {
+                    position: absolute;
+                    top: 2%;
+                    left: 11%;
+                    width: 78%;
+                    height: 84%;
+                    pointer-events: none;
+                    background: linear-gradient(135deg,
+                            rgba(255, 255, 255, 0.45) 0%,
+                            rgba(255, 255, 255, 0.15) 30%,
+                            transparent 60%);
+                    border-radius: 8px;
+                    transition: opacity 0.3s ease;
+                }
+            }
+
+            // Realistic 3D Ground Shadow Beneath Laptop
+            .laptopShadow {
+                width: 86%;
+                height: 38px;
+                background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.08) 55%, transparent 75%);
+                filter: blur(14px);
+                margin-top: -16px;
+                border-radius: 50%;
+                pointer-events: none;
+
+                @include respond-to('sm') {
+                    height: 24px;
+                    margin-top: -10px;
+                }
+            }
+        }
+    }
+
+    // ── Bottom Features Bar ────────────────────────────────────
+    .featuresBar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        background: #FAFBFC;
+        border: 1px solid #EBECEF;
+        border-radius: 20px;
+        padding: 24px 36px;
+        max-width: 1020px;
+        margin: 0 auto;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+
+        @include respond-to('lg') {
+            padding: 20px 24px;
+            gap: 20px;
+        }
+
+        @include respond-to('md') {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 24px 20px;
+            gap: 20px;
+        }
+
+        @include respond-to('sm') {
+            padding: 18px 16px;
+            border-radius: 16px;
+            gap: 14px;
+        }
+
+        .featuresTitleCol {
+            flex-shrink: 0;
+
+            h4 {
+                font-size: 19px;
+                font-weight: 800;
+                color: #111307;
+                letter-spacing: -0.3px;
+                margin: 0;
+
+                @include respond-to('sm') {
+                    font-size: 17px;
+                }
+            }
+        }
+
+        .divider {
+            width: 1px;
+            height: 48px;
+            background: #E5E7EB;
+            flex-shrink: 0;
+
+            @include respond-to('md') {
+                width: 100%;
+                height: 1px;
+            }
+        }
+
+        .featuresCol {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+
+            @include respond-to('md') {
+                width: 100%;
+            }
+
+            @include respond-to('sm') {
+                gap: 10px;
+            }
+
+            .featureItem {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+
+                .featureIcon {
+                    width: 22px;
+                    height: 22px;
+                    flex-shrink: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #2563eb;
+
+                    svg {
+                        width: 18px;
+                        height: 18px;
+                    }
+                }
+
+                span {
+                    font-size: 14px;
+                    font-weight: 600;
+                    color: #2F333B;
+                    line-height: 1.3;
+                    white-space: nowrap;
+
+                    @include respond-to('lg') {
+                        white-space: normal;
+                    }
+
+                    @include respond-to('sm') {
+                        font-size: 13.5px;
+                    }
+                }
+            }
+        }
+    }
+}

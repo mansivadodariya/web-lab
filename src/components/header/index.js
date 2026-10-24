@@ -1,0 +1,392 @@
+'use client';
+
+import React, { useState, useRef, useEffect } from 'react';
+import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
+import styles from './header.module.scss';
+import Button from '../button';
+
+const LogoWhite = '/assets/logo/logo-white.png';
+const LogoBlue = '/assets/logo/blue-logo.png';
+
+const MARKETS_ITEMS = [
+    {
+        title: 'Forex',
+        desc: 'Trade 60+ Major, Minor & Exotic Currency Pairs',
+        href: '/forex',
+        icon: (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="12" y1="2" x2="12" y2="22" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+        ),
+    },
+    {
+        title: 'Metals',
+        desc: 'Gold, Silver & Platinum with Competitive Spreads',
+        href: '/metals',
+        icon: (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 3h12l4 6-10 12L2 9l4-6z" />
+                <path d="M2 9h20" />
+                <path d="M10 3l-2 6 4 12 4-12-2-6" />
+            </svg>
+        ),
+    },
+    {
+        title: 'Indices',
+        desc: 'US500, NASDAQ, GER40 & Global Benchmarks',
+        href: '/indices',
+        icon: (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                <polyline points="16 7 22 7 22 13" />
+            </svg>
+        ),
+    },
+    {
+        title: 'Crypto',
+        desc: 'Bitcoin, Ethereum & Leading Cryptocurrencies',
+        href: '/crypto',
+        icon: (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9 8h4.5a2.5 2.5 0 0 1 0 5H9m0 0h5a2.5 2.5 0 0 1 0 5H9m0-10v10" />
+            </svg>
+        ),
+    },
+    {
+        title: 'Commodities',
+        desc: 'Crude Oil, Brent, Natural Gas & Energy',
+        href: '/commodities',
+        icon: (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            </svg>
+        ),
+    },
+    {
+        title: 'Stock',
+        desc: 'CFDs on Top Global US, EU & Asian Shares',
+        href: '/stock',
+        icon: (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="3" y1="21" x2="21" y2="21" />
+                <line x1="3" y1="3" x2="3" y2="21" />
+                <polyline points="6 15 11 10 15 14 20 8" />
+            </svg>
+        ),
+    },
+];
+
+const OTHER_NAV_ITEMS = [
+    { label: 'Account Types', href: '/account-type' },
+    { label: 'Partners', href: '/introducing-broker' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'Company', href: '/company' },
+    { label: 'Contact', href: '/contact' },
+];
+
+export default function Header() {
+    const [isMarketsOpen, setIsMarketsOpen] = useState(false);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isMobileMarketsOpen, setIsMobileMarketsOpen] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
+
+    const timeoutRef = useRef(null);
+
+    // ── Persistent Fixed Header on Scroll ────
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 30);
+        };
+
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    // ── Close mobile menu on desktop resize ─────────────────────
+    useEffect(() => {
+        const handleResize = () => {
+            if (window.innerWidth > 768) {
+                setIsMobileMenuOpen(false);
+            }
+        };
+
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') {
+                closeAll();
+            }
+        };
+
+        window.addEventListener('resize', handleResize);
+        window.addEventListener('keydown', handleKeyDown);
+        return () => {
+            window.removeEventListener('resize', handleResize);
+            window.removeEventListener('keydown', handleKeyDown);
+        };
+    }, []);
+
+    const handleMouseEnter = () => {
+        if (timeoutRef.current) clearTimeout(timeoutRef.current);
+        setIsMarketsOpen(true);
+    };
+
+    const handleMouseLeave = () => {
+        timeoutRef.current = setTimeout(() => {
+            setIsMarketsOpen(false);
+        }, 180);
+    };
+
+    const closeAll = () => {
+        if (timeoutRef.current) clearTimeout(timeoutRef.current);
+        setIsMarketsOpen(false);
+        setIsMobileMenuOpen(false);
+    };
+
+    return (
+        <motion.header
+            className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}
+            initial={{ y: -20, opacity: 0 }}
+            animate={{
+                y: 0,
+                opacity: 1,
+            }}
+            transition={{
+                duration: 0.45,
+                ease: [0.16, 1, 0.3, 1],
+            }}
+        >
+            <div className="container">
+                <div className={styles.headerAlignment}>
+                    {/* Logo with smooth animation swap */}
+                    <div className={styles.logo}>
+                        <Link href="/" onClick={closeAll} className={styles.logoLink}>
+                            <img
+                                src={LogoWhite}
+                                alt="FIFO Markets Logo"
+                                className={`${styles.logoImg} ${styles.whiteLogo} ${isScrolled ? styles.hiddenLogo : ''}`}
+                            />
+                            <img
+                                src={LogoBlue}
+                                alt="FIFO Markets Logo"
+                                className={`${styles.logoImg} ${styles.blueLogo} ${!isScrolled ? styles.hiddenLogo : ''}`}
+                            />
+                        </Link>
+                    </div>
+
+                    {/* Desktop Navigation */}
+                    <nav className={styles.nav} aria-label="Main navigation">
+                        {/* Markets Dropdown Trigger */}
+                        <div
+                            className={styles.navItem}
+                            onMouseEnter={handleMouseEnter}
+                            onMouseLeave={handleMouseLeave}
+                        >
+                            <button
+                                type="button"
+                                className={`${styles.navLink} ${isMarketsOpen ? styles.active : ''}`}
+                                onClick={() => setIsMarketsOpen((prev) => !prev)}
+                                aria-expanded={isMarketsOpen}
+                            >
+                                <span>Markets</span>
+                                <svg
+                                    className={`${styles.chevron} ${isMarketsOpen ? styles.open : ''}`}
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.5"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                >
+                                    <polyline points="6 9 12 15 18 9" />
+                                </svg>
+                            </button>
+
+                            {/* Bridge to prevent mouse leaving during pointer travel */}
+                            {isMarketsOpen && <div className={styles.dropdownBridge} />}
+
+                            {/* Dropdown Menu Modal with Framer Motion */}
+                            <AnimatePresence>
+                                {isMarketsOpen && (
+                                    <motion.div
+                                        className={styles.dropdownWrapper}
+                                        initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                                        exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                                    >
+                                        <div className={styles.dropdownCard}>
+                                            {/* Trading Markets Header */}
+                                            <div className={styles.dropdownHeader}>
+                                                <span>TRADING MARKETS</span>
+                                            </div>
+
+                                            {/* 6 Markets 2-Column Grid */}
+                                            <div className={styles.marketsGrid}>
+                                                {MARKETS_ITEMS.map((item) => (
+                                                    <Link
+                                                        key={item.title}
+                                                        href={item.href}
+                                                        className={styles.marketItem}
+                                                        onClick={closeAll}
+                                                    >
+                                                        <div className={styles.iconSquircle}>
+                                                            {item.icon}
+                                                        </div>
+                                                        <div className={styles.itemContent}>
+                                                            <div className={styles.marketTitle}>{item.title}</div>
+                                                            <div className={styles.marketDesc}>{item.desc}</div>
+                                                        </div>
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+                        </div>
+
+                        {/* Other Nav Links */}
+                        {OTHER_NAV_ITEMS.map((item) => (
+                            <div key={item.label} className={styles.navItem}>
+                                <Link href={item.href} className={styles.navLink} onClick={closeAll}>
+                                    {item.label}
+                                </Link>
+                            </div>
+                        ))}
+                    </nav>
+
+                    {/* Actions: Desktop CTA + Mobile Hamburger */}
+                    <div className={styles.headerActions}>
+                        <div className={styles.desktopCta}>
+                            <Button text="Open Live Account" />
+                        </div>
+
+                        {/* Mobile & Tablet Hamburger Toggle */}
+                        <button
+                            type="button"
+                            className={`${styles.hamburgerBtn} ${isMobileMenuOpen ? styles.active : ''}`}
+                            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+                            aria-label="Toggle navigation menu"
+                            aria-expanded={isMobileMenuOpen}
+                        >
+                            {isMobileMenuOpen ? (
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18" />
+                                    <line x1="6" y1="6" x2="18" y2="18" />
+                                </svg>
+                            ) : (
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <line x1="4" y1="7" x2="20" y2="7" />
+                                    <line x1="4" y1="12" x2="20" y2="12" />
+                                    <line x1="4" y1="17" x2="20" y2="17" />
+                                </svg>
+                            )}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {/* Mobile Backdrop Overlay */}
+            <AnimatePresence>
+                {isMobileMenuOpen && (
+                    <motion.div
+                        className={styles.mobileBackdrop}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        onClick={closeAll}
+                    />
+                )}
+            </AnimatePresence>
+
+            {/* Mobile Slide-down Drawer */}
+            <AnimatePresence>
+                {isMobileMenuOpen && (
+                    <motion.div
+                        className={styles.mobileDrawer}
+                        initial={{ opacity: 0, y: -20, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -16, scale: 0.98 }}
+                        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                        <div className={styles.mobileNavList}>
+                            {/* Mobile Markets Accordion */}
+                            <div className={styles.mobileMarketsBox}>
+                                <button
+                                    type="button"
+                                    className={`${styles.mobileMarketsBtn} ${isMobileMarketsOpen ? styles.active : ''}`}
+                                    onClick={() => setIsMobileMarketsOpen((prev) => !prev)}
+                                >
+                                    <span>Markets</span>
+                                    <svg
+                                        className={`${styles.chevron} ${isMobileMarketsOpen ? styles.open : ''}`}
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2.5"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    >
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg>
+                                </button>
+
+                                <AnimatePresence>
+                                    {isMobileMarketsOpen && (
+                                        <motion.div
+                                            initial={{ opacity: 0, height: 0 }}
+                                            animate={{ opacity: 1, height: 'auto' }}
+                                            exit={{ opacity: 0, height: 0 }}
+                                            transition={{ duration: 0.2 }}
+                                        >
+                                            <div className={styles.mobileMarketsGrid}>
+                                                {MARKETS_ITEMS.map((item) => (
+                                                    <Link
+                                                        key={item.title}
+                                                        href={item.href}
+                                                        className={styles.mobileMarketItem}
+                                                        onClick={closeAll}
+                                                    >
+                                                        <div className={styles.mobileMarketIcon}>{item.icon}</div>
+                                                        <div className={styles.mobileMarketMeta}>
+                                                            <span className={styles.mobileMarketTitle}>{item.title}</span>
+                                                            <span className={styles.mobileMarketDesc}>{item.desc}</span>
+                                                        </div>
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                            </div>
+
+                            {/* Other Nav Items */}
+                            {OTHER_NAV_ITEMS.map((item) => (
+                                <Link
+                                    key={item.label}
+                                    href={item.href}
+                                    className={styles.mobileNavLink}
+                                    onClick={closeAll}
+                                >
+                                    <span>{item.label}</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <polyline points="9 18 15 12 9 6" />
+                                    </svg>
+                                </Link>
+                            ))}
+                        </div>
+
+                        {/* Mobile CTA */}
+                        <div className={styles.mobileCtaBox}>
+                            <Button text="Open Live Account" onClick={closeAll} />
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </motion.header>
+    );
+}

@@ -1,0 +1,597 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+@keyframes pulseGlow {
+    0%, 100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.4;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes pulseDot {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.4);
+        opacity: 0.6;
+    }
+}
+
+.marketHeroSection {
+    position: relative;
+    padding: 160px 64px 110px 64px;
+    background-color: #05080e;
+    color: #FFFFFF;
+    overflow: hidden;
+
+    @include respond-to('xl') {
+        padding: 130px 48px 90px 48px;
+    }
+
+    @include respond-to('lg') {
+        padding: 110px 32px 75px 32px;
+    }
+
+    @include respond-to('md') {
+        padding: 100px 28px 70px 28px;
+    }
+
+    @include respond-to('tab') {
+        padding: 85px 24px 60px 24px;
+    }
+
+    @include respond-to('sm') {
+        padding: 70px 16px 50px 16px;
+    }
+
+    // ── Glowing Ambient Lighting ────────────────────────────────
+    .glowCenter {
+        position: absolute;
+        top: 20%;
+        left: 10%;
+        width: 650px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.14) 0%, transparent 65%);
+        filter: blur(140px);
+        pointer-events: none;
+        z-index: 1;
+        animation: pulseGlow 7s ease-in-out infinite;
+
+        @include respond-to('sm') {
+            width: 320px;
+            height: 320px;
+            filter: blur(80px);
+        }
+    }
+
+    .glowRight {
+        position: absolute;
+        top: 25%;
+        right: 5%;
+        width: 700px;
+        height: 650px;
+        background: radial-gradient(circle, rgba(61, 219, 130, 0.14) 0%, rgba(91, 141, 239, 0.08) 40%, transparent 70%);
+        filter: blur(150px);
+        pointer-events: none;
+        z-index: 1;
+        animation: pulseGlow 9s ease-in-out infinite reverse;
+
+        @include respond-to('sm') {
+            width: 340px;
+            height: 340px;
+            filter: blur(90px);
+        }
+    }
+
+    .contentAlignment {
+        position: relative;
+        z-index: 2;
+        max-width: 1440px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 48px;
+
+        @include respond-to('xl') {
+            gap: 36px;
+        }
+
+        @include respond-to('lg') {
+            gap: 24px;
+        }
+
+        @include respond-to('md') {
+            gap: 20px;
+        }
+
+        @include respond-to('tab') {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 40px;
+        }
+
+        .textContent {
+            flex: 1;
+            min-width: 0;
+            max-width: 660px;
+
+            @include respond-to('tab') {
+                max-width: 100%;
+            }
+
+            // Top Status Badge
+            .badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                backdrop-filter: blur(12px);
+                border-radius: 99px;
+                padding: 7px 16px 7px 12px;
+                margin-bottom: 26px;
+                width: fit-content;
+
+                @include respond-to('sm') {
+                    padding: 6px 14px 6px 10px;
+                    margin-bottom: 20px;
+                }
+
+                span {
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: rgba(255, 255, 255, 0.85);
+                    letter-spacing: 0.6px;
+                    text-transform: uppercase;
+
+                    @include respond-to('sm') {
+                        font-size: 12px;
+                    }
+                }
+
+                .badgeDot {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    background: #3b82f6;
+                    flex-shrink: 0;
+                    box-shadow: 0 0 10px rgba(59, 130, 246, 0.9);
+                    animation: pulseDot 2s ease-in-out infinite;
+                }
+            }
+
+            h1 {
+                color: #FFFFFF;
+                max-width: 640px;
+                margin: 0 0 24px 0;
+                font-size: 88px;
+                font-weight: 800;
+                line-height: 0.96;
+                letter-spacing: -2px;
+
+                @include respond-to('xl') {
+                    font-size: 76px;
+                }
+
+                @include respond-to('lg') {
+                    font-size: 60px;
+                    margin-bottom: 20px;
+                }
+
+                @include respond-to('md') {
+                    font-size: 52px;
+                }
+
+                @include respond-to('tab') {
+                    font-size: 46px;
+                    line-height: 1;
+                }
+
+                @include respond-to('sm') {
+                    font-size: 34px;
+                    margin-bottom: 16px;
+                    line-height: 1.05;
+                    letter-spacing: -1px;
+                }
+
+                .highlight {
+                    color: #3b82f6;
+                    background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    display: inline-block;
+                    position: relative;
+                    text-shadow: 0 0 40px rgba(59, 130, 246, 0.35);
+                }
+            }
+
+            p {
+                color: rgba(255, 255, 255, 0.70);
+                max-width: 520px;
+                margin: 0 0 40px 0;
+                font-size: 18px;
+                font-weight: 400;
+                line-height: 1.6;
+                letter-spacing: 0.2px;
+
+                @include respond-to('lg') {
+                    font-size: 17px;
+                    margin-bottom: 32px;
+                }
+
+                @include respond-to('tab') {
+                    max-width: 100%;
+                    font-size: 16px;
+                    margin-bottom: 28px;
+                }
+
+                @include respond-to('sm') {
+                    font-size: 15px;
+                    margin-bottom: 24px;
+                    line-height: 1.5;
+                }
+            }
+
+            .buttonAlignment {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                flex-wrap: wrap;
+                margin-bottom: 48px;
+
+                @include respond-to('tab') {
+                    margin-bottom: 36px;
+                }
+
+                @include respond-to('sm') {
+                    flex-direction: column;
+                    align-items: stretch;
+                    width: 100%;
+                    gap: 12px;
+                    margin-bottom: 30px;
+                }
+            }
+
+            // ── Live Stats Strip ────────────────────────────────
+            .statsRow {
+                display: flex;
+                align-items: center;
+                gap: 28px;
+                padding-top: 32px;
+                border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+                @include respond-to('xl') {
+                    gap: 24px;
+                }
+
+                @include respond-to('md') {
+                    gap: 20px;
+                }
+
+                @include respond-to('tab') {
+                    gap: 18px;
+                    flex-wrap: wrap;
+                }
+
+                @include respond-to('sm') {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 16px;
+                    padding-top: 22px;
+                }
+
+                .statItem {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 4px;
+
+                    .statValue {
+                        font-size: 30px;
+                        font-weight: 700;
+                        color: #FFFFFF;
+                        letter-spacing: -0.5px;
+                        line-height: 1;
+                        display: flex;
+                        align-items: baseline;
+
+                        @include respond-to('lg') {
+                            font-size: 26px;
+                        }
+
+                        @include respond-to('sm') {
+                            font-size: 22px;
+                        }
+
+                        .statUnit {
+                            font-size: 15px;
+                            color: #3b82f6;
+                            font-weight: 600;
+                            margin-left: 4px;
+
+                            @include respond-to('sm') {
+                                font-size: 13px;
+                            }
+                        }
+                    }
+
+                    .statLabel {
+                        font-size: 13px;
+                        color: rgba(255, 255, 255, 0.50);
+                        letter-spacing: 0.4px;
+                        font-weight: 500;
+                        text-transform: uppercase;
+
+                        @include respond-to('sm') {
+                            font-size: 11px;
+                        }
+                    }
+                }
+
+                .statDivider {
+                    width: 1px;
+                    height: 42px;
+                    background: rgba(255, 255, 255, 0.14);
+                    flex-shrink: 0;
+
+                    @include respond-to('sm') {
+                        display: none;
+                    }
+                }
+            }
+        }
+
+        // ── Right Column: 3D Image & Infinite Framer Motion Physics ─
+        .imgCol {
+            flex-shrink: 0;
+            width: 100%;
+            max-width: 640px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            perspective: 1000px;
+
+            @include respond-to('xl') {
+                max-width: 530px;
+            }
+
+            @include respond-to('lg') {
+                max-width: 440px;
+            }
+
+            @include respond-to('md') {
+                max-width: 380px;
+            }
+
+            @include respond-to('tab') {
+                max-width: 480px;
+                margin: 10px auto 0;
+            }
+
+            @include respond-to('sm') {
+                max-width: 100%;
+            }
+
+            .ambientBackdrop {
+                position: absolute;
+                inset: 12%;
+                background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, rgba(37, 99, 235, 0.12) 40%, transparent 70%);
+                filter: blur(70px);
+                pointer-events: none;
+                z-index: 1;
+
+                @include respond-to('sm') {
+                    filter: blur(40px);
+                }
+            }
+
+            .imgWrapper {
+                position: relative;
+                z-index: 2;
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                .asset3dImg {
+                    width: 100%;
+                    height: auto;
+                    max-width: 600px;
+                    object-fit: contain;
+                    display: block;
+                    filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 35px rgba(59, 130, 246, 0.28));
+                    user-select: none;
+                    pointer-events: none;
+
+                    @include respond-to('lg') {
+                        max-width: 420px;
+                    }
+
+                    @include respond-to('tab') {
+                        max-width: 440px;
+                    }
+
+                    @include respond-to('sm') {
+                        max-width: 100%;
+                    }
+                }
+            }
+
+            // ── Floating 3D Micro-Cards ─────────────────────────────
+            .floatingCard {
+                position: absolute;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                background: rgba(11, 18, 33, 0.82);
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                padding: 10px 16px;
+                border-radius: 14px;
+                box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(59, 130, 246, 0.15);
+                color: #FFFFFF;
+                pointer-events: auto;
+                transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+                &:hover {
+                    border-color: rgba(59, 130, 246, 0.5);
+                    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 28px rgba(59, 130, 246, 0.3);
+                }
+
+                &.cardTopLeft {
+                    top: 6%;
+                    left: -4%;
+
+                    @include respond-to('lg') {
+                        left: 0;
+                        top: 2%;
+                    }
+
+                    @include respond-to('sm') {
+                        display: none;
+                    }
+                }
+
+                &.cardBottomRight {
+                    bottom: 8%;
+                    right: -2%;
+
+                    @include respond-to('lg') {
+                        right: 0;
+                        bottom: 4%;
+                    }
+
+                    @include respond-to('sm') {
+                        bottom: -10px;
+                        right: 0;
+                        padding: 7px 11px;
+                        max-width: 200px;
+                    }
+                }
+
+                &.cardBottomLeft {
+                    bottom: 4%;
+                    left: 2%;
+
+                    @include respond-to('tab') {
+                        display: none;
+                    }
+                }
+
+                .flagIcon {
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 10px;
+                    background: rgba(59, 130, 246, 0.15);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 16px;
+
+                    @include respond-to('sm') {
+                        width: 26px;
+                        height: 26px;
+                        font-size: 13px;
+                    }
+                }
+
+                .speedIcon {
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 10px;
+                    background: rgba(61, 219, 130, 0.15);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 16px;
+                    color: #3DDB82;
+
+                    @include respond-to('sm') {
+                        width: 26px;
+                        height: 26px;
+                        font-size: 13px;
+                    }
+                }
+
+                .cardContent {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2px;
+
+                    .cardTitle {
+                        font-size: 11px;
+                        color: rgba(255, 255, 255, 0.60);
+                        letter-spacing: 0.5px;
+                        text-transform: uppercase;
+                        font-weight: 600;
+
+                        @include respond-to('sm') {
+                            font-size: 10px;
+                        }
+                    }
+
+                    .cardValue {
+                        font-size: 14px;
+                        font-weight: 700;
+                        color: #FFFFFF;
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+
+                        @include respond-to('sm') {
+                            font-size: 12px;
+                            gap: 4px;
+                        }
+
+                        .up {
+                            font-size: 11px;
+                            color: #3DDB82;
+                            background: rgba(61, 219, 130, 0.16);
+                            padding: 2px 6px;
+                            border-radius: 6px;
+                        }
+
+                        .liveTag {
+                            font-size: 9px;
+                            color: #FFFFFF;
+                            background: var(--Gradient-Button, linear-gradient(to right, #d9ab20, #d9ab20e6));
+                            padding: 2px 5px;
+                            border-radius: 4px;
+                            font-weight: 800;
+                            letter-spacing: 0.4px;
+                        }
+                    }
+                }
+
+                .livePulse {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    background: #3DDB82;
+                    box-shadow: 0 0 10px #3DDB82;
+                    animation: pulseDot 2s infinite ease-in-out;
+                }
+
+                .activityText {
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: rgba(255, 255, 255, 0.9);
+                    letter-spacing: 0.3px;
+
+                    @include respond-to('sm') {
+                        font-size: 11px;
+                    }
+                }
+            }
+        }
+    }
+}

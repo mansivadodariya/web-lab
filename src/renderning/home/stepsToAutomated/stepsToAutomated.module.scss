@@ -1,0 +1,620 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.stepsSection {
+    background-color: #05080e;
+    color: #FFFFFF;
+    padding: 110px 0 140px 0;
+    position: relative;
+    overflow: hidden;
+
+    @include respond-to('lg') {
+        padding: 90px 0 115px 0;
+    }
+
+    @include respond-to('md') {
+        padding: 75px 0 95px 0;
+    }
+
+    @include respond-to('tab') {
+        padding: 60px 0 80px 0;
+    }
+
+    @include respond-to('sm') {
+        padding: 48px 0 60px 0;
+    }
+
+    // ── Ambient Background Glows ───────────────────────────────
+    .glowRight {
+        position: absolute;
+        top: 20%;
+        right: -10%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+        filter: blur(80px);
+        pointer-events: none;
+
+        @include respond-to('tab') {
+            display: none;
+        }
+    }
+
+    .glowLeft {
+        position: absolute;
+        bottom: 15%;
+        left: -10%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, transparent 70%);
+        filter: blur(80px);
+        pointer-events: none;
+
+        @include respond-to('tab') {
+            display: none;
+        }
+    }
+
+    // ── Grid Crosshair Accents ─────────────────────────────────
+    .crosshairLine {
+        position: relative;
+        width: 100%;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.08);
+        margin-bottom: 70px;
+
+        @include respond-to('md') {
+            margin-bottom: 50px;
+        }
+
+        @include respond-to('tab') {
+            margin-bottom: 35px;
+        }
+
+        @include respond-to('sm') {
+            margin-bottom: 25px;
+        }
+
+        .plusMarkerLeft {
+            position: absolute;
+            left: 20%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #3b82f6;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .plusMarkerRight {
+            position: absolute;
+            right: 20%;
+            top: 50%;
+            transform: translate(50%, -50%);
+            color: #3b82f6;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+        }
+    }
+
+    // ── Section Header ─────────────────────────────────────────
+    .header {
+        margin-bottom: 60px;
+        max-width: 720px;
+
+        @include respond-to('md') {
+            margin-bottom: 44px;
+        }
+
+        @include respond-to('tab') {
+            margin-bottom: 35px;
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @include respond-to('sm') {
+            margin-bottom: 28px;
+        }
+
+        .title {
+            font-size: clamp(34px, 4.5vw, 54px);
+            font-weight: 850;
+            line-height: 1.15;
+            letter-spacing: -1.2px;
+            color: #FFFFFF;
+            margin: 0 0 16px 0;
+
+            @include respond-to('md') {
+                font-size: 40px;
+            }
+
+            @include respond-to('sm') {
+                font-size: 28px;
+                line-height: 1.2;
+                letter-spacing: -0.6px;
+                margin-bottom: 12px;
+            }
+
+            span {
+                color: #3b82f6;
+            }
+        }
+
+        .subtitle {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #8E8E93;
+            margin: 0;
+            font-weight: 450;
+            max-width: 580px;
+
+            @include respond-to('sm') {
+                font-size: 14.5px;
+            }
+        }
+    }
+
+    // ── Timeline Workflow ──────────────────────────────────────
+    .timeline {
+        position: relative;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    // ── Step Rows ──────────────────────────────────────────────
+    .stepRow {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 40px;
+        position: relative;
+        z-index: 2;
+
+        @include respond-to('lg') {
+            gap: 32px;
+        }
+
+        @include respond-to('md') {
+            gap: 24px;
+        }
+
+        @include respond-to('tab') {
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @include respond-to('sm') {
+            gap: 18px;
+        }
+
+        &.rowReverse {
+            @include respond-to('tab') {
+                display: flex;
+                flex-direction: column-reverse;
+            }
+        }
+    }
+
+    // Column Placements
+    .leftCol {
+        display: flex;
+        justify-content: flex-start;
+
+        @include respond-to('tab') {
+            justify-content: center;
+        }
+    }
+
+    .rightCol {
+        display: flex;
+        justify-content: flex-start;
+        padding-left: 30px;
+
+        @include respond-to('lg') {
+            padding-left: 15px;
+        }
+
+        @include respond-to('tab') {
+            padding-left: 0;
+            justify-content: center;
+        }
+    }
+
+    .textColLeft {
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 50px;
+
+        @include respond-to('lg') {
+            padding-right: 25px;
+        }
+
+        @include respond-to('tab') {
+            justify-content: center;
+            padding-right: 0;
+        }
+    }
+
+    .cardColRight {
+        display: flex;
+        justify-content: flex-start;
+
+        @include respond-to('tab') {
+            justify-content: center;
+        }
+    }
+
+    // ── Card Composite (Number + Card + Semi-Circle) ───────────
+    .cardComposite {
+        display: flex;
+        align-items: flex-start;
+        gap: 22px;
+        position: relative;
+
+        @include respond-to('md') {
+            gap: 18px;
+        }
+
+        @include respond-to('sm') {
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .stepNumber {
+            font-size: clamp(52px, 5.5vw, 66px);
+            font-weight: 850;
+            color: #FFFFFF;
+            line-height: 1;
+            letter-spacing: -2px;
+            padding-top: 8px;
+            user-select: none;
+
+            @include respond-to('md') {
+                font-size: 50px;
+            }
+
+            @include respond-to('sm') {
+                font-size: 36px;
+                letter-spacing: -1px;
+                padding-top: 4px;
+            }
+        }
+
+        .cardWrapper {
+            position: relative;
+
+            @include respond-to('sm') {
+                flex: 1;
+                max-width: 275px;
+                min-width: 0;
+            }
+
+            .semiCircle {
+                position: absolute;
+                bottom: -46px;
+                left: 14px;
+                width: 175px;
+                height: 87px;
+                background-color: #3b82f6;
+                border-radius: 0 0 87px 87px;
+                z-index: 1;
+                pointer-events: none;
+                transition: transform 0.4s ease;
+
+                @include respond-to('sm') {
+                    width: 140px;
+                    height: 70px;
+                    bottom: -36px;
+                    left: 10px;
+                    border-radius: 0 0 70px 70px;
+                }
+            }
+
+            &:hover .semiCircle {
+                transform: translateY(4px);
+            }
+        }
+    }
+
+    // ── Common White Card ──────────────────────────────────────
+    .whiteCard {
+        background: #FFFFFF;
+        border-radius: 16px;
+        padding: 24px 22px;
+        width: 320px;
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+        position: relative;
+        z-index: 2;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+
+        @include respond-to('md') {
+            width: 300px;
+            padding: 22px 20px;
+        }
+
+        @include respond-to('sm') {
+            width: 100%;
+            max-width: 100%;
+            padding: 18px 16px;
+            border-radius: 14px;
+        }
+
+        &:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 26px 54px rgba(0, 0, 0, 0.6);
+        }
+
+        .cardTitle {
+            font-size: 19px;
+            font-weight: 750;
+            color: #111307;
+            margin: 0 0 16px 0;
+            letter-spacing: -0.3px;
+
+            @include respond-to('sm') {
+                font-size: 17px;
+                margin-bottom: 12px;
+            }
+        }
+    }
+
+    // ── Card 1: Plans ──────────────────────────────────────────
+    .plansGrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+
+        .planCol {
+            border: 1px solid #ECEEF1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #FAFAFA;
+            padding-bottom: 8px;
+
+            &.activePlan {
+                border-color: #3b82f6;
+                box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+
+                .planTag {
+                    background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
+                    color: #ffffff;
+                }
+            }
+
+            .planTag {
+                background: #EBECEF;
+                color: #525252;
+                font-size: 9.5px;
+                font-weight: 750;
+                text-align: center;
+                padding: 5px 2px;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
+            }
+
+            .skeletonLines {
+                padding: 10px 6px 4px 6px;
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+
+                .line {
+                    height: 5px;
+                    border-radius: 3px;
+                    background: #E5E7EB;
+
+                    &:nth-child(2) {
+                        width: 85%;
+                    }
+
+                    &:nth-child(3) {
+                        width: 95%;
+                    }
+
+                    &:nth-child(4) {
+                        width: 70%;
+                    }
+
+                    &:nth-child(5) {
+                        width: 90%;
+                    }
+                }
+            }
+        }
+    }
+
+    // ── Card 2: Deposit ────────────────────────────────────────
+    .depositContent {
+        .amountInputRow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #E5E7EB;
+            border-radius: 6px;
+            padding: 9px 12px;
+            background: #FAFAFA;
+            margin-bottom: 12px;
+
+            .inputPlaceholder {
+                font-size: 11px;
+                font-weight: 700;
+                color: #9CA3AF;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .currencyBadge {
+                font-size: 11px;
+                font-weight: 750;
+                color: #525252;
+            }
+        }
+
+        .confirmBtn {
+            width: 100%;
+            height: 38px;
+            background: linear-gradient(to right, #d9ab20, #d9ab20e6);
+            border: none;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 750;
+            color: #0b1638;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(217, 171, 32, 0.4);
+            margin-bottom: 14px;
+
+            &:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 6px 18px rgba(217, 171, 32, 0.6);
+            }
+        }
+
+        .depositSkeleton {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+
+            .line {
+                height: 5px;
+                border-radius: 3px;
+                background: #EBECEF;
+
+                &:nth-child(1) {
+                    width: 100%;
+                }
+
+                &:nth-child(2) {
+                    width: 88%;
+                }
+
+                &:nth-child(3) {
+                    width: 96%;
+                }
+
+                &:nth-child(4) {
+                    width: 75%;
+                }
+            }
+        }
+    }
+
+    // ── Card 3: Earnings ───────────────────────────────────────
+    .earningsContent {
+        .statRow {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 10px;
+
+            .amountValue {
+                font-size: 16px;
+                font-weight: 850;
+                color: #111307;
+                letter-spacing: -0.3px;
+            }
+
+            .periodLabel {
+                font-size: 11px;
+                font-weight: 550;
+                color: #8E8E93;
+            }
+        }
+
+        .chartContainer {
+            width: 100%;
+            height: 95px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 6px;
+
+            svg {
+                width: 100%;
+                height: 100%;
+                display: block;
+            }
+        }
+    }
+
+    // ── Step Text Block ────────────────────────────────────────
+    .stepText {
+        max-width: 290px;
+
+        @include respond-to('tab') {
+            text-align: center;
+            max-width: 100%;
+        }
+
+        h3 {
+            font-size: 22px;
+            font-weight: 750;
+            color: #FFFFFF;
+            letter-spacing: -0.4px;
+            margin: 0 0 10px 0;
+            line-height: 1.25;
+
+            @include respond-to('md') {
+                font-size: 20px;
+            }
+
+            @include respond-to('sm') {
+                font-size: 18px;
+            }
+        }
+
+        p {
+            font-size: 14.5px;
+            line-height: 1.55;
+            color: #8E8E93;
+            margin: 0;
+            font-weight: 450;
+
+            @include respond-to('sm') {
+                font-size: 13.5px;
+            }
+        }
+    }
+
+    // ── Natural In-Flow Connecting Arrows ──────────────────────
+    .connectorRow {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 80px;
+        margin: -10px 0;
+        pointer-events: none;
+        position: relative;
+        z-index: 3;
+
+        @include respond-to('tab') {
+            display: none;
+        }
+
+        .arrowBox1 {
+            display: flex;
+            justify-content: center;
+            transform: translateX(-20px);
+
+            svg {
+                width: 130px;
+                height: 80px;
+            }
+        }
+
+        .arrowBox2 {
+            display: flex;
+            justify-content: center;
+            transform: translateX(-20px);
+
+            svg {
+                width: 130px;
+                height: 80px;
+            }
+        }
+    }
+}

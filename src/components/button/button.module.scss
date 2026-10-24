@@ -1,0 +1,139 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+
+.button {
+    display: inline-block;
+
+    // ── White Outline Button (Hero Secondary, etc.) ──
+    &.white {
+        button {
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            background: transparent;
+            color: #ffffff;
+            box-shadow: none;
+
+            &::before {
+                background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
+            }
+
+            &:hover {
+                border-color: #3b82f6;
+                color: #ffffff;
+                box-shadow: 0 8px 24px rgba(59, 130, 246, 0.45);
+                transform: translateY(-2px);
+
+                &::before {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    // ── Dark/Light Surface Outline Button ──
+    &.dark {
+        button {
+            background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
+            border: 1px solid #2563eb;
+            color: #fff;
+            box-shadow: none;
+
+            &::before {
+                background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
+            }
+
+            &:hover {
+                border-color: #2563eb;
+                color: #ffffff;
+                box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+                transform: translateY(-2px);
+
+                &::before {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    // ── Dedicated Blue Variant (Normal: Blue, Hover: Yellow) ──
+    &.blue {
+        button {
+            background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
+            border: 1px solid #2563eb;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+
+            &::before {
+                background: var(--Gradient-Button, linear-gradient(to right, #d9ab20, #d9ab20e6));
+            }
+
+            &:hover {
+                border-color: #d9ab20;
+                color: #111307;
+                box-shadow: 0 8px 24px rgba(217, 171, 32, 0.45);
+                transform: translateY(-2px);
+
+                &::before {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    // ── Default Primary Button (Normal: Yellow Gold, Hover: Royal Blue) ──
+    button {
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        isolation: isolate;
+        background: var(--Gradient-Button, linear-gradient(to right, #d9ab20, #d9ab20e6));
+        border: 1px solid #d9ab20;
+        font-size: 15px;
+        font-weight: 700;
+        padding: 13px 28px;
+        border-radius: 99px;
+        color: #111307;
+        cursor: pointer;
+        letter-spacing: 0.3px;
+        box-shadow: 0 4px 14px rgba(217, 171, 32, 0.28);
+        transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.18s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            opacity: 0;
+            z-index: -1;
+            border-radius: inherit;
+            transition: opacity 0.28s ease;
+        }
+
+        &:hover {
+            border-color: #2563eb;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.45);
+
+            &::before {
+                opacity: 1;
+            }
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+
+        @include respond-to('md') {
+            padding: 10px 20px;
+            font-size: 13.5px;
+        }
+
+        @include respond-to('sm') {
+            padding: 9px 16px;
+            font-size: 13px;
+        }
+    }
+}

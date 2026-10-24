@@ -1,0 +1,24 @@
+import React from 'react'
+import HeroBanner from './herobanner'
+import WhyFifoMarkets from './whyFxlyf'
+import MarketOverview from './marketOverview'
+import OneEcosystem from './oneEcosystem'
+import StepsToAutomated from './stepsToAutomated'
+import PoweredTrading from './poweredTrading'
+import EightPowerful from './eightPowerful'
+import Faq from './faq'
+
+export default function Homepage() {
+    return (
+        <div>
+            <HeroBanner />
+            <WhyFifoMarkets />
+            <MarketOverview />
+            <OneEcosystem />
+            <StepsToAutomated />
+            <PoweredTrading />
+            <EightPowerful />
+            <Faq />
+        </div>
+    )
+}

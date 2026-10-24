@@ -1,0 +1,105 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.visionSection {
+    padding: 100px 0 0;
+    background: #ffffff;
+    overflow: hidden;
+
+    @include respond-to('tab') {
+        padding: 60px 0 0;
+    }
+
+    @include respond-to('sm') {
+        padding: 48px 0 0;
+    }
+
+    h2 {
+        color: #0b1638;
+        text-align: center;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        margin: 0 0 24px;
+        font-size: 96px;
+        font-weight: 500;
+        line-height: 90%;
+        letter-spacing: -0.02em;
+
+        @include respond-to('xl') {
+            font-size: 80px;
+        }
+
+        @include respond-to('lg') {
+            font-size: 68px;
+        }
+
+        @include respond-to('md') {
+            font-size: 56px;
+        }
+
+        @include respond-to('tab') {
+            margin-bottom: 20px;
+            font-size: 44px;
+        }
+
+        @include respond-to('sm') {
+            margin-bottom: 16px;
+            font-size: 30px;
+            line-height: 1.05;
+        }
+    }
+
+    p {
+        color: #0b1638;
+        text-align: center;
+        max-width: 340px;
+        margin: 0 auto 33px;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: normal;
+        opacity: 0.85;
+
+        @include respond-to('sm') {
+            margin-bottom: 24px;
+            font-size: 16px;
+        }
+    }
+
+    .btnAlignment {
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        padding: 0 0 40px;
+        display: flex;
+
+        @include respond-to('sm') {
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            padding-bottom: 24px;
+
+            >div,
+            a,
+            button {
+                justify-content: center;
+                width: 100%;
+                display: flex;
+            }
+        }
+    }
+
+    .imageAlignment {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        img {
+            width: 100%;
+            max-width: 860px;
+            margin: 0 auto;
+            display: block;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 40px rgba(11, 22, 56, 0.12));
+        }
+    }
+}

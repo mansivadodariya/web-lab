@@ -1,0 +1,29 @@
+import { Geist, Geist_Mono, Inter_Tight } from "next/font/google";
+import "./globals.css";
+import Header from "@/components/header";
+import Footer from "@/components/footer";
+
+const intertight = Inter_Tight({
+  variable: "--font-intertight-sans",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+
+export const metadata = {
+  title: "FIFO Markets | Institutional-Grade Multi-Asset Trading Platform",
+  description: "Trade Forex, Precious Metals, Global Indices, Commodities, and Crypto with FIFO Markets. Next-generation execution engines, razor-thin spreads, and deep institutional liquidity.",
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" className={`${intertight.variable}`}>
+      <body>
+        <Header />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}

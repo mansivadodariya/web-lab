@@ -1,0 +1,207 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.newsletter {
+    background: #05080e;
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(5, 8, 14, 0) 70%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    @include respond-to('tab') {
+        padding: 80px 0;
+    }
+
+    @include respond-to('sm') {
+        padding: 60px 0;
+    }
+}
+
+.inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 99px;
+    margin-bottom: 24px;
+    color: #3b82f6;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+
+    .badgeDot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #3b82f6;
+        box-shadow: 0 0 8px #3b82f6;
+    }
+}
+
+.headline {
+    color: #ffffff;
+    font-size: clamp(38px, 6.5vw, 86px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+
+    .accentSpan {
+        color: #3b82f6;
+        background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    @include respond-to('md') {
+        font-size: 52px;
+    }
+
+    @include respond-to('tab') {
+        font-size: 42px;
+        line-height: 1.05;
+    }
+
+    @include respond-to('sm') {
+        font-size: 30px;
+        line-height: 1.1;
+        margin-bottom: 16px;
+    }
+}
+
+.subText {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 580px;
+    margin: 0 auto;
+
+    @include respond-to('md') {
+        font-size: 16.5px;
+    }
+
+    @include respond-to('sm') {
+        font-size: 14.5px;
+        padding: 0 10px;
+    }
+}
+
+.inputGrid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    max-width: 580px;
+    margin: 48px auto 0;
+
+    @include respond-to('tab') {
+        margin-top: 36px;
+    }
+
+    @include respond-to('sm') {
+        grid-template-columns: 1fr;
+        margin-top: 28px;
+    }
+}
+
+.inputWrapper {
+    flex: 1;
+
+    .emailInput {
+        width: 100%;
+        height: 52px;
+        padding: 0 24px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 99px;
+        color: #ffffff;
+        font-size: 15px;
+        outline: none;
+        transition: all 0.22s ease;
+
+        &::placeholder {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        &:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+    }
+}
+
+.btnWrapper {
+    display: flex;
+
+    @include respond-to('sm') {
+        button {
+            width: 100%;
+        }
+    }
+}
+
+.successMessage {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 28px;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 99px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    margin-top: 40px;
+
+    @include respond-to('sm') {
+        font-size: 13px;
+        padding: 12px 20px;
+        border-radius: 14px;
+    }
+}
+
+.legalText {
+    margin-top: 24px;
+
+    p {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 14px;
+        margin: 0;
+
+        .policyLink {
+            color: #3b82f6;
+            text-decoration: underline;
+            transition: color 0.2s ease;
+
+            &:hover {
+                color: #ffffff;
+            }
+        }
+    }
+}
