@@ -5,6 +5,6 @@ export const metadata = {
     description: 'Learn how FIFO Markets protects your personal information, trading data, and financial custody under GDPR and international cybersecurity standards.',
 };
 
-export default function PrivacyPolicyPage() {
+export default function Page() {
     return <PrivacyPolicy />;
 }

@@ -55,14 +55,14 @@ export default function ForexBanner() {
 
                     {/* Headline */}
                     <motion.h1 variants={fadeUpVariants}>
-                        Trade with <br />
-                        <span className={styles.highlight}>FIFO Markets.</span>
+                        Your Trusted Partner <br />
+                        <span className={styles.highlight}>in Forex Trading.</span>
                     </motion.h1>
 
                     {/* Subtext */}
                     <motion.p variants={fadeUpVariants}>
-                        Forex, Metals, Indices, Commodities and Stock CFD with ultra-tight spreads, 
-                        institutional liquidity, and lightning-fast execution.
+                        Open a forex trading account with us to trade global currencies easily and safely. 
+                        Enjoy tight spreads, smart trading tools, and full security, all in one place.
                     </motion.p>
 
                     {/* Action Buttons */}
@@ -190,7 +190,7 @@ export default function ForexBanner() {
                         }}
                     >
                         <span className={styles.livePulse} />
-                        <span className={styles.activityText}>50+ FX Pairs Active</span>
+                        <span className={styles.activityText}>60+ FX Pairs Active</span>
                     </motion.div>
                 </motion.div>
             </div>

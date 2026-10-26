@@ -11,6 +11,7 @@ const intertight = Inter_Tight({
 });
 
 
+// FIFO Markets Root Layout
 export const metadata = {
   title: "FIFO Markets | Institutional-Grade Multi-Asset Trading Platform",
   description: "Trade Forex, Precious Metals, Global Indices, Commodities, and Crypto with FIFO Markets. Next-generation execution engines, razor-thin spreads, and deep institutional liquidity.",

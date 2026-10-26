@@ -2,10 +2,13 @@
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 
 @keyframes pulseGlow {
-    0%, 100% {
+
+    0%,
+    100% {
         opacity: 0.8;
         transform: scale(1);
     }
+
     50% {
         opacity: 0.4;
         transform: scale(1.05);
@@ -13,10 +16,13 @@
 }
 
 @keyframes pulseDot {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: scale(1);
         opacity: 1;
     }
+
     50% {
         transform: scale(1.4);
         opacity: 0.6;
@@ -171,14 +177,10 @@
                 color: #FFFFFF;
                 max-width: 640px;
                 margin: 0 0 24px 0;
-                font-size: 88px;
+                font-size: 70px;
                 font-weight: 800;
                 line-height: 0.96;
                 letter-spacing: -2px;
-
-                @include respond-to('xl') {
-                    font-size: 76px;
-                }
 
                 @include respond-to('lg') {
                     font-size: 60px;

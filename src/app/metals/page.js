@@ -2,7 +2,7 @@ import MarketPage from '@/renderning/marketPage';
 
 export const metadata = {
     title: 'Trade Precious Metals | Gold & Silver Bullion Trading | FIFO Markets',
-    description: 'Trade Gold (XAU/USD), Silver, Platinum, and Palladium with institutional spreads from 0.1 pips, deep bullion liquidity, and up to 1:200 leverage on FIFO Markets.',
+    description: 'Join the world of metal trading. Trade Gold, Silver, Platinum and Palladium with competitive spreads, 1000+ advanced tools, and up to 1:500 leverage on FIFO Markets.',
 };
 
 export default function MetalsRoute() {

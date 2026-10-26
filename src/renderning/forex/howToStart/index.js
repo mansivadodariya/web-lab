@@ -8,10 +8,10 @@ import Button from '@/components/button';
 const STEPS = [
     {
         step: 1,
-        title: 'Register',
-        desc: 'Create your FIFO Markets account in minutes with your email and basic details.',
-        headline: 'Create Your Global Account',
-        subtext: 'Get immediate access to institutional Forex markets with our swift, encrypted onboarding process.',
+        title: 'Create Account',
+        desc: 'Sign up online with your basic details and get quick access to our secure trading platform.',
+        headline: 'Create Your Trading Account',
+        subtext: 'Sign up online with your basic details and get quick access to our secure trading platform in minutes.',
         badges: ['Instant Verification', '256-bit Security', 'Zero Setup Fees'],
         mockupData: {
             title: 'Account Registration',
@@ -22,51 +22,52 @@ const STEPS = [
     },
     {
         step: 2,
-        title: 'Verify',
-        desc: 'Complete quick identity verification (KYC) by uploading a valid ID and proof of address.',
-        headline: 'Automated 2-Minute KYC',
-        subtext: 'Comply with tier-1 international regulatory standards with automated AI biometric verification.',
-        badges: ['AI Document Scanning', 'Tier-1 Compliance', 'Encrypted Vault'],
+        title: 'Fund Safely',
+        desc: 'Deposit money through your preferred payment method with complete safety.',
+        headline: 'Fund Your Account Safely',
+        subtext: 'Deposit money through your preferred payment method with complete safety and 0% deposit fees.',
+        badges: ['0% Deposit Fees', 'Multiple Payment Methods', 'Segregated Client Funds'],
         mockupData: {
-            title: 'Identity Verification',
-            field1: 'ID Check: Passed in 90 Secs',
-            field2: 'Compliance: Institutional Grade',
-            field3: 'Account Tier: Unlocked for Trading',
+            title: 'Account Funding Gateway',
+            field1: 'Security: Bank-Grade Protection',
+            field2: 'Deposit Fee: 0.00%',
+            field3: 'Processing: Instant & Secure',
         },
     },
     {
         step: 3,
-        title: 'Fund',
-        desc: 'Deposit instantly via bank transfer, card, or e-wallet, starting from as little as $50.',
-        headline: 'Instant Multi-Rail Funding',
-        subtext: 'Deposit effortlessly via USDT (TRC-20, BEP-20, ERC-20), bank wire, or Visa/Mastercard with 0% fees.',
-        badges: ['0% Deposit Fees', 'Instant Crypto Rails', 'Segregated Bank Vaults'],
+        title: 'Choose Pair',
+        desc: 'Pick from major, minor, or exotic pairs based on your strategy and market movement.',
+        headline: 'Choose Your Currency Pair',
+        subtext: 'Pick from major, minor, or exotic pairs based on your strategy and global market movement.',
+        badges: ['60+ FX Pairs', 'Majors, Minors & Exotics', 'Real-Time Market Quotes'],
         mockupData: {
-            title: 'Deposit Gateway',
-            field1: 'Method: USDT / Visa / Wire',
-            field2: 'Deposit Fee: 0.00%',
-            field3: 'Processing: Instant On-Chain',
+            title: 'Forex Pair Selection',
+            field1: 'Currency Pairs: 60+ Available',
+            field2: 'Spreads: From 0.0 Pips',
+            field3: 'Market: 24/5 Live Pricing',
         },
     },
     {
         step: 4,
-        title: 'Trade',
-        desc: 'Launch MT5, WebTrader, or the mobile app and place your first trade.',
-        headline: 'Execute With Microsecond Speed',
-        subtext: 'Connect to deep institutional liquidity with true raw spreads from 0.0 pips and leverage up to 1:500.',
-        badges: ['< 12ms Execution', 'Zero Requotes', '80+ FX Currency Pairs'],
+        title: 'Start Trading',
+        desc: 'Use our real-time data, analysis tools, and expert support to place trades confidently.',
+        headline: 'Start Trading with Smart Tools',
+        subtext: 'Use our real-time data, analysis tools, tight spreads, and expert support to place trades confidently.',
+        badges: ['Smart Trading Tools', 'Real-Time Market Data', 'Dedicated Support'],
         mockupData: {
             title: 'Live Order Execution',
-            field1: 'Order Type: Market Execution (NDD)',
+            field1: 'Order Type: Market Execution',
             field2: 'Raw Spread: 0.0 Pips',
-            field3: 'Latency: 9.4ms (Equinix NY4)',
+            field3: 'Leverage: Up to 1:500',
         },
     },
 ];
 
-export default function HowToStart() {
+export default function HowToStart({ steps = STEPS } = {}) {
+    const stepList = steps && steps.length > 0 ? steps : STEPS;
     const [activeStepIndex, setActiveStepIndex] = useState(0);
-    const activeStep = STEPS[activeStepIndex];
+    const activeStep = stepList[activeStepIndex] || stepList[0];
 
     return (
         <section className={styles.cardSection}>
@@ -91,7 +92,7 @@ export default function HowToStart() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.7 }}
                     >
-                        <Button text="Start Trading Forex Today" />
+                        <Button text="Start Trading" />
                     </motion.div>
                 </div>
 
@@ -161,7 +162,7 @@ export default function HowToStart() {
 
                 {/* 4 Step Selector Buttons */}
                 <div className={styles.stepGrid}>
-                    {STEPS.map((s, index) => {
+                    {stepList.map((s, index) => {
                         const isActive = index === activeStepIndex;
 
                         return (

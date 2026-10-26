@@ -80,6 +80,45 @@
         }
     }
 
+    &.darkCapsule {
+        .headerAlignment {
+            background: rgba(8, 13, 23, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.65), 0 0 24px rgba(59, 130, 246, 0.12);
+
+            .nav {
+                .navItem {
+                    .navLink {
+                        color: #ffffff;
+
+                        &:hover,
+                        &.active {
+                            color: #3b82f6;
+                        }
+
+                        .chevron {
+                            color: #ffffff;
+
+                            &.open {
+                                color: #3b82f6;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .headerActions {
+                .hamburgerBtn {
+                    color: #ffffff;
+                    border-color: rgba(255, 255, 255, 0.2);
+                }
+            }
+        }
+    }
+
+
     .headerAlignment {
         display: flex;
         align-items: center;

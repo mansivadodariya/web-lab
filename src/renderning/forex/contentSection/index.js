@@ -5,9 +5,9 @@ import { motion } from 'framer-motion';
 import styles from './contentSection.module.scss';
 
 const STATS = [
-    { value: '$9.6T+', label: 'Daily FX Trading Volume' },
-    { value: '89%', label: 'Trades Involve USD' },
-    { value: '$3T+', label: 'Daily Spot FX Volume' },
+    { value: '60+', label: 'Forex Currency Pairs' },
+    { value: '24/5', label: 'Continuous Market Access' },
+    { value: '0.0', label: 'Ultra-Tight Raw Spreads' },
 ];
 
 export default function ContentSection() {
@@ -35,9 +35,7 @@ export default function ContentSection() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    The forex market is the most liquid financial market, trading trillions daily across global
-                    sessions. <span className={styles.highlightText}>FIFO Markets uses direct execution to deep liquidity</span>,
-                    so you trade the real market price.
+                    Forex Instruments at Your Fingertips. <span className={styles.highlightText}>Explore the fast-paced forex market with access to a wide range of currency pairs</span>, including majors, minors, and exotics, all from one FIFO Markets platform.
                 </motion.h3>
 
                 {/* 3 Column Stats */}

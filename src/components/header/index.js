@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './header.module.scss';
 import Button from '../button';
@@ -145,9 +146,19 @@ export default function Header() {
         setIsMobileMenuOpen(false);
     };
 
+    const pathname = usePathname();
+    const isLightPage = [
+        '/risk-disclosure',
+        '/privacy-policy',
+        '/client-agreement',
+        '/kyc-policy',
+        '/aml-kyc-policy',
+        '/restricted-countries',
+    ].includes(pathname);
+
     return (
         <motion.header
-            className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}
+            className={`${styles.header} ${isScrolled ? styles.scrolled : ''} ${isLightPage ? styles.darkCapsule : ''}`}
             initial={{ y: -20, opacity: 0 }}
             animate={{
                 y: 0,
@@ -166,12 +177,12 @@ export default function Header() {
                             <img
                                 src={LogoWhite}
                                 alt="FIFO Markets Logo"
-                                className={`${styles.logoImg} ${styles.whiteLogo} ${isScrolled ? styles.hiddenLogo : ''}`}
+                                className={`${styles.logoImg} ${styles.whiteLogo} ${isScrolled && !isLightPage ? styles.hiddenLogo : ''}`}
                             />
                             <img
                                 src={LogoBlue}
                                 alt="FIFO Markets Logo"
-                                className={`${styles.logoImg} ${styles.blueLogo} ${!isScrolled ? styles.hiddenLogo : ''}`}
+                                className={`${styles.logoImg} ${styles.blueLogo} ${!isScrolled || isLightPage ? styles.hiddenLogo : ''}`}
                             />
                         </Link>
                     </div>

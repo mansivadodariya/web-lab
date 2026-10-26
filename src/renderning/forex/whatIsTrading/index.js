@@ -26,10 +26,10 @@ export default function WhatIsTrading() {
                         </h2>
 
                         <p>
-                            Forex is the simultaneous exchange of one currency for another, with the aim of profiting
-                            from changes in the exchange rate. Pairs are quoted as two currencies{' '}
-                            <span>(e.g. EUR/USD)</span>, with the first being the base currency and the second the quote
-                            currency. Forex trades 24 hours a day, Monday to Friday, across overlapping global sessions.
+                            Forex trading is the price speculation of one currency against another. Short for foreign exchange
+                            trading, trading the forex markets is conducted through currency pairs <span>(e.g. EUR/USD)</span> where
+                            traders buy or sell one currency in terms of another. FIFO Markets facilitates forex trading through a
+                            user-friendly platform, offering advanced tools, tight spreads, and deep liquidity for a seamless experience.
                         </p>
 
                         <div className={styles.buttonAlignment}>

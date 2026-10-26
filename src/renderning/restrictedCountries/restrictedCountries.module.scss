@@ -1,0 +1,200 @@
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+
+.legalPage {
+    font-family: var(--font-intertight-sans), sans-serif;
+    background: #fff;
+    border: none;
+    padding: 200px 0 120px;
+
+    @include respond-to('lg') {
+        padding: 135px 0 96px;
+    }
+
+    @include respond-to('tab') {
+        padding: 115px 0 72px;
+    }
+
+    @include respond-to('sm') {
+        padding: 95px 0 54px;
+    }
+
+    .header {
+        border-bottom: 1px solid rgba(37, 40, 49, 0.1);
+        padding: 0 0 96px;
+
+        @include respond-to('tab') {
+            padding: 0 0 60px;
+        }
+
+        @include respond-to('sm') {
+            padding: 0 0 40px;
+        }
+
+        h1 {
+            color: #0b1638;
+            letter-spacing: -0.02em;
+            margin: 0 0 24px;
+            font-size: 95px;
+            font-weight: 500;
+            line-height: 90%;
+
+            @include respond-to('lg') {
+                font-size: 80px;
+            }
+
+            @include respond-to('tab') {
+                margin-bottom: 16px;
+                font-size: 54px;
+            }
+
+            @include respond-to('sm') {
+                margin-bottom: 12px;
+                font-size: 38px;
+            }
+        }
+
+        .lastUpdated {
+            color: #0b1638;
+            font-size: 18px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+
+            @include respond-to('sm') {
+                font-size: 15px;
+            }
+        }
+    }
+
+    .noticeBox {
+        background: rgba(11, 22, 56, 0.05);
+        border-left: 2px solid #0b1638;
+        border-radius: 0;
+        margin-top: 96px;
+        margin-bottom: 44px;
+        padding: 14px 20px;
+
+        @include respond-to('tab') {
+            margin-top: 60px;
+            margin-bottom: 36px;
+            padding: 12px 16px;
+        }
+
+        @include respond-to('sm') {
+            margin-top: 40px;
+            margin-bottom: 28px;
+            padding: 12px 14px;
+        }
+
+        p {
+            color: #0b1638;
+            font-size: 18px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 1.5;
+            margin: 0 0 16px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            @include respond-to('sm') {
+                font-size: 15px;
+            }
+        }
+    }
+
+    .contentList {
+        flex-direction: column;
+        gap: 36px;
+        display: flex;
+
+        @include respond-to('tab') {
+            gap: 30px;
+        }
+
+        @include respond-to('sm') {
+            gap: 24px;
+        }
+    }
+
+    .item {
+        h3 {
+            color: #0b1638;
+            margin: 0 0 14px;
+            font-size: 20px;
+            font-weight: 600;
+            line-height: normal;
+
+            @include respond-to('sm') {
+                margin-bottom: 10px;
+                font-size: 16px;
+            }
+        }
+
+        h4 {
+            color: #0b1638;
+            margin: 18px 0 8px;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 26px;
+
+            @include respond-to('sm') {
+                margin: 14px 0 6px;
+                font-size: 15px;
+            }
+        }
+
+        p {
+            color: #0b1638;
+            opacity: 0.7;
+            margin: 0 0 16px;
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 28px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            @include respond-to('sm') {
+                font-size: 14.5px;
+                line-height: 1.55;
+            }
+
+            a {
+                color: #0b1638;
+                text-underline-offset: 3px;
+                font-weight: 500;
+                text-decoration: underline;
+                transition: opacity 0.2s;
+
+                &:hover {
+                    opacity: 0.8;
+                }
+            }
+        }
+
+        .bulletItem {
+            margin-bottom: 10px;
+            padding-left: 18px;
+
+            @include respond-to('sm') {
+                margin-bottom: 8px;
+                padding-left: 12px;
+            }
+        }
+
+        .signatureBlock {
+            color: #0b1638;
+            opacity: 0.8;
+            font-weight: 500;
+            margin: 8px 0;
+            font-size: 16px;
+
+            @include respond-to('sm') {
+                font-size: 14px;
+            }
+        }
+    }
+}

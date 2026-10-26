@@ -44,13 +44,13 @@ export default function MarketPage({ marketKey }) {
 
             {/* 4. Why Trade with FIFO Markets */}
             <MarketWhyTrade
-                marketName={data.title.replace('Trade ', '') + ' ' + data.highlight.replace(' with FIFO Markets.', '')}
+                marketName={data.marketName || (data.title.replace('Trade ', '') + ' ' + data.highlight.replace(' with FIFO Markets.', ''))}
                 cards={data.whyTrade}
             />
 
             {/* 5. Best Platforms to Trade */}
             <MarketBestPlatforms
-                marketName={data.title.replace('Trade ', '') + ' ' + data.highlight.replace(' with FIFO Markets.', '')}
+                marketName={data.marketName || (data.title.replace('Trade ', '') + ' ' + data.highlight.replace(' with FIFO Markets.', ''))}
             />
 
             {/* 6. Instruments & Pricing */}
@@ -60,7 +60,7 @@ export default function MarketPage({ marketKey }) {
             />
 
             {/* 7. How to Start Trading */}
-            <HowToStart />
+            <HowToStart steps={data.howToStart} />
 
             {/* 8. Your Vision. Our Execution. */}
             <VisionSection />

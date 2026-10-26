@@ -7,10 +7,10 @@ import Button from '@/components/button';
 
 const CARDS = [
     {
-        id: 'multi-asset',
-        title: 'Forex, Metals, Indices, Commodities and stock CFD',
-        desc: 'Majors, minors, and exotics, all from a single unified trading account.',
-        stat: 'Multi-Asset Trading',
+        id: 'currency-pairs',
+        title: 'Wide Range of Currency Pairs',
+        desc: 'Choose from popular and rare currency pairs to match your trading strategy and goals.',
+        stat: '60+ Pairs Available',
         icon: (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
@@ -19,10 +19,10 @@ const CARDS = [
         ),
     },
     {
-        id: 'spreads',
-        title: 'Spreads From 0.0 Pips',
-        desc: 'Raw institutional pricing available on our Pro account, with zero hidden markups.',
-        stat: 'True 0.0 Raw Pips',
+        id: 'low-spreads',
+        title: 'Low Spreads and Trading Costs',
+        desc: 'Keep more of your profits with tight spreads and no hidden charges on your trades.',
+        stat: 'From 0.0 Raw Pips',
         icon: (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" />
@@ -32,33 +32,10 @@ const CARDS = [
         ),
     },
     {
-        id: 'stp-ecn',
-        title: 'STP / ECN Execution',
-        desc: 'Orders routed directly to deep liquidity pools, with no dealing-desk conflict of interest.',
-        stat: '100% Unconflicted Routing',
-        icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-            </svg>
-        ),
-    },
-    {
-        id: 'long-short',
-        title: 'Long & Short Trading',
-        desc: 'Average order execution in single-digit ms across deep liquidity pools on Plus and Pro accounts.',
-        stat: 'Single-Digit Latency',
-        icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-                <polyline points="17 6 23 6 23 12" />
-            </svg>
-        ),
-    },
-    {
-        id: 'precision',
-        title: 'Execution Built for Precision',
-        desc: 'Trade continuously 24 hours a day from the Sydney open through to the New York close.',
-        stat: '24/5 Non-Stop Market',
+        id: 'market-access',
+        title: '24/5 Market Access',
+        desc: 'Trade anytime from Monday to Friday, day or night, based on your schedule and comfort.',
+        stat: '24/5 Continuous Market',
         icon: (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" />
@@ -67,10 +44,34 @@ const CARDS = [
         ),
     },
     {
+        id: 'user-friendly',
+        title: 'User-Friendly Platforms',
+        desc: 'Our platform is simple to use, even for beginners, with all tools easily available in one place.',
+        stat: 'Intuitive & Powerful',
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+        ),
+    },
+    {
+        id: 'unmatched-liquidity',
+        title: 'Unmatched Market Liquidity',
+        desc: 'Forex offers deep liquidity and the opportunity to profit in both rising and falling markets.',
+        stat: 'Deep Global Liquidity',
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+        ),
+    },
+    {
         id: 'leverage',
-        title: 'Flexible Leverage',
-        desc: 'Up to 1:1000 on major currency pairs, depending on account tier and risk profile.',
-        stat: 'Up to 1:1000 Leverage',
+        title: 'Flexible High Leverage',
+        desc: 'Trade major, minor, and exotic currency pairs with high leverage up to 1:500 and smart tools.',
+        stat: 'Up to 1:500 Leverage',
         icon: (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="12" y1="1" x2="12" y2="23" />
@@ -93,8 +94,8 @@ export default function WhyTradeForex() {
                     transition={{ duration: 0.8 }}
                 >
                     <h2>
-                        Why Trade <br />
-                        <span className={styles.highlight}>Forex with FIFO Markets.</span>
+                        Why Choose <br />
+                        <span className={styles.highlight}>Forex Trading with FIFO Markets.</span>
                     </h2>
                 </motion.div>
 
@@ -140,9 +141,9 @@ export default function WhyTradeForex() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.7 }}
                 >
-                    <p>Ready to trade Forex with transparent, raw pricing?</p>
+                    <p>Ready to trade Forex with transparent, low trading costs?</p>
                     <div className={styles.btnAlign}>
-                        <Button text="Open Live Account" />
+                        <Button text="Start Trading" />
                         <Button text="Try Demo Free" dark />
                     </div>
                 </motion.div>
