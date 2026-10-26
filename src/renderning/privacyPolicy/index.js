@@ -57,7 +57,7 @@ export default function PrivacyPolicy() {
                             viewport={{ once: true }}
                             transition={{ duration: 0.5 }}
                         >
-                            <h3>2. Company Information</h3><p>Company Name: FIFO Markets Financial Ltd</p><p>Brand Name: FIFO Markets</p><p>Client Portal: <a href="https://portal.yumeprime.com/signup?wallet_id=YPF0051" target="_blank" rel="noopener noreferrer">https://portal.yumeprime.com/signup?wallet_id=YPF0051</a></p><p>Privacy Contact: <a href="mailto:support@fifomarkets.com">support@fifomarkets.com</a></p><p>Registered office, company registration details, regulatory information and the applicable data protection contact details should be inserted before publication.</p>
+                            <h3>2. Company Information</h3><p>Company Name: FIFO Markets Financial Ltd</p><p>Brand Name: FIFO Markets</p><p>Client Portal: <a href="https://client.fifomarkets.com/login" target="_blank" rel="noopener noreferrer">https://client.fifomarkets.com/login</a></p><p>Privacy Contact: <a href="mailto:support@fifomarkets.com">support@fifomarkets.com</a></p><p>Registered office, company registration details, regulatory information and the applicable data protection contact details should be inserted before publication.</p>
                         </motion.div>
 
                         <motion.div
@@ -255,7 +255,7 @@ export default function PrivacyPolicy() {
                             viewport={{ once: true }}
                             transition={{ duration: 0.5 }}
                         >
-                            <h3>20. Contact Us</h3><p>If you have questions, concerns or requests relating to this Privacy Policy or the processing of your personal information, please contact us:</p><p>Company: FIFO Markets Financial Ltd</p><p>Email: <a href="mailto:support@fifomarkets.com">support@fifomarkets.com</a></p><p>Client Portal: <a href="https://portal.yumeprime.com/signup?wallet_id=YPF0051" target="_blank" rel="noopener noreferrer">https://portal.yumeprime.com/signup?wallet_id=YPF0051</a></p><p>Please include sufficient details to help us identify your request. Do not send passwords, private keys, wallet recovery phrases or unnecessary sensitive financial information by ordinary email.</p>
+                            <h3>20. Contact Us</h3><p>If you have questions, concerns or requests relating to this Privacy Policy or the processing of your personal information, please contact us:</p><p>Company: FIFO Markets Financial Ltd</p><p>Email: <a href="mailto:support@fifomarkets.com">support@fifomarkets.com</a></p><p>Client Portal: <a href="https://client.fifomarkets.com/login" target="_blank" rel="noopener noreferrer">https://client.fifomarkets.com/login</a></p><p>Please include sufficient details to help us identify your request. Do not send passwords, private keys, wallet recovery phrases or unnecessary sensitive financial information by ordinary email.</p>
                         </motion.div>
 
                         <motion.div

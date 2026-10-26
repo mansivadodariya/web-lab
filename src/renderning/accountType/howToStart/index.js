@@ -69,7 +69,7 @@ export default function HowToStart() {
     const activeStep = STEPS[activeStepIndex];
 
     const handleSignup = () => {
-        window.open('https://portal.yumeprime.com/signup?wallet_id=YPF0051', '_blank');
+        window.open('https://client.fifomarkets.com/login', '_blank');
     };
 
     return (

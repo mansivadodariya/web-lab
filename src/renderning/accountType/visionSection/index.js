@@ -7,7 +7,7 @@ import Button from '@/components/button';
 
 export default function VisionSection() {
     const handleSignup = () => {
-        window.open('https://portal.yumeprime.com/signup?wallet_id=YPF0051', '_blank');
+        window.open('https://client.fifomarkets.com/login', '_blank');
     };
 
     return (
@@ -42,7 +42,10 @@ export default function VisionSection() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.7, delay: 0.25 }}
                 >
-                    <Button text="Open Live account" onClick={handleSignup} />
+                    <a href='https://client.fifomarkets.com/login'>
+
+                        <Button text="Open Live account" onClick={handleSignup} />
+                    </a>
                     <Button text="Register Now" dark onClick={handleSignup} />
                 </motion.div>
 

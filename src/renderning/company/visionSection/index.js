@@ -5,8 +5,6 @@ import { motion } from 'framer-motion';
 import styles from './visionSection.module.scss';
 import Button from '@/components/button';
 
-const ExecutionGraphic = '/assets/images/company/execution-coin.png';
-
 export default function VisionSection() {
     return (
         <section className={styles.visionSection}>
@@ -52,10 +50,10 @@ export default function VisionSection() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.7, delay: 0.2 }}
                     >
-                        <a href="https://portal.yumeprime.com/signup?wallet_id=YPF0051" target="_blank" rel="noopener noreferrer">
+                        <a href="https://client.fifomarkets.com/login" target="_blank" rel="noopener noreferrer">
                             <Button text="Open Live account" />
                         </a>
-                        <a href="https://portal.yumeprime.com/signup?wallet_id=YPF0051" target="_blank" rel="noopener noreferrer">
+                        <a href="https://client.fifomarkets.com/login" target="_blank" rel="noopener noreferrer">
                             <Button text="Register Now" dark />
                         </a>
                     </motion.div>

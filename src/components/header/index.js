@@ -272,7 +272,9 @@ export default function Header() {
                     {/* Actions: Desktop CTA + Mobile Hamburger */}
                     <div className={styles.headerActions}>
                         <div className={styles.desktopCta}>
-                            <Button text="Open Live Account" />
+                            <a href='https://client.fifomarkets.com/login'>
+                                <Button text="Open Live Account" />
+                            </a>
                         </div>
 
                         {/* Mobile & Tablet Hamburger Toggle */}
@@ -393,7 +395,9 @@ export default function Header() {
 
                         {/* Mobile CTA */}
                         <div className={styles.mobileCtaBox}>
-                            <Button text="Open Live Account" onClick={closeAll} />
+                            <a href='https://client.fifomarkets.com/login'>
+                                <Button text="Open Live Account" onClick={closeAll} />
+                            </a>
                         </div>
                     </motion.div>
                 )}

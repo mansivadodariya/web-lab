@@ -77,8 +77,8 @@ export default function AccountTypeBanner() {
 
                         {/* Subtitle */}
                         <motion.p variants={fadeUpVariants}>
-                            Every FIFO Markets account runs on the same institutional-grade infrastructure and gives access to 
-                            all six global asset markets. The difference is in the pricing model — choose the one that 
+                            Every FIFO Markets account runs on the same institutional-grade infrastructure and gives access to
+                            all six global asset markets. The difference is in the pricing model — choose the one that
                             perfectly matches your strategy and trading volume.
                         </motion.p>
 
@@ -88,7 +88,7 @@ export default function AccountTypeBanner() {
                             <Button
                                 text="Open Live Account"
                                 white
-                                onClick={() => window.open('https://portal.yumeprime.com/signup?wallet_id=YPF0051', '_blank')}
+                                onClick={() => window.open('https://client.fifomarkets.com/login', '_blank')}
                             />
                         </motion.div>
                     </motion.div>

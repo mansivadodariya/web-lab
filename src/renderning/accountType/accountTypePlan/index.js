@@ -52,7 +52,7 @@ const PLANS = [
 
 export default function AccountTypePlan() {
     const handleSignup = () => {
-        window.open('https://portal.yumeprime.com/signup?wallet_id=YPF0051', '_blank');
+        window.open('https://client.fifomarkets.com/login', '_blank');
     };
 
     return (

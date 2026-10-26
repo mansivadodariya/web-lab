@@ -77,7 +77,7 @@ export default function FullComparison() {
     const [viewMode, setViewMode] = useState('cards'); // 'cards' | 'matrix'
 
     const handleSignup = () => {
-        window.open('https://portal.yumeprime.com/signup?wallet_id=YPF0051', '_blank');
+        window.open('https://client.fifomarkets.com/login', '_blank');
     };
 
     return (
@@ -97,7 +97,7 @@ export default function FullComparison() {
                         <span className={styles.badge}>Side-by-side Overview</span>
                         <h2>Full comparison</h2>
                         <p>
-                            Evaluate specifications, pricing structures, and order execution parameters across 
+                            Evaluate specifications, pricing structures, and order execution parameters across
                             our three tier accounts.
                         </p>
                     </motion.div>
