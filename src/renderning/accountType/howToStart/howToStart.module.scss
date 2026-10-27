@@ -207,9 +207,11 @@
                             &.red {
                                 background: #FF5A5F;
                             }
+
                             &.yellow {
                                 background: #EBB305;
                             }
+
                             &.green {
                                 background: #3DDB82;
                             }
@@ -380,12 +382,4 @@
             }
         }
     }
-}
-
-
-.header-alignment {
-    display: flex;
-    align-items:center;
-    gap: 2px;
-
 }
