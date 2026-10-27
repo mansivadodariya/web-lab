@@ -77,7 +77,7 @@ export default function OneEcosystem() {
                                     <span className={styles.cardTag}>24/7 Automation</span>
                                     <h3>AI Trading</h3>
                                     <p>
-                                        AI-powered forex and crypto trading automation operating 24/7 with real-time
+                                        AI-powered forex trading automation operating 24/7 with real-time
                                         market intelligence.
                                     </p>
                                 </div>
@@ -371,9 +371,9 @@ export default function OneEcosystem() {
                                 <div className={styles.horizontalContent}>
                                     <div className={styles.cardHeader}>
                                         <span className={styles.cardTag}>Global Payments</span>
-                                        <h3>Crypto Card</h3>
+                                        <h3>Global Payments</h3>
                                         <p>
-                                            Spend crypto globally using Visa and Mastercard infrastructure
+                                            Spend globally using Visa and Mastercard infrastructure
                                             integrated directly with your wallet.
                                         </p>
                                         <div className={styles.featuresList}>

@@ -8,7 +8,7 @@ const FEATURES = [
         id: 'low-spreads',
         title: 'Low Spreads',
         description:
-            'Trade with tight, competitive spreads across major Forex pairs, indices, commodities, and crypto—designed to reduce trading costs and improve efficiency.',
+            'Trade with tight, competitive spreads across major Forex pairs, indices, commodities,  to reduce trading costs and improve efficiency.',
         icon: (
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="3" y="7" width="13" height="13" rx="3" fill="rgba(255, 255, 255, 0.12)" stroke="rgba(255, 255, 255, 0.3)" strokeWidth="1.2" />

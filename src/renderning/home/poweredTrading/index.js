@@ -75,7 +75,7 @@ export default function PoweredTrading() {
                             <span className={styles.breakLine}>Global Markets</span>
                         </h2>
                         <p className={styles.subtitle}>
-                            FIFO Markets AI engine continuously analyzes forex and crypto markets using machine
+                            FIFO Markets AI engine continuously analyzes forex markets using machine
                             learning, predictive analytics, and real-time market intelligence.
                         </p>
                     </motion.div>
@@ -88,10 +88,10 @@ export default function PoweredTrading() {
                                 shouldReduceMotion
                                     ? {}
                                     : {
-                                          rotateX,
-                                          scale,
-                                          y,
-                                      }
+                                        rotateX,
+                                        scale,
+                                        y,
+                                    }
                             }
                         >
                             <div className={styles.laptopImageWrapper}>
@@ -116,9 +116,9 @@ export default function PoweredTrading() {
                                     shouldReduceMotion
                                         ? {}
                                         : {
-                                              scaleX: shadowScale,
-                                              opacity: shadowOpacity,
-                                          }
+                                            scaleX: shadowScale,
+                                            opacity: shadowOpacity,
+                                        }
                                 }
                             />
                         </motion.div>

@@ -14,7 +14,14 @@ const intertight = Inter_Tight({
 // FIFO Markets Root Layout
 export const metadata = {
   title: "FIFO Markets | Institutional-Grade Multi-Asset Trading Platform",
-  description: "Trade Forex, Precious Metals, Global Indices, Commodities, and Crypto with FIFO Markets. Next-generation execution engines, razor-thin spreads, and deep institutional liquidity.",
+  description: "Trade Forex, Precious Metals, Global Indices, Commodities with FIFO Markets. Next-generation execution engines, razor-thin spreads, and deep institutional liquidity.",
+  icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png" },
+    ],
+    shortcut: "/favicon.png",
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }) {

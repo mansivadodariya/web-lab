@@ -36,12 +36,7 @@ const MARKETS = [
         description: 'Trade shares of well-known global companies, gaining exposure to equity markets across sectors.',
         image: Stocks,
     },
-    {
-        id: 'crypto',
-        title: 'Crypto',
-        description: 'Participate in the digital asset market with cryptocurrencies, available for trading in real-time.',
-        image: Crypto,
-    },
+
     {
         id: 'etfs',
         title: 'ETFs',
@@ -124,7 +119,7 @@ export default function MarketOverview() {
                         Markets <span> Overview </span>
                     </motion.h2>
                     <motion.p variants={subtitleVariants}>
-                        Explore global financial markets from a single trading platform. Trade Forex, Crypto, ETFs, Stocks, Commodities, and Indices with
+                        Explore global financial markets from a single trading platform. Trade Forex, ETFs, Stocks, Commodities, and Indices with
                         fast execution, deep liquidity, and real-time market access
                     </motion.p>
                 </motion.div>

@@ -10,7 +10,7 @@ const FAQ_ITEMS = [
         id: 'faq-1',
         question: 'What is FIFO Markets and how does the AI algorithmic engine work?',
         answer:
-            'FIFO Markets is a next-generation automated fintech and algorithmic trading ecosystem. Our proprietary neural models continuously analyze global Forex pairs, major cryptocurrencies, and commodities 24/7. When high-probability patterns and liquidity inefficiencies are identified, trades are executed at microsecond speeds with pre-calculated risk parameters, automatic stop-losses, and multi-tier dynamic take-profits.',
+            'FIFO Markets is a next-generation automated fintech and algorithmic trading ecosystem. Our proprietary neural models continuously analyze global Forex pairs and commodities 24/7. When high-probability patterns and liquidity inefficiencies are identified, trades are executed at microsecond speeds with pre-calculated risk parameters, automatic stop-losses, and multi-tier dynamic take-profits.',
         tags: ['Automated Trading', '24/7 Market Scanning', 'Risk Management'],
     },
     {

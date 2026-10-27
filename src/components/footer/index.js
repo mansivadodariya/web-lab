@@ -89,7 +89,7 @@ export default function Footer() {
                         </div>
                         <p className={styles.brandDesc}>
                             A premium global forex and CFD broker. Trade
-                            1,000+ instruments across forex, indices, commodities, metals, energy, stocks, and crypto.
+                            1,000+ instruments across forex, indices, commodities, metals, energy, stocks.
                         </p>
                         <div className={styles.socialIcons}>
                             {SOCIAL_LINKS.map((item) => (
@@ -111,14 +111,6 @@ export default function Footer() {
                     <div className={styles.col}>
                         <h4 className={styles.colTitle}>Company Information</h4>
                         <div className={styles.companyInfo}>
-                            <div className={styles.infoBlock}>
-                                <span className={styles.infoLabel}>Registered Address:</span>
-                                <span className={styles.infoValue}>
-                                    Ground Floor, The Sotheby Building,
-                                    Rodney Village, Rodney Bay, Gros-Islet, Saint Lucia
-                                </span>
-                            </div>
-
                             <div className={styles.infoBlock}>
                                 <span className={styles.infoLabel}>Registration Number:</span>
                                 <a href='callto:+41 44 707 9650' className={styles.infoValue}>
@@ -210,6 +202,12 @@ export default function Footer() {
                         <span className={styles.legalHeading}>Risk Warning:</span>
                         <p className={styles.legalText}>
                             CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. Ensure you understand the risks before trading.
+                        </p>
+                    </div>
+                    <div className={styles.legalBlock}>
+                        <span className={styles.legalHeading}>Registered Address:</span>
+                        <p className={styles.legalText}>
+                            Ground Floor, The Sotheby Building, Rodney Village, Rodney Bay, Gros-Islet, Saint Lucia
                         </p>
                     </div>
 

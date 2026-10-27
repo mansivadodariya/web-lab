@@ -45,17 +45,17 @@ const MARKETS_ITEMS = [
             </svg>
         ),
     },
-    {
-        title: 'Crypto',
-        desc: 'Bitcoin, Ethereum & Leading Cryptocurrencies',
-        href: '/crypto',
-        icon: (
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M9 8h4.5a2.5 2.5 0 0 1 0 5H9m0 0h5a2.5 2.5 0 0 1 0 5H9m0-10v10" />
-            </svg>
-        ),
-    },
+    // {
+    //     title: 'Crypto',
+    //     desc: 'Bitcoin, Ethereum & Leading Cryptocurrencies',
+    //     href: '/crypto',
+    //     icon: (
+    //         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    //             <circle cx="12" cy="12" r="9" />
+    //             <path d="M9 8h4.5a2.5 2.5 0 0 1 0 5H9m0 0h5a2.5 2.5 0 0 1 0 5H9m0-10v10" />
+    //         </svg>
+    //     ),
+    // },
     {
         title: 'Commodities',
         desc: 'Crude Oil, Brent, Natural Gas & Energy',

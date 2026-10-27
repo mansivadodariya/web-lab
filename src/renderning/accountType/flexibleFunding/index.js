@@ -46,7 +46,7 @@ const FUNDING_METHODS = [
         ),
     },
     {
-        name: 'Crypto & Local Payment Rails',
+        name: 'Local Payment Rails',
         sub: 'USDT (TRC20/BEP20), BTC, ETH & Local UPI',
         time: 'Instant (< 5 mins)',
         isInstant: true,

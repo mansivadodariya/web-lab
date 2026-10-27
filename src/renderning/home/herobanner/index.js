@@ -111,7 +111,7 @@ export default function HeroBanner() {
                         className={styles.subtext}
                         variants={fadeUpVariants}
                     >
-                        Trade forex, stocks, commodities &amp; crypto with<br />
+                        Trade forex, stocks, commodities with<br />
                         industry-leading spreads and lightning-fast execution.
                     </motion.p>
 
