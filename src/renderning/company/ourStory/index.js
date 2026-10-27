@@ -55,7 +55,7 @@ export default function OurStory() {
                         viewport={{ once: true }}
                         variants={textVariants}
                     >
-                        “Yume” (夢) is Japanese for dream &mdash; not the kind you wake from, but the kind you work toward.
+                        FIFO Markets (夢) is Japanese for dream &mdash; not the kind you wake from, but the kind you work toward.
                         We named this brokerage after that idea because every trader who opens an account here is turning a view on the market into a position, and our job is to make that happen with as little friction, cost, and uncertainty as possible.
                     </motion.p>
 

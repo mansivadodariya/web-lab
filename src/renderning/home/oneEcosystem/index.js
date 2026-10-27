@@ -388,7 +388,7 @@ export default function OneEcosystem() {
                                         </div>
                                     </div>
                                     <div className={styles.cardVisual}>
-                                        <img src={CryptoCardImg} alt="ALPHINE Crypto Card" />
+                                        <img src={CryptoCardImg} alt="Fifo Markets Crypto Card" />
                                     </div>
                                 </div>
                             </motion.div>
