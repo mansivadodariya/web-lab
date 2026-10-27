@@ -13,6 +13,7 @@ export default function VisionSection() {
                     {/* Eyebrow */}
                     <motion.div
                         className={styles.badge}
+
                         initial={{ opacity: 0, y: 15 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
