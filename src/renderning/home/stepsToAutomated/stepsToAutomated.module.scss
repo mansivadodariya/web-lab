@@ -455,12 +455,14 @@
         .confirmBtn {
             width: 100%;
             height: 38px;
-            background: linear-gradient(to right, #d9ab20, #d9ab20e6);
+                     background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
+            border: 1px solid #2563eb;
+            color: #ffffff;
             border: none;
             border-radius: 6px;
             font-size: 12.5px;
             font-weight: 750;
-            color: #0b1638;
+           
             display: flex;
             align-items: center;
             justify-content: center;

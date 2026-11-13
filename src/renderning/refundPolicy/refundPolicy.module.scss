@@ -121,10 +121,13 @@
 }
 
 @keyframes pulseGreenDot {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: scale(1);
         opacity: 1;
     }
+
     50% {
         transform: scale(1.3);
         opacity: 0.6;
@@ -499,6 +502,7 @@
     &::-webkit-scrollbar {
         width: 4px;
     }
+
     &::-webkit-scrollbar-thumb {
         background: rgba(11, 22, 56, 0.15);
         border-radius: 4px;
@@ -647,6 +651,7 @@
 
             li {
                 color: #4b5563;
+
                 strong {
                     color: #0b1638;
                 }
@@ -723,8 +728,9 @@
         gap: 12px;
 
         .copyEmailBtn {
-            background: linear-gradient(to right, #d9ab20, #d9ab20e6);
-            color: #0b1638;
+            background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
+            border: 1px solid #2563eb;
+            color: #ffffff;
             border: none;
             padding: 10px 20px;
             border-radius: 99px;
@@ -741,4 +747,3 @@
         }
     }
 }
-

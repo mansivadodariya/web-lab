@@ -484,10 +484,12 @@
                 justify-content: center;
                 gap: 10px;
                 padding: 13px 26px;
-                background: linear-gradient(to right, #d9ab20, #d9ab20e6);
+                           background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
+            border: 1px solid #2563eb;
+            color: #ffffff;
                 border: none;
                 border-radius: 999px;
-                color: #0b1638;
+                
                 font-size: 14.5px;
                 font-weight: 750;
                 cursor: pointer;

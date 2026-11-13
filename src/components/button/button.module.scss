@@ -79,51 +79,77 @@
         }
     }
 
-    // ── Default Primary Button (Normal: Yellow Gold, Hover: Royal Blue) ──
+    // ── Default Primary Button (Normal: Royal Blue, Hover: Electric Blue Glow & Shimmer) ──
     button {
         position: relative;
         overflow: hidden;
         z-index: 1;
         isolation: isolate;
-        background: var(--Gradient-Button, linear-gradient(to right, #d9ab20, #d9ab20e6));
-        border: 1px solid #d9ab20;
+        background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
+        border: 1px solid #2563eb;
+        color: #ffffff;
         font-size: 15px;
         font-weight: 700;
         padding: 13px 28px;
         border-radius: 99px;
-        color: #111307;
         cursor: pointer;
         letter-spacing: 0.3px;
-        box-shadow: 0 4px 14px rgba(217, 171, 32, 0.28);
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32);
         transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.18s ease;
         display: inline-flex;
         align-items: center;
         justify-content: center;
 
+        // Gradient depth shift on hover
         &::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%);
             opacity: 0;
             z-index: -1;
             border-radius: inherit;
-            transition: opacity 0.28s ease;
+            transition: opacity 0.35s ease;
+        }
+
+        // Shimmer shine flare sweeping across on hover
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.35) 50%,
+                transparent 100%
+            );
+            transform: skewX(-25deg);
+            transition: left 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+            pointer-events: none;
+            z-index: 1;
         }
 
         &:hover {
-            border-color: #2563eb;
+            border-color: #60a5fa;
             color: #ffffff;
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.45);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5), 0 0 16px rgba(96, 165, 250, 0.4);
 
             &::before {
                 opacity: 1;
+            }
+
+            &::after {
+                left: 140%;
             }
         }
 
         &:active {
             transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
         }
 
         @include respond-to('md') {

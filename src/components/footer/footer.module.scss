@@ -338,9 +338,9 @@
             }
 
             .submitBtn {
-                background: linear-gradient(to right, #d9ab20, #d9ab20e6);
-                color: #111307;
-                border: 1px solid #d9ab20;
+                background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
+                border: 1px solid #2563eb;
+                color: #ffffff;
                 border-radius: 99px;
                 padding: 9px 20px;
                 font-size: 13px;

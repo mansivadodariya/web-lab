@@ -121,10 +121,13 @@
 }
 
 @keyframes pulseTelegramDot {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: scale(1);
         opacity: 1;
     }
+
     50% {
         transform: scale(1.35);
         opacity: 0.6;
@@ -169,8 +172,9 @@
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        background: linear-gradient(to right, #d9ab20, #d9ab20e6);
-        color: #0b1638;
+        background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
+        border: 1px solid #2563eb;
+        color: #ffffff;
         padding: 13px 30px;
         border-radius: 99px;
         font-size: 15px;
@@ -866,4 +870,3 @@
         }
     }
 }
-
