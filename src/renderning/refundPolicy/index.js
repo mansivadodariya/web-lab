@@ -57,7 +57,7 @@ const REFUND_STEPS = [
     {
         step: 'Step 02',
         title: 'Submit Request',
-        desc: 'Email support@fifomarkets.com with subject "Refund Request: [Account ID]" explaining your claim reason.',
+        desc: 'Email info@fifomarkets.com with subject "Refund Request: [Account ID]" explaining your claim reason.',
     },
     {
         step: 'Step 03',
@@ -132,7 +132,7 @@ const SECTIONS = [
         title: 'Refund Request Procedure & Required Documentation',
         content: [
             'To submit an official refund or billing dispute, clients must submit a formal written claim to our finance department:',
-            '• Official Email: support@fifomarkets.com | billing@fifomarkets.com',
+            '• Official Email: info@fifomarkets.com | billing@fifomarkets.com',
             '• Required Details: (1) Full legal name and verified Account ID; (2) Original transaction invoice number or blockchain TXID; (3) Purchase date and currency amount; (4) Detailed justification for the refund request.',
             'Our compliance team will acknowledge receipt of your ticket within 24 hours and issue a formal resolution decision within three (3) business days.',
         ],
@@ -201,7 +201,7 @@ export default function RefundPolicy() {
 
     const handleCopyEmail = () => {
         if (typeof window !== 'undefined') {
-            navigator.clipboard.writeText('support@fifomarkets.com');
+            navigator.clipboard.writeText('info@fifomarkets.com');
             setCopiedEmail(true);
             setTimeout(() => setCopiedEmail(false), 2200);
         }
@@ -433,7 +433,7 @@ export default function RefundPolicy() {
                                                     </div>
                                                     <div className={styles.billingAction}>
                                                         <button className={styles.copyEmailBtn} onClick={handleCopyEmail}>
-                                                            {copiedEmail ? '✓ Copied: support@fifomarkets.com' : 'Copy support@fifomarkets.com'}
+                                                            {copiedEmail ? '✓ Copied: info@fifomarkets.com' : 'Copy info@fifomarkets.com'}
                                                         </button>
                                                     </div>
                                                 </div>

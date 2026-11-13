@@ -118,7 +118,7 @@ export default function Footer() {
                             </div>
                             <div className={styles.infoBlock}>
                                 <span className={styles.infoLabel}>Email:</span>
-                                <a href="mailto:support@fifomarkets.com" className={styles.infoLink}>support@fifomarkets.com</a>
+                                <a href="mailto:info@fifomarkets.com" className={styles.infoLink}>info@fifomarkets.com</a>
                             </div>
 
                         </div>
