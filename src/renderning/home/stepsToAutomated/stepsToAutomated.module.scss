@@ -1,39 +1,100 @@
 @use '../../../scss/main.scss' as *;
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 
+@keyframes beaconPulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+}
+
+@keyframes bluePulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 7px rgba(59, 130, 246, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+    }
+}
+
+@keyframes flowPulse {
+    0% {
+        top: 0%;
+        opacity: 0;
+    }
+    30% {
+        opacity: 1;
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}
+
 .stepsSection {
-    background-color: #05080e;
+    background-color: #05080E;
     color: #FFFFFF;
-    padding: 110px 0 140px 0;
+    padding: 120px 0 135px 0;
     position: relative;
     overflow: hidden;
 
     @include respond-to('lg') {
-        padding: 90px 0 115px 0;
+        padding: 95px 0 115px 0;
     }
 
     @include respond-to('md') {
-        padding: 75px 0 95px 0;
+        padding: 80px 0 95px 0;
     }
 
     @include respond-to('tab') {
-        padding: 60px 0 80px 0;
+        padding: 65px 0 80px 0;
     }
 
     @include respond-to('sm') {
-        padding: 48px 0 60px 0;
+        padding: 50px 0 65px 0;
     }
 
     // ── Ambient Background Glows ───────────────────────────────
-    .glowRight {
+    .glowTop {
         position: absolute;
-        top: 20%;
-        right: -10%;
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 900px;
+        height: 400px;
+        background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
         filter: blur(80px);
         pointer-events: none;
+        z-index: 1;
+    }
+
+    .glowRight {
+        position: absolute;
+        top: 25%;
+        right: -12%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.07) 0%, transparent 65%);
+        filter: blur(90px);
+        pointer-events: none;
+        z-index: 1;
 
         @include respond-to('tab') {
             display: none;
@@ -43,12 +104,13 @@
     .glowLeft {
         position: absolute;
         bottom: 15%;
-        left: -10%;
+        left: -12%;
         width: 600px;
         height: 600px;
-        background: radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, transparent 70%);
-        filter: blur(80px);
+        background: radial-gradient(circle, rgba(37, 99, 235, 0.06) 0%, transparent 65%);
+        filter: blur(90px);
         pointer-events: none;
+        z-index: 1;
 
         @include respond-to('tab') {
             display: none;
@@ -61,18 +123,18 @@
         width: 100%;
         height: 1px;
         background: rgba(255, 255, 255, 0.08);
-        margin-bottom: 70px;
+        margin-bottom: 75px;
 
         @include respond-to('md') {
-            margin-bottom: 50px;
+            margin-bottom: 55px;
         }
 
         @include respond-to('tab') {
-            margin-bottom: 35px;
+            margin-bottom: 40px;
         }
 
         @include respond-to('sm') {
-            margin-bottom: 25px;
+            margin-bottom: 30px;
         }
 
         .plusMarkerLeft {
@@ -80,7 +142,7 @@
             left: 20%;
             top: 50%;
             transform: translate(-50%, -50%);
-            color: #3b82f6;
+            color: #60a5fa;
             font-size: 14px;
             font-weight: 700;
             line-height: 1;
@@ -91,7 +153,7 @@
             right: 20%;
             top: 50%;
             transform: translate(50%, -50%);
-            color: #3b82f6;
+            color: #60a5fa;
             font-size: 14px;
             font-weight: 700;
             line-height: 1;
@@ -100,55 +162,90 @@
 
     // ── Section Header ─────────────────────────────────────────
     .header {
-        margin-bottom: 60px;
+        text-align: center;
         max-width: 720px;
+        margin: 0 auto 60px auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
 
         @include respond-to('md') {
-            margin-bottom: 44px;
-        }
-
-        @include respond-to('tab') {
-            margin-bottom: 35px;
-            text-align: center;
-            margin-left: auto;
-            margin-right: auto;
+            margin-bottom: 48px;
         }
 
         @include respond-to('sm') {
-            margin-bottom: 28px;
+            margin-bottom: 34px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 18px;
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.28);
+            border-radius: 99px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #60a5fa;
+            letter-spacing: 0.3px;
+            margin-bottom: 18px;
+            backdrop-filter: blur(10px);
+
+            .badgePulse {
+                position: relative;
+                width: 8px;
+                height: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                .badgeDot {
+                    width: 7px;
+                    height: 7px;
+                    border-radius: 50%;
+                    background-color: #3b82f6;
+                    animation: bluePulse 2s infinite ease-in-out;
+                }
+            }
         }
 
         .title {
-            font-size: clamp(34px, 4.5vw, 54px);
-            font-weight: 850;
+            font-size: clamp(32px, 4.5vw, 50px);
+            font-weight: 800;
             line-height: 1.15;
-            letter-spacing: -1.2px;
+            letter-spacing: -0.6px;
             color: #FFFFFF;
             margin: 0 0 16px 0;
 
             @include respond-to('md') {
-                font-size: 40px;
+                font-size: 38px;
             }
 
             @include respond-to('sm') {
                 font-size: 28px;
-                line-height: 1.2;
-                letter-spacing: -0.6px;
                 margin-bottom: 12px;
             }
 
-            span {
+            .highlight {
                 color: #3b82f6;
+                background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #2563eb 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                display: inline-block;
             }
         }
 
         .subtitle {
-            font-size: 16px;
-            line-height: 1.6;
-            color: #8E8E93;
+            font-size: 17.5px;
+            line-height: 1.62;
+            color: rgba(255, 255, 255, 0.68);
             margin: 0;
-            font-weight: 450;
-            max-width: 580px;
+            max-width: 620px;
+
+            @include respond-to('md') {
+                font-size: 16px;
+            }
 
             @include respond-to('sm') {
                 font-size: 14.5px;
@@ -159,7 +256,7 @@
     // ── Timeline Workflow ──────────────────────────────────────
     .timeline {
         position: relative;
-        max-width: 1000px;
+        max-width: 1040px;
         margin: 0 auto;
     }
 
@@ -168,16 +265,16 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         align-items: center;
-        gap: 40px;
+        gap: 48px;
         position: relative;
         z-index: 2;
 
         @include respond-to('lg') {
-            gap: 32px;
+            gap: 36px;
         }
 
         @include respond-to('md') {
-            gap: 24px;
+            gap: 28px;
         }
 
         @include respond-to('tab') {
@@ -186,7 +283,7 @@
         }
 
         @include respond-to('sm') {
-            gap: 18px;
+            gap: 20px;
         }
 
         &.rowReverse {
@@ -210,34 +307,13 @@
     .rightCol {
         display: flex;
         justify-content: flex-start;
-        padding-left: 30px;
-
-        @include respond-to('lg') {
-            padding-left: 15px;
-        }
 
         @include respond-to('tab') {
-            padding-left: 0;
             justify-content: center;
         }
     }
 
     .textColLeft {
-        display: flex;
-        justify-content: flex-end;
-        padding-right: 50px;
-
-        @include respond-to('lg') {
-            padding-right: 25px;
-        }
-
-        @include respond-to('tab') {
-            justify-content: center;
-            padding-right: 0;
-        }
-    }
-
-    .cardColRight {
         display: flex;
         justify-content: flex-start;
 
@@ -246,285 +322,467 @@
         }
     }
 
-    // ── Card Composite (Number + Card + Semi-Circle) ───────────
+    .cardColRight {
+        display: flex;
+        justify-content: flex-end;
+
+        @include respond-to('tab') {
+            justify-content: center;
+        }
+    }
+
+    // ── Card Composite (Step Number Badge + Glass Card) ────────
     .cardComposite {
         display: flex;
         align-items: flex-start;
-        gap: 22px;
+        gap: 20px;
         position: relative;
-
-        @include respond-to('md') {
-            gap: 18px;
-        }
+        width: 100%;
 
         @include respond-to('sm') {
-            gap: 12px;
-            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
         }
 
-        .stepNumber {
-            font-size: clamp(52px, 5.5vw, 66px);
-            font-weight: 850;
-            color: #FFFFFF;
-            line-height: 1;
-            letter-spacing: -2px;
-            padding-top: 8px;
-            user-select: none;
-
-            @include respond-to('md') {
-                font-size: 50px;
-            }
+        .stepNumberBadge {
+            position: relative;
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 6px;
+            backdrop-filter: blur(10px);
 
             @include respond-to('sm') {
-                font-size: 36px;
-                letter-spacing: -1px;
-                padding-top: 4px;
+                width: 48px;
+                height: 48px;
+                border-radius: 14px;
+                margin-top: 0;
+            }
+
+            .stepNumber {
+                font-family: monospace;
+                font-size: 24px;
+                font-weight: 850;
+                color: #60a5fa;
+                line-height: 1;
+
+                @include respond-to('sm') {
+                    font-size: 20px;
+                }
+            }
+
+            .stepGlowRing {
+                position: absolute;
+                inset: -2px;
+                border-radius: inherit;
+                border: 1px solid rgba(96, 165, 250, 0.35);
+                opacity: 0.6;
+                pointer-events: none;
             }
         }
 
         .cardWrapper {
-            position: relative;
-
-            @include respond-to('sm') {
-                flex: 1;
-                max-width: 275px;
-                min-width: 0;
-            }
-
-            .semiCircle {
-                position: absolute;
-                bottom: -46px;
-                left: 14px;
-                width: 175px;
-                height: 87px;
-                background-color: #3b82f6;
-                border-radius: 0 0 87px 87px;
-                z-index: 1;
-                pointer-events: none;
-                transition: transform 0.4s ease;
-
-                @include respond-to('sm') {
-                    width: 140px;
-                    height: 70px;
-                    bottom: -36px;
-                    left: 10px;
-                    border-radius: 0 0 70px 70px;
-                }
-            }
-
-            &:hover .semiCircle {
-                transform: translateY(4px);
-            }
+            flex: 1;
+            min-width: 0;
+            width: 100%;
         }
     }
 
-    // ── Common White Card ──────────────────────────────────────
-    .whiteCard {
-        background: #FFFFFF;
-        border-radius: 16px;
-        padding: 24px 22px;
-        width: 320px;
-        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+    // ── Ultra-Modern Dark Glass Card ───────────────────────────
+    .glassCard {
         position: relative;
-        z-index: 2;
-        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
-
-        @include respond-to('md') {
-            width: 300px;
-            padding: 22px 20px;
-        }
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.045) 0%, rgba(13, 20, 36, 0.75) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(20px);
+        border-radius: 22px;
+        padding: 24px 22px;
+        box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                    border-color 0.3s ease,
+                    box-shadow 0.3s ease,
+                    background 0.3s ease;
+        overflow: hidden;
 
         @include respond-to('sm') {
-            width: 100%;
-            max-width: 100%;
             padding: 18px 16px;
-            border-radius: 14px;
+            border-radius: 18px;
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.12) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 0;
         }
 
         &:hover {
             transform: translateY(-5px);
-            box-shadow: 0 26px 54px rgba(0, 0, 0, 0.6);
+            border-color: rgba(59, 130, 246, 0.5);
+            border-top-color: #60a5fa;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(17, 28, 54, 0.85) 100%);
+            box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.75), 0 0 25px rgba(59, 130, 246, 0.18);
+
+            &::before {
+                opacity: 1;
+            }
         }
 
-        .cardTitle {
-            font-size: 19px;
-            font-weight: 750;
-            color: #111307;
-            margin: 0 0 16px 0;
-            letter-spacing: -0.3px;
+        .cardHeader {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            gap: 12px;
 
-            @include respond-to('sm') {
-                font-size: 17px;
-                margin-bottom: 12px;
+            .cardHeaderLeft {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+
+                .widgetTag {
+                    font-family: monospace;
+                    font-size: 10.5px;
+                    font-weight: 700;
+                    color: #60a5fa;
+                    letter-spacing: 0.8px;
+                    text-transform: uppercase;
+                }
+
+                .cardTitle {
+                    font-size: 18px;
+                    font-weight: 750;
+                    color: #FFFFFF;
+                    margin: 0;
+                    letter-spacing: -0.3px;
+                }
+            }
+
+            .activePlanBadge,
+            .liveTradeBadge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 11px;
+                font-weight: 700;
+                color: #22c55e;
+                background: rgba(34, 197, 94, 0.1);
+                border: 1px solid rgba(34, 197, 94, 0.28);
+                border-radius: 99px;
+                padding: 4px 10px;
+                white-space: nowrap;
+
+                .greenPulse {
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    background-color: #22c55e;
+                    animation: beaconPulse 2s infinite ease-in-out;
+                }
+            }
+
+            .secureBadge {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                font-size: 11px;
+                font-weight: 600;
+                color: #60a5fa;
+                background: rgba(59, 130, 246, 0.1);
+                border: 1px solid rgba(59, 130, 246, 0.25);
+                border-radius: 99px;
+                padding: 4px 10px;
+                white-space: nowrap;
             }
         }
     }
 
-    // ── Card 1: Plans ──────────────────────────────────────────
+    // ── Widget 1: Plans Grid ───────────────────────────────────
     .plansGrid {
+        position: relative;
+        z-index: 1;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 8px;
+        margin-bottom: 14px;
+
+        @include respond-to('sm') {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
 
         .planCol {
-            border: 1px solid #ECEEF1;
-            border-radius: 8px;
-            overflow: hidden;
-            background: #FAFAFA;
-            padding-bottom: 8px;
+            position: relative;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 12px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: all 0.25s ease;
 
             &.activePlan {
-                border-color: #3b82f6;
-                box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+                background: rgba(59, 130, 246, 0.1);
+                border: 1px solid #3b82f6;
+                box-shadow: 0 0 18px rgba(59, 130, 246, 0.25);
+
+                .popularBadge {
+                    position: absolute;
+                    top: -9px;
+                    right: 8px;
+                    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+                    color: #FFFFFF;
+                    font-size: 9px;
+                    font-weight: 800;
+                    letter-spacing: 0.5px;
+                    padding: 2px 7px;
+                    border-radius: 99px;
+                    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+                }
 
                 .planTag {
-                    background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
-                    color: #ffffff;
+                    color: #60a5fa;
                 }
             }
 
-            .planTag {
-                background: #EBECEF;
-                color: #525252;
-                font-size: 9.5px;
-                font-weight: 750;
-                text-align: center;
-                padding: 5px 2px;
-                text-transform: uppercase;
-                letter-spacing: 0.3px;
+            .planTop {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+                padding-bottom: 8px;
+
+                .planTag {
+                    font-size: 10px;
+                    font-weight: 750;
+                    color: rgba(255, 255, 255, 0.6);
+                    letter-spacing: 0.5px;
+                }
+
+                .planPrice {
+                    font-family: monospace;
+                    font-size: 18px;
+                    font-weight: 800;
+                    color: #FFFFFF;
+                }
             }
 
-            .skeletonLines {
-                padding: 10px 6px 4px 6px;
+            .planFeatures {
+                list-style: none;
+                padding: 0;
+                margin: 0;
                 display: flex;
                 flex-direction: column;
                 gap: 5px;
 
-                .line {
-                    height: 5px;
-                    border-radius: 3px;
-                    background: #E5E7EB;
-
-                    &:nth-child(2) {
-                        width: 85%;
-                    }
-
-                    &:nth-child(3) {
-                        width: 95%;
-                    }
-
-                    &:nth-child(4) {
-                        width: 70%;
-                    }
-
-                    &:nth-child(5) {
-                        width: 90%;
-                    }
+                li {
+                    font-size: 11px;
+                    color: rgba(255, 255, 255, 0.65);
+                    line-height: 1.35;
                 }
             }
         }
     }
 
-    // ── Card 2: Deposit ────────────────────────────────────────
+    .cardFooter {
+        position: relative;
+        z-index: 1;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+        .footerNote {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+    }
+
+    // ── Widget 2: Deposit Terminal ─────────────────────────────
     .depositContent {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        .networkSelector {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+
+            .networkLabel {
+                font-size: 11.5px;
+                color: rgba(255, 255, 255, 0.55);
+            }
+
+            .networkPills {
+                display: flex;
+                gap: 6px;
+
+                .netPill {
+                    font-size: 10.5px;
+                    font-weight: 600;
+                    color: rgba(255, 255, 255, 0.6);
+                    background: rgba(255, 255, 255, 0.04);
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    border-radius: 6px;
+                    padding: 3px 8px;
+
+                    &.activeNet {
+                        color: #60a5fa;
+                        background: rgba(59, 130, 246, 0.12);
+                        border-color: rgba(59, 130, 246, 0.35);
+                    }
+                }
+            }
+        }
+
         .amountInputRow {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border: 1px solid #E5E7EB;
-            border-radius: 6px;
-            padding: 9px 12px;
-            background: #FAFAFA;
-            margin-bottom: 12px;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px 14px;
 
-            .inputPlaceholder {
-                font-size: 11px;
-                font-weight: 700;
-                color: #9CA3AF;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
+            .inputLeft {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+
+                .inputLabel {
+                    font-size: 10px;
+                    color: rgba(255, 255, 255, 0.45);
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
+
+                .amountVal {
+                    font-family: monospace;
+                    font-size: 18px;
+                    font-weight: 750;
+                    color: #FFFFFF;
+                }
             }
 
             .currencyBadge {
-                font-size: 11px;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                background: rgba(38, 161, 123, 0.15);
+                border: 1px solid rgba(38, 161, 123, 0.3);
+                border-radius: 8px;
+                padding: 5px 10px;
+                font-size: 12px;
                 font-weight: 750;
-                color: #525252;
+                color: #26a17b;
+
+                .usdtIcon {
+                    font-weight: 800;
+                    font-size: 14px;
+                }
+            }
+        }
+
+        .depositDetailsRow {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.55);
+
+            strong {
+                color: #60a5fa;
+                font-weight: 600;
             }
         }
 
         .confirmBtn {
             width: 100%;
-            height: 38px;
-                     background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
-            border: 1px solid #2563eb;
-            color: #ffffff;
-            border: none;
-            border-radius: 6px;
-            font-size: 12.5px;
-            font-weight: 750;
-           
+            height: 44px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border: 1px solid #3b82f6;
+            color: #FFFFFF;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 700;
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 8px;
             cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 14px rgba(217, 171, 32, 0.4);
-            margin-bottom: 14px;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+            margin-top: 4px;
 
             &:hover {
-                transform: translateY(-1px);
-                box-shadow: 0 6px 18px rgba(217, 171, 32, 0.6);
+                transform: translateY(-2px);
+                box-shadow: 0 8px 24px rgba(37, 99, 235, 0.55), 0 0 15px rgba(96, 165, 250, 0.4);
+                border-color: #60a5fa;
             }
-        }
 
-        .depositSkeleton {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-
-            .line {
-                height: 5px;
-                border-radius: 3px;
-                background: #EBECEF;
-
-                &:nth-child(1) {
-                    width: 100%;
-                }
-
-                &:nth-child(2) {
-                    width: 88%;
-                }
-
-                &:nth-child(3) {
-                    width: 96%;
-                }
-
-                &:nth-child(4) {
-                    width: 75%;
-                }
+            &:active {
+                transform: translateY(0);
             }
         }
     }
 
-    // ── Card 3: Earnings ───────────────────────────────────────
+    // ── Widget 3: Earnings Real-Time Dashboard ─────────────────
     .earningsContent {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
         .statRow {
             display: flex;
-            align-items: baseline;
+            align-items: flex-end;
             justify-content: space-between;
-            margin-bottom: 10px;
 
-            .amountValue {
-                font-size: 16px;
-                font-weight: 850;
-                color: #111307;
-                letter-spacing: -0.3px;
+            .amountBlock {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+
+                .amountValue {
+                    font-family: monospace;
+                    font-size: 24px;
+                    font-weight: 850;
+                    color: #FFFFFF;
+                    letter-spacing: -0.5px;
+                }
+
+                .periodLabel {
+                    font-size: 11px;
+                    color: rgba(255, 255, 255, 0.5);
+                }
             }
 
-            .periodLabel {
-                font-size: 11px;
-                font-weight: 550;
-                color: #8E8E93;
+            .growthBadge {
+                font-family: monospace;
+                font-size: 13px;
+                font-weight: 750;
+                color: #22c55e;
+                background: rgba(34, 197, 94, 0.12);
+                border: 1px solid rgba(34, 197, 94, 0.3);
+                border-radius: 8px;
+                padding: 4px 10px;
             }
         }
 
@@ -532,8 +790,10 @@
             width: 100%;
             height: 95px;
             position: relative;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
             overflow: hidden;
-            border-radius: 6px;
 
             svg {
                 width: 100%;
@@ -541,81 +801,166 @@
                 display: block;
             }
         }
+
+        .telemetryRow {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            background: rgba(59, 130, 246, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.18);
+            border-radius: 10px;
+            padding: 8px 10px;
+
+            .telemetryItem {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1px;
+
+                .telemetryLabel {
+                    font-size: 10px;
+                    color: rgba(255, 255, 255, 0.5);
+                }
+
+                .telemetryVal {
+                    font-family: monospace;
+                    font-size: 13px;
+                    font-weight: 750;
+                    color: #60a5fa;
+                }
+            }
+
+            .telemetryDivider {
+                width: 1px;
+                height: 20px;
+                background: rgba(255, 255, 255, 0.08);
+            }
+        }
     }
 
     // ── Step Text Block ────────────────────────────────────────
     .stepText {
-        max-width: 290px;
+        max-width: 440px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
 
         @include respond-to('tab') {
-            text-align: center;
             max-width: 100%;
+            text-align: left;
+        }
+
+        .stepTagPill {
+            font-family: monospace;
+            font-size: 11.5px;
+            font-weight: 750;
+            color: #60a5fa;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
         }
 
         h3 {
-            font-size: 22px;
+            font-size: 26px;
             font-weight: 750;
             color: #FFFFFF;
             letter-spacing: -0.4px;
-            margin: 0 0 10px 0;
+            margin: 0;
             line-height: 1.25;
 
             @include respond-to('md') {
-                font-size: 20px;
+                font-size: 22px;
             }
 
             @include respond-to('sm') {
-                font-size: 18px;
+                font-size: 20px;
             }
         }
 
         p {
-            font-size: 14.5px;
-            line-height: 1.55;
-            color: #8E8E93;
-            margin: 0;
-            font-weight: 450;
+            font-size: 15px;
+            line-height: 1.62;
+            color: rgba(255, 255, 255, 0.65);
+            margin: 0 0 6px 0;
+            font-weight: 400;
 
             @include respond-to('sm') {
+                font-size: 14px;
+            }
+        }
+
+        .stepBulletList {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            li {
+                display: flex;
+                align-items: center;
+                gap: 10px;
                 font-size: 13.5px;
+                color: rgba(255, 255, 255, 0.82);
+                line-height: 1.4;
+
+                @include respond-to('sm') {
+                    font-size: 12.5px;
+                }
+
+                .checkIcon {
+                    width: 18px;
+                    height: 18px;
+                    border-radius: 50%;
+                    background: rgba(59, 130, 246, 0.15);
+                    border: 1px solid rgba(59, 130, 246, 0.35);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 11px;
+                    font-weight: 700;
+                    color: #60a5fa;
+                    flex-shrink: 0;
+                }
             }
         }
     }
 
-    // ── Natural In-Flow Connecting Arrows ──────────────────────
+    // ── Modern Traveling Flow Connector ────────────────────────
     .connectorRow {
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 80px;
-        margin: -10px 0;
-        pointer-events: none;
+        height: 70px;
         position: relative;
-        z-index: 3;
+        z-index: 1;
 
         @include respond-to('tab') {
-            display: none;
+            height: 45px;
         }
 
-        .arrowBox1 {
-            display: flex;
-            justify-content: center;
-            transform: translateX(-20px);
+        .connectorTrack {
+            position: relative;
+            width: 2px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 99px;
+            overflow: hidden;
 
-            svg {
-                width: 130px;
-                height: 80px;
+            .connectorLine {
+                width: 100%;
+                height: 100%;
             }
-        }
 
-        .arrowBox2 {
-            display: flex;
-            justify-content: center;
-            transform: translateX(-20px);
-
-            svg {
-                width: 130px;
-                height: 80px;
+            .connectorPulse {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 35px;
+                background: linear-gradient(180deg, transparent, #3b82f6 50%, #60a5fa 100%);
+                animation: flowPulse 2.5s infinite ease-in-out;
+                box-shadow: 0 0 10px #3b82f6;
             }
         }
     }

@@ -1,110 +1,276 @@
 'use client';
+
 import React from 'react';
 import { motion } from 'framer-motion';
 import styles from './whyFxlyf.module.scss';
 
+// ── Custom Modern High-Tech SVG Icons ────────────────────────────
+const SpreadsIcon = () => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 19V5" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" />
+        <path d="M20 19V5" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" />
+        <rect x="7" y="7" width="4" height="7" rx="1.5" fill="rgba(59, 130, 246, 0.2)" stroke="#60a5fa" strokeWidth="1.5" />
+        <path d="M9 4V7M9 14V18" stroke="#60a5fa" strokeWidth="1.5" strokeLinecap="round" />
+        <rect x="13" y="10" width="4" height="7" rx="1.5" fill="rgba(59, 130, 246, 0.35)" stroke="#3b82f6" strokeWidth="1.5" />
+        <path d="M15 7V10M15 17V20" stroke="#3b82f6" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M11 12H13" stroke="#22c55e" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+);
+
+const SpeedIcon = () => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="rgba(59, 130, 246, 0.2)" stroke="#3b82f6" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="18" cy="4" r="1.5" fill="#60a5fa" />
+        <circle cx="21" cy="7" r="1" fill="#3b82f6" />
+    </svg>
+);
+
+const GlobeIcon = () => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="9" stroke="#3b82f6" strokeWidth="1.8" fill="rgba(59, 130, 246, 0.12)" />
+        <ellipse cx="12" cy="12" rx="4.5" ry="9" stroke="#60a5fa" strokeWidth="1.4" />
+        <path d="M3.5 9H20.5" stroke="rgba(255, 255, 255, 0.35)" strokeWidth="1.2" />
+        <path d="M3.5 15H20.5" stroke="rgba(255, 255, 255, 0.35)" strokeWidth="1.2" />
+        <circle cx="12" cy="12" r="2" fill="#3b82f6" />
+    </svg>
+);
+
+const SupportIcon = () => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12V17C21 18.6569 19.6569 20 18 20H17V15H20" stroke="#3b82f6" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M3 17V12C3 12 3 15 4 15H7V20H6C4.34315 20 3 18.6569 3 17Z" fill="rgba(59, 130, 246, 0.2)" stroke="#3b82f6" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M17 15H19V20H17V15Z" fill="rgba(59, 130, 246, 0.2)" />
+        <path d="M12 17C12 18.5 10.5 19.5 9 19.5" stroke="#60a5fa" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+);
+
+// ── Feature Definitions with Modern Visual Widgets ───────────────
 const FEATURES = [
     {
         id: 'low-spreads',
-        title: 'Low Spreads',
-        description:
-            'Trade with tight, competitive spreads across major Forex pairs, indices, commodities,  to reduce trading costs and improve efficiency.',
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="3" y="7" width="13" height="13" rx="3" fill="rgba(255, 255, 255, 0.12)" stroke="rgba(255, 255, 255, 0.3)" strokeWidth="1.2" />
-                <rect x="7" y="3" width="13" height="13" rx="3" fill="rgba(59, 130, 246, 0.18)" stroke="#3b82f6" strokeWidth="1.2" />
-                <path d="M14 10L19 15M19 15V11M19 15H15" stroke="#3b82f6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-        ),
+        category: 'RAW PRICING',
+        title: 'Ultra-Tight Spreads',
         stat: 'From 0.0 Pips',
+        description:
+            'Trade with institutional raw spreads starting from 0.0 pips on major pairs. Enjoy zero markups, maximum transparency, and lower transaction costs on every trade.',
+        icon: <SpreadsIcon />,
+        actionText: 'Explore Spreads',
+        widget: (
+            <div className={styles.widgetSpread}>
+                <div className={styles.spreadTicker}>
+                    <div className={styles.pairInfo}>
+                        <span className={styles.pairName}>EUR / USD</span>
+                        <span className={styles.pairType}>Major FX</span>
+                    </div>
+                    <div className={styles.pipPill}>
+                        <span className={styles.pipDot} />
+                        <span>0.0 RAW PIP</span>
+                    </div>
+                </div>
+                <div className={styles.ratesRow}>
+                    <div className={styles.rateBox}>
+                        <span className={styles.rateLabel}>BID</span>
+                        <span className={styles.rateVal}>
+                            1.084<span className={styles.pipHighlight}>20</span>
+                        </span>
+                    </div>
+                    <div className={styles.spreadDelta}>
+                        <span className={styles.deltaLine} />
+                        <span className={styles.deltaText}>0.0 Spread</span>
+                        <span className={styles.deltaLine} />
+                    </div>
+                    <div className={styles.rateBox}>
+                        <span className={styles.rateLabel}>ASK</span>
+                        <span className={styles.rateVal}>
+                            1.084<span className={styles.pipHighlight}>20</span>
+                        </span>
+                    </div>
+                </div>
+                <div className={styles.comparisonBar}>
+                    <div className={styles.barHeader}>
+                        <span>FIFO Markets: 0.0 Pips</span>
+                        <span className={styles.savingText}>Save up to 85% Fees</span>
+                    </div>
+                    <div className={styles.barTrack}>
+                        <div className={styles.barFillFifo} />
+                    </div>
+                </div>
+            </div>
+        ),
     },
     {
         id: 'fast-execution',
-        title: 'Fast Execution',
-        description:
-            'Experience low-latency order execution powered by institutional-grade infrastructure, helping minimize slippage in fast-moving markets.',
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="3" y="7" width="13" height="13" rx="3" fill="rgba(255, 255, 255, 0.12)" stroke="rgba(255, 255, 255, 0.3)" strokeWidth="1.2" />
-                <rect x="7" y="3" width="13" height="13" rx="3" fill="rgba(59, 130, 246, 0.18)" stroke="#3b82f6" strokeWidth="1.2" />
-                <path d="M13 8L10 13H15L12 18" stroke="#3b82f6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-        ),
+        category: 'EQUINIX NY4 / LD4',
+        title: 'Sub-Millisecond Execution',
         stat: '< 20ms Execution',
+        description:
+            'Institutional-grade fiber cross-connects located directly inside Equinix NY4 and LD4 financial datacenters provide ultra-low latency execution with zero requotes.',
+        icon: <SpeedIcon />,
+        actionText: 'View Infrastructure',
+        widget: (
+            <div className={styles.widgetSpeed}>
+                <div className={styles.telemetryHeader}>
+                    <div className={styles.serverNode}>
+                        <span className={styles.serverIcon}>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                <rect x="2" y="2" width="20" height="8" rx="2" />
+                                <rect x="2" y="14" width="20" height="8" rx="2" />
+                                <line x1="6" y1="6" x2="6.01" y2="6" />
+                                <line x1="6" y1="18" x2="6.01" y2="18" />
+                            </svg>
+                        </span>
+                        <span>London Equinix LD4</span>
+                    </div>
+                    <span className={styles.livePingBadge}>
+                        <span className={styles.pingDot} />
+                        12ms Ping
+                    </span>
+                </div>
+                <div className={styles.speedMetricsGrid}>
+                    <div className={styles.speedMetricCard}>
+                        <span className={styles.speedMetricVal}>&lt; 20ms</span>
+                        <span className={styles.speedMetricLabel}>Avg. Execution</span>
+                    </div>
+                    <div className={styles.speedMetricCard}>
+                        <span className={styles.speedMetricVal}>99.98%</span>
+                        <span className={styles.speedMetricLabel}>Order Fill Rate</span>
+                    </div>
+                    <div className={styles.speedMetricCard}>
+                        <span className={styles.speedMetricVal}>0.0%</span>
+                        <span className={styles.speedMetricLabel}>Negative Slippage</span>
+                    </div>
+                </div>
+                <div className={styles.speedPulseBar}>
+                    <div className={styles.pulseTrack}>
+                        <div className={styles.pulseBeam} />
+                    </div>
+                    <span className={styles.pulseStatus}>Fiber Direct Cross-Connect Active</span>
+                </div>
+            </div>
+        ),
     },
     {
         id: 'global-access',
-        title: 'Global Access',
-        description:
-            'Access a wide range of global financial markets from a single platform, with deep liquidity and reliable pricing.',
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="3" y="7" width="13" height="13" rx="3" fill="rgba(255, 255, 255, 0.12)" stroke="rgba(255, 255, 255, 0.3)" strokeWidth="1.2" />
-                <rect x="7" y="3" width="13" height="13" rx="3" fill="rgba(59, 130, 246, 0.18)" stroke="#3b82f6" strokeWidth="1.2" />
-                <circle cx="13.5" cy="9.5" r="3.5" stroke="#3b82f6" strokeWidth="1.3" />
-                <path d="M10 9.5C10 11.5 13.5 13 13.5 13C13.5 13 17 11.5 17 9.5" stroke="#3b82f6" strokeWidth="1.2" strokeLinecap="round" />
-            </svg>
-        ),
+        category: 'GLOBAL LIQUIDITY',
+        title: '1,000+ Global Markets',
         stat: '1,000+ Assets',
+        description:
+            'Diversify your portfolio across Forex, Indices, Commodities, Metals, Energies, and Shares from one universal multi-asset account with institutional liquidity.',
+        icon: <GlobeIcon />,
+        actionText: 'Explore Markets',
+        widget: (
+            <div className={styles.widgetAssets}>
+                <div className={styles.assetChipsGrid}>
+                    <div className={styles.assetChip}>
+                        <span className={styles.assetSymbol}>EUR/USD</span>
+                        <span className={styles.assetBadgePositive}>+0.42%</span>
+                    </div>
+                    <div className={styles.assetChip}>
+                        <span className={styles.assetSymbol}>XAU/USD</span>
+                        <span className={styles.assetBadgePositive}>+1.28%</span>
+                    </div>
+                    <div className={styles.assetChip}>
+                        <span className={styles.assetSymbol}>US500</span>
+                        <span className={styles.assetBadgePositive}>+0.95%</span>
+                    </div>
+                    <div className={styles.assetChip}>
+                        <span className={styles.assetSymbol}>BTC/USD</span>
+                        <span className={styles.assetBadgePositive}>+3.40%</span>
+                    </div>
+                    <div className={styles.assetChip}>
+                        <span className={styles.assetSymbol}>BRENT</span>
+                        <span className={styles.assetBadgePositive}>+1.85%</span>
+                    </div>
+                    <div className={styles.assetChip}>
+                        <span className={styles.assetSymbol}>NVDA</span>
+                        <span className={styles.assetBadgePositive}>+2.60%</span>
+                    </div>
+                </div>
+                <div className={styles.assetSummaryStrip}>
+                    <div className={styles.assetSummaryItem}>
+                        <strong>6</strong>
+                        <span>Asset Classes</span>
+                    </div>
+                    <div className={styles.assetSummaryDivider} />
+                    <div className={styles.assetSummaryItem}>
+                        <strong>1,000+</strong>
+                        <span>CFD Instruments</span>
+                    </div>
+                    <div className={styles.assetSummaryDivider} />
+                    <div className={styles.assetSummaryItem}>
+                        <strong>1:500</strong>
+                        <span>Max Leverage</span>
+                    </div>
+                </div>
+            </div>
+        ),
     },
     {
         id: 'support-24-7',
-        title: '24/7 Support',
-        description:
-            'Our dedicated support team is available 24 hours a day, 7 days a week, ensuring help is always within reach when you need it.',
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="3" y="7" width="13" height="13" rx="3" fill="rgba(255, 255, 255, 0.12)" stroke="rgba(255, 255, 255, 0.3)" strokeWidth="1.2" />
-                <rect x="7" y="3" width="13" height="13" rx="3" fill="rgba(59, 130, 246, 0.18)" stroke="#3b82f6" strokeWidth="1.2" />
-                <path d="M11 10.5C11 9.5 12 8.5 13.5 8.5C15 8.5 16 9.5 16 10.5C16 11.8 13.5 12.2 13.5 13.2" stroke="#3b82f6" strokeWidth="1.4" strokeLinecap="round" />
-                <circle cx="13.5" cy="15" r="0.8" fill="#3b82f6" />
-            </svg>
-        ),
+        category: 'CLIENT FIRST',
+        title: '24/7 Dedicated Support',
         stat: '24/7 Dedicated',
+        description:
+            'Receive round-the-clock assistance from licensed trading specialists. Whether by live chat, phone, or email, priority support is always at your fingertips.',
+        icon: <SupportIcon />,
+        actionText: 'Contact Support',
+        widget: (
+            <div className={styles.widgetSupport}>
+                <div className={styles.supportStatusHeader}>
+                    <div className={styles.agentLiveBadge}>
+                        <span className={styles.liveBeacon}>
+                            <span className={styles.beaconDot} />
+                            <span className={styles.beaconRing} />
+                        </span>
+                        <span>Support Desk: ONLINE</span>
+                    </div>
+                    <span className={styles.responseSpeed}>&lt; 30s Avg Reply</span>
+                </div>
+                <div className={styles.supportChannelsRow}>
+                    <div className={styles.channelPill}>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                        </svg>
+                        <span>Live Chat</span>
+                    </div>
+                    <div className={styles.channelPill}>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                        <span>Direct Phone</span>
+                    </div>
+                    <div className={styles.channelPill}>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        <span>VIP Desk</span>
+                    </div>
+                </div>
+                <div className={styles.supportMetaBar}>
+                    <div className={styles.languagesPills}>
+                        <span className={styles.langTag}>EN</span>
+                        <span className={styles.langTag}>AR</span>
+                        <span className={styles.langTag}>ES</span>
+                        <span className={styles.langTag}>HI</span>
+                        <span className={styles.langTag}>+8 More</span>
+                    </div>
+                    <div className={styles.ratingStars}>
+                        <span className={styles.stars}>★★★★★</span>
+                        <span className={styles.ratingScore}>4.9/5</span>
+                    </div>
+                </div>
+            </div>
+        ),
     },
 ];
 
-// ── 3D Header Animations ─────────────────────────────────
-const headerContainerVariants = {
-    hidden: {},
-    visible: {
-        transition: {
-            staggerChildren: 0.14,
-        },
-    },
-};
-
-const badgeVariants = {
-    hidden: {
-        opacity: 0,
-        y: 25,
-        rotateX: 35,
-        scale: 0.88,
-        transition: { duration: 0.3 },
-    },
+// ── Animation Variants ───────────────────────────────────────────
+const headerVariants = {
+    hidden: { opacity: 0, y: 30 },
     visible: {
         opacity: 1,
         y: 0,
-        rotateX: 0,
-        scale: 1,
-        transition: {
-            duration: 0.7,
-            ease: [0.16, 1, 0.3, 1],
-        },
-    },
-};
-
-const titleVariants = {
-    hidden: {
-        opacity: 0,
-        y: 40,
-        rotateX: 45,
-        transition: { duration: 0.3 },
-    },
-    visible: {
-        opacity: 1,
-        y: 0,
-        rotateX: 0,
         transition: {
             duration: 0.8,
             ease: [0.16, 1, 0.3, 1],
@@ -112,44 +278,17 @@ const titleVariants = {
     },
 };
 
-const subtitleVariants = {
-    hidden: {
-        opacity: 0,
-        y: 30,
-        rotateX: 30,
-        transition: { duration: 0.3 },
-    },
-    visible: {
-        opacity: 1,
-        y: 0,
-        rotateX: 0,
-        transition: {
-            duration: 0.75,
-            ease: [0.16, 1, 0.3, 1],
-        },
-    },
-};
-
-// ── 3D Card Scroll Entrance Variants ─────────────────────
 const cardVariants = {
     hidden: {
         opacity: 0,
-        y: 65,
-        rotateX: 24,
-        scale: 0.94,
-        transition: {
-            duration: 0.35,
-            ease: 'easeIn',
-        },
+        y: 35,
     },
     visible: (index) => ({
         opacity: 1,
         y: 0,
-        rotateX: 0,
-        scale: 1,
         transition: {
-            duration: 0.75,
-            delay: (index % 2) * 0.12,
+            duration: 0.7,
+            delay: index * 0.1,
             ease: [0.16, 1, 0.3, 1],
         },
     }),
@@ -158,39 +297,40 @@ const cardVariants = {
 export default function WhyFifoMarkets() {
     return (
         <section className={styles.whyFifoMarkets || styles.whyFxlyf}>
-            {/* Ambient Background Glows */}
+            {/* Ambient Lighting & Glows */}
+            <div className={styles.glowTop} />
             <div className={styles.glowLeft} />
             <div className={styles.glowRight} />
 
             <div className="container-md">
                 <div className={styles.wrapper}>
-                    {/* Header: 3D Flip & Unfold (margin prevents exit flashing) */}
+                    {/* Section Header */}
                     <motion.div
                         className={styles.header}
-                        variants={headerContainerVariants}
+                        variants={headerVariants}
                         initial="hidden"
                         whileInView="visible"
-                        viewport={{
-                            once: false,
-                            amount: 0.3,
-                            margin: '800px 0px -60px 0px',
-                        }}
+                        viewport={{ once: true, amount: 0.3 }}
                     >
-                        <motion.div className={styles.badge} variants={badgeVariants}>
-                            <span className={styles.badgeDot} />
-                            <span>Why Choose Us</span>
-                        </motion.div>
+                        <div className={styles.badge}>
+                            <span className={styles.badgePulse}>
+                                <span className={styles.badgeDot} />
+                                <span className={styles.badgeRing} />
+                            </span>
+                            <span>Why Choose FIFO Markets</span>
+                        </div>
 
-                        <motion.h2 className={styles.title} variants={titleVariants}>
+                        <h2 className={styles.title}>
                             Built For High-Performance <span className={styles.highlight}>Trading</span>
-                        </motion.h2>
+                        </h2>
 
-                        <motion.p className={styles.subtitle} variants={subtitleVariants}>
-                            Discover the cutting-edge infrastructure and trader-first benefits designed to give you an unfair market advantage.
-                        </motion.p>
+                        <p className={styles.subtitle}>
+                            Discover the cutting-edge infrastructure and trader-first benefits designed to give you
+                            an unfair market advantage.
+                        </p>
                     </motion.div>
 
-                    {/* Features Grid: margin: 800px on top guarantees cards NEVER flash when scrolled partially past */}
+                    {/* Bento Grid */}
                     <div className={styles.grid}>
                         {FEATURES.map((item, index) => (
                             <motion.div
@@ -200,39 +340,73 @@ export default function WhyFifoMarkets() {
                                 custom={index}
                                 initial="hidden"
                                 whileInView="visible"
-                                viewport={{
-                                    once: false,
-                                    amount: 0.2,
-                                    margin: '800px 0px -60px 0px',
-                                }}
-                                whileHover={{
-                                    y: -6,
-                                    transition: { duration: 0.22, ease: 'easeOut' },
-                                }}
+                                viewport={{ once: true, amount: 0.15 }}
                             >
+                                {/* Card Top Row */}
                                 <div className={styles.cardHeader}>
-                                    <div className={styles.iconWrap}>
-                                        {item.icon}
+                                    <div className={styles.iconCategoryGroup}>
+                                        <div className={styles.iconWrap}>{item.icon}</div>
+                                        <div className={styles.metaInfo}>
+                                            <span className={styles.categoryLabel}>{item.category}</span>
+                                            <h3 className={styles.cardTitle}>{item.title}</h3>
+                                        </div>
                                     </div>
                                     <span className={styles.tag}>{item.stat}</span>
                                 </div>
 
+                                {/* Interactive Visual Widget */}
+                                <div className={styles.widgetWrapper}>{item.widget}</div>
+
+                                {/* Card Description */}
                                 <div className={styles.cardBody}>
-                                    <h3 className={styles.cardTitle}>{item.title}</h3>
                                     <p className={styles.cardDesc}>{item.description}</p>
                                 </div>
 
+                                {/* Card Footer */}
                                 <div className={styles.cardFooter}>
                                     <span className={styles.learnMore}>
-                                        Explore feature
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        {item.actionText}
+                                        <svg
+                                            width="14"
+                                            height="14"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        >
                                             <line x1="5" y1="12" x2="19" y2="12" />
                                             <polyline points="12 5 19 12 12 19" />
                                         </svg>
                                     </span>
+                                    <span className={styles.cardIndex}>0{index + 1}</span>
                                 </div>
                             </motion.div>
                         ))}
+                    </div>
+
+                    {/* Bottom Institutional Trust Banner */}
+                    <div className={styles.bottomTrustBanner}>
+                        <div className={styles.trustItem}>
+                            <span className={styles.trustDot} />
+                            <span>100% STP / ECN Direct Market Access</span>
+                        </div>
+                        <div className={styles.trustDivider} />
+                        <div className={styles.trustItem}>
+                            <span className={styles.trustDot} />
+                            <span>Tier-1 Segregated Client Accounts</span>
+                        </div>
+                        <div className={styles.trustDivider} />
+                        <div className={styles.trustItem}>
+                            <span className={styles.trustDot} />
+                            <span>Negative Balance Protection</span>
+                        </div>
+                        <div className={styles.trustDivider} />
+                        <div className={styles.trustItem}>
+                            <span className={styles.trustDot} />
+                            <span>Zero Requotes Guarantee</span>
+                        </div>
                     </div>
                 </div>
             </div>
