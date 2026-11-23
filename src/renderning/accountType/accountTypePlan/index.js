@@ -21,8 +21,8 @@ const PLANS = [
     },
     {
         id: 'PRO',
-        tag: 'MOST POPULAR',
-        title: 'Plus',
+        tag: 'PRO',
+        title: 'PRO',
         desc: 'Our most-used account. Tighter spreads than Standard, with a modest transparent commission built for active traders who trade cost-efficiency alongside simplicity.',
         deposit: '$250',
         spread: '2.0 pips',
@@ -35,8 +35,8 @@ const PLANS = [
     },
     {
         id: 'ECN',
-        tag: 'INSTITUTIONAL GRADE',
-        title: 'Pro Account',
+        tag: 'ECN',
+        title: 'ECN',
         badge: 'Dedicated relationship manager included',
         desc: 'Raw, institutional-grade pricing for professionals and high-volume traders. The tightest spreads on the platform, with full order-book depth and priority execution.',
         deposit: '$500',

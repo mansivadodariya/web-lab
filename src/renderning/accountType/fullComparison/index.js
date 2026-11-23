@@ -9,68 +9,68 @@ const COMPARISON_DATA = [
         id: 'standard',
         name: 'Standard',
         deposit: '$50',
-        desc: 'For new traders. Simple spread-only pricing with no commission.',
+        desc: 'Built for traders starting out. Simple spread-only pricing with no separate commission — the easiest way to understand exactly what you’re paying.',
         highlighted: false,
         features: [
             'Min Deposit - $50',
-            'Spread from - 1.2 pips',
-            'Commission - Zero',
-            'Leverage - Up to 1:1000',
-            'Execution - Market / STP',
-            'Trading Instruments - 80+ Pairs & CFDs',
-            'Negative Balance Protection - Yes',
-            'Best for - New traders, Swing traders, Positional traders',
-        ],
-    },
-    {
-        id: 'plus',
-        name: 'Plus Account',
-        deposit: '$250',
-        desc: 'Our popular account offers tighter spreads with a modest commission.',
-        highlighted: false,
-        features: [
-            'Min Deposit - $250',
-            'Spread from - 0.6 pips',
-            'Commission - $3 per lot / side',
+            'Spread from - 2.5 pips',
+            'Commission - Up to 15$ Per lot',
             'Leverage - Up to 1:500',
-            'Execution - STP, no dealing-desk',
+            'Execution - Market execution',
+            'Best for - New traders, swing traders, position traders',
             'Trading Instruments - 80+ Pairs & CFDs',
             'Negative Balance Protection - Yes',
-            'Best for - Active day traders, Intermediate strategies',
         ],
     },
     {
         id: 'pro',
-        name: 'Pro Account',
-        deposit: '$1,000',
+        name: 'PRO',
+        deposit: '$250',
+        desc: 'Our most-used account. Tighter spreads than Standard, with a modest transparent commission built for active traders who trade cost-efficiency alongside simplicity.',
+        highlighted: false,
+        features: [
+            'Min Deposit - $250',
+            'Spread from - 2.0 pips',
+            'Commission - Up to 8$ Per lot',
+            'Leverage - Up to 1:500',
+            'Execution - STP, no dealing-desk intervention',
+            'Best for - Active day traders, intermediate strategies',
+            'Trading Instruments - 80+ Pairs & CFDs',
+            'Negative Balance Protection - Yes',
+        ],
+    },
+    {
+        id: 'ecn',
+        name: 'ECN',
+        deposit: '$500',
         depositSub: 'Deposit',
-        badge: 'Most Popular',
-        desc: 'Institutional pricing for professionals and high-volume traders.',
+        badge: 'Dedicated relationship manager included',
+        desc: 'Raw, institutional-grade pricing for professionals and high-volume traders. The tightest spreads on the platform, with full order-book depth and priority execution.',
         highlighted: true,
         features: [
-            'Min Deposit - $1,000',
+            'Min Deposit - $500',
             'Spread from - 0.0 pips (raw)',
-            'Commission - $3.5 per lot / side',
-            'Leverage - Up to 1:200',
-            'Execution - ECN Direct Market Access',
-            'Trading Instruments - All 120+ Assets',
+            'Commission - $3.5 per lot per side',
+            'Leverage - Up to 1:500',
+            'Execution - ECN, direct market access',
+            'Best for - Scalpers, algorithmic traders, high-volume professionals',
             'Dedicated Relationship Manager - Included',
-            'Best for - Scalpers, Algorithmic traders, High-volume pros',
+            'Negative Balance Protection - Yes',
         ],
     },
 ];
 
 const MATRIX_ROWS = [
-    { label: 'Minimum Deposit', standard: '$50', plus: '$250', pro: '$1,000' },
-    { label: 'Raw Spreads From', standard: '1.2 pips', plus: '0.6 pips', pro: '0.0 pips (raw)' },
-    { label: 'Commission Per Lot', standard: 'Zero ($0)', plus: '$3.00 / side', pro: '$3.50 / side' },
-    { label: 'Maximum Leverage', standard: 'Up to 1:1000', plus: 'Up to 1:500', pro: 'Up to 1:200' },
-    { label: 'Execution Model', standard: 'STP Market', plus: 'STP No-Dealing-Desk', pro: 'ECN Direct Access' },
-    { label: 'Order Execution Speed', standard: '< 18ms', plus: '< 14ms', pro: '< 9ms (Equinix NY4)' },
-    { label: 'Order Book Depth (L2)', standard: 'Standard', plus: 'Enhanced', pro: 'Full Institutional L2' },
-    { label: 'Negative Balance Protection', standard: 'Included', plus: 'Included', pro: 'Included' },
-    { label: 'Dedicated Account Manager', standard: 'Ticket / Chat', plus: 'Priority Chat', pro: '1-on-1 Dedicated' },
-    { label: 'Algorithmic / EA Trading', standard: 'Supported', plus: 'Supported', pro: 'Ultra-low Latency API' },
+    { label: 'Minimum Deposit', standard: '$50', pro: '$250', ecn: '$500' },
+    { label: 'Raw Spreads From', standard: '2.5 pips', pro: '2.0 pips', ecn: '0.0 pips (raw)' },
+    { label: 'Commission Per Lot', standard: 'Up to 15$ Per lot', pro: 'Up to 8$ Per lot', ecn: '$3.5 per lot per side' },
+    { label: 'Maximum Leverage', standard: 'Up to 1:500', pro: 'Up to 1:500', ecn: 'Up to 1:500' },
+    { label: 'Execution Model', standard: 'Market execution', pro: 'STP, no dealing-desk intervention', ecn: 'ECN, direct market access' },
+    { label: 'Best For', standard: 'New traders, swing traders, position traders', pro: 'Active day traders, intermediate strategies', ecn: 'Scalpers, algorithmic traders, high-volume professionals' },
+    { label: 'Order Execution Speed', standard: '< 18ms', pro: '< 14ms', ecn: '< 9ms (Equinix NY4)' },
+    { label: 'Order Book Depth (L2)', standard: 'Standard', pro: 'Enhanced', ecn: 'Full Institutional L2' },
+    { label: 'Negative Balance Protection', standard: 'Included', pro: 'Included', ecn: 'Included' },
+    { label: 'Dedicated Account Manager', standard: 'Ticket / Chat', pro: 'Priority Chat', ecn: 'Included (1-on-1)' },
 ];
 
 export default function FullComparison() {
@@ -213,8 +213,8 @@ export default function FullComparison() {
                                     <tr>
                                         <th>Specification</th>
                                         <th>Standard</th>
-                                        <th>Plus Account</th>
-                                        <th className={styles.proCol}>Pro Account ★</th>
+                                        <th>PRO</th>
+                                        <th className={styles.proCol}>ECN ★</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -222,8 +222,8 @@ export default function FullComparison() {
                                         <tr key={idx}>
                                             <td className={styles.labelCol}>{row.label}</td>
                                             <td>{row.standard}</td>
-                                            <td>{row.plus}</td>
-                                            <td className={styles.proCol}>{row.pro}</td>
+                                            <td>{row.pro}</td>
+                                            <td className={styles.proCol}>{row.ecn}</td>
                                         </tr>
                                     ))}
                                 </tbody>

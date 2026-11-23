@@ -43,8 +43,8 @@ const CONTACT_METHODS = [
     },
     {
         title: 'Partnerships / IB',
-        linkText: 'info@fifomarkets.com',
-        href: 'mailto:info@fifomarkets.com',
+        linkText: 'support@fifo.com',
+        href: 'mailto:support@fifo.com',
         isLink: true,
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
@@ -76,8 +76,10 @@ const CONTACT_METHODS = [
     },
     {
         title: 'Live Chat',
-        linkText: 'Available 24/7 via website and mobile app',
-        isLink: false,
+        linkText: '+447735831152',
+        href: 'https://wa.me/447735831152',
+        target: '_blank',
+        isLink: true,
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
                 <path
@@ -213,13 +215,29 @@ export default function OtherWays() {
                                 ease: [0.16, 1, 0.3, 1],
                             }}
                             whileHover={{ y: -5, transition: { duration: 0.25 } }}
+                            onClick={() => {
+                                if (item.isLink && item.href) {
+                                    if (item.target === '_blank' || item.href.startsWith('http')) {
+                                        window.open(item.href, '_blank', 'noopener,noreferrer');
+                                    } else {
+                                        window.location.href = item.href;
+                                    }
+                                }
+                            }}
                         >
                             <div className={styles.icon}>
                                 {item.icon}
                             </div>
                             <h3>{item.title}</h3>
                             {item.isLink ? (
-                                <a href={item.href}>{item.linkText}</a>
+                                <a
+                                    href={item.href}
+                                    target={item.target || (item.href?.startsWith('http') ? '_blank' : undefined)}
+                                    rel={item.target === '_blank' || item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+                                    onClick={(e) => e.stopPropagation()}
+                                >
+                                    {item.linkText}
+                                </a>
                             ) : (
                                 <span>
                                     {item.linkText.split('\n').map((line, i) => (
