@@ -76,14 +76,16 @@ export default function MarketWhyTrade({ marketName, cards = [] }) {
                     viewport={{ once: true }}
                     transition={{ duration: 0.7 }}
                 >
-                    <p>Ready to trade {marketName} with transparent, institutional pricing?</p>
-                    <div className={styles.btnAlign}>
-                        <a href='https://client.fifomarkets.com/login' target='_blank'>
-                            <Button text="Open Live Account" />
-                        </a>
-                        <a href='https://client.fifomarkets.com/login' target='_blank'>
-                            <Button text="Login" dark />
-                        </a>
+                    <div className={styles.ctaBox}>
+                        <p>Ready to trade {marketName} with transparent, institutional pricing?</p>
+                        <div className={styles.btnAlign}>
+                            <a href='https://client.fifomarkets.com/login' target='_blank'>
+                                <Button text="Open Live Account" />
+                            </a>
+                            <a href='https://client.fifomarkets.com/login' target='_blank'>
+                                <Button text="Login" dark />
+                            </a>
+                        </div>
                     </div>
                 </motion.div>
             </div>

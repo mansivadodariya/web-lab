@@ -29,15 +29,7 @@ export default function MarketWhatIsTrading({ data }) {
 
                         <p>{data.description}</p>
 
-                        <div className={styles.buttonAlignment}>
-                            <Button text="Learn More" />
-                            <button type="button" className={styles.videoBtn}>
-                                <svg viewBox="0 0 24 24" fill="currentColor">
-                                    <polygon points="5 3 19 12 5 21 5 3" />
-                                </svg>
-                                <span>Watch Video</span>
-                            </button>
-                        </div>
+
                     </motion.div>
 
                     {/* Right Interactive Vector Visual */}
