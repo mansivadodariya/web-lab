@@ -4,7 +4,7 @@ import { getBlogByIdOrSlug, getAllBlogs } from '@/data/blogData';
 export async function generateStaticParams() {
     const posts = getAllBlogs();
     const paramsList = [];
-    
+
     posts.forEach((post) => {
         // Support both numeric id (e.g. /blog/1) and slug (e.g. /blog/institutional-trading-strategies...)
         paramsList.push({ slug: String(post.id) });

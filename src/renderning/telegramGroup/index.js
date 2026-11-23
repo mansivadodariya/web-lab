@@ -48,7 +48,7 @@ const MOCK_SIGNALS = {
         commentary: 'US Treasury yields stabilize prior to upcoming FOMC minutes. EUR/USD and GBP/USD testing significant weekly institutional order blocks.',
     },
     crypto: {
-        channel: 'FIFO Markets Crypto & Fifo Markets Chain Desk',
+        channel: 'FIFO Markets Crypto & FIFO Markets Chain Desk',
         avatar: 'AL',
         time: 'Today at 09:18 UTC',
         pair: 'BTC/USDT (Bitcoin)',
@@ -61,7 +61,7 @@ const MOCK_SIGNALS = {
         tp3: '$74,000.00',
         status: '🔥 MOMENTUM SURGE (+5.8%)',
         profit: '+5.8% Gain',
-        commentary: 'Fifo Markets Chain layer-1 bridge registers $14.2M in net on-chain inflows. Automated spot & perpetual bots active on dynamic trailing stop.',
+        commentary: 'FIFO Markets Chain layer-1 bridge registers $14.2M in net on-chain inflows. Automated spot & perpetual bots active on dynamic trailing stop.',
     },
 };
 
@@ -103,9 +103,9 @@ const OFFICIAL_CHANNELS = [
         ),
     },
     {
-        title: 'Crypto & Fifo Markets Chain Desk',
+        title: 'Crypto & FIFO Markets Chain Desk',
         members: '19,400+ Members',
-        desc: 'Dedicated to Bitcoin, Ethereum, layer-1 digital assets, automated bot trade signals, and Fifo Markets Chain on-chain ecosystem developments.',
+        desc: 'Dedicated to Bitcoin, Ethereum, layer-1 digital assets, automated bot trade signals, and FIFO Markets Chain on-chain ecosystem developments.',
         features: [
             'Spot and leveraged perpetual crypto setups',
             'On-chain whale movement & bridge liquidity tracking',
@@ -349,7 +349,7 @@ export default function TelegramGroup() {
                                     className={activeTab === 'crypto' ? styles.active : ''}
                                     onClick={() => setActiveTab('crypto')}
                                 >
-                                    <span>⚡ Crypto &amp; Fifo Markets</span>
+                                    <span>⚡ Crypto &amp; FIFO Markets</span>
                                 </button>
                             </div>
 

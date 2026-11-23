@@ -121,7 +121,7 @@ const SECTIONS = [
             'To maintain compliance with international financial brokerage laws, the following items are strictly non-refundable under all circumstances:',
             '• Live Trading Market Outcomes: Financial losses incurred as a result of live market execution, currency volatility, price slippage, or stop-loss hits are real-world market outcomes and cannot be refunded by FIFO Markets.',
             '• Consumed VPS Server Resources: Dedicated virtual private server (VPS) hosting allocations already provisioned by third-party data centers.',
-            '• Crypto Network Gas Fees: On-chain transaction fees paid to blockchain miners or validators (e.g. TRON, Ethereum, Binance Smart Chain, Fifo Markets Chain).',
+            '• Crypto Network Gas Fees: On-chain transaction fees paid to blockchain miners or validators (e.g. TRON, Ethereum, Binance Smart Chain, FIFO Markets Chain).',
             '• Accounts Terminated for Fraud: Any account terminated due to latency arbitrage exploitation, market manipulation, or fraudulent chargebacks forfeits refund eligibility.',
         ],
         warning: 'Trading financial instruments carries substantial capital risk. Never risk capital you cannot afford to lose. Brokerage accounts cannot insure against adverse market price fluctuations.',
@@ -143,7 +143,7 @@ const SECTIONS = [
         title: 'Disbursement Methods & Settlement Timelines',
         content: [
             'Approved refunds are always disbursed back to the original funding source utilized during payment:',
-            '• Cryptocurrency (USDT / Fifo Markets Chain): Disbursed to your verified wallet address within 24 business hours.',
+            '• Cryptocurrency (USDT / FIFO Markets Chain): Disbursed to your verified wallet address within 24 business hours.',
             '• Credit / Debit Cards: Refund credited within 3 to 7 business days, depending on your card issuer\'s clearing cycle.',
             '• International Bank Wire: Processed within 2 to 5 business days.',
             'To satisfy anti-money laundering regulations, FIFO Markets cannot disburse refund proceeds to alternative third-party payees.',

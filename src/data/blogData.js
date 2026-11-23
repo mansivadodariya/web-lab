@@ -313,7 +313,7 @@ export function getRelatedBlogs(currentIdentifier, category, limit = 3) {
     const others = BLOG_POSTS.filter(
         (b) => (!current || b.id !== current.id)
     );
-    
+
     // Sort by same category first
     const sorted = [...others].sort((a, b) => {
         if (a.category === category && b.category !== category) return -1;

@@ -11,7 +11,7 @@ import VisionSection from './visionSection';
 export default function Forex() {
     return (
         <main>
-          
+
             <ForexBanner />
 
             {/* 2. Overview & Market Stats */}

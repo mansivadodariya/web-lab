@@ -333,8 +333,12 @@ export default function WhyTradeForex() {
                             <p>Open a live account in under 3 minutes or practice risk-free on a demo account.</p>
                         </div>
                         <div className={styles.btnAlign}>
-                            <Button text="Start Trading" />
-                            <Button text="Try Demo Free" white />
+                            <a href='https://client.fifomarkets.com/login' target='_blank'>
+                                <Button text="Start Trading" />
+                            </a>
+                            <a href='https://client.fifomarkets.com/login' target='_blank'>
+                                <Button text="Login" white />
+                            </a>
                         </div>
                     </div>
                 </motion.div>

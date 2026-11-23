@@ -169,7 +169,7 @@ export default function Header() {
                 ease: [0.16, 1, 0.3, 1],
             }}
         >
-            <div className="container">
+            <div className="container-md">
                 <div className={styles.headerAlignment}>
                     {/* Logo with smooth animation swap */}
                     <div className={styles.logo}>
@@ -272,7 +272,10 @@ export default function Header() {
                     {/* Actions: Desktop CTA + Mobile Hamburger */}
                     <div className={styles.headerActions}>
                         <div className={styles.desktopCta}>
-                            <a href='https://client.fifomarkets.com/login'>
+                            <a href='https://client.fifomarkets.com/login' target='_blank'>
+                                <Button text="Login" white />
+                            </a>
+                            <a href='https://client.fifomarkets.com/login' target='_blank'>
                                 <Button text="Open Live Account" />
                             </a>
                         </div>
@@ -395,7 +398,7 @@ export default function Header() {
 
                         {/* Mobile CTA */}
                         <div className={styles.mobileCtaBox}>
-                            <a href='https://client.fifomarkets.com/login'>
+                            <a href='https://client.fifomarkets.com/login' target='_blank'>
                                 <Button text="Open Live Account" onClick={closeAll} />
                             </a>
                         </div>

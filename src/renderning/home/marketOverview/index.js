@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useEffect } from 'react';
+import Link from 'next/link';
 import { motion, useMotionValue, useTransform, animate, useReducedMotion } from 'framer-motion';
 import styles from './marketOverview.module.scss';
 
@@ -17,24 +18,28 @@ const MARKETS = [
         title: 'FOREX',
         description: 'Access major, minor, and selected exotic currency pairs with deep liquidity and competitive spreads.',
         image: ForexImage,
+        href: '/forex',
     },
     {
         id: 'indices',
         title: 'Indices',
         description: 'Trade leading global indices representing major economies, with broader market exposure.',
         image: Indices,
+        href: '/indices',
     },
     {
         id: 'commodities',
         title: 'Commodities',
         description: 'Speculate on key commodities, enabling portfolio diversification and inflation-hedging strategies.',
         image: Commodities,
+        href: '/commodities',
     },
     {
         id: 'stocks',
         title: 'Stocks',
         description: 'Trade shares of well-known global companies, gaining exposure to equity markets across sectors.',
         image: Stocks,
+        href: '/stock',
     },
 
     {
@@ -42,6 +47,7 @@ const MARKETS = [
         title: 'ETFs',
         description: 'Gain diversified exposure through Exchange-Traded Funds, combining multiple assets.',
         image: ETFs,
+        href: '/stock',
     },
 ];
 
@@ -143,26 +149,33 @@ export default function MarketOverview() {
                             aria-hidden={groupIndex > 0 ? 'true' : undefined}
                         >
                             {MARKETS.map((item) => (
-                                <motion.div
+                                <Link
                                     key={`${groupIndex}-${item.id}`}
-                                    className={styles.card}
-                                    whileHover={{
-                                        y: -8,
-                                        scale: 1.02,
-                                        transition: { duration: 0.25, ease: 'easeOut' },
-                                    }}
+                                    href={item.href}
+                                    className={styles.cardLink}
+                                    tabIndex={groupIndex > 0 ? -1 : 0}
+                                    aria-hidden={groupIndex > 0 ? 'true' : undefined}
                                 >
-                                    <div className={styles.cardImageWrapper}>
-                                        <img src={item.image} alt={item.title} />
-                                        <div className={styles.cardOverlay} />
-                                    </div>
-                                    <div className={styles.content}>
-                                        <div className={styles.spacing}>
-                                            <h3>{item.title}</h3>
-                                            <p>{item.description}</p>
+                                    <motion.div
+                                        className={styles.card}
+                                        whileHover={{
+                                            y: -8,
+                                            scale: 1.02,
+                                            transition: { duration: 0.25, ease: 'easeOut' },
+                                        }}
+                                    >
+                                        <div className={styles.cardImageWrapper}>
+                                            <img src={item.image} alt={item.title} />
+                                            <div className={styles.cardOverlay} />
                                         </div>
-                                    </div>
-                                </motion.div>
+                                        <div className={styles.content}>
+                                            <div className={styles.spacing}>
+                                                <h3>{item.title}</h3>
+                                                <p>{item.description}</p>
+                                            </div>
+                                        </div>
+                                    </motion.div>
+                                </Link>
                             ))}
                         </div>
                     ))}

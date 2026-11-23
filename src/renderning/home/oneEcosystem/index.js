@@ -55,7 +55,7 @@ export default function OneEcosystem() {
                         </h2>
 
                         <p className={styles.subtitle}>
-                            Fifo Markets unifies AI trading, blockchain infrastructure, centralized and decentralized
+                            FIFO Markets unifies AI trading, blockchain infrastructure, centralized and decentralized
                             finance, digital payments, and passive income systems into one scalable ecosystem.
                         </p>
                     </motion.div>
@@ -104,14 +104,14 @@ export default function OneEcosystem() {
                                     <div className={styles.alphineLayout}>
                                         <div className={styles.cardHeader}>
                                             <span className={styles.cardTag}>EVM Layer 1</span>
-                                            <h3>Fifo Markets Chain</h3>
+                                            <h3>FIFO Markets Chain</h3>
                                             <p>
                                                 EVM-compatible blockchain infrastructure built for scalable Web3
                                                 applications and financial ecosystems.
                                             </p>
                                         </div>
                                         <div className={styles.alphineVisualWrapper}>
-                                            <img src={AlphineChainImg} alt="Fifo Markets Chain EVM Blockchain" />
+                                            <img src={AlphineChainImg} alt="FIFO Markets Chain EVM Blockchain" />
                                             <div className={styles.visualFade} />
                                         </div>
                                     </div>
@@ -355,77 +355,6 @@ export default function OneEcosystem() {
                                     </motion.div>
                                 </div>
                             </div>
-                        </div>
-
-                        {/* ── Bottom Section (Crypto Card + RWA Tokenization) ── */}
-                        <div className={styles.bottomSection}>
-                            {/* 5. Crypto Card */}
-                            <motion.div
-                                className={`${styles.card} ${styles.cryptoCard}`}
-                                variants={cardEntranceVariants}
-                                custom={4}
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                            >
-                                <div className={styles.horizontalContent}>
-                                    <div className={styles.cardHeader}>
-                                        <span className={styles.cardTag}>Global Payments</span>
-                                        <h3>Global Payments</h3>
-                                        <p>
-                                            Spend globally using Visa and Mastercard infrastructure
-                                            integrated directly with your wallet.
-                                        </p>
-                                        <div className={styles.featuresList}>
-                                            <div className={styles.featureItem}>
-                                                <span className={styles.checkIcon}>✓</span>
-                                                <span>Zero Foreign Exchange Fees</span>
-                                            </div>
-                                            <div className={styles.featureItem}>
-                                                <span className={styles.checkIcon}>✓</span>
-                                                <span>Apple Pay & Google Pay Supported</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className={styles.cardVisual}>
-                                        <img src={CryptoCardImg} alt="Fifo Markets Crypto Card" />
-                                    </div>
-                                </div>
-                            </motion.div>
-
-                            {/* 6. RWA Tokenization */}
-                            <motion.div
-                                className={`${styles.card} ${styles.rwaCard}`}
-                                variants={cardEntranceVariants}
-                                custom={5}
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                            >
-                                <div className={styles.horizontalContent}>
-                                    <div className={styles.cardHeader}>
-                                        <span className={styles.cardTag}>Asset-Backed</span>
-                                        <h3>RWA Tokenization</h3>
-                                        <p>
-                                            Access tokenized real-world assets including real estate,
-                                            commodities, and businesses.
-                                        </p>
-                                        <div className={styles.featuresList}>
-                                            <div className={styles.featureItem}>
-                                                <span className={styles.checkIcon}>✓</span>
-                                                <span>Fractional Ownership from $50</span>
-                                            </div>
-                                            <div className={styles.featureItem}>
-                                                <span className={styles.checkIcon}>✓</span>
-                                                <span>Institutional-Grade Security</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className={styles.cardVisual}>
-                                        <img src={RWATokenizationImg} alt="Real World Asset Tokenization" />
-                                    </div>
-                                </div>
-                            </motion.div>
                         </div>
                     </div>
                 </div>

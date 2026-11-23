@@ -70,8 +70,12 @@ export default function CompanyHero() {
 
                         {/* CTA Buttons */}
                         <motion.div className={styles.buttonAlignment} variants={fadeUpVariants}>
-                            <Button text="Open Live Account" />
-                            <Button text="Open a Free Demo Account" white />
+                            <a href='https://client.fifomarkets.com/login' target='_blank'>
+                                <Button text="Open Live Account" />
+                            </a>
+                            <a href='https://client.fifomarkets.com/login' target='_blank'>
+                                <Button text="Login" white />
+                            </a>
                         </motion.div>
 
                         {/* Live Stats Row with Vertical Dividers */}

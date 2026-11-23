@@ -31,16 +31,6 @@ export default function WhatIsTrading() {
                             traders buy or sell one currency in terms of another. FIFO Markets facilitates forex trading through a
                             user-friendly platform, offering advanced tools, tight spreads, and deep liquidity for a seamless experience.
                         </p>
-
-                        <div className={styles.buttonAlignment}>
-                            <Button text="Learn More" />
-                            <button type="button" className={styles.videoBtn}>
-                                <svg viewBox="0 0 24 24" fill="currentColor">
-                                    <polygon points="5 3 19 12 5 21 5 3" />
-                                </svg>
-                                <span>Watch Video</span>
-                            </button>
-                        </div>
                     </motion.div>
 
                     {/* Right Interactive Vector Visual */}

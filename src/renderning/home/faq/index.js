@@ -50,10 +50,10 @@ const FAQ_ITEMS = [
     },
     {
         id: 'faq-7',
-        question: 'What is Fifo Markets Chain and how does it power the FIFO Markets ecosystem?',
+        question: 'What is FIFO Markets Chain and how does it power the FIFO Markets ecosystem?',
         answer:
-            'Fifo Markets Chain is our dedicated high-throughput, EVM-compatible layer-1 blockchain. It powers ultra-fast trade settlement, verifiable on-chain profit distribution, low-fee smart contract execution, and seamless Real World Asset (RWA) tokenization directly integrated with the FIFO Markets trading platform.',
-        tags: ['Fifo Markets Chain', 'EVM Compatible', 'RWA Tokenization'],
+            'FIFO Markets Chain is our dedicated high-throughput, EVM-compatible layer-1 blockchain. It powers ultra-fast trade settlement, verifiable on-chain profit distribution, low-fee smart contract execution, and seamless Real World Asset (RWA) tokenization directly integrated with the FIFO Markets trading platform.',
+        tags: ['FIFO Markets Chain', 'EVM Compatible', 'RWA Tokenization'],
     },
     {
         id: 'faq-8',

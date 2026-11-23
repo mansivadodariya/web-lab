@@ -95,7 +95,7 @@ const SECTIONS = [
         number: '05',
         title: 'Deposits, Withdrawals & Crypto Settlements',
         content: [
-            'Account funding is available via multiple channels, including institutional wire transfers, debit/credit cards, and multi-chain digital assets (USDT on TRC-20, BEP-20, ERC-20, and Fifo Markets Chain).',
+            'Account funding is available via multiple channels, including institutional wire transfers, debit/credit cards, and multi-chain digital assets (USDT on TRC-20, BEP-20, ERC-20, and FIFO Markets Chain).',
             'All deposits must originate from accounts or Web3 wallets registered in the exact legal name of the verified FIFO Markets account holder. Third-party deposits are strictly prohibited and will be rejected or returned at the sender\'s expense.',
             'Withdrawal requests are processed within standard operational settlement windows (typically 1 to 24 hours for verified accounts). FIFO Markets applies zero deposit and withdrawal commissions, though intermediary bank charges and blockchain network gas fees remain the responsibility of the client.',
         ],
@@ -119,7 +119,7 @@ const SECTIONS = [
         number: '07',
         title: 'Intellectual Property & Software Licenses',
         content: [
-            'All trademarks, logos, UI designs, proprietary algorithms, charting engines, Fifo Markets Chain integrations, and analytical materials displayed on the FIFO Markets portal are the exclusive intellectual property of FIFO Markets Financial Ltd or its licensors.',
+            'All trademarks, logos, UI designs, proprietary algorithms, charting engines, FIFO Markets Chain integrations, and analytical materials displayed on the FIFO Markets portal are the exclusive intellectual property of FIFO Markets Financial Ltd or its licensors.',
             'Clients are granted a revocable, non-exclusive, non-transferable, limited personal license to use the platform solely for lawful personal trading activities. No portion of the platform code, proprietary AI indicators, or analytical models may be copied, disassembled, decompiled, or redistributed without prior written consent.',
         ],
     },

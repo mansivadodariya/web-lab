@@ -165,7 +165,7 @@ export default function EightPowerful() {
                 >
                     <h2 className={styles.title}>Eight Powerful Ways To Earn</h2>
                     <p className={styles.subtitle}>
-                        Unlike traditional platforms, Fifo Markets creates multiple earning channels
+                        Unlike traditional platforms, FIFO Markets creates multiple earning channels
                         operating simultaneously within one ecosystem.
                     </p>
                 </motion.div>

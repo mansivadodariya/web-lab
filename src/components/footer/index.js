@@ -144,11 +144,10 @@ export default function Footer() {
                     {/* Column 4: Support */}
                     <div className={styles.col}>
                         <div className={styles.titleWrap}>
-                            <h4 className={styles.colTitle}>Support</h4>
+                            <h4 className={styles.colTitle}>Legal</h4>
                             <span className={styles.accentBar} />
                         </div>
                         <ul className={styles.linkList}>
-                            <li className={styles.linkItem}><a className={styles.linkItem} href="/assets/pdf/FIFO-Client_Agreement_T&C1.pdf" target="_blank" rel="noopener noreferrer"> Terms  & Conditions</a></li>
                             <li className={styles.linkItem}><a className={styles.linkItem} href="/assets/pdf/FIFO-Privacy_Policy.pdf" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
                             <li className={styles.linkItem}><a className={styles.linkItem} href="/assets/pdf/FIFO-Client_Agreement_T&C.pdf" target="_blank" rel="noopener noreferrer">Terms & Conditions</a></li>
                             <li className={styles.linkItem}><a className={styles.linkItem} href="/assets/pdf/FIFO-Risk_Disclaimer.pdf" target="_blank" rel="noopener noreferrer">Risk Disclosure</a></li>

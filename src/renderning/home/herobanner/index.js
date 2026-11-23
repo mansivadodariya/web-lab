@@ -120,8 +120,13 @@ export default function HeroBanner() {
                         className={styles.btnAlignment}
                         variants={fadeUpVariants}
                     >
-                        <Button text="Open Live Account" />
-                        <Button text="Open a Free Demo Account" white />
+                        <a href='https://client.fifomarkets.com/login' target='_blank'>
+
+                            <Button text="Open Live Account" />
+                        </a>
+                        <a href='https://client.fifomarkets.com/login' target='_blank'>
+                            <Button text="Login" white />
+                        </a>
                     </motion.div>
 
                     {/* Stats Row — each stat animates individually */}

@@ -41,10 +41,16 @@ export default function VisionSection() {
                     transition={{ duration: 0.7, delay: 0.25 }}
                 >
                     <div tabIndex={0}>
-                        <Button text="Open Live account" />
+                        <a href='https://client.fifomarkets.com/login' target='_blank'>
+
+                            <Button text="Open Live account" />
+                        </a>
                     </div>
                     <div tabIndex={0}>
-                        <Button text="Register Now" dark />
+                        <a href='https://client.fifomarkets.com/login' target='_blank'>
+
+                            <Button text="Register Now" dark />
+                        </a>
                     </div>
                 </motion.div>
 

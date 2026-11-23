@@ -77,8 +77,13 @@ export default function MarketHeroBanner({
 
                     {/* Action Buttons */}
                     <motion.div className={styles.buttonAlignment} variants={fadeUpVariants}>
-                        <Button text="Start Trading" />
-                        <Button text="Try Demo Free" white />
+                        <a href='https://client.fifomarkets.com/login' target='_blank'>
+
+                            <Button text="Start Trading" />
+                        </a>
+                        <a href='https://client.fifomarkets.com/login' target='_blank'>
+                            <Button text="Login" white />
+                        </a>
                     </motion.div>
 
                     {/* Live Stats Row */}
