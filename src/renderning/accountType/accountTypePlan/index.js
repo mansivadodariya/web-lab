@@ -30,7 +30,7 @@ const PLANS = [
         leverage: 'Up to 1:500',
         execution: 'STP, no dealing-desk intervention',
         bestFor: 'Active day traders, intermediate strategies',
-        cta: 'Open Plus Account',
+        cta: 'Open Pro Account',
         featured: false,
     },
     {
@@ -45,7 +45,7 @@ const PLANS = [
         leverage: 'Up to 1:500',
         execution: 'ECN, direct market access',
         bestFor: 'Scalpers, algorithmic traders, high-volume professionals',
-        cta: 'Open Pro Account',
+        cta: 'Open Ecn Account',
         featured: true,
     },
 ];

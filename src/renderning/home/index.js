@@ -14,7 +14,7 @@ export default function Homepage() {
             <HeroBanner />
             <WhyFifoMarkets />
             <MarketOverview />
-            <OneEcosystem />
+            {/* <OneEcosystem /> */}
             <StepsToAutomated />
             <PoweredTrading />
             <TerminalSection />

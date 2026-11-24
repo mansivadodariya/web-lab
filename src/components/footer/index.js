@@ -117,12 +117,12 @@ export default function Footer() {
                             </div>
                             <div className={styles.infoBlock}>
                                 <span className={styles.infoLabel}>Phone:</span>
-                                <a href='tel:+41447079650' className={styles.infoValue}>
-                                    +41 44 707 9650</a>
+                                <a href='tel:+447735831152' className={styles.infoValue}>
+                                    +447735831152</a>
                             </div>
                             <div className={styles.infoBlock}>
                                 <span className={styles.infoLabel}>Email:</span>
-                                <a href="mailto:info@fifomarkets.com" className={styles.infoLink}>info@fifomarkets.com</a>
+                                <a href="mailto:support@fifomarkets.com" className={styles.infoLink}>support@fifomarkets.com</a>
                             </div>
 
                         </div>
@@ -155,7 +155,7 @@ export default function Footer() {
                             <li className={styles.linkItem}><a className={styles.linkItem} href="/assets/pdf/FIFO-Privacy_Policy.pdf" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
                             <li className={styles.linkItem}><a className={styles.linkItem} href="/assets/pdf/FIFO-Client_Agreement_T&C.pdf" target="_blank" rel="noopener noreferrer">Terms & Conditions</a></li>
                             <li className={styles.linkItem}><a className={styles.linkItem} href="/assets/pdf/FIFO-Risk_Disclaimer.pdf" target="_blank" rel="noopener noreferrer">Risk Disclosure</a></li>
-                            <li className={styles.linkItem}><a className={styles.linkItem} href="/assets/pdf/FIFO-Complaint_Policy.pdf" target="_blank" rel="noopener noreferrer">Complaint Policy</a></li>
+                            <li className={styles.linkItem}><a className={styles.linkItem} href="/assets/pdf/FIFO-Complaint_Policy.pdf" target="_blank" rel="noopener noreferrer">Funding Policy</a></li>
                         </ul>
                     </div>
 

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './faq.module.scss';
+import Link from 'next/link';
 
 // ── Complete FAQ Questions List ───────────────────────────────────────
 const FAQ_ITEMS = [
@@ -59,7 +60,7 @@ const FAQ_ITEMS = [
         id: 'faq-8',
         question: 'How can I contact customer support if I need assistance?',
         answer:
-            'Our international support team is on standby 24/7. You can connect with us directly via our official Telegram support channel, open a high-priority ticket in your account dashboard, or email our support specialists at info@fifomarkets.com. We typically respond within minutes.',
+            'Our international support team is on standby 24/7. You can connect with us directly via our official Telegram support channel, open a high-priority ticket in your account dashboard, or email our support specialists at support@fifomarkets.com. We typically respond within minutes.',
         tags: ['24/7 Live Support', 'Telegram Community', 'Dedicated Desk'],
     },
 ];
@@ -237,9 +238,9 @@ export default function Faq() {
                             </svg>
                             <span>Telegram Community</span>
                         </a>
-                        <a href="mailto:info@fifomarkets.com" className={styles.btnSecondary}>
+                        <Link href="/contact" className={styles.btnSecondary}>
                             <span>Contact Support</span>
-                        </a>
+                        </Link>
                     </div>
                 </motion.div>
             </div>
