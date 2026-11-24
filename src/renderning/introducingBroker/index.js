@@ -7,13 +7,14 @@ import HowItWorks from './howitWorks';
 import RebateStructure from './rebateStructure';
 import WhyPartner from './whyPartner';
 import VisionSection from '../company/visionSection';
+import ExpectedMonthly from './expectedMonthly';
 
 export default function IntroducingBroker() {
     return (
         <main>
             {/* 1. Introducing Hero - Dark Obsidian Hero with 3D Rebate Medallion */}
             <IntroducingHero />
-
+            <ExpectedMonthly />
             {/* 2. Three Pillars - 3 Interactive Feature Cards with 3D Graphics */}
             <ThreePillars />
 
