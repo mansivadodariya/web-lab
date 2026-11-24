@@ -7,8 +7,8 @@ import styles from './otherWays.module.scss';
 const CONTACT_METHODS = [
     {
         title: 'Support',
-        linkText: 'info@fifomarkets.com',
-        href: 'mailto:info@fifomarkets.com',
+        linkText: 'support@fifomarkets.com',
+        href: 'mailto:support@fifomarkets.com',
         isLink: true,
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
@@ -43,8 +43,8 @@ const CONTACT_METHODS = [
     },
     {
         title: 'Partnerships / IB',
-        linkText: 'support@fifo.com',
-        href: 'mailto:support@fifo.com',
+        linkText: 'support@fifomarkets.com',
+        href: 'mailto:support@fifomarkets.com',
         isLink: true,
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
