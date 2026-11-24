@@ -1,0 +1,515 @@
+@use '../../../scss/main.scss' as *;
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+.terminalSection {
+    position: relative;
+    padding: 105px 0 95px 0;
+    background-color: #FAFBFC;
+    color: #0F172A;
+    overflow: hidden;
+
+    @include respond-to('lg') {
+        padding: 85px 0 75px 0;
+    }
+
+    @include respond-to('tab') {
+        padding: 70px 0 60px 0;
+    }
+
+    @include respond-to('sm') {
+        padding: 55px 0 45px 0;
+    }
+
+    // ── Ambient Background Lighting ─────────────────────────────────
+    .ambientGlowTop {
+        position: absolute;
+        top: -10%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 800px;
+        height: 380px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+        filter: blur(90px);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .ambientGlowBottom {
+        position: absolute;
+        bottom: 5%;
+        right: 10%;
+        width: 500px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(37, 99, 235, 0.06) 0%, transparent 70%);
+        filter: blur(80px);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .container {
+        position: relative;
+        z-index: 2;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+
+        @include respond-to('sm') {
+            padding: 0 16px;
+        }
+    }
+
+    // ── Section Header ───────────────────────────────────────────────
+    .header {
+        text-align: center;
+        max-width: 760px;
+        margin: 0 auto 64px auto;
+
+        @include respond-to('md') {
+            margin-bottom: 48px;
+        }
+
+        @include respond-to('sm') {
+            margin-bottom: 34px;
+        }
+
+        .badgePill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            background: #EFF6FF;
+            border: 1px solid rgba(59, 130, 246, 0.28);
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 750;
+            letter-spacing: 0.8px;
+            color: #2563EB;
+            margin-bottom: 18px;
+
+            @include respond-to('sm') {
+                font-size: 11.5px;
+                padding: 6px 14px;
+                margin-bottom: 14px;
+            }
+
+            .badgeDot {
+                width: 7px;
+                height: 7px;
+                background-color: #3B82F6;
+                border-radius: 50%;
+                box-shadow: 0 0 8px rgba(59, 130, 246, 0.8);
+                animation: pulse 2s infinite ease-in-out;
+            }
+        }
+
+        h2 {
+            font-size: clamp(32px, 4vw, 54px);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1.2px;
+            color: #0B1638;
+            margin: 0 0 16px 0;
+
+            @include respond-to('sm') {
+                font-size: 28px;
+                letter-spacing: -0.6px;
+                margin-bottom: 12px;
+            }
+
+            .highlight {
+                background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+        }
+
+        .subtitle {
+            font-size: 16.5px;
+            line-height: 1.6;
+            color: #64748B;
+            margin: 0 auto;
+            font-weight: 450;
+            max-width: 680px;
+
+            @include respond-to('sm') {
+                font-size: 14px;
+            }
+        }
+    }
+
+    // ── 3 Download Cards Grid ─────────────────────────────────────────
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        margin-bottom: 48px;
+
+        @include respond-to('lg') {
+            gap: 20px;
+        }
+
+        @include respond-to('md') {
+            grid-template-columns: 1fr;
+            gap: 22px;
+            max-width: 580px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    }
+
+    .card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 24px;
+        padding: 38px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        position: relative;
+
+        @include respond-to('lg') {
+            padding: 32px 24px;
+            border-radius: 20px;
+        }
+
+        @include respond-to('sm') {
+            padding: 26px 20px;
+            border-radius: 18px;
+        }
+
+        &:hover {
+            border-color: rgba(37, 99, 235, 0.4);
+            box-shadow: 0 20px 42px -12px rgba(37, 99, 235, 0.14), 0 2px 8px rgba(0, 0, 0, 0.03);
+
+            .iconWrap {
+                transform: scale(1.08);
+                background-color: #2563EB;
+                color: #FFFFFF;
+            }
+        }
+
+        &.featuredCard {
+            border: 1.5px solid rgba(37, 99, 235, 0.35);
+            background: linear-gradient(180deg, rgba(239, 246, 255, 0.5) 0%, #FFFFFF 30%);
+            box-shadow: 0 10px 30px -6px rgba(37, 99, 235, 0.1);
+
+            &:hover {
+                border-color: #2563EB;
+                box-shadow: 0 22px 48px -12px rgba(37, 99, 235, 0.2);
+            }
+        }
+    }
+
+    // Card Header (Icon & Platform Meta)
+    .cardHeader {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+
+        .iconWrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: #EFF6FF;
+            color: #2563EB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+
+            @include respond-to('sm') {
+                width: 48px;
+                height: 48px;
+                border-radius: 13px;
+
+                svg {
+                    width: 24px;
+                    height: 24px;
+                }
+            }
+        }
+
+        .headerMeta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            .platformBadge {
+                font-size: 11.5px;
+                font-weight: 750;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                color: #2563EB;
+            }
+
+            .osText {
+                font-size: 13px;
+                color: #64748B;
+                font-weight: 500;
+            }
+        }
+    }
+
+    // Card Body (Title & Description)
+    .cardBody {
+        margin-bottom: 26px;
+
+        h3 {
+            font-size: 22px;
+            font-weight: 750;
+            color: #0B1638;
+            margin: 0 0 10px 0;
+            letter-spacing: -0.4px;
+
+            @include respond-to('sm') {
+                font-size: 20px;
+            }
+        }
+
+        p {
+            font-size: 14.5px;
+            line-height: 1.55;
+            color: #64748B;
+            margin: 0;
+            font-weight: 450;
+
+            @include respond-to('sm') {
+                font-size: 13.5px;
+            }
+        }
+    }
+
+    // Features List
+    .featuresList {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 32px;
+        flex-grow: 1;
+
+        .featureItem {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            .checkBadge {
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: #EFF6FF;
+                color: #2563EB;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            span {
+                font-size: 13.5px;
+                color: #334155;
+                font-weight: 500;
+                line-height: 1.4;
+
+                @include respond-to('sm') {
+                    font-size: 13px;
+                }
+            }
+        }
+    }
+
+    // Card Footer (Download Button & Subnote)
+    .cardFooter {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: auto;
+
+        .downloadBtn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            font-size: 14.5px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+            @include respond-to('sm') {
+                padding: 12px 18px;
+                font-size: 14px;
+            }
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+                background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+            }
+        }
+
+        .subnote {
+            font-size: 12px;
+            color: #94A3B8;
+            text-align: center;
+            font-weight: 500;
+        }
+    }
+
+    // ── WebTrader / Browser Strip ────────────────────────────────────
+    .webTraderStrip {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 20px;
+        padding: 24px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.03);
+        margin-bottom: 36px;
+
+        @include respond-to('md') {
+            flex-direction: column;
+            text-align: center;
+            padding: 24px 20px;
+        }
+
+        .stripLeft {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+
+            @include respond-to('md') {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .browserIconWrap {
+                width: 50px;
+                height: 50px;
+                border-radius: 14px;
+                background: #F1F5F9;
+                color: #2563EB;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .stripText {
+                h4 {
+                    font-size: 17px;
+                    font-weight: 750;
+                    color: #0B1638;
+                    margin: 0 0 4px 0;
+                }
+
+                p {
+                    font-size: 14px;
+                    color: #64748B;
+                    margin: 0;
+                }
+            }
+        }
+
+        .stripRight {
+            flex-shrink: 0;
+
+            @include respond-to('md') {
+                width: 100%;
+            }
+
+            .webTraderBtn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                background: #0B1638;
+                color: #FFFFFF;
+                font-size: 14px;
+                font-weight: 650;
+                padding: 12px 24px;
+                border-radius: 12px;
+                text-decoration: none;
+                transition: all 0.25s ease;
+
+                @include respond-to('md') {
+                    width: 100%;
+                }
+
+                &:hover {
+                    background: #1E293B;
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 18px rgba(11, 22, 56, 0.18);
+                }
+            }
+        }
+    }
+
+    // ── Server & Verification Bottom Bar ──────────────────────────────
+    .serverInfoBar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        padding: 16px 24px;
+        background: #F1F5F9;
+        border-radius: 14px;
+        max-width: 820px;
+        margin: 0 auto;
+
+        @include respond-to('tab') {
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 14px 18px;
+        }
+
+        .infoBadge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+
+            .infoLabel {
+                color: #64748B;
+                font-weight: 500;
+            }
+
+            .infoValue {
+                color: #0B1638;
+                font-weight: 700;
+            }
+        }
+
+        .infoDivider {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #CBD5E1;
+
+            @include respond-to('tab') {
+                display: none;
+            }
+        }
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.4);
+        opacity: 0.5;
+    }
+}

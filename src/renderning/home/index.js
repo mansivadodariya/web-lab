@@ -5,7 +5,7 @@ import MarketOverview from './marketOverview'
 import OneEcosystem from './oneEcosystem'
 import StepsToAutomated from './stepsToAutomated'
 import PoweredTrading from './poweredTrading'
-import EightPowerful from './eightPowerful'
+import TerminalSection from './terminalSection'
 import Faq from './faq'
 
 export default function Homepage() {
@@ -17,7 +17,7 @@ export default function Homepage() {
             <OneEcosystem />
             <StepsToAutomated />
             <PoweredTrading />
-            <EightPowerful />
+            <TerminalSection />
             <Faq />
         </div>
     )
