@@ -2,8 +2,8 @@
 
 $breakpoints: (
     "sm": 568px,
-    "tab": 768px,
-    "md": 1024px,
+    "tab": 1200px,
+    "md": 1200px,
     "xl": 1600px,
     "lg": 1200px,
 );
@@ -21,31 +21,43 @@ $breakpoints: (
 }
 
 @mixin breakpoint($bp) {
-    @if $bp == "tablet" or $bp == "tab" {
+    @if $bp =="tablet" or $bp =="tab" {
         @media (max-width: 768px) {
             @content;
         }
-    } @else if $bp == "mobile" or $bp == "sm" {
+    }
+
+    @else if $bp =="mobile" or $bp =="sm" {
         @media (max-width: 568px) {
             @content;
         }
-    } @else if $bp == "md" {
+    }
+
+    @else if $bp =="md" {
         @media (max-width: 1024px) {
             @content;
         }
-    } @else if $bp == "lg" {
+    }
+
+    @else if $bp =="lg" {
         @media (max-width: 1200px) {
             @content;
         }
-    } @else if $bp == "xl" {
+    }
+
+    @else if $bp =="xl" {
         @media (max-width: 1600px) {
             @content;
         }
-    } @else if map.has-key($breakpoints, $bp) {
+    }
+
+    @else if map.has-key($breakpoints, $bp) {
         @media (max-width: map.get($breakpoints, $bp)) {
             @content;
         }
-    } @else {
+    }
+
+    @else {
         @media (max-width: #{$bp}) {
             @content;
         }
