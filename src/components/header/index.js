@@ -269,16 +269,29 @@ export default function Header() {
                         ))}
                     </nav>
 
-                    {/* Actions: Desktop CTA + Mobile Hamburger */}
+                    {/* Actions: Desktop CTA + Mobile Login + Hamburger */}
                     <div className={styles.headerActions}>
                         <div className={styles.desktopCta}>
-                            <a href='https://client.fifomarkets.com/login' target='_blank'>
-                                <Button text="Login" white />
+                            <a href='https://client.fifomarkets.com/login' target='_blank' className={styles.loginLink}>
+                                <Button
+                                    text="Login"
+                                    white
+                                    className={styles.loginBtn}
+                                />
                             </a>
                             <a href='https://client.fifomarkets.com/login' target='_blank'>
                                 <Button text="Open Live Account" />
                             </a>
                         </div>
+
+                        {/* Mobile & Tablet Header Login Button */}
+                        <a
+                            href='https://client.fifomarkets.com/login'
+                            target='_blank'
+                            className={styles.mobileLoginBtn}
+                        >
+                            Login
+                        </a>
 
                         {/* Mobile & Tablet Hamburger Toggle */}
                         <button
@@ -398,9 +411,14 @@ export default function Header() {
 
                         {/* Mobile CTA */}
                         <div className={styles.mobileCtaBox}>
-                            <a href='https://client.fifomarkets.com/login' target='_blank'>
-                                <Button text="Open Live Account" onClick={closeAll} />
-                            </a>
+                            <div className={styles.mobileCtaGrid}>
+                                <a href='https://client.fifomarkets.com/login' target='_blank'>
+                                    <Button text="Login" white onClick={closeAll} />
+                                </a>
+                                <a href='https://client.fifomarkets.com/login' target='_blank'>
+                                    <Button text="Open Live Account" onClick={closeAll} />
+                                </a>
+                            </div>
                         </div>
                     </motion.div>
                 )}
