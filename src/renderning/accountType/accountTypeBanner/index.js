@@ -29,7 +29,7 @@ const imageEntranceVariants = {
 
 const STATS = [
     { value: '0.0', accent: 'PIPS', label: 'Razor-thin raw spreads' },
-    { value: '1:1000', accent: 'MAX', label: 'Flexible leverage options' },
+    { value: '1:500', accent: 'MAX', label: 'Flexible leverage options' },
     { value: '< 12', accent: 'MS', label: 'Ultra-low execution latency' },
     { value: '0.00', accent: '%', label: 'Deposit & withdrawal fee' },
 ];

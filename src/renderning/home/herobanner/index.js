@@ -7,10 +7,10 @@ import Button from '@/components/button';
 const VideoHero = '/assets/video/hero.mp4';
 
 const STATS = [
-    { value: '$2.8T+', label: 'Daily Volume' },
-    { value: '180+', label: 'Countries Served' },
-    { value: '15M+', label: 'Active Traders' },
-    { value: '0.0 pips', label: 'Raw Spread' },
+    { value: '0.0 pips', label: 'Raw Spreads' },
+    { value: '< 12ms', label: 'Execution Speed' },
+    { value: '1,000+', label: 'Tradeable Assets' },
+    { value: '100%', label: 'Segregated Funds' },
 ];
 
 // ── Variants ──────────────────────────────────────────────

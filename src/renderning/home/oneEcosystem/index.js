@@ -50,13 +50,12 @@ export default function OneEcosystem() {
                         viewport={{ once: true, amount: 0.3 }}
                     >
                         <h2 className={styles.title}>
-                            One Ecosystem. Infinite
-                            <span className={styles.breakLine}> Wealth Potential.</span>
+                            One Ecosystem.
+                            <span className={styles.breakLine}> Access Global Financial Markets.</span>
                         </h2>
 
                         <p className={styles.subtitle}>
-                            FIFO Markets unifies AI trading, blockchain infrastructure, centralized and decentralized
-                            finance, digital payments, and passive income systems into one scalable ecosystem.
+                            FIFO Markets unifies advanced trading technology, institutional liquidity, multi-asset brokerage solutions, and trading technology and automation tools into one scalable ecosystem.
                         </p>
                     </motion.div>
 

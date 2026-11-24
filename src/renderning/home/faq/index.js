@@ -15,17 +15,17 @@ const FAQ_ITEMS = [
     },
     {
         id: 'faq-2',
-        question: 'How do the Eight Powerful Earning Channels operate together?',
+        question: 'Does FIFO Markets offer an Introducing Broker (IB) or partner program?',
         answer:
-            'Unlike traditional single-source trading platforms, FIFO Markets unifies eight distinct income streams within one ecosystem: Direct Income, Residual Income, Reward Income, Global Pool Income, Booster Income, Salary Income, License Pool, and Trade Fund Pool. This multi-stream architecture ensures continuous returns through both automated algorithm performance and platform ecosystem expansion.',
-        tags: ['8 Streams', 'Passive Income', 'Ecosystem Pools'],
+            'Yes. FIFO Markets offers a transparent Introducing Broker (IB) and partner program. Qualified partners receive competitive, volume-based rebate commissions tied strictly to client trading activity and execution turnover, with full reporting transparency and no multi-level recruitment schemes.',
+        tags: ['Partner Program', 'Volume Rebates', 'IB Commissions'],
     },
     {
         id: 'faq-3',
-        question: 'What is the minimum capital required to start automated trading?',
+        question: 'What is the minimum deposit required to start trading?',
         answer:
-            'You can begin automated trading with as little as $100 USDT. FIFO Markets offers scalable algorithmic license tiers designed to accommodate retail traders, passive portfolio builders, and high-net-worth investors alike. Every plan provides equal institutional-grade execution speeds and algorithmic efficiency.',
-        tags: ['Low Barrier', '$100 USDT Minimum', 'Instant Activation'],
+            'You can begin trading with as little as $50 on our Standard account. FIFO Markets offers flexible account tiers designed to accommodate retail traders, algorithmic strategy developers, and high-volume professional traders alike. Every tier provides institutional-grade execution speeds and transparent pricing.',
+        tags: ['Low Barrier', '$50 Minimum', 'Instant Activation'],
     },
     {
         id: 'faq-4',
@@ -38,8 +38,8 @@ const FAQ_ITEMS = [
         id: 'faq-5',
         question: 'How do withdrawals work and what is the processing time?',
         answer:
-            'Withdrawals on FIFO Markets are automated and accessible 24/7. You can withdraw your trading profits and affiliate pool rewards directly to your personal Web3 wallet or exchange via USDT (TRC-20, BEP-20, ERC-20). Payouts are verified automatically on-chain with minimal gas fees and no arbitrary holding periods.',
-        tags: ['Instant 24/7', 'USDT Multi-Chain', 'Zero Hidden Fees'],
+            'Withdrawals on FIFO Markets are automated and accessible 24/7. You can withdraw your trading capital, profits, and partner commissions securely via bank transfer, cards, or supported payment options. Requests are processed with high efficiency and zero arbitrary holding periods.',
+        tags: ['Instant 24/7', 'Multi-Method', 'Zero Hidden Fees'],
     },
     {
         id: 'faq-6',
@@ -94,8 +94,8 @@ export default function Faq() {
                         Frequently Asked <span className={styles.highlight}>Questions</span>
                     </h2>
                     <p className={styles.subtitle}>
-                        Everything you need to know about FIFO Markets, AI-driven algorithmic trading,
-                        synchronized earning streams, and platform security.
+                        Everything you need to know about FIFO Markets, multi-asset trading,
+                        algorithmic execution tools, and platform security.
                     </p>
                 </motion.div>
 

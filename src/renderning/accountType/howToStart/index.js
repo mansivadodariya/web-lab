@@ -53,7 +53,7 @@ const STEPS = [
         title: 'Trade',
         desc: 'Launch MT5, WebTrader, or the mobile app and place your first trade.',
         headline: 'Execute With Microsecond Speed',
-        subtext: 'Connect to deep institutional liquidity with true raw spreads from 0.0 pips and leverage up to 1:1000.',
+        subtext: 'Connect to deep institutional liquidity with true raw spreads from 0.0 pips and leverage up to 1:500.',
         badges: ['< 12ms Execution', 'Zero Requotes', '80+ FX Currency Pairs'],
         mockupData: {
             title: 'Live Order Execution',

@@ -84,7 +84,7 @@ const SECTIONS = [
         number: '04',
         title: 'Leverage, Margin Requirements & Stop-Out Policy',
         content: [
-            'Leverage allows clients to control larger positions with a fraction of the total notional trade value. FIFO Markets offers dynamic leverage up to 1:1000 depending on account class, asset tier, and market volatility.',
+            'Leverage allows clients to control larger positions with a fraction of the total notional trade value. FIFO Markets offers dynamic leverage up to 1:500 depending on account class, asset tier, and market volatility.',
             'You are solely responsible for maintaining sufficient free margin in your account to support all open positions. If your account equity falls below the Margin Call Level (typically 50%), you will receive a notification to deposit additional margin.',
             'If your account equity reaches or drops below the Stop-Out Level (typically 30%), our automated liquidation engine will immediately close your open positions starting from the largest losing trade until margin requirements are satisfied.',
         ],

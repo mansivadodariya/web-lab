@@ -112,8 +112,12 @@ export default function Footer() {
                         <h4 className={styles.colTitle}>Company Information</h4>
                         <div className={styles.companyInfo}>
                             <div className={styles.infoBlock}>
-                                <span className={styles.infoLabel}>Registration Number:</span>
-                                <a href='callto:+41 44 707 9650' className={styles.infoValue}>
+                                <span className={styles.infoLabel}>Legal Entity:</span>
+                                <span className={styles.infoValue}>FIFO Markets Limited</span>
+                            </div>
+                            <div className={styles.infoBlock}>
+                                <span className={styles.infoLabel}>Phone:</span>
+                                <a href='tel:+41447079650' className={styles.infoValue}>
                                     +41 44 707 9650</a>
                             </div>
                             <div className={styles.infoBlock}>
@@ -201,6 +205,12 @@ export default function Footer() {
                         <span className={styles.legalHeading}>Risk Warning:</span>
                         <p className={styles.legalText}>
                             CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. Ensure you understand the risks before trading.
+                        </p>
+                    </div>
+                    <div className={styles.legalBlock}>
+                        <span className={styles.legalHeading}>Company Registration:</span>
+                        <p className={styles.legalText}>
+                            FIFO Markets Limited is incorporated under the laws of Saint Lucia as an International Business Company (IBC).
                         </p>
                     </div>
                     <div className={styles.legalBlock}>

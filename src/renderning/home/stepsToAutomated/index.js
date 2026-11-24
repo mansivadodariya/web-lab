@@ -52,13 +52,13 @@ export default function StepsToAutomated() {
                     </div>
 
                     <h2 className={styles.title}>
-                        Three Steps To Automated{' '}
-                        <span className={styles.highlight}>Wealth Creation</span>
+                        Start Trading in{' '}
+                        <span className={styles.highlight}>Three Simple Steps</span>
                     </h2>
 
                     <p className={styles.subtitle}>
-                        Start automated trading in under 3 minutes. Choose your plan, connect your funding,
-                        and let our institutional AI algorithm work for you 24/7.
+                        Start trading global financial markets in three simple steps. Choose your account type,
+                        fund securely, and access institutional platforms and advanced trading tools.
                     </p>
                 </motion.div>
 
@@ -70,7 +70,7 @@ export default function StepsToAutomated() {
 
                 {/* ── Steps Timeline ── */}
                 <div className={styles.timeline}>
-                    {/* ════════ STEP 1: Choose Your License ════════ */}
+                    {/* ════════ STEP 1: Choose Your Trading Account ════════ */}
                     <motion.div
                         className={styles.stepRow}
                         variants={rowVariants}
@@ -91,8 +91,8 @@ export default function StepsToAutomated() {
                                     <div className={styles.glassCard}>
                                         <div className={styles.cardHeader}>
                                             <div className={styles.cardHeaderLeft}>
-                                                <span className={styles.widgetTag}>TIER SELECTION</span>
-                                                <h4 className={styles.cardTitle}>Trading Licenses</h4>
+                                                <span className={styles.widgetTag}>ACCOUNT CLASS</span>
+                                                <h4 className={styles.cardTitle}>Trading Accounts</h4>
                                             </div>
                                             <span className={styles.activePlanBadge}>
                                                 <span className={styles.greenPulse} />
@@ -101,50 +101,50 @@ export default function StepsToAutomated() {
                                         </div>
 
                                         <div className={styles.plansGrid}>
-                                            {/* Starter */}
+                                            {/* Standard */}
                                             <div className={styles.planCol}>
                                                 <div className={styles.planTop}>
-                                                    <span className={styles.planTag}>STARTER</span>
-                                                    <span className={styles.planPrice}>$250</span>
+                                                    <span className={styles.planTag}>STANDARD</span>
+                                                    <span className={styles.planPrice}>$50</span>
                                                 </div>
                                                 <ul className={styles.planFeatures}>
-                                                    <li>1 Neural Bot</li>
-                                                    <li>Major FX Pairs</li>
-                                                    <li>Standard Speed</li>
+                                                    <li>Spread from 1.2 pips</li>
+                                                    <li>Zero Commission</li>
+                                                    <li>Leverage Up to 1:500</li>
                                                 </ul>
                                             </div>
 
-                                            {/* Pro (Active Hero) */}
+                                            {/* Plus (Active Hero) */}
                                             <div className={`${styles.planCol} ${styles.activePlan}`}>
                                                 <div className={styles.popularBadge}>POPULAR</div>
                                                 <div className={styles.planTop}>
-                                                    <span className={styles.planTag}>PRO ALGO</span>
-                                                    <span className={styles.planPrice}>$1,000</span>
+                                                    <span className={styles.planTag}>PLUS</span>
+                                                    <span className={styles.planPrice}>$500</span>
                                                 </div>
                                                 <ul className={styles.planFeatures}>
-                                                    <li>3 Neural Bots</li>
-                                                    <li>FX + Gold + Indices</li>
-                                                    <li>&lt; 20ms High Speed</li>
+                                                    <li>Spread from 0.6 pips</li>
+                                                    <li>Low Commission</li>
+                                                    <li>Leverage Up to 1:500</li>
                                                 </ul>
                                             </div>
 
-                                            {/* Elite */}
+                                            {/* Pro ECN */}
                                             <div className={styles.planCol}>
                                                 <div className={styles.planTop}>
-                                                    <span className={styles.planTag}>ELITE VIP</span>
-                                                    <span className={styles.planPrice}>$5,000</span>
+                                                    <span className={styles.planTag}>PRO ECN</span>
+                                                    <span className={styles.planPrice}>$2,000</span>
                                                 </div>
                                                 <ul className={styles.planFeatures}>
-                                                    <li>Unlimited Bots</li>
-                                                    <li>All 1,000+ Assets</li>
-                                                    <li>Dedicated LD4 Fiber</li>
+                                                    <li>Raw Spreads 0.0 pips</li>
+                                                    <li>Institutional NY4</li>
+                                                    <li>Leverage Up to 1:500</li>
                                                 </ul>
                                             </div>
                                         </div>
 
                                         <div className={styles.cardFooter}>
                                             <span className={styles.footerNote}>
-                                                ✓ Zero hidden subscription fees • One-time activation
+                                                ✓ Tier-1 Segregated Accounts • Negative Balance Protection
                                             </span>
                                         </div>
                                     </div>
@@ -155,24 +155,24 @@ export default function StepsToAutomated() {
                         {/* Right Column: Step 1 Text */}
                         <div className={styles.rightCol}>
                             <div className={styles.stepText}>
-                                <div className={styles.stepTagPill}>STEP 01 // SELECTION</div>
-                                <h3>Choose Your Trading License</h3>
+                                <div className={styles.stepTagPill}>STEP 01 // ACCOUNT SETUP</div>
+                                <h3>Choose Your Trading Account</h3>
                                 <p>
-                                    Select the ideal automated trading plan engineered for your investment capital
-                                    and financial targets. Every license includes 24/7 algorithmic execution.
+                                    Select the account class engineered for your trading style and volume requirements.
+                                    Every account includes institutional execution speeds, transparent pricing, and robust risk safeguards.
                                 </p>
                                 <ul className={styles.stepBulletList}>
                                     <li>
                                         <span className={styles.checkIcon}>✓</span>
-                                        <span>Instant cloud bot activation with zero manual setup</span>
+                                        <span>Instant online registration completed in under 3 minutes</span>
                                     </li>
                                     <li>
                                         <span className={styles.checkIcon}>✓</span>
-                                        <span>Institutional multi-pair coverage (Forex, Metals &amp; Indices)</span>
+                                        <span>Multi-asset market access (Forex, Metals, Indices &amp; Commodities)</span>
                                     </li>
                                     <li>
                                         <span className={styles.checkIcon}>✓</span>
-                                        <span>Customizable risk controls with automated stop-loss protection</span>
+                                        <span>Client capital held securely in segregated tier-1 bank accounts</span>
                                     </li>
                                 </ul>
                             </div>
@@ -199,16 +199,16 @@ export default function StepsToAutomated() {
                         {/* Left Column: Step 2 Text */}
                         <div className={styles.textColLeft}>
                             <div className={styles.stepText}>
-                                <div className={styles.stepTagPill}>STEP 02 // FUNDING</div>
+                                <div className={styles.stepTagPill}>STEP 02 // SECURE FUNDING</div>
                                 <h3>Fund Your Account Securely</h3>
                                 <p>
-                                    Deposit USDT or your preferred crypto instantly via zero-fee blockchain gateways.
-                                    Your funds remain 100% in your custody and fully accessible.
+                                    Fund your brokerage account with zero deposit fees via verified banking rails,
+                                    credit/debit cards, or instant digital payment options. Client capital is held securely in segregated accounts.
                                 </p>
                                 <ul className={styles.stepBulletList}>
                                     <li>
                                         <span className={styles.checkIcon}>✓</span>
-                                        <span>Multi-network blockchain support: TRC20, ERC20 &amp; BEP20</span>
+                                        <span>Multiple funding rails: Bank Wire, Cards, and Digital Assets</span>
                                     </li>
                                     <li>
                                         <span className={styles.checkIcon}>✓</span>
@@ -216,7 +216,7 @@ export default function StepsToAutomated() {
                                     </li>
                                     <li>
                                         <span className={styles.checkIcon}>✓</span>
-                                        <span>Zero lock-in periods — withdraw your deposit &amp; profits anytime</span>
+                                        <span>Fast and transparent withdrawals with zero hidden platform charges</span>
                                     </li>
                                 </ul>
                             </div>
@@ -234,8 +234,8 @@ export default function StepsToAutomated() {
                                     <div className={styles.glassCard}>
                                         <div className={styles.cardHeader}>
                                             <div className={styles.cardHeaderLeft}>
-                                                <span className={styles.widgetTag}>ENCRYPTED GATEWAY</span>
-                                                <h4 className={styles.cardTitle}>Deposit &amp; Activate</h4>
+                                                <span className={styles.widgetTag}>SECURE GATEWAY</span>
+                                                <h4 className={styles.cardTitle}>Deposit &amp; Fund</h4>
                                             </div>
                                             <span className={styles.secureBadge}>
                                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -248,32 +248,32 @@ export default function StepsToAutomated() {
 
                                         <div className={styles.depositContent}>
                                             <div className={styles.networkSelector}>
-                                                <span className={styles.networkLabel}>Network:</span>
+                                                <span className={styles.networkLabel}>Method:</span>
                                                 <div className={styles.networkPills}>
-                                                    <span className={`${styles.netPill} ${styles.activeNet}`}>USDT (TRC20)</span>
-                                                    <span className={styles.netPill}>USDT (ERC20)</span>
-                                                    <span className={styles.netPill}>BTC / ETH</span>
+                                                    <span className={`${styles.netPill} ${styles.activeNet}`}>Bank Wire</span>
+                                                    <span className={styles.netPill}>Visa / Master</span>
+                                                    <span className={styles.netPill}>USDT</span>
                                                 </div>
                                             </div>
 
                                             <div className={styles.amountInputRow}>
                                                 <div className={styles.inputLeft}>
                                                     <span className={styles.inputLabel}>Deposit Amount</span>
-                                                    <span className={styles.amountVal}>2,500.00</span>
+                                                    <span className={styles.amountVal}>1,000.00</span>
                                                 </div>
                                                 <div className={styles.currencyBadge}>
-                                                    <span className={styles.usdtIcon}>₮</span>
-                                                    <span>USDT</span>
+                                                    <span className={styles.usdtIcon}>$</span>
+                                                    <span>USD</span>
                                                 </div>
                                             </div>
 
                                             <div className={styles.depositDetailsRow}>
-                                                <span>Network Fee: <strong>$0.00 (Zero Fee)</strong></span>
-                                                <span>Speed: <strong>Instant (~15 sec)</strong></span>
+                                                <span>Deposit Fee: <strong>$0.00 (Zero Fee)</strong></span>
+                                                <span>Processing: <strong>Instant / Same-Day</strong></span>
                                             </div>
 
                                             <button type="button" className={styles.confirmBtn}>
-                                                <span>Confirm &amp; Launch AI Bot</span>
+                                                <span>Proceed to Deposit</span>
                                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                                     <line x1="5" y1="12" x2="19" y2="12" />
                                                     <polyline points="12 5 19 12 12 19" />
@@ -294,7 +294,7 @@ export default function StepsToAutomated() {
                         </div>
                     </div>
 
-                    {/* ════════ STEP 3: Earn On Autopilot ════════ */}
+                    {/* ════════ STEP 3: Explore Algorithmic Trading Tools ════════ */}
                     <motion.div
                         className={styles.stepRow}
                         variants={rowVariants}
@@ -303,7 +303,7 @@ export default function StepsToAutomated() {
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.2 }}
                     >
-                        {/* Left Column: Number 03 + Earnings Glass Card */}
+                        {/* Left Column: Number 03 + Execution Telemetry Glass Card */}
                         <div className={styles.leftCol}>
                             <div className={styles.cardComposite}>
                                 <div className={styles.stepNumberBadge}>
@@ -315,23 +315,23 @@ export default function StepsToAutomated() {
                                     <div className={styles.glassCard}>
                                         <div className={styles.cardHeader}>
                                             <div className={styles.cardHeaderLeft}>
-                                                <span className={styles.widgetTag}>LIVE PERFORMANCE</span>
-                                                <h4 className={styles.cardTitle}>Automated Yield</h4>
+                                                <span className={styles.widgetTag}>PLATFORM SUITE</span>
+                                                <h4 className={styles.cardTitle}>Execution &amp; Telemetry</h4>
                                             </div>
                                             <span className={styles.liveTradeBadge}>
                                                 <span className={styles.greenPulse} />
-                                                Trading Active
+                                                MT5 Active
                                             </span>
                                         </div>
 
                                         <div className={styles.earningsContent}>
                                             <div className={styles.statRow}>
                                                 <div className={styles.amountBlock}>
-                                                    <span className={styles.amountValue}>$14,820.65</span>
-                                                    <span className={styles.periodLabel}>Total Net Profit</span>
+                                                    <span className={styles.amountValue}>&lt; 12ms</span>
+                                                    <span className={styles.periodLabel}>Order Latency</span>
                                                 </div>
                                                 <div className={styles.growthBadge}>
-                                                    <span>+28.4% APY</span>
+                                                    <span>1,000+ Assets</span>
                                                 </div>
                                             </div>
 
@@ -372,13 +372,13 @@ export default function StepsToAutomated() {
 
                                             <div className={styles.telemetryRow}>
                                                 <div className={styles.telemetryItem}>
-                                                    <span className={styles.telemetryLabel}>Win Rate</span>
-                                                    <span className={styles.telemetryVal}>84.6%</span>
+                                                    <span className={styles.telemetryLabel}>Execution</span>
+                                                    <span className={styles.telemetryVal}>STP Direct</span>
                                                 </div>
                                                 <div className={styles.telemetryDivider} />
                                                 <div className={styles.telemetryItem}>
-                                                    <span className={styles.telemetryLabel}>Trades</span>
-                                                    <span className={styles.telemetryVal}>1,420+</span>
+                                                    <span className={styles.telemetryLabel}>Liquidity</span>
+                                                    <span className={styles.telemetryVal}>Tier-1 NY4</span>
                                                 </div>
                                                 <div className={styles.telemetryDivider} />
                                                 <div className={styles.telemetryItem}>
@@ -395,24 +395,24 @@ export default function StepsToAutomated() {
                         {/* Right Column: Step 3 Text */}
                         <div className={styles.rightCol}>
                             <div className={styles.stepText}>
-                                <div className={styles.stepTagPill}>STEP 03 // AUTOMATION</div>
-                                <h3>Automate &amp; Harvest Profits</h3>
+                                <div className={styles.stepTagPill}>STEP 03 // EXECUTION</div>
+                                <h3>Explore Algorithmic Trading Tools</h3>
                                 <p>
-                                    Activate your AI bot with a single tap. Our neural algorithms scan global markets
-                                    24/7, executing precision trades and compounding returns directly to your wallet.
+                                    Access institutional trading infrastructure and advanced algorithmic tools. Deploy automated Expert Advisors (EAs),
+                                    utilize deep liquidity routing, and manage risk with real-time analytics across global markets.
                                 </p>
                                 <ul className={styles.stepBulletList}>
                                     <li>
                                         <span className={styles.checkIcon}>✓</span>
-                                        <span>Autonomous round-the-clock trading with sub-20ms execution</span>
+                                        <span>Full compatibility with MetaTrader 5 Expert Advisors (EAs) and automated bots</span>
                                     </li>
                                     <li>
                                         <span className={styles.checkIcon}>✓</span>
-                                        <span>Instant telemetry, Telegram notifications &amp; trade logs</span>
+                                        <span>Ultra-low latency fiber cross-connects to LD4 London &amp; NY4 New York servers</span>
                                     </li>
                                     <li>
                                         <span className={styles.checkIcon}>✓</span>
-                                        <span>Automated profit distribution with zero lock-in periods</span>
+                                        <span>Professional risk controls with automated stop-loss and limit protections</span>
                                     </li>
                                 </ul>
                             </div>
