@@ -179,6 +179,12 @@
                     line-height: 1.15;
                     margin: 0 0 20px 0;
 
+                    sub {
+                        position: relative;
+                        top: -10px;
+                        font-size: 16px;
+                    }
+
                     @include respond-to('lg') {
                         font-size: 26px;
                         margin-bottom: 16px;

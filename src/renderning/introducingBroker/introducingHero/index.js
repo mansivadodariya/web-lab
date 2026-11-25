@@ -55,7 +55,7 @@ export default function IntroducingHero() {
                         transition={{ delay: 0.1 }}
                     >
                         Partner with FIFO Markets <br />
-                        <span className={styles.highlight}>Earn Up to 80%</span> <br />
+                        <span className={styles.highlight}>Earn Up to 15$ <sub>Per lot</sub></span> <br />
                         Commission Rebate Share
                     </motion.h1>
 
@@ -171,7 +171,7 @@ export default function IntroducingHero() {
                         transition={{ duration: 0.75, delay: 0.2 }}
                     >
                         <div className={styles.statItem}>
-                            <span className={styles.statNumber}>80%</span>
+                            <span className={styles.statNumber}>15$ <sub>Per Lot</sub></span>
                             <span className={styles.statLabel}>Max Rebate Share</span>
                         </div>
                         <div className={styles.statItem}>

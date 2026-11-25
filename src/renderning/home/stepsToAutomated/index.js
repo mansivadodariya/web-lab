@@ -119,7 +119,7 @@ export default function StepsToAutomated() {
                                                 <div className={styles.popularBadge}>POPULAR</div>
                                                 <div className={styles.planTop}>
                                                     <span className={styles.planTag}>PLUS</span>
-                                                    <span className={styles.planPrice}>$500</span>
+                                                    <span className={styles.planPrice}>$250</span>
                                                 </div>
                                                 <ul className={styles.planFeatures}>
                                                     <li>Spread from 0.6 pips</li>
@@ -131,8 +131,8 @@ export default function StepsToAutomated() {
                                             {/* Pro ECN */}
                                             <div className={styles.planCol}>
                                                 <div className={styles.planTop}>
-                                                    <span className={styles.planTag}>PRO ECN</span>
-                                                    <span className={styles.planPrice}>$2,000</span>
+                                                    <span className={styles.planTag}> ECN</span>
+                                                    <span className={styles.planPrice}>$500</span>
                                                 </div>
                                                 <ul className={styles.planFeatures}>
                                                     <li>Raw Spreads 0.0 pips</li>
@@ -271,14 +271,15 @@ export default function StepsToAutomated() {
                                                 <span>Deposit Fee: <strong>$0.00 (Zero Fee)</strong></span>
                                                 <span>Processing: <strong>Instant / Same-Day</strong></span>
                                             </div>
-
-                                            <button type="button" className={styles.confirmBtn}>
-                                                <span>Proceed to Deposit</span>
-                                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                                    <line x1="5" y1="12" x2="19" y2="12" />
-                                                    <polyline points="12 5 19 12 12 19" />
-                                                </svg>
-                                            </button>
+                                            <a href='https://client.fifomarkets.com/login' target='_blank'>
+                                                <button type="button" className={styles.confirmBtn}>
+                                                    <span>Proceed to Deposit</span>
+                                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                                        <line x1="5" y1="12" x2="19" y2="12" />
+                                                        <polyline points="12 5 19 12 12 19" />
+                                                    </svg>
+                                                </button>
+                                            </a>
                                         </div>
                                     </div>
                                 </div>
@@ -419,7 +420,7 @@ export default function StepsToAutomated() {
                         </div>
                     </motion.div>
                 </div>
-            </div>
-        </section>
+            </div >
+        </section >
     );
 }

@@ -9,7 +9,7 @@ const MachineImg = '/assets/images/introducingBroker/machine.png';
 
 const PILLARS_DATA = [
     {
-        title: <>80% <br /> Rebate Sharing</>,
+        title: <>15$ <sub>Per Lot</sub> <br /> Rebate Sharing</>,
         desc: 'Earn up to 80% of the commission FIFO Markets generates from your referred clients’ trading activity, across all account types.',
         image: SharingImg,
         alt: 'FIFO Markets 80% Rebate Sharing 3D Conveyor',

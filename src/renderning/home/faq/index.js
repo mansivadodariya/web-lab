@@ -9,10 +9,10 @@ import Link from 'next/link';
 const FAQ_ITEMS = [
     {
         id: 'faq-1',
-        question: 'What is FIFO Markets and how does the AI algorithmic engine work?',
+        question: 'What is FIFO Markets?',
         answer:
-            'FIFO Markets is a next-generation automated fintech and algorithmic trading ecosystem. Our proprietary neural models continuously analyze global Forex pairs and commodities 24/7. When high-probability patterns and liquidity inefficiencies are identified, trades are executed at microsecond speeds with pre-calculated risk parameters, automatic stop-losses, and multi-tier dynamic take-profits.',
-        tags: ['Automated Trading', '24/7 Market Scanning', 'Risk Management'],
+            'FIFO Markets is a next-generation multi-asset trading and fintech ecosystem designed for retail and institutional traders worldwide. We provide seamless access to global financial markets—including Forex, commodities, indices, and digital assets—with institutional-grade liquidity, ultra-tight spreads starting from 0.0 pips, and lightning-fast execution (<12ms). Built on high transparency, segregated fund security, and advanced trading infrastructure, FIFO Markets empowers you to trade with prime precision and confidence.',
+        tags: ['Multi-Asset Broker', 'Ultra-Low Spreads', 'Prime Execution'],
     },
     {
         id: 'faq-2',
@@ -49,15 +49,9 @@ const FAQ_ITEMS = [
             'No prior financial knowledge, technical analysis skills, or programming experience is required. FIFO Markets is engineered for complete ease of use: once you select a plan and connect your account, our autonomous AI algorithms handle market surveillance, trend analysis, order sizing, and portfolio optimization automatically.',
         tags: ['100% Hands-Free', 'Beginner Friendly', 'Autonomous Engine'],
     },
+
     {
         id: 'faq-7',
-        question: 'What is FIFO Markets Chain and how does it power the FIFO Markets ecosystem?',
-        answer:
-            'FIFO Markets Chain is our dedicated high-throughput, EVM-compatible layer-1 blockchain. It powers ultra-fast trade settlement, verifiable on-chain profit distribution, low-fee smart contract execution, and seamless Real World Asset (RWA) tokenization directly integrated with the FIFO Markets trading platform.',
-        tags: ['FIFO Markets Chain', 'EVM Compatible', 'RWA Tokenization'],
-    },
-    {
-        id: 'faq-8',
         question: 'How can I contact customer support if I need assistance?',
         answer:
             'Our international support team is on standby 24/7. You can connect with us directly via our official Telegram support channel, open a high-priority ticket in your account dashboard, or email our support specialists at support@fifomarkets.com. We typically respond within minutes.',
