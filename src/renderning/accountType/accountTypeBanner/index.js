@@ -70,9 +70,9 @@ export default function AccountTypeBanner() {
 
                         {/* Main Headline */}
                         <motion.h1 variants={fadeUpVariants}>
-                            One standard of <br />
-                            execution, <span className={styles.highlight}>three</span> <br />
-                            ways to trade it.
+                            One Standard of <br />
+                            Execution, <span className={styles.highlight}>Three</span> <br />
+                            Ways to Trade it.
                         </motion.h1>
 
                         {/* Subtitle */}

@@ -101,9 +101,9 @@ export default function HeroBanner() {
                         className={styles.headline}
                         variants={fadeUpVariants}
                     >
-                        Your dream,<br />
-                        executed with<br />
-                        <span className={styles.highlight}>prime precision.</span>
+                        Your Dream,<br />
+                        Executed with<br />
+                        <span className={styles.highlight}>Prime Precision.</span>
                     </motion.h1>
 
                     {/* Subtext */}

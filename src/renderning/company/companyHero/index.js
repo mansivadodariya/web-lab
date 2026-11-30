@@ -57,9 +57,9 @@ export default function CompanyHero() {
 
                         {/* Bold Headline */}
                         <motion.h1 variants={fadeUpVariants}>
-                            Your dream, <br />
-                            executed with <br />
-                            <span className={styles.highlight}>prime precision.</span>
+                            Your Dream, <br />
+                            Executed with <br />
+                            <span className={styles.highlight}>Prime Precision.</span>
                         </motion.h1>
 
                         {/* Subtext */}

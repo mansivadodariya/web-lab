@@ -114,15 +114,12 @@
 
     p {
         margin: 0 0 44px;
-        font-size: clamp(20px, 2.3vw, 36px);
+        font-size: 24px;
         font-weight: 500;
         line-height: 1.25;
         letter-spacing: -0.5px;
 
-        @include respond-to('lg') {
-            margin-bottom: 34px;
-            line-height: 1.28;
-        }
+
 
         @include respond-to('tab') {
             margin-bottom: 28px;

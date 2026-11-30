@@ -109,8 +109,8 @@ export default function ContactHero() {
                             {/* Hero Headline */}
                             <motion.h2 variants={fadeUpVariants}>
                                 Talk to <br />
-                                someone <br />
-                                <span className={styles.highlight}>who trades too.</span>
+                                Someone <br />
+                                <span className={styles.highlight}>Who Trades too.</span>
                             </motion.h2>
 
                             {/* Subtitle */}
