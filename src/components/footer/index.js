@@ -216,7 +216,7 @@ export default function Footer() {
                     <div className={styles.legalBlock}>
                         <span className={styles.legalHeading}>Registered Address:</span>
                         <p className={styles.legalText}>
-                            Ground Floor, The Sotheby Building, Rodney Village, Rodney Bay, Gros-Islet, Saint Lucia
+                            Unit 1, La Place Creole Building, Rodney Village, Rodney Bay, Gros-Islet, Saint Lucia
                         </p>
                     </div>
 

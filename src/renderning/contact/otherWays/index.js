@@ -129,7 +129,7 @@ const CONTACT_METHODS = [
     },
     {
         title: 'Registered Office',
-        linkText: 'Unit 1, La Place Creole Rodney Bay Village Gros Islet, Saint Lucia.',
+        linkText: 'Unit 1, La Place Creole Building, Rodney Village, Rodney Bay, Gros-Islet, Saint Lucia',
         isLink: false,
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
