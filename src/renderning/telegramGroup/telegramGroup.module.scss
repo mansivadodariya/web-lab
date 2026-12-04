@@ -71,11 +71,15 @@
     }
 
     @include respond-to('md') {
-        padding: 100px 0 50px;
+        padding: 115px 0 50px;
+    }
+
+    @include respond-to('tab') {
+        padding: 110px 0 45px;
     }
 
     @include respond-to('sm') {
-        padding: 85px 0 40px;
+        padding: 96px 0 40px;
     }
 }
 
@@ -300,8 +304,7 @@
             left: -10px;
 
             @include respond-to('sm') {
-                left: 0;
-                top: 0;
+                display: none;
             }
         }
 
@@ -312,6 +315,8 @@
             @include respond-to('sm') {
                 right: 0;
                 bottom: 0;
+                padding: 8px 12px;
+                gap: 8px;
             }
         }
     }
@@ -634,6 +639,12 @@
     gap: 22px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
 
+    @include respond-to('sm') {
+        padding: 22px 18px;
+        border-radius: 16px;
+        gap: 18px;
+    }
+
     &:hover {
         border-color: #229ED9;
         transform: translateY(-4px);
@@ -649,6 +660,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
 
             .channelIconWrap {
                 width: 48px;
@@ -820,6 +833,8 @@
     @include respond-to('sm') {
         grid-template-columns: 1fr;
         gap: 16px;
+        padding: 22px 18px;
+        border-radius: 16px;
     }
 
     .shieldIcon {

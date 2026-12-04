@@ -110,7 +110,7 @@ export default function Header() {
     // ── Close mobile menu on desktop resize ─────────────────────
     useEffect(() => {
         const handleResize = () => {
-            if (window.innerWidth > 768) {
+            if (window.innerWidth > 1024) {
                 setIsMobileMenuOpen(false);
             }
         };

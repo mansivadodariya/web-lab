@@ -118,7 +118,9 @@
             gap: 10px;
             width: 100%;
 
-            button {
+            a,
+            button,
+            > div {
                 width: 100%;
             }
         }

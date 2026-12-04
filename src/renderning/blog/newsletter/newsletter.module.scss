@@ -160,7 +160,11 @@
     display: flex;
 
     @include respond-to('sm') {
-        button {
+        width: 100%;
+
+        a,
+        button,
+        > div {
             width: 100%;
         }
     }

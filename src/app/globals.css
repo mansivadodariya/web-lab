@@ -10,10 +10,12 @@
   --color-gold-glow: rgba(217, 171, 32, 0.35);
 }
 
+html,
 body {
   margin: 0;
   padding: 0;
   font-family: var(--font-intertight-sans);
+  overflow-x: clip;
 }
 
 * {
@@ -56,12 +58,14 @@ p {
 .container-sm {
   max-width: 1280px;
   margin: 0 auto;
+  width: 100%;
   padding: 0 20px;
 }
 
 .container-md {
   max-width: 1300px;
   margin: 0 auto;
+  width: 100%;
   padding: 0 20px;
 }
 
@@ -75,6 +79,15 @@ p {
 @media (max-width: 768px) {
   .container-xl {
     padding: 0 20px;
+  }
+}
+
+@media (max-width: 568px) {
+  .container,
+  .container-sm,
+  .container-md,
+  .container-xl {
+    padding: 0 16px;
   }
 }
 

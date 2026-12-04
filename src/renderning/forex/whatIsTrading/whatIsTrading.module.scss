@@ -151,6 +151,12 @@
                 align-items: stretch;
                 width: 100%;
                 gap: 10px;
+
+                a,
+                button,
+                > div {
+                    width: 100%;
+                }
             }
 
             .videoBtn {

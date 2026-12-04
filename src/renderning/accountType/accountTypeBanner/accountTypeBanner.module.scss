@@ -106,6 +106,10 @@
             gap: 28px;
         }
 
+        @include respond-to('md') {
+            gap: 24px;
+        }
+
         @include respond-to('tab') {
             flex-direction: column;
             align-items: flex-start;
@@ -219,6 +223,12 @@
                 flex-direction: column;
                 align-items: stretch;
                 gap: 12px;
+
+                a,
+                button,
+                > div {
+                    width: 100%;
+                }
             }
         }
     }
@@ -240,6 +250,10 @@
 
         @include respond-to('lg') {
             max-width: 440px;
+        }
+
+        @include respond-to('md') {
+            max-width: 360px;
         }
 
         @include respond-to('tab') {

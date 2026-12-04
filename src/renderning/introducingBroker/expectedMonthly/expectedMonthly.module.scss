@@ -211,6 +211,7 @@
             margin-bottom: 10px;
 
             @include respond-to('sm') {
+                font-size: clamp(26px, 7.5vw, 34px);
                 margin-bottom: 6px;
             }
         }
@@ -399,6 +400,7 @@
             white-space: nowrap;
 
             @include respond-to('sm') {
+                font-size: clamp(26px, 7.5vw, 34px);
                 margin-bottom: 6px;
             }
         }
@@ -476,7 +478,9 @@
             @include respond-to('md') {
                 width: 100%;
 
-                button {
+                a,
+                button,
+                > div {
                     width: 100%;
                 }
             }

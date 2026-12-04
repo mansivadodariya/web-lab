@@ -179,10 +179,6 @@ export default function ContactHero() {
                                         {/* Form Header */}
                                         <div className={styles.formHeader}>
                                             <h3>Send a Direct Message</h3>
-                                            <div className={styles.livePill}>
-                                                <span className={styles.pulsingDot} />
-                                                <span>Online</span>
-                                            </div>
                                         </div>
 
                                         {/* 2x2 Input Grid */}

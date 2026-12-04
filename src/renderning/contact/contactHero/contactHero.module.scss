@@ -39,15 +39,15 @@
     }
 
     @include respond-to('md') {
-        padding: 100px 0 70px 0;
+        padding: 115px 0 70px 0;
     }
 
     @include respond-to('tab') {
-        padding: 85px 0 60px 0;
+        padding: 110px 0 60px 0;
     }
 
     @include respond-to('sm') {
-        padding: 70px 0 50px 0;
+        padding: 96px 0 50px 0;
     }
 
     /* ── Ambient Background Lighting ── */
@@ -320,6 +320,8 @@
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
+                gap: 10px;
+                flex-wrap: wrap;
                 margin-bottom: 24px;
                 padding-bottom: 16px;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.08);

@@ -71,11 +71,15 @@
     }
 
     @include respond-to('md') {
-        padding: 100px 0 45px;
+        padding: 115px 0 45px;
+    }
+
+    @include respond-to('tab') {
+        padding: 105px 0 40px;
     }
 
     @include respond-to('sm') {
-        padding: 85px 0 35px;
+        padding: 96px 0 35px;
     }
 }
 
@@ -268,8 +272,7 @@
             left: -10px;
 
             @include respond-to('sm') {
-                left: 0;
-                top: 0;
+                display: none;
             }
         }
 
@@ -280,6 +283,8 @@
             @include respond-to('sm') {
                 right: 0;
                 bottom: 0;
+                padding: 8px 12px;
+                gap: 8px;
             }
         }
     }

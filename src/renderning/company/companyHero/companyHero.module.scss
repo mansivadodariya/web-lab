@@ -45,15 +45,15 @@
     }
 
     @include respond-to('md') {
-        padding: 100px 0 70px 0;
+        padding: 115px 0 70px 0;
     }
 
     @include respond-to('tab') {
-        padding: 85px 0 60px 0;
+        padding: 110px 0 60px 0;
     }
 
     @include respond-to('sm') {
-        padding: 70px 0 50px 0;
+        padding: 96px 0 50px 0;
     }
 
     /* Ambient Lighting */
@@ -196,16 +196,19 @@
 
                 @include respond-to('xl') {
                     font-size: 74px;
+                    line-height: 1.04;
                 }
 
                 @include respond-to('lg') {
                     font-size: 60px;
+                    line-height: 1.05;
                     margin-bottom: 20px;
                     letter-spacing: -1.5px;
                 }
 
                 @include respond-to('md') {
                     font-size: 50px;
+                    line-height: 1.05;
                 }
 
                 @include respond-to('tab') {
@@ -269,6 +272,12 @@
                     width: 100%;
                     gap: 12px;
                     margin-bottom: 30px;
+
+                    a,
+                    button,
+                    > div {
+                        width: 100%;
+                    }
                 }
             }
 

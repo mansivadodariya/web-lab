@@ -57,15 +57,15 @@
     }
 
     @include respond-to('md') {
-        padding: 95px 0 65px 0;
+        padding: 115px 0 65px 0;
     }
 
     @include respond-to('tab') {
-        padding: 85px 0 55px 0;
+        padding: 110px 0 55px 0;
     }
 
     @include respond-to('sm') {
-        padding: 65px 0 40px 0;
+        padding: 96px 0 40px 0;
     }
 
     /* Ambient Lighting */

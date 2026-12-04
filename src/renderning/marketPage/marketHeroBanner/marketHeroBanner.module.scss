@@ -45,15 +45,15 @@
     }
 
     @include respond-to('md') {
-        padding: 100px 28px 70px 28px;
+        padding: 120px 28px 70px 28px;
     }
 
     @include respond-to('tab') {
-        padding: 85px 24px 60px 24px;
+        padding: 110px 24px 60px 24px;
     }
 
     @include respond-to('sm') {
-        padding: 70px 16px 50px 16px;
+        padding: 96px 16px 50px 16px;
     }
 
     // ── Glowing Ambient Lighting ────────────────────────────────
@@ -184,11 +184,13 @@
 
                 @include respond-to('lg') {
                     font-size: 60px;
+                    line-height: 1.06;
                     margin-bottom: 20px;
                 }
 
                 @include respond-to('md') {
                     font-size: 52px;
+                    line-height: 1.06;
                 }
 
                 @include respond-to('tab') {
@@ -258,6 +260,12 @@
                     width: 100%;
                     gap: 12px;
                     margin-bottom: 30px;
+
+                    a,
+                    button,
+                    > div {
+                        width: 100%;
+                    }
                 }
             }
 

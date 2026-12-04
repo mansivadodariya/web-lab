@@ -328,6 +328,8 @@
 
             @include respond-to('sm') {
                 margin-bottom: 18px;
+                flex-wrap: wrap;
+                gap: 10px;
             }
 
             .iconCategoryGroup {
@@ -423,6 +425,8 @@
 
             @include respond-to('sm') {
                 margin-bottom: 18px;
+                flex-wrap: wrap;
+                gap: 10px;
             }
         }
 
@@ -859,6 +863,10 @@
                 display: grid;
                 grid-template-columns: repeat(3, 1fr);
                 gap: 8px;
+
+                @include respond-to('sm') {
+                    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+                }
 
                 .channelPill {
                     display: flex;

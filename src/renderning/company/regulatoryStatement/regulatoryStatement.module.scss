@@ -161,7 +161,9 @@
         @include respond-to('sm') {
             padding: 28px 0 16px;
 
-            button {
+            a,
+            button,
+            > div {
                 width: 100%;
                 max-width: 280px;
             }

@@ -767,6 +767,12 @@
                 flex-direction: column;
                 width: 100%;
                 gap: 10px;
+
+                a,
+                button,
+                > div {
+                    width: 100%;
+                }
             }
         }
     }
