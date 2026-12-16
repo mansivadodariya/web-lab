@@ -210,7 +210,7 @@ export default function Footer() {
                     <div className={styles.legalBlock}>
                         <span className={styles.legalHeading}>Company Registration:</span>
                         <p className={styles.legalText}>
-                            FIFO Markets Limited is incorporated under the laws of Saint Lucia as an International Business Company (IBC).
+                            FIFO Markets Limited is incorporated under the laws of Saint Lucia as an International Business Company (IBC) 2026-00477.
                         </p>
                     </div>
                     <div className={styles.legalBlock}>
