@@ -9,6 +9,7 @@ import TerminalSection from './terminalSection'
 import Faq from './faq'
 
 export default function Homepage() {
+
     return (
         <div>
             <HeroBanner />
