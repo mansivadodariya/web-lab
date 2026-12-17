@@ -1,854 +1,293 @@
-@use '../../scss/main.scss' as *;
-@use '../../scss/breakpoints/breakpoints.scss' as *;
-
-.header {
+﻿.header {
+    --ink: #10213d;
+    --accent: #2457e6;
+    --border: #dbe5f5;
+    --radius: 18px;
     position: fixed;
-    top: 20px;
-    left: 0;
-    width: 100%;
+    inset: 14px 0 auto;
     z-index: 999;
-    transition: top 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    color: var(--ink);
+    pointer-events: none;
+
+    a, button { -webkit-tap-highlight-color: transparent; }
+
+    :is(a, button):focus-visible {
+        outline: 2px solid #2457e6;
+        outline-offset: 3px;
+    }
+}
+
+.shell {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(12px, 2vw, 28px);
+    width: min(100% - 40px, 1240px);
+    min-height: 62px;
+    margin-inline: auto;
+    padding: 8px 12px 8px 18px;
+    border: 1px solid #e3ebf8;
+    border-radius: var(--radius);
+    background: #f9fbff;
+    box-shadow: 0 12px 35px #0c1f431c;
     pointer-events: auto;
+}
 
-    @include respond-to('lg') {
-        top: 16px;
+.brand {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 5px;
+
+    img { display: block; width: clamp(138px, 12vw, 173px); height: auto; }
+}
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(1px, .55vw, 8px);
+}
+
+.navItem, .login, .account {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px clamp(8px, 1vw, 14px);
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 670;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+.navItem {
+    &:is(:hover, :focus-visible, [aria-expanded='true'], [aria-current], [data-current='true']) {
+        color: #1747c5;
+        background: #eaf1ff;
     }
+}
 
-    @include respond-to('md') {
-        top: 14px;
+.chevron {
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    margin: -3px 2px 0;
+    border: solid currentColor;
+    border-width: 0 1.6px 1.6px 0;
+    rotate: 45deg;
+    transition: rotate .18s ease;
+}
+
+[aria-expanded='true'] > .chevron {
+    margin-top: 3px;
+    rotate: 225deg;
+}
+
+.markets { position: relative; }
+
+.marketsPanel {
+    position: absolute;
+    inset: calc(100% + 18px) auto auto -16px;
+    width: min(570px, 84vw);
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 20px 50px #0d214038;
+    animation: menuEnter .22s ease-out both;
+}
+
+@keyframes menuEnter {
+    from { opacity: 0; translate: 0 -6px; }
+    to { opacity: 1; translate: 0; }
+}
+
+.panelHeading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 7px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: .83rem;
+    font-weight: 750;
+
+    a {
+        color: #204dc2;
+        &:hover { text-decoration: underline; }
     }
+}
 
-    @include respond-to('tab') {
-        top: 12px;
-    }
+.marketList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
 
-    @include respond-to('sm') {
-        top: 10px;
-    }
-
-    &.scrolled {
-        .headerAlignment {
-            background: rgba(255, 255, 255, 0.94);
-            border: 1px solid rgba(226, 232, 240, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 10px 30px -10px rgba(11, 22, 56, 0.12), 0 0 20px rgba(59, 130, 246, 0.06);
-
-            @include respond-to('md') {
-                padding: 8px 18px;
-            }
-
-            @include respond-to('sm') {
-                padding: 7px 14px;
-            }
-
-            .nav {
-                .navItem {
-                    .navLink {
-                        color: #0b1638;
-
-                        &:hover,
-                        &.active {
-                            color: #3b82f6;
-                        }
-
-                        .chevron {
-                            color: #0b1638;
-
-                            &.open {
-                                color: #3b82f6;
-                            }
-                        }
-                    }
-                }
-            }
-
-            .headerActions {
-                .desktopCta {
-                    .loginBtn {
-                        button {
-                            color: #0b1638 !important;
-                            border: 1.5px solid #0b1638 !important;
-                            background: transparent !important;
-
-                            &:hover {
-                                color: #ffffff !important;
-                                border-color: #3b82f6 !important;
-                                background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)) !important;
-                                box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35) !important;
-                                transform: translateY(-2px);
-                            }
-                        }
-                    }
-                }
-
-                .mobileLoginBtn {
-                    color: #0b1638;
-                    border-color: #0b1638;
-                    background: transparent;
-
-                    &:hover {
-                        color: #ffffff;
-                        border-color: #3b82f6;
-                        background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
-                        box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
-                    }
-                }
-
-                .hamburgerBtn {
-                    background: rgba(11, 22, 56, 0.06);
-                    border: 1px solid rgba(11, 22, 56, 0.14);
-                    color: #0b1638;
-
-                    &:hover,
-                    &.active {
-                        background: rgba(59, 130, 246, 0.12);
-                        border-color: rgba(59, 130, 246, 0.35);
-                        color: #3b82f6;
-                    }
-                }
-            }
-        }
-    }
-
-    &.darkCapsule {
-        .headerAlignment {
-            background: rgba(8, 13, 23, 0.95);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.65), 0 0 24px rgba(59, 130, 246, 0.12);
-
-            .nav {
-                .navItem {
-                    .navLink {
-                        color: #ffffff;
-
-                        &:hover,
-                        &.active {
-                            color: #3b82f6;
-                        }
-
-                        .chevron {
-                            color: #ffffff;
-
-                            &.open {
-                                color: #3b82f6;
-                            }
-                        }
-                    }
-                }
-            }
-
-            .headerActions {
-                .desktopCta {
-                    .loginBtn {
-                        button {
-                            color: #ffffff !important;
-                            border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
-                            background: transparent !important;
-
-                            &:hover {
-                                color: #ffffff !important;
-                                border-color: #3b82f6 !important;
-                                background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)) !important;
-                                box-shadow: 0 8px 24px rgba(59, 130, 246, 0.45) !important;
-                                transform: translateY(-2px);
-                            }
-                        }
-                    }
-                }
-
-                .mobileLoginBtn {
-                    color: #ffffff;
-                    border-color: rgba(255, 255, 255, 0.85);
-                    background: transparent;
-
-                    &:hover {
-                        color: #ffffff;
-                        border-color: #3b82f6;
-                        background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
-                        box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
-                    }
-                }
-
-                .hamburgerBtn {
-                    color: #ffffff;
-                    border-color: rgba(255, 255, 255, 0.2);
-                }
-            }
-        }
-    }
-
-
-    .headerAlignment {
-        display: flex;
+    a {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
         align-items: center;
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        justify-content: space-between;
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        background: rgba(255, 255, 255, 0.08);
-        padding: 10px 30px;
-        border-radius: 99px;
-        position: relative;
-        transition: background 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-            border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-            padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-            box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        gap: 10px;
+        height: 100%;
+        padding: 8px 7px;
+        border-radius: 9px;
+        color: var(--ink);
+        transition: background-color .18s ease;
 
-        @include respond-to('xl') {
-            padding: 10px 24px;
-        }
-
-        @include respond-to('lg') {
-            padding: 8px 18px;
-        }
-
-        @include respond-to('md') {
-            padding: 8px 18px;
-        }
-
-        @include respond-to('sm') {
-            padding: 7px 14px;
-        }
+        &:is(:hover, :focus-visible, [aria-current]) { background: #eef4ff; }
     }
 
-    // ── Logo ───────────────────────────────────────────────────
-    .logo {
-        display: flex;
+    strong, small { display: block; }
+    strong { margin-bottom: 3px; font-size: .9rem; }
+    small { font-size: .76rem; color: #4f6078; line-height: 1.35; }
+}
+
+.marketIcon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #dce7ff;
+    border-radius: 9px;
+    background: #edf3ff;
+    color: #2457ce;
+
+    svg { width: 18px; height: 18px; }
+}
+
+.marketArrow { color: #2854bf; }
+
+.actions { display: flex; align-items: center; gap: 8px; }
+
+.login {
+    background: #f1f5fd;
+    &:is(:hover, :focus-visible) { background: #e2ebff; color: #1747c5; }
+}
+
+.account {
+    padding-inline: 14px;
+    background: var(--accent);
+    color: white;
+    &:is(:hover, :focus-visible) {
+        background: #1945c1;
+        box-shadow: 0 6px 15px #2457e63d;
+    }
+}
+
+.mobileAccount, .menuToggle, .scrim { display: none; }
+
+@media (max-width: 1100px) {
+    .header { inset-block-start: 10px; }
+
+    .shell {
+        width: min(100% - 32px, 1240px);
+        min-height: 52px;
+        grid-template-columns: 1fr auto;
+        padding: 5px 7px 5px 12px;
+        border-radius: 14px;
+    }
+
+    .actions { gap: 5px; }
+    .desktopAccount { display: none; }
+
+    .menuToggle {
+        display: inline-flex;
+        flex-direction: column;
         align-items: center;
-        flex-shrink: 0;
+        justify-content: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: #fff;
+        color: var(--ink);
+        cursor: pointer;
 
-        .logoLink {
-            display: inline-flex;
-            align-items: center;
-            position: relative;
-            line-height: 0;
-            height: 30px;
-
-            @include respond-to('sm') {
-                height: 26px;
-            }
+        span {
+            width: 16px;
+            height: 2px;
+            border-radius: 2px;
+            background: currentColor;
+            transition: rotate .18s ease, translate .18s ease;
         }
 
-        .logoImg {
-            display: block;
-            cursor: pointer;
-            height: 30px;
-            width: auto;
-            object-fit: contain;
-            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        &[aria-expanded='true'] {
+            color: #1747c5;
+            background: #eaf1ff;
 
-            @include respond-to('sm') {
-                height: 26px;
-            }
-        }
-
-        .whiteLogo {
-            opacity: 1;
-            transform: scale(1);
-
-            &.hiddenLogo {
-                opacity: 0;
-                transform: scale(0.96);
-                position: absolute;
-                left: 0;
-                top: 0;
-                pointer-events: none;
-            }
-        }
-
-        .blueLogo {
-            opacity: 1;
-            transform: scale(1);
-
-            &.hiddenLogo {
-                opacity: 0;
-                transform: scale(0.96);
-                position: absolute;
-                left: 0;
-                top: 0;
-                pointer-events: none;
-            }
+            span:first-child { rotate: 45deg; translate: 0 3.5px; }
+            span:last-child { rotate: -45deg; translate: 0 -3.5px; }
         }
     }
 
-    // ── Desktop Navigation ─────────────────────────────────────
-    .nav {
-        display: flex;
-        align-items: center;
-        gap: 32px;
-
-        @include respond-to('xl') {
-            gap: 24px;
-        }
-
-        @include respond-to('lg') {
-            gap: 16px;
-        }
-
-        @include respond-to('md') {
-            display: none;
-        }
-
-        .navItem {
-            position: relative;
-            padding: 8px 0;
-
-            .navLink {
-                display: flex;
-                align-items: center;
-                gap: 6px;
-                font-size: 14px;
-                letter-spacing: 1.1px;
-                text-transform: uppercase;
-                color: #FFFFFF;
-                font-weight: 500;
-                text-decoration: none;
-                cursor: pointer;
-                background: none;
-                border: none;
-                padding: 0;
-                white-space: nowrap;
-                transition: color 0.2s ease;
-
-                @include respond-to('lg') {
-                    font-size: 12.5px;
-                    letter-spacing: 0.6px;
-                    gap: 4px;
-                }
-
-                &:hover,
-                &.active {
-                    color: #3b82f6;
-                }
-
-                .chevron {
-                    width: 14px;
-                    height: 14px;
-                    transition: transform 0.22s ease;
-
-                    @include respond-to('lg') {
-                        width: 12px;
-                        height: 12px;
-                    }
-
-                    &.open {
-                        transform: rotate(180deg);
-                        color: #3b82f6;
-                    }
-                }
-            }
-
-            // Invisible bridge to prevent mouseLeave when cursor moves towards the dropdown
-            .dropdownBridge {
-                position: absolute;
-                top: 100%;
-                left: -40px;
-                right: -40px;
-                height: 20px;
-            }
-        }
-    }
-
-    // ── Desktop Trading Markets Dropdown ───────────────────────
-    .dropdownWrapper {
+    .navigation {
+        display: none;
         position: absolute;
-        top: calc(100% + 14px);
-        left: -120px;
-        width: 630px;
-        z-index: 999;
+        inset: calc(100% + 7px) 0 auto;
+        max-height: calc(100dvh - 78px);
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: 11px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: #f9fbff;
+        box-shadow: 0 14px 36px #0d214040;
+
+        &.mobileOpen {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 3px;
+            animation: menuEnter .22s ease-out both;
+        }
+    }
+
+    .navigation .navItem {
+        width: 100%;
+        min-height: 44px;
+        justify-content: space-between;
+        padding-inline: 11px;
+    }
+
+    .marketsPanel {
+        position: static;
+        width: auto;
+        margin: 4px 0;
+        box-shadow: none;
+        padding: 8px;
+    }
+
+    .mobileAccount { display: inline-flex; margin-top: 6px; }
+
+    .scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: #08183265;
         pointer-events: auto;
-
-        @include respond-to('xl') {
-            left: -140px;
-            width: 600px;
-        }
-
-        @include respond-to('lg') {
-            left: -140px;
-            width: 540px;
-        }
-
-        .dropdownCard {
-            background: #FFFFFF;
-            border: 1px solid rgba(226, 232, 240, 0.85);
-            border-radius: 24px;
-            padding: 24px 28px 24px 28px;
-            box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.2), 0 4px 18px rgba(0, 0, 0, 0.04);
-            position: relative;
-
-            @include respond-to('md') {
-                padding: 18px 20px;
-                border-radius: 20px;
-            }
-
-            // Header Title
-            .dropdownHeader {
-                padding-bottom: 12px;
-                border-bottom: 1px solid #EEF2F6;
-                margin-bottom: 18px;
-
-                @include respond-to('md') {
-                    margin-bottom: 14px;
-                    padding-bottom: 10px;
-                }
-
-                span {
-                    font-size: 13px;
-                    font-weight: 700;
-                    color: #3b82f6;
-                    letter-spacing: 1.2px;
-                    text-transform: uppercase;
-                    display: block;
-                }
-            }
-
-            // 2-Column Grid
-            .marketsGrid {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                column-gap: 24px;
-                row-gap: 16px;
-
-                @include respond-to('md') {
-                    column-gap: 16px;
-                    row-gap: 12px;
-                }
-
-                .marketItem {
-                    display: flex;
-                    align-items: flex-start;
-                    gap: 14px;
-                    padding: 8px 10px;
-                    border-radius: 16px;
-                    text-decoration: none;
-                    transition: background 0.2s ease, transform 0.18s ease;
-
-                    @include respond-to('md') {
-                        gap: 10px;
-                        padding: 6px 8px;
-                    }
-
-                    &:hover {
-                        background: #F8FAFC;
-                        transform: translateY(-1px);
-
-                        .iconSquircle {
-                            background: rgba(59, 130, 246, 0.15);
-                            transform: scale(1.05);
-                            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
-                        }
-
-                        .marketTitle {
-                            color: #3b82f6;
-                        }
-                    }
-
-                    .iconSquircle {
-                        width: 48px;
-                        height: 48px;
-                        min-width: 48px;
-                        border-radius: 14px;
-                        background: rgba(59, 130, 246, 0.08);
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        color: #3b82f6;
-                        transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-
-                        @include respond-to('md') {
-                            width: 40px;
-                            height: 40px;
-                            min-width: 40px;
-                            border-radius: 11px;
-
-                            svg {
-                                width: 18px;
-                                height: 18px;
-                            }
-                        }
-
-                        svg {
-                            display: block;
-                        }
-                    }
-
-                    .itemContent {
-                        display: flex;
-                        flex-direction: column;
-                        gap: 2px;
-
-                        .marketTitle {
-                            font-size: 16px;
-                            font-weight: 700;
-                            color: #111827;
-                            line-height: 1.2;
-                            transition: color 0.2s ease;
-
-                            @include respond-to('md') {
-                                font-size: 14px;
-                            }
-                        }
-
-                        .marketDesc {
-                            font-size: 12px;
-                            color: #64748B;
-                            line-height: 1.35;
-                            font-weight: 400;
-
-                            @include respond-to('md') {
-                                font-size: 11px;
-                            }
-                        }
-                    }
-                }
-            }
-        }
     }
+}
 
-    // ── Desktop CTA Wrapper ────────────────────────────────────
-    .desktopCta {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        flex-shrink: 0;
+@media (max-width: 520px) {
+    .marketList { grid-template-columns: minmax(0, 1fr); }
+}
 
-        @include respond-to('lg') {
-            gap: 10px;
-
-            button {
-                padding: 10px 18px;
-                font-size: 13.5px;
-                white-space: nowrap;
-            }
-        }
-
-        @include respond-to('md') {
-            display: none;
-        }
-
-        .loginBtn {
-            button {
-                transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, transform 0.18s ease;
-            }
-        }
-    }
-
-    // ── Mobile Header Actions (CTA + Hamburger) ────────────────
-    .headerActions {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-
-        @include respond-to('sm') {
-            gap: 8px;
-        }
-
-        // Mobile Header Login Button (Visible on mobile & tablet)
-        .mobileLoginBtn {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 8px 18px;
-            font-size: 13.5px;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            border-radius: 99px;
-            text-decoration: none;
-            border: 1.5px solid rgba(255, 255, 255, 0.85);
-            background: transparent;
-            color: #ffffff;
-            line-height: 1;
-            transition: color 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease;
-            cursor: pointer;
-            box-sizing: border-box;
-
-            @include respond-to('md') {
-                display: inline-flex;
-            }
-
-            @include respond-to('sm') {
-                padding: 7px 14px;
-                font-size: 12.5px;
-            }
-
-            &:hover {
-                border-color: #3b82f6;
-                color: #ffffff;
-                background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
-                box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
-                transform: translateY(-1px);
-            }
-
-            &:active {
-                transform: translateY(0);
-            }
-        }
-
-        .hamburgerBtn {
-            display: none;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 99px;
-            width: 42px;
-            height: 42px;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: #FFFFFF;
-            transition: all 0.22s ease;
-
-            @include respond-to('md') {
-                display: flex;
-            }
-
-            @include respond-to('sm') {
-                width: 38px;
-                height: 38px;
-            }
-
-            &:hover,
-            &.active {
-                background: rgba(59, 130, 246, 0.16);
-                border-color: rgba(59, 130, 246, 0.4);
-                color: #3b82f6;
-            }
-
-            svg {
-                width: 20px;
-                height: 20px;
-                display: block;
-            }
-        }
-    }
-
-    // ── Mobile Menu Backdrop Overlay ───────────────────────────
-    .mobileBackdrop {
-        display: none;
-
-        @include respond-to('md') {
-            display: block;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: 998;
-        }
-    }
-
-    // ── Mobile Slide-down Drawer ───────────────────────────────
-    .mobileDrawer {
-        display: none;
-
-        @include respond-to('md') {
-            display: block;
-            position: fixed;
-            top: 76px;
-            left: 20px;
-            right: 20px;
-            max-width: 600px;
-            margin: 0 auto;
-            background: rgba(8, 13, 23, 0.96);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 24px;
-            padding: 22px 20px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(59, 130, 246, 0.15);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            z-index: 999;
-            max-height: calc(100vh - 100px);
-            overflow-y: auto;
-        }
-
-        @include respond-to('sm') {
-            top: 64px;
-            left: 12px;
-            right: 12px;
-            padding: 18px 14px;
-            border-radius: 20px;
-            max-height: calc(100vh - 84px);
-        }
-
-        .mobileNavList {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        // Mobile Markets Accordion
-        .mobileMarketsBox {
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.035);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            overflow: hidden;
-
-            .mobileMarketsBtn {
-                width: 100%;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                padding: 14px 16px;
-                background: none;
-                border: none;
-                color: #FFFFFF;
-                font-size: 15px;
-                font-weight: 700;
-                cursor: pointer;
-                text-transform: uppercase;
-                letter-spacing: 0.8px;
-                transition: color 0.2s ease;
-
-                @include respond-to('sm') {
-                    font-size: 14px;
-                    padding: 12px 14px;
-                }
-
-                &.active {
-                    color: #3b82f6;
-                }
-
-                .chevron {
-                    width: 16px;
-                    height: 16px;
-                    transition: transform 0.25s ease;
-
-                    &.open {
-                        transform: rotate(180deg);
-                        color: #3b82f6;
-                    }
-                }
-            }
-
-            .mobileMarketsGrid {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 8px;
-                padding: 0 14px 14px 14px;
-
-                @include respond-to('sm') {
-                    grid-template-columns: 1fr;
-                    padding: 0 12px 12px 12px;
-                }
-
-                .mobileMarketItem {
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                    padding: 9px 12px;
-                    border-radius: 10px;
-                    background: rgba(255, 255, 255, 0.04);
-                    border: 1px solid rgba(255, 255, 255, 0.06);
-                    text-decoration: none;
-                    color: #FFFFFF;
-                    transition: all 0.2s ease;
-
-                    &:hover {
-                        background: rgba(59, 130, 246, 0.12);
-                        border-color: rgba(59, 130, 246, 0.35);
-                        color: #3b82f6;
-                    }
-
-                    .mobileMarketIcon {
-                        width: 30px;
-                        height: 30px;
-                        border-radius: 8px;
-                        background: rgba(59, 130, 246, 0.15);
-                        color: #3b82f6;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        flex-shrink: 0;
-
-                        svg {
-                            width: 17px;
-                            height: 17px;
-                        }
-                    }
-
-                    .mobileMarketMeta {
-                        display: flex;
-                        flex-direction: column;
-
-                        .mobileMarketTitle {
-                            font-size: 13.5px;
-                            font-weight: 700;
-                            line-height: 1.2;
-                        }
-
-                        .mobileMarketDesc {
-                            font-size: 11px;
-                            color: rgba(255, 255, 255, 0.55);
-                        }
-                    }
-                }
-            }
-        }
-
-        // Mobile Nav Item
-        .mobileNavLink {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 16px;
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 14.5px;
-            font-weight: 650;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            text-decoration: none;
-            border-radius: 12px;
-            transition: all 0.2s ease;
-
-            @include respond-to('sm') {
-                font-size: 13.5px;
-                padding: 11px 14px;
-            }
-
-            &:hover {
-                background: rgba(255, 255, 255, 0.06);
-                color: #3b82f6;
-                padding-left: 20px;
-            }
-        }
-
-        // Mobile CTA Box
-        .mobileCtaBox {
-            margin-top: 18px;
-            padding-top: 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-
-            .mobileCtaGrid {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 12px;
-
-                @include respond-to('sm') {
-                    grid-template-columns: 1fr;
-                    gap: 10px;
-                }
-
-                a {
-                    display: block;
-                    width: 100%;
-                    text-decoration: none;
-
-                    div {
-                        width: 100%;
-                        display: block;
-                    }
-
-                    button {
-                        width: 100%;
-                        justify-content: center;
-                        padding: 12px 16px;
-                        font-size: 14px;
-                    }
-                }
-            }
-        }
+@media (prefers-reduced-motion: reduce) {
+    .header *, .header *::before, .header *::after {
+        animation: none;
+        transition: none;
     }
 }

@@ -1,242 +1,33 @@
-'use client';
+﻿import Link from 'next/link';
+import { ButtonLink } from '../ui';
+import styles from '../home.module.scss';
+import Reveal from '../reveal';
+import Accordion from './accordion';
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import styles from './faq.module.scss';
-import Link from 'next/link';
-
-// ── Complete FAQ Questions List ───────────────────────────────────────
-const FAQ_ITEMS = [
-    {
-        id: 'faq-1',
-        question: 'What is FIFO Markets?',
-        answer:
-            'FIFO Markets is a next-generation multi-asset trading and fintech ecosystem designed for retail and institutional traders worldwide. We provide seamless access to global financial markets—including Forex, commodities, indices, and digital assets—with institutional-grade liquidity, ultra-tight spreads starting from 0.0 pips, and lightning-fast execution (<12ms). Built on high transparency, segregated fund security, and advanced trading infrastructure, FIFO Markets empowers you to trade with prime precision and confidence.',
-        tags: ['Multi-Asset Broker', 'Ultra-Low Spreads', 'Prime Execution'],
-    },
-    {
-        id: 'faq-2',
-        question: 'Does FIFO Markets offer an Introducing Broker (IB) or partner program?',
-        answer:
-            'Yes. FIFO Markets offers a transparent Introducing Broker (IB) and partner program. Qualified partners receive competitive, volume-based rebate commissions tied strictly to client trading activity and execution turnover, with full reporting transparency and no multi-level recruitment schemes.',
-        tags: ['Partner Program', 'Volume Rebates', 'IB Commissions'],
-    },
-    {
-        id: 'faq-3',
-        question: 'What is the minimum deposit required to start trading?',
-        answer:
-            'You can begin trading with as little as $50 on our Standard account. FIFO Markets offers flexible account tiers designed to accommodate retail traders, algorithmic strategy developers, and high-volume professional traders alike. Every tier provides institutional-grade execution speeds and transparent pricing.',
-        tags: ['Low Barrier', '$50 Minimum', 'Instant Activation'],
-    },
-    {
-        id: 'faq-4',
-        question: 'How are my capital and private account data secured?',
-        answer:
-            'Security is our foundational priority. Platform funds are held across institutional cold-storage reserves and audited multi-signature smart contract vaults. Our infrastructure is secured with 256-bit SSL encryption, decentralized EVM custody mechanisms, and rigorous automated risk buffers preventing drawdown beyond calibrated limits.',
-        tags: ['Cold Storage', 'Smart Contract Audited', 'Multi-Sig Security'],
-    },
-    {
-        id: 'faq-5',
-        question: 'How do withdrawals work and what is the processing time?',
-        answer:
-            'Withdrawals on FIFO Markets are automated and accessible 24/7. You can withdraw your trading capital, profits, and partner commissions securely via bank transfer, cards, or supported payment options. Requests are processed with high efficiency and zero arbitrary holding periods.',
-        tags: ['Instant 24/7', 'Multi-Method', 'Zero Hidden Fees'],
-    },
-    {
-        id: 'faq-6',
-        question: 'Do I need prior trading experience or technical knowledge?',
-        answer:
-            'No prior financial knowledge, technical analysis skills, or programming experience is required. FIFO Markets is engineered for complete ease of use: once you select a plan and connect your account, our autonomous AI algorithms handle market surveillance, trend analysis, order sizing, and portfolio optimization automatically.',
-        tags: ['100% Hands-Free', 'Beginner Friendly', 'Autonomous Engine'],
-    },
-
-    {
-        id: 'faq-7',
-        question: 'How can I contact customer support if I need assistance?',
-        answer:
-            'Our international support team is on standby 24/7. You can connect with us directly via our official Telegram support channel, open a high-priority ticket in your account dashboard, or email our support specialists at support@fifomarkets.com. We typically respond within minutes.',
-        tags: ['24/7 Live Support', 'Telegram Community', 'Dedicated Desk'],
-    },
+const questions = [
+    ['What is FIFO Markets?', <>FIFO Markets is a multi-asset trading provider. You can explore <Link href="#markets">available markets</Link> and trade through MetaTrader 5.</>],
+    ['Which account should I choose?', <>Compare spreads, commissions and account requirements on the <Link href="/account-type">account types page</Link> before choosing an account.</>],
+    ['Does FIFO Markets have an Introducing Broker program?', <>Yes. Visit the <Link href="/introducing-broker">Introducing Broker page</Link> for details about the program and how to apply.</>],
+    ['Where can I find information about deposits and withdrawals?', <>Sign in to the client portal to review available payment options. If you have a question about a specific transaction, <Link href="/contact">contact the support team</Link>.</>],
+    ['Can I trade on my phone?', <>Yes. MetaTrader 5 is available for iOS and Android. Choose your device in the <Link href="#terminals">download section</Link>.</>],
+    ['How does FIFO Markets handle my personal information?', <>See the <Link href="/privacy-policy">privacy policy</Link> for information about how FIFO Markets collects, uses and protects personal information.</>],
+    ['Where can I review the risks of trading?', <>Read the <Link href="/risk-disclosure">risk disclosure</Link> before opening an account or placing a trade.</>],
+    ['How can I contact FIFO Markets?', <>Use the <Link href="/contact">contact page</Link> to find the support team’s contact details.</>],
 ];
 
 export default function Faq() {
-    const [openId, setOpenId] = useState('faq-1'); // First question open by default
-
-    const toggleFaq = (id) => {
-        setOpenId((prev) => (prev === id ? null : id));
-    };
-
     return (
-        <section className={styles.faqSection} id="faq">
-            {/* Ambient Background Accents */}
-            <div className={styles.ambientGlowTop} />
-            <div className={styles.ambientGlowBottom} />
-
-            <div className={styles.container}>
-                {/* ── Section Header ────────────────────────────────────── */}
-                <motion.div
-                    className={styles.header}
-                    initial={{ opacity: 0, y: 25 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                >
-                    <div className={styles.badgePill}>
-                        <span className={styles.beaconDot} />
-                        <span>FAQ &amp; Knowledge Base</span>
-                    </div>
-                    <h2 className={styles.title}>
-                        Frequently Asked <span className={styles.highlight}>Questions</span>
-                    </h2>
-                    <p className={styles.subtitle}>
-                        Everything you need to know about FIFO Markets, multi-asset trading,
-                        algorithmic execution tools, and platform security.
-                    </p>
-                </motion.div>
-
-                {/* ── Accordion List (Without Tabs) ─────────────────────── */}
-                <div className={styles.accordionList}>
-                    {FAQ_ITEMS.map((faq, idx) => {
-                        const isOpen = openId === faq.id;
-                        const indexStr = String(idx + 1).padStart(2, '0');
-
-                        return (
-                            <motion.div
-                                key={faq.id}
-                                className={`${styles.accordionItem} ${isOpen ? styles.itemOpen : ''
-                                    }`}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.2 }}
-                                transition={{
-                                    duration: 0.5,
-                                    delay: idx * 0.05,
-                                    ease: [0.16, 1, 0.3, 1],
-                                }}
-                            >
-                                <span className={styles.indicatorBar} />
-
-                                <div
-                                    className={styles.questionRow}
-                                    onClick={() => toggleFaq(faq.id)}
-                                    role="button"
-                                    tabIndex={0}
-                                    onKeyDown={(e) => {
-                                        if (e.key === 'Enter' || e.key === ' ') {
-                                            e.preventDefault();
-                                            toggleFaq(faq.id);
-                                        }
-                                    }}
-                                    aria-expanded={isOpen}
-                                >
-                                    <div className={styles.questionLeft}>
-                                        <span className={styles.indexBadge}>{indexStr}</span>
-                                        <h3 className={styles.questionText}>{faq.question}</h3>
-                                    </div>
-
-                                    <div className={styles.iconButton} aria-hidden="true">
-                                        <svg
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="2.5"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        >
-                                            <line x1="12" y1="5" x2="12" y2="19" />
-                                            <line x1="5" y1="12" x2="19" y2="12" />
-                                        </svg>
-                                    </div>
-                                </div>
-
-                                <AnimatePresence initial={false}>
-                                    {isOpen && (
-                                        <motion.div
-                                            className={styles.answerWrap}
-                                            initial={{ height: 0, opacity: 0 }}
-                                            animate={{
-                                                height: 'auto',
-                                                opacity: 1,
-                                                transition: {
-                                                    height: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
-                                                    opacity: { duration: 0.25, delay: 0.05 },
-                                                },
-                                            }}
-                                            exit={{
-                                                height: 0,
-                                                opacity: 0,
-                                                transition: {
-                                                    height: { duration: 0.3, ease: [0.16, 1, 0.3, 1] },
-                                                    opacity: { duration: 0.2 },
-                                                },
-                                            }}
-                                        >
-                                            <div className={styles.answerContent}>
-                                                <p>{faq.answer}</p>
-                                                {faq.tags && faq.tags.length > 0 && (
-                                                    <div className={styles.tagPills}>
-                                                        {faq.tags.map((tag) => (
-                                                            <span
-                                                                key={tag}
-                                                                className={styles.tagPill}
-                                                            >
-                                                                #{tag}
-                                                            </span>
-                                                        ))}
-                                                    </div>
-                                                )}
-                                            </div>
-                                        </motion.div>
-                                    )}
-                                </AnimatePresence>
-                            </motion.div>
-                        );
-                    })}
-                </div>
-
-                {/* ── Support & Helpdesk CTA Banner ─────────────────────── */}
-                <motion.div
-                    className={styles.supportCard}
-                    initial={{ opacity: 0, y: 25 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                >
-                    <div className={styles.supportGlow} />
-
-                    <div className={styles.supportLeft}>
-                        <h3 className={styles.supportTitle}>Still have questions about FIFO Markets?</h3>
-                        <p className={styles.supportDesc}>
-                            Can&apos;t find the answer you&apos;re looking for? Our dedicated 24/7 technical
-                            desk and active global community of traders are here to help.
-                        </p>
-                    </div>
-
-                    <div className={styles.supportActions}>
-                        <a
-                            href="https://t.me"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.btnPrimary}
-                        >
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2.2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            >
-                                <line x1="22" y1="2" x2="11" y2="13" />
-                                <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                            </svg>
-                            <span>Telegram Community</span>
-                        </a>
-                        <Link href="/contact" className={styles.btnSecondary}>
-                            <span>Contact Support</span>
-                        </Link>
-                    </div>
-                </motion.div>
+        <section className={`${styles.section} ${styles.tint}`} id="faq" aria-labelledby="faq-title">
+            <div className={`${styles.wrap} ${styles.faqGrid}`}>
+                <Reveal>
+                    <p className={styles.eyebrow}>SUPPORT</p>
+                    <h2 id="faq-title">Frequently asked questions.</h2>
+                    <p className={styles.lede}>Need help with your account or platform setup?</p>
+                    <ButtonLink href="/contact">Contact support</ButtonLink>
+                </Reveal>
+                <Reveal delay={0.08}>
+                    <Accordion questions={questions} />
+                </Reveal>
             </div>
         </section>
     );

@@ -6,7 +6,7 @@
 
     // ── White Outline Button (Hero Secondary, etc.) ──
     &.white {
-        button {
+        > :is(button, a) {
             border: 1.5px solid rgba(255, 255, 255, 0.85);
             background: transparent;
             color: #ffffff;
@@ -31,7 +31,7 @@
 
     // ── Dark/Light Surface Outline Button ──
     &.dark {
-        button {
+        > :is(button, a) {
             background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
             border: 1px solid #2563eb;
             color: #fff;
@@ -56,7 +56,7 @@
 
     // ── Dedicated Blue Variant (Normal: Blue, Hover: Yellow) ──
     &.blue {
-        button {
+        > :is(button, a) {
             background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
             border: 1px solid #2563eb;
             color: #ffffff;
@@ -80,7 +80,7 @@
     }
 
     // ── Default Primary Button (Normal: Royal Blue, Hover: Electric Blue Glow & Shimmer) ──
-    button {
+    > :is(button, a) {
         position: relative;
         overflow: hidden;
         z-index: 1;
