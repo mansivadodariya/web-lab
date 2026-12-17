@@ -21,13 +21,13 @@ export default function BestPlatforms() {
         <section className={styles.bestPlatforms}>
             <div className={styles.glowAmbient} />
 
-            <div className={styles.container}>
+            <div className={styles.container} data-forex-container>
                 <div className={styles.platformsGrid}>
                     {/* Left Title Column */}
                     <motion.div
                         className={styles.titleCol}
-                        initial={{ opacity: 0, x: -35 }}
-                        whileInView={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0.76, y: 14 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
                     >
@@ -47,6 +47,8 @@ export default function BestPlatforms() {
                                     key={platform}
                                     type="button"
                                     className={`${styles.tab} ${activePlatform === platform ? styles.activeTab : ''}`}
+                                    aria-pressed={activePlatform === platform}
+                                    data-forex-platform
                                     onClick={() => setActivePlatform(platform)}
                                 >
                                     {platform}
@@ -60,9 +62,9 @@ export default function BestPlatforms() {
                         {CHECKLIST.map((item, index) => (
                             <motion.div
                                 key={item}
-                                className={styles.checkItem}
-                                initial={{ opacity: 0, x: 35 }}
-                                whileInView={{ opacity: 1, x: 0 }}
+                                className={styles.checkItem} data-forex-card
+                                initial={{ opacity: 0.76, y: 14 }}
+                                whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: index * 0.1 }}
                             >

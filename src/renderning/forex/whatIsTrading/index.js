@@ -10,13 +10,13 @@ export default function WhatIsTrading() {
         <section className={styles.whatIsTrading}>
             <div className={styles.glowLeft} />
 
-            <div className={styles.container}>
+            <div className={styles.container} data-forex-container>
                 <div className={styles.grid}>
                     {/* Left Text Items */}
                     <motion.div
                         className={styles.textCol}
-                        initial={{ opacity: 0, x: -35 }}
-                        whileInView={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0.76, y: 14 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     >
@@ -36,12 +36,12 @@ export default function WhatIsTrading() {
                     {/* Right Interactive Vector Visual */}
                     <motion.div
                         className={styles.visualCol}
-                        initial={{ opacity: 0, x: 50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0.76, y: 14 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        <div className={styles.visualCard}>
+                        <div className={styles.visualCard} data-forex-card>
                             <div className={styles.cardTopBar}>
                                 <div className={styles.currencyPairBadge}>
                                     <span className={styles.flagPill}>🇪🇺 🇺🇸</span>

@@ -15,7 +15,7 @@ export default function ContentSection() {
         <section className={styles.contentSection}>
             <div className={styles.glowAmbient} />
 
-            <div className={styles.container}>
+            <div className={styles.container} data-forex-container>
                 {/* Center Button */}
                 <motion.div
                     className={styles.centerButton}
@@ -43,7 +43,7 @@ export default function ContentSection() {
                     {STATS.map((item, index) => (
                         <motion.div
                             key={item.label}
-                            className={styles.statItem}
+                            className={styles.statItem} data-forex-card
                             initial={{ opacity: 0, y: 35 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}

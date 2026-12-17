@@ -73,7 +73,7 @@ export default function HowToStart({ steps = STEPS } = {}) {
         <section className={styles.cardSection}>
             <div className={styles.glowAmbient} />
 
-            <div className={styles.container}>
+            <div className={styles.container} data-forex-container>
                 {/* Header */}
                 <div className={styles.sectionHeader}>
                     <motion.h2
@@ -92,15 +92,13 @@ export default function HowToStart({ steps = STEPS } = {}) {
                         viewport={{ once: true }}
                         transition={{ duration: 0.7 }}
                     >
-                        <a href='https://client.fifomarkets.com/login' target='_blank'>
-                            <Button text="Start Trading" />
-                        </a>
+                        <Button href="https://client.fifomarkets.com/login" external text="Start Trading" />
                     </motion.div>
                 </div>
 
                 {/* Main Interactive Screen Box */}
                 <motion.div
-                    className={styles.mainBox}
+                    className={styles.mainBox} data-forex-card
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -177,7 +175,7 @@ export default function HowToStart({ steps = STEPS } = {}) {
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: index * 0.1 }}
                             >
-                                <button type="button" className={styles.stepBtn}>
+                                <button type="button" className={styles.stepBtn} data-forex-step aria-pressed={isActive}>
                                     STEP {s.step}
                                 </button>
                                 <h3>{s.title}</h3>

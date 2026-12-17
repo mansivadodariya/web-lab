@@ -10,7 +10,7 @@ const ExecutionGraphic = '/assets/images/forex.png';
 export default function VisionSection() {
     return (
         <section className={styles.visionSection}>
-            <div className={styles.container}>
+            <div className={styles.container} data-forex-container>
                 {/* Title */}
                 <motion.h2
                     initial={{ opacity: 0, y: 35, filter: 'blur(8px)' }}
@@ -40,12 +40,8 @@ export default function VisionSection() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.7, delay: 0.25 }}
                 >
-                    <a href='https://client.fifomarkets.com/login' target='_blank'>
-                        <Button text="Open Live account" />
-                    </a>
-                    <a href='https://client.fifomarkets.com/login' target='_blank'>
-                        <Button text="Register Now" dark />
-                    </a>
+                    <Button href="https://client.fifomarkets.com/login" external text="Open Live account" />
+                    <Button href="https://client.fifomarkets.com/login" external text="Register Now" dark />
                 </motion.div>
 
             </div>
