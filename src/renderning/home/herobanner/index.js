@@ -1,5 +1,5 @@
 'use client';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import styles from './herobanner.module.scss';
 import Button from '@/components/button';
@@ -65,6 +65,26 @@ const videoVariants = {
 
 // ─────────────────────────────────────────────────────────
 export default function HeroBanner() {
+    const licenseCardSlotRef = useRef(null);
+
+    useEffect(() => {
+        const licenseCardSlot = licenseCardSlotRef.current;
+        if (!licenseCardSlot) return;
+
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://fx-web-config.oss-accelerate.aliyuncs.com/wikilicense-v2.js';
+        script.dataset.wlId = '66d4e3fd-8a32-4fb3-9f1d-43bcdc80d878';
+        script.dataset.wlClass = 'wikilicense-card-style18';
+        script.dataset.wlCode = '4016968854';
+        script.dataset.wlScale = '150';
+        licenseCardSlot.appendChild(script);
+
+        return () => {
+            licenseCardSlot.replaceChildren();
+        };
+    }, []);
+
     return (
         <div className={styles.herobanner}>
 
@@ -128,6 +148,8 @@ export default function HeroBanner() {
                             <Button text="Login" white />
                         </a>
                     </motion.div>
+
+                    <div className={styles.licenseCardSlot} ref={licenseCardSlotRef} />
 
                     {/* Stats Row — each stat animates individually */}
                     <motion.div
