@@ -248,7 +248,7 @@ export default function WhyTradeForex() {
             <div className={styles.glowLeft} />
             <div className={styles.glowRight} />
 
-            <div className={styles.container}>
+            <div className={styles.container} data-forex-container>
                 {/* Modern Section Header */}
                 <motion.div
                     className={styles.title}
@@ -274,13 +274,12 @@ export default function WhyTradeForex() {
                         execution across 60+ global currency pairs with negative balance protection.
                     </p>
                 </motion.div>
-
                 {/* 6 Modern Cards Bento Grid */}
                 <div className={styles.grid}>
                     {CARDS.map((card, index) => (
                         <motion.div
                             key={card.id}
-                            className={styles.cardItem}
+                            className={styles.cardItem} data-forex-card
                             variants={cardVariants}
                             custom={index}
                             initial="hidden"
@@ -333,12 +332,8 @@ export default function WhyTradeForex() {
                             <p>Open a live account in under 3 minutes or practice risk-free on a demo account.</p>
                         </div>
                         <div className={styles.btnAlign}>
-                            <a href='https://client.fifomarkets.com/login' target='_blank'>
-                                <Button text="Start Trading" />
-                            </a>
-                            <a href='https://client.fifomarkets.com/login' target='_blank'>
-                                <Button text="Login" white />
-                            </a>
+                            <Button href="https://client.fifomarkets.com/login" external text="Start Trading" />
+                            <Button href="https://client.fifomarkets.com/login" external text="Login" white />
                         </div>
                     </div>
                 </motion.div>

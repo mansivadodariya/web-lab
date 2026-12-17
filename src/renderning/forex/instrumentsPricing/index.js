@@ -30,7 +30,7 @@ export default function InstrumentsPricing() {
         <section className={styles.instrumentsPricing} id="pricing">
             <div className={styles.glowAmbient} />
 
-            <div className={styles.container}>
+            <div className={styles.container} data-forex-container>
                 {/* Title */}
                 <motion.div
                     className={styles.title}
@@ -46,7 +46,7 @@ export default function InstrumentsPricing() {
 
                 {/* Table */}
                 <motion.div
-                    className={styles.tableUi}
+                    className={styles.tableUi} data-forex-card
                     initial={{ opacity: 0, y: 25 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}

@@ -1,0 +1,101 @@
+﻿.forex {
+    --ink: #10213d;
+    --muted: #4e6078;
+    --blue: #2457e6;
+    --line: #dce5f2;
+    --night: #09162e;
+    --soft: #eff4fc;
+    --Gradient-Primary: linear-gradient(135deg, #3262e8, #2457e6);
+    --Gradient-Button: linear-gradient(135deg, #c2d3ff, #a5bdff);
+    background: var(--soft);
+    color: var(--ink);
+    font-family: var(--font-forex), Arial, sans-serif;
+
+    :is(a, button) { font-family: inherit; }
+
+    :is(a, button):focus-visible {
+        outline: 3px solid #648cff;
+        outline-offset: 4px;
+    }
+
+    section[id] { scroll-margin-top: 100px; }
+}
+
+.body {
+    display: grid;
+    gap: clamp(13px, 2.5vw, 30px);
+    width: min(100% - clamp(24px, 7vw, 122px), 1240px);
+    margin-inline: auto;
+    padding-block: clamp(24px, 4vw, 64px);
+}
+
+.surface {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: clamp(13px, 2vw, 24px);
+    background: white;
+
+    > section {
+        min-width: 0;
+        padding-block: clamp(31px, 5.5vw, 78px);
+        border-radius: inherit;
+        background: transparent;
+        overflow-x: clip;
+    }
+
+    > section > [data-forex-container] {
+        width: 100%;
+        max-width: 1170px;
+        padding-inline: clamp(13px, 3.25vw, 41px);
+        margin-inline: auto;
+    }
+
+    :is(h2, h2 span) {
+        font-family: inherit;
+        font-size: clamp(1.85rem, 3.9vw, 3.55rem);
+        line-height: 1.14;
+        letter-spacing: -.025em;
+        text-wrap: balance;
+    }
+
+    h3 { line-height: 1.25; letter-spacing: -.012em; }
+    tbody tr { transition: background-color .2s; }
+    tbody tr:hover { background-color: #527bed14; }
+}
+
+.dark {
+    border-color: #344f7f;
+    background: radial-gradient(ellipse at 85% 10%, #1e3870, transparent 66%), var(--night);
+
+    :is(h2, h2 span) { -webkit-text-fill-color: currentColor; }
+    h2 span { color: #a5bdff; background: none; }
+}
+
+.forex [data-forex-card] {
+    transition: translate .22s ease-out, box-shadow .22s ease-out, border-color .22s ease-out;
+
+    &:is(:hover, :focus-within) {
+        border-color: #8ba7f0;
+        box-shadow: 0 12px 28px #1742bf24;
+    }
+}
+
+.forex .body .surface [data-forex-container] button[data-forex-platform][aria-pressed='true'] {
+    border-color: #a5bdff;
+    background: #c2d3ff;
+    color: #102457;
+    box-shadow: 0 4px 15px #2457e639;
+}
+
+.forex .body .surface [data-forex-container] button[data-forex-step][aria-pressed='true'] {
+    color: #102457;
+    box-shadow: 0 4px 15px #2457e639;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .forex [data-forex-card]:hover { translate: 0 -3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .forex *, .forex *::before, .forex *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
