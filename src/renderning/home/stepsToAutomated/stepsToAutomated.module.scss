@@ -31,140 +31,90 @@
     }
 }
 
-@keyframes flowPulse {
-    0% {
-        top: 0%;
-        opacity: 0;
-    }
-    30% {
-        opacity: 1;
-    }
-    70% {
-        opacity: 1;
-    }
-    100% {
-        top: 100%;
-        opacity: 0;
-    }
-}
-
+// The section is a tall scroll track; .pin stays on screen while the steps change.
+// overflow: clip (not hidden) so the sticky .pin still sticks.
 .stepsSection {
+    --steps: 3;
+    position: relative;
+    height: calc(100dvh + var(--steps) * 75dvh);
     background-color: #05080E;
     color: #FFFFFF;
-    padding: 120px 0 135px 0;
-    position: relative;
-    overflow: hidden;
+    overflow: clip;
 
-    @include respond-to('lg') {
-        padding: 95px 0 115px 0;
+    &.static {
+        height: auto;
     }
 
-    @include respond-to('md') {
-        padding: 80px 0 95px 0;
-    }
-
-    @include respond-to('tab') {
-        padding: 65px 0 80px 0;
-    }
-
-    @include respond-to('sm') {
-        padding: 50px 0 65px 0;
-    }
-
-    // ── Ambient Background Glows ───────────────────────────────
-    .glowTop {
-        position: absolute;
+    // ── Pinned stage ───────────────────────────────────────────
+    .pin {
+        position: sticky;
         top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 900px;
-        height: 400px;
-        background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
-        filter: blur(80px);
-        pointer-events: none;
-        z-index: 1;
+        height: 100dvh;
+        min-height: 680px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 118px 0 24px;
+        overflow: hidden;
     }
 
-    .glowRight {
-        position: absolute;
-        top: 25%;
-        right: -12%;
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(circle, rgba(59, 130, 246, 0.07) 0%, transparent 65%);
-        filter: blur(90px);
-        pointer-events: none;
-        z-index: 1;
-
-        @include respond-to('tab') {
-            display: none;
-        }
-    }
-
-    .glowLeft {
-        position: absolute;
-        bottom: 15%;
-        left: -12%;
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(circle, rgba(37, 99, 235, 0.06) 0%, transparent 65%);
-        filter: blur(90px);
-        pointer-events: none;
-        z-index: 1;
-
-        @include respond-to('tab') {
-            display: none;
-        }
-    }
-
-    // ── Grid Crosshair Accents ─────────────────────────────────
-    .crosshairLine {
+    &.static .pin {
         position: relative;
-        width: 100%;
-        height: 1px;
-        background: rgba(255, 255, 255, 0.08);
-        margin-bottom: 75px;
-
-        @include respond-to('md') {
-            margin-bottom: 55px;
-        }
-
-        @include respond-to('tab') {
-            margin-bottom: 40px;
-        }
+        height: auto;
+        min-height: 0;
+        padding: 80px 0 70px;
 
         @include respond-to('sm') {
-            margin-bottom: 30px;
+            padding: 56px 0 50px;
+        }
+    }
+
+    // A dark take on the reference's horizon: a lit sky band and a reflective floor
+    .scenery {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+            radial-gradient(60% 45% at 70% 62%, rgba(59, 130, 246, 0.16), transparent 70%),
+            radial-gradient(40% 30% at 15% 20%, rgba(37, 99, 235, 0.08), transparent 70%),
+            linear-gradient(180deg, #05080e 0%, #071024 52%, #0a1a38 62%, #060b17 63%, #05080e 100%);
+
+        // horizon line
+        &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 62%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(143, 192, 255, 0.45) 30%, rgba(143, 192, 255, 0.7) 70%, transparent);
+            box-shadow: 0 0 24px 4px rgba(59, 130, 246, 0.25);
         }
 
-        .plusMarkerLeft {
+        // distant ridge
+        &::after {
+            content: '';
             position: absolute;
-            left: 20%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            color: #60a5fa;
-            font-size: 14px;
-            font-weight: 700;
-            line-height: 1;
+            left: 0;
+            right: 0;
+            top: calc(62% - 46px);
+            height: 46px;
+            background: rgba(20, 40, 80, 0.55);
+            clip-path: polygon(0 100%, 0 70%, 8% 40%, 16% 62%, 27% 28%, 38% 58%, 46% 46%, 55% 75%, 63% 38%, 74% 60%, 84% 30%, 92% 55%, 100% 42%, 100% 100%);
+            filter: blur(1px);
         }
+    }
 
-        .plusMarkerRight {
-            position: absolute;
-            right: 20%;
-            top: 50%;
-            transform: translate(50%, -50%);
-            color: #60a5fa;
-            font-size: 14px;
-            font-weight: 700;
-            line-height: 1;
-        }
+    .inner {
+        position: relative;
+        z-index: 2;
     }
 
     // ── Section Header ─────────────────────────────────────────
     .header {
         text-align: center;
         max-width: 720px;
-        margin: 0 auto 60px auto;
+        margin: 0 auto clamp(28px, 4.5dvh, 48px) auto;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -189,7 +139,7 @@
             font-weight: 600;
             color: #60a5fa;
             letter-spacing: 0.3px;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             backdrop-filter: blur(10px);
 
             .badgePulse {
@@ -211,7 +161,7 @@
         }
 
         .title {
-            font-size: clamp(32px, 4.5vw, 50px);
+            font-size: clamp(30px, min(3.6vw, 5.6dvh), 48px);
             font-weight: 800;
             line-height: 1.15;
             letter-spacing: -0.6px;
@@ -237,11 +187,11 @@
         }
 
         .subtitle {
-            font-size: 17.5px;
+            font-size: 16.5px;
             line-height: 1.62;
             color: rgba(255, 255, 255, 0.68);
             margin: 0;
-            max-width: 620px;
+            max-width: 760px;
 
             @include respond-to('md') {
                 font-size: 16px;
@@ -250,150 +200,6 @@
             @include respond-to('sm') {
                 font-size: 14.5px;
             }
-        }
-    }
-
-    // ── Timeline Workflow ──────────────────────────────────────
-    .timeline {
-        position: relative;
-        max-width: 1040px;
-        margin: 0 auto;
-    }
-
-    // ── Step Rows ──────────────────────────────────────────────
-    .stepRow {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-        gap: 48px;
-        position: relative;
-        z-index: 2;
-
-        @include respond-to('lg') {
-            gap: 36px;
-        }
-
-        @include respond-to('md') {
-            grid-template-columns: 1fr;
-            gap: 28px;
-            max-width: 680px;
-            margin: 0 auto;
-        }
-
-        @include respond-to('tab') {
-            gap: 24px;
-        }
-
-        @include respond-to('sm') {
-            gap: 20px;
-        }
-
-        &.rowReverse {
-            @include respond-to('md') {
-                display: flex;
-                flex-direction: column-reverse;
-            }
-        }
-    }
-
-    // Column Placements
-    .leftCol {
-        display: flex;
-        justify-content: flex-start;
-
-        @include respond-to('md') {
-            justify-content: center;
-        }
-    }
-
-    .rightCol {
-        display: flex;
-        justify-content: flex-start;
-
-        @include respond-to('md') {
-            justify-content: center;
-        }
-    }
-
-    .textColLeft {
-        display: flex;
-        justify-content: flex-start;
-
-        @include respond-to('md') {
-            justify-content: center;
-        }
-    }
-
-    .cardColRight {
-        display: flex;
-        justify-content: flex-end;
-
-        @include respond-to('md') {
-            justify-content: center;
-        }
-    }
-
-    // ── Card Composite (Step Number Badge + Glass Card) ────────
-    .cardComposite {
-        display: flex;
-        align-items: flex-start;
-        gap: 20px;
-        position: relative;
-        width: 100%;
-
-        @include respond-to('sm') {
-            flex-direction: column;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .stepNumberBadge {
-            position: relative;
-            width: 58px;
-            height: 58px;
-            border-radius: 18px;
-            background: rgba(59, 130, 246, 0.1);
-            border: 1px solid rgba(59, 130, 246, 0.28);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-top: 6px;
-            backdrop-filter: blur(10px);
-
-            @include respond-to('sm') {
-                width: 48px;
-                height: 48px;
-                border-radius: 14px;
-                margin-top: 0;
-            }
-
-            .stepNumber {
-                font-family: monospace;
-                font-size: 24px;
-                font-weight: 850;
-                color: #60a5fa;
-                line-height: 1;
-
-                @include respond-to('sm') {
-                    font-size: 20px;
-                }
-            }
-
-            .stepGlowRing {
-                position: absolute;
-                inset: -2px;
-                border-radius: inherit;
-                border: 1px solid rgba(96, 165, 250, 0.35);
-                opacity: 0.6;
-                pointer-events: none;
-            }
-        }
-
-        .cardWrapper {
-            flex: 1;
-            min-width: 0;
-            width: 100%;
         }
     }
 
@@ -447,7 +253,7 @@
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             gap: 12px;
 
             @include respond-to('sm') {
@@ -845,130 +651,610 @@
         }
     }
 
-    // ── Step Text Block ────────────────────────────────────────
-    .stepText {
-        max-width: 440px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
+    // ── Stage: step list on the left, device on the right ─────
+    .stage {
+        display: grid;
+        grid-template-columns: minmax(280px, 380px) 1fr;
+        align-items: center;
+        gap: clamp(32px, 5vw, 80px);
 
-        @include respond-to('tab') {
-            max-width: 100%;
-            text-align: left;
-        }
-
-        .stepTagPill {
-            font-family: monospace;
-            font-size: 11.5px;
-            font-weight: 750;
-            color: #60a5fa;
-            letter-spacing: 1px;
-            margin-bottom: 2px;
-        }
-
-        h3 {
-            font-size: 26px;
-            font-weight: 750;
-            color: #FFFFFF;
-            letter-spacing: -0.4px;
-            margin: 0;
-            line-height: 1.25;
-
-            @include respond-to('md') {
-                font-size: 22px;
-            }
-
-            @include respond-to('sm') {
-                font-size: 20px;
-            }
-        }
-
-        p {
-            font-size: 15px;
-            line-height: 1.62;
-            color: rgba(255, 255, 255, 0.65);
-            margin: 0 0 6px 0;
-            font-weight: 400;
-
-            @include respond-to('sm') {
-                font-size: 14px;
-            }
-        }
-
-        .stepBulletList {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-
-            li {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                font-size: 13.5px;
-                color: rgba(255, 255, 255, 0.82);
-                line-height: 1.4;
-
-                @include respond-to('sm') {
-                    font-size: 12.5px;
-                }
-
-                .checkIcon {
-                    width: 18px;
-                    height: 18px;
-                    border-radius: 50%;
-                    background: rgba(59, 130, 246, 0.15);
-                    border: 1px solid rgba(59, 130, 246, 0.35);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    font-size: 11px;
-                    font-weight: 700;
-                    color: #60a5fa;
-                    flex-shrink: 0;
-                }
-            }
+        @include respond-to('md') {
+            grid-template-columns: 1fr;
+            gap: 40px;
         }
     }
 
-    // ── Modern Traveling Flow Connector ────────────────────────
-    .connectorRow {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 70px;
+    // Each step is its own card; a short line in the gap links one card to the next
+    .stepList {
+        --step-gap: 14px;
         position: relative;
-        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: var(--step-gap);
+        margin: 0;
+        padding: 0;
+        list-style: none;
 
-        @include respond-to('tab') {
-            height: 45px;
+        > li {
+            position: relative;
         }
 
-        .connectorTrack {
-            position: relative;
-            width: 2px;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.08);
+        // Connector under each card's number (number centre = 20px padding + 17px)
+        > li:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 37px;
+            top: 100%;
+            height: var(--step-gap);
+            width: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: background 0.4s ease;
+            pointer-events: none;
+        }
+
+        > li.done::after {
+            background: linear-gradient(180deg, #3b82f6, rgba(59, 130, 246, 0.4));
+        }
+
+        @include respond-to('md') {
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto;
+        }
+    }
+
+    .stepItem {
+        position: relative;
+        display: block;
+        width: 100%;
+        padding: 16px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(12, 21, 40, 0.85), rgba(7, 12, 25, 0.9));
+        box-shadow: 0 16px 36px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(12px);
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.3s ease, transform 0.3s ease;
+
+        &:focus-visible {
+            outline: 2px solid #60a5fa;
+            outline-offset: 2px;
+        }
+
+        &:not(.active):hover {
+            border-color: rgba(96, 165, 250, 0.25);
+            transform: translateX(4px);
+
+            .stepHead {
+                color: #fff;
+            }
+        }
+
+        &.active {
+            border-color: transparent;
+        }
+    }
+
+    // The highlight slides from step to step (framer layoutId)
+    .highlightBg {
+        position: absolute;
+        inset: -1px; // cover the card's own border
+        border-radius: inherit;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(20, 34, 64, 0.7));
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-top-color: rgba(255, 255, 255, 0.22);
+        box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.7), 0 0 30px rgba(59, 130, 246, 0.12);
+        backdrop-filter: blur(16px);
+    }
+
+    .stepHead {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 16px;
+        font-weight: 650;
+        line-height: 1.3;
+        color: rgba(255, 255, 255, 0.62);
+        transition: color 0.3s ease;
+    }
+
+    .active .stepHead {
+        color: #fff;
+    }
+
+    .stepIndex {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-family: monospace;
+        font-size: 13px;
+        font-weight: 800;
+        color: #60a5fa;
+        // tint over an opaque fill so the connector line does not show through
+        background: linear-gradient(rgba(59, 130, 246, 0.08), rgba(59, 130, 246, 0.08)), #0a1226;
+        border: 1px solid rgba(59, 130, 246, 0.22);
+        transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .done .stepIndex {
+        color: #93c5fd;
+        border-color: rgba(59, 130, 246, 0.5);
+    }
+
+    .active .stepIndex {
+        box-shadow: 0 0 18px rgba(59, 130, 246, 0.45);
+        color: #fff;
+        background: #2563eb;
+        border-color: #3b82f6;
+    }
+
+    .stepBody {
+        position: relative;
+        overflow: hidden;
+
+        .stepDesc {
+            display: block;
+            margin: 0;
+            padding: 10px 0 0 48px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.66);
+        }
+    }
+
+    // How far through this step the scroll is
+    .stepProgress {
+        position: relative;
+        display: block;
+        height: 2px;
+        margin: 14px 0 0 48px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+
+        span {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
+            transform-origin: left;
+        }
+    }
+
+    // ── Device ─────────────────────────────────────────────────
+    .deviceArea {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        height: clamp(360px, 54dvh, 520px);
+
+        @include respond-to('md') {
+            height: auto;
+            min-height: 0;
+        }
+    }
+
+    .deviceSlot {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    // light pooled on the floor under the device
+    .floorGlow {
+        position: absolute;
+        left: 50%;
+        bottom: -26px;
+        width: 80%;
+        height: 60px;
+        translate: -50% 0;
+        background: radial-gradient(50% 50% at 50% 50%, rgba(96, 165, 250, 0.28), transparent 70%);
+        filter: blur(8px);
+        pointer-events: none;
+    }
+
+    .monitor {
+        position: relative;
+        // never taller than the device area: frame (16:10) + stand
+        width: min(100%, 640px, calc((clamp(360px, 54dvh, 520px) - 70px) * 1.6));
+
+        @include respond-to('md') {
+            width: min(100%, 640px);
+        }
+    }
+
+    .monitorFrame {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        padding: 10px;
+        border-radius: 16px;
+        background: linear-gradient(160deg, #1c2333, #07090f 60%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.6) inset;
+
+        @include respond-to('sm') {
+            padding: 6px;
+            border-radius: 10px;
+        }
+    }
+
+    .monitorNeck {
+        width: 16%;
+        height: 54px;
+        margin: 0 auto;
+        background: linear-gradient(90deg, #0d1220, #2a3346 50%, #0d1220);
+        clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+
+        @include respond-to('sm') {
+            height: 30px;
+        }
+    }
+
+    .monitorBase {
+        width: 34%;
+        height: 8px;
+        margin: 0 auto;
+        border-radius: 6px 6px 3px 3px;
+        background: linear-gradient(180deg, #2f394e, #0d1220);
+    }
+
+    .screen {
+        position: relative;
+        height: 100%;
+        border-radius: 8px;
+        overflow: hidden;
+        background:
+            radial-gradient(70% 60% at 80% 0%, rgba(59, 130, 246, 0.16), transparent 70%),
+            #060b16;
+
+        @include respond-to('sm') {
+            border-radius: 5px;
+        }
+    }
+
+    // a browser bar on the portal "page"
+    .browserBar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 28px;
+        padding: 0 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.02);
+
+        i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        span {
+            margin: 0 auto;
+            padding: 3px 14px;
             border-radius: 99px;
-            overflow: hidden;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+        }
+    }
 
-            .connectorLine {
-                width: 100%;
-                height: 100%;
-            }
+    .screenBody {
+        position: absolute;
+        inset: 28px 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 18px;
+    }
 
-            .connectorPulse {
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 35px;
-                background: linear-gradient(180deg, transparent, #3b82f6 50%, #60a5fa 100%);
-                animation: flowPulse 2.5s infinite ease-in-out;
-                box-shadow: 0 0 10px #3b82f6;
+    // The step's card, shown on the screen at a reduced scale
+    .screenCard {
+        width: 100%;
+        max-width: 480px;
+        zoom: 0.9;
+
+        @include respond-to('sm') {
+            zoom: 0.56;
+        }
+
+        .glassCard:hover {
+            transform: none;
+        }
+
+        // keep the desktop layout of the card, however small the screen
+        .plansGrid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    // Cards that pop out over the device's edge, as in the reference
+    .popout {
+        position: absolute;
+        z-index: 3;
+        padding: 14px;
+        border-radius: 16px;
+        background: linear-gradient(150deg, rgba(30, 44, 74, 0.92), rgba(10, 16, 30, 0.95));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-top-color: rgba(255, 255, 255, 0.24);
+        box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.85), 0 0 30px rgba(59, 130, 246, 0.15);
+        backdrop-filter: blur(18px);
+
+        // too little room beside the device on phones
+        @include respond-to('sm') {
+            display: none;
+        }
+    }
+
+    .popoutTitle {
+        display: block;
+        margin-bottom: 10px;
+        font-family: monospace;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        color: #60a5fa;
+    }
+
+    // Step 1: account approved
+    .popApproved {
+        right: -4%;
+        top: -15%;
+        width: 220px;
+
+        @include respond-to('lg') {
+            right: 0;
+        }
+    }
+
+    .checkRow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 0;
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.82);
+
+        & + & {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        b {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 10px;
+            color: #05080e;
+            background: #22c55e;
+        }
+    }
+
+    // Step 2: funding methods, a column like the reference's integrations
+    .popMethods {
+        right: -5%;
+        top: -8%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 128px;
+
+        @include respond-to('lg') {
+            right: 0;
+        }
+    }
+
+    .method {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 6px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.75);
+
+        &.on {
+            background: rgba(59, 130, 246, 0.16);
+            border-color: rgba(96, 165, 250, 0.4);
+            color: #fff;
+        }
+    }
+
+    .methodIcon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 800;
+        color: #fff;
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    }
+
+    // Step 3: a phone in place of the monitor
+    .phone {
+        position: relative;
+        height: clamp(360px, 53dvh, 500px);
+        aspect-ratio: 9 / 18.5;
+        padding: 9px;
+        border-radius: 42px;
+        background: linear-gradient(160deg, #262f42, #07090f 55%);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+
+        @include respond-to('sm') {
+            height: 440px;
+        }
+    }
+
+    .phoneScreen {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        border-radius: 34px;
+        overflow: hidden;
+        background:
+            radial-gradient(80% 50% at 50% 0%, rgba(59, 130, 246, 0.22), transparent 70%),
+            #060b16;
+    }
+
+    .statusBar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 22px 0;
+        font-size: 11px;
+        font-weight: 700;
+
+        i {
+            width: 64px;
+            height: 18px;
+            border-radius: 99px;
+            background: #000;
+        }
+    }
+
+    .appHead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 16px 6px;
+
+        strong {
+            font-size: 15px;
+        }
+    }
+
+    .appLive {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 10px;
+        border-radius: 99px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #22c55e;
+        background: rgba(34, 197, 94, 0.1);
+        border: 1px solid rgba(34, 197, 94, 0.28);
+
+        i {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: beaconPulse 2s infinite ease-in-out;
+        }
+    }
+
+    .phoneBody {
+        flex: 1;
+        padding: 6px 12px 14px;
+        overflow: hidden;
+
+        .glassCard {
+            padding: 14px 12px;
+            border-radius: 18px;
+
+            &:hover {
+                transform: none;
             }
+        }
+
+        .telemetryRow {
+            zoom: 0.74;
+            white-space: nowrap;
+        }
+    }
+
+    .tradeBar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 12px;
+
+        span {
+            padding: 11px 0;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .sell {
+            background: rgba(239, 68, 68, 0.16);
+            color: #f87171;
+        }
+
+        .buy {
+            background: #2563eb;
+        }
+    }
+
+    // floating trade tickets either side of the phone
+    .popTicket {
+        width: 168px;
+
+        strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        small {
+            display: block;
+            margin-top: 2px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.55);
+        }
+    }
+
+    .ticketLeft {
+        left: calc(50% - 300px);
+        top: 34%;
+
+        @include respond-to('sm') {
+            left: 0;
+        }
+    }
+
+    .ticketRight {
+        right: calc(50% - 300px);
+        top: 10%;
+
+        @include respond-to('sm') {
+            right: 0;
+        }
+    }
+
+    .ticketValue {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-top: 10px;
+        font-size: 13px;
+        font-weight: 700;
+
+        em {
+            font-style: normal;
+            font-size: 12px;
+            color: #22c55e;
         }
     }
 }

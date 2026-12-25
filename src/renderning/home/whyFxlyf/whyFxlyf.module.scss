@@ -1,1050 +1,984 @@
 @use '../../../scss/main.scss' as *;
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 
-@keyframes beaconPulse {
-    0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-    }
-    70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
-    }
-    100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+@keyframes tickerSlide {
+    to {
+        transform: translateX(-50%);
     }
 }
 
-@keyframes blueBeaconPulse {
-    0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
-    }
-    70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 7px rgba(59, 130, 246, 0);
-    }
-    100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+@keyframes onlinePulse {
+    50% {
+        box-shadow: 0 0 0 5px rgba(34, 197, 94, 0);
     }
 }
 
-@keyframes laserSweep {
-    0% {
-        left: -40%;
-        opacity: 0;
+@keyframes fiberRun {
+    from {
+        transform: translateX(-100%);
     }
-    30% {
-        opacity: 1;
-    }
-    70% {
-        opacity: 1;
-    }
-    100% {
-        left: 120%;
-        opacity: 0;
+
+    to {
+        transform: translateX(300%);
     }
 }
 
-.whyFifoMarkets,
-.whyFxlyf {
+.whyFifoMarkets {
     position: relative;
-    padding: 120px 0 130px 0;
-    background-color: #05080E;
-    color: #FFFFFF;
+    padding: 120px 0 130px;
+    background-color: #05080e;
+    color: #ffffff;
     overflow: hidden;
 
     @include respond-to('lg') {
-        padding: 95px 0 105px 0;
+        padding: 95px 0 105px;
     }
 
     @include respond-to('md') {
-        padding: 80px 0 90px 0;
-    }
-
-    @include respond-to('tab') {
-        padding: 65px 0 75px 0;
+        padding: 80px 0 90px;
     }
 
     @include respond-to('sm') {
-        padding: 50px 0 60px 0;
+        padding: 56px 0 60px;
     }
 
-    // ── Ambient Lighting Backgrounds ──────────────────────────
-    .glowTop {
+    .ambient {
         position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 1000px;
-        height: 450px;
-        background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
-        filter: blur(80px);
+        inset: 0;
         pointer-events: none;
-        z-index: 1;
-    }
-
-    .glowLeft {
-        position: absolute;
-        top: 30%;
-        left: -12%;
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(circle, rgba(37, 99, 235, 0.07) 0%, transparent 65%);
-        filter: blur(90px);
-        pointer-events: none;
-        z-index: 1;
-
-        @include respond-to('tab') {
-            display: none;
-        }
-    }
-
-    .glowRight {
-        position: absolute;
-        bottom: 15%;
-        right: -12%;
-        width: 650px;
-        height: 650px;
-        background: radial-gradient(circle, rgba(96, 165, 250, 0.05) 0%, transparent 65%);
-        filter: blur(90px);
-        pointer-events: none;
-        z-index: 1;
-
-        @include respond-to('tab') {
-            display: none;
-        }
+        background: radial-gradient(50% 26% at 50% 0%, rgba(59, 130, 246, 0.13), transparent),
+            radial-gradient(70% 50% at 50% 62%, rgba(96, 130, 190, 0.1), transparent);
     }
 
     .wrapper {
         position: relative;
-        z-index: 2;
     }
 
-    // ── Modern Section Header ──────────────────────────────────
+    // ── Section header ─────────────────────────────────────────
     .header {
-        text-align: center;
-        max-width: 720px;
-        margin: 0 auto 60px auto;
         display: flex;
         flex-direction: column;
         align-items: center;
+        max-width: 720px;
+        margin: 0 auto 60px;
+        text-align: center;
 
         @include respond-to('md') {
-            margin-bottom: 48px;
+            margin-bottom: 44px;
         }
 
         @include respond-to('sm') {
-            margin-bottom: 34px;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 7px 18px;
-            background: rgba(59, 130, 246, 0.08);
-            border: 1px solid rgba(59, 130, 246, 0.28);
-            border-radius: 99px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #60a5fa;
-            letter-spacing: 0.3px;
-            margin-bottom: 18px;
-            backdrop-filter: blur(10px);
-
-            .badgePulse {
-                position: relative;
-                width: 8px;
-                height: 8px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-
-                .badgeDot {
-                    width: 7px;
-                    height: 7px;
-                    border-radius: 50%;
-                    background-color: #3b82f6;
-                    animation: blueBeaconPulse 2s infinite ease-in-out;
-                }
-            }
-        }
-
-        .title {
-            font-size: clamp(32px, 4.5vw, 48px);
-            font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -0.6px;
-            color: #FFFFFF;
-            margin: 0 0 16px 0;
-
-            @include respond-to('md') {
-                font-size: 36px;
-            }
-
-            @include respond-to('sm') {
-                font-size: 28px;
-                margin-bottom: 12px;
-            }
-
-            .highlight {
-                color: #3b82f6;
-                background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #2563eb 100%);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                display: inline-block;
-                position: relative;
-            }
-        }
-
-        .subtitle {
-            font-size: 18px;
-            line-height: 1.62;
-            color: rgba(255, 255, 255, 0.68);
-            margin: 0;
-            max-width: 620px;
-
-            @include respond-to('md') {
-                font-size: 16px;
-            }
-
-            @include respond-to('sm') {
-                font-size: 14.5px;
-            }
+            margin-bottom: 32px;
         }
     }
 
-    // ── Bento Grid ─────────────────────────────────────────────
-    .grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 28px;
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+        padding: 7px 18px;
+        border: 1px solid rgba(59, 130, 246, 0.28);
+        border-radius: 99px;
+        background: rgba(59, 130, 246, 0.08);
+        color: #60a5fa;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+    }
 
-        @include respond-to('lg') {
-            gap: 22px;
-        }
+    .badgeDot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #3b82f6;
+        box-shadow: 0 0 10px 2px rgba(59, 130, 246, 0.7);
+    }
+
+    .title {
+        margin: 0 0 16px;
+        color: #ffffff;
+        font-size: 48px;
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.6px;
 
         @include respond-to('md') {
-            gap: 20px;
+            font-size: 36px;
+        }
+
+        @include respond-to('sm') {
+            margin-bottom: 12px;
+            font-size: 28px;
+        }
+    }
+
+    .highlight {
+        display: inline-block;
+        background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #2563eb 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+        max-width: 620px;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 18px;
+        line-height: 1.62;
+
+        @include respond-to('md') {
+            font-size: 16px;
+        }
+
+        @include respond-to('sm') {
+            font-size: 14.5px;
+        }
+    }
+
+    // ── Tray and cards ─────────────────────────────────────────
+    .tray {
+        padding: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 40px;
+        background: linear-gradient(180deg, #0b0e15, #080a10);
+        box-shadow: 0 50px 110px -40px #000000, inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+        @include respond-to('md') {
+            padding: 16px;
+            border-radius: 30px;
+        }
+
+        @include respond-to('sm') {
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: none;
+            box-shadow: none;
+        }
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+
+        @include respond-to('md') {
+            gap: 14px;
         }
 
         @include respond-to('tab') {
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-
-        @include respond-to('sm') {
-            gap: 16px;
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 
-    // ── Ultra-Modern Bento Card ────────────────────────────────
     .card {
         position: relative;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, rgba(13, 20, 36, 0.65) 100%);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-top: 1px solid rgba(255, 255, 255, 0.18);
-        backdrop-filter: blur(20px);
-        border-radius: 24px;
-        padding: 34px 32px;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
         overflow: hidden;
-        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                    border-color 0.3s ease,
-                    box-shadow 0.3s ease,
-                    background 0.3s ease;
-        box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.5);
-
-        @include respond-to('lg') {
-            padding: 30px 26px;
-        }
-
-        @include respond-to('md') {
-            padding: 26px 22px;
-            border-radius: 20px;
-        }
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 26px;
+        background: #05070b;
+        container-type: inline-size; // the panels adapt to the card, not to the screen
+        transition: border-color 0.4s ease;
 
         @include respond-to('sm') {
-            padding: 22px 18px;
-            border-radius: 18px;
-        }
-
-        &::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.12) 0%, transparent 60%);
-            opacity: 0;
-            transition: opacity 0.35s ease;
-            pointer-events: none;
-            z-index: 0;
+            border-radius: 22px;
         }
 
         &:hover {
-            transform: translateY(-5px);
-            border-color: rgba(59, 130, 246, 0.45);
-            border-top-color: #60a5fa;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(17, 28, 54, 0.75) 100%);
-            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.7), 0 0 25px rgba(59, 130, 246, 0.15);
+            border-color: rgba(150, 185, 255, 0.28);
 
-            &::before {
-                opacity: 1;
-            }
-
-            .iconWrap {
-                background: rgba(59, 130, 246, 0.2);
-                border-color: rgba(96, 165, 250, 0.5);
-                box-shadow: 0 0 20px rgba(59, 130, 246, 0.35);
-                transform: scale(1.05);
+            .beam,
+            .deskGlow {
+                filter: brightness(1.3);
             }
 
             .learnMore {
-                color: #60a5fa;
+                color: #ffffff;
 
                 svg {
                     transform: translateX(5px);
                 }
             }
+        }
+    }
 
-            .cardIndex {
-                color: rgba(96, 165, 250, 0.6);
-            }
+    .visual {
+        position: relative;
+        height: 318px;
+
+        @include respond-to('sm') {
+            height: 292px;
+        }
+    }
+
+    .cardBody {
+        position: relative;
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 40px 36px;
+
+        @include respond-to('lg') {
+            padding: 8px 28px 28px;
         }
 
-        // ── Card Header ────────────────────────────────────────
-        .cardHeader {
-            position: relative;
-            z-index: 1;
+        @include respond-to('sm') {
+            padding: 4px 20px 24px;
+        }
+    }
+
+    .cardTitle {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 12px;
+        color: #ffffff;
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 1.25;
+        letter-spacing: -0.3px;
+
+        svg {
+            flex-shrink: 0;
+        }
+
+        @include respond-to('lg') {
+            font-size: 21px;
+        }
+
+        @include respond-to('sm') {
+            gap: 10px;
+            font-size: 19px;
+        }
+    }
+
+    .cardDesc {
+        max-width: 500px;
+        margin: 0 0 22px;
+        color: rgba(226, 234, 248, 0.62);
+        font-size: 15.5px;
+        line-height: 1.62;
+
+        @include respond-to('sm') {
+            margin-bottom: 18px;
+            font-size: 14.5px;
+        }
+    }
+
+    .learnMore {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: auto;
+        color: #8dbbff;
+        font-size: 14.5px;
+        font-weight: 600;
+        transition: color 0.3s ease;
+
+        svg {
+            transition: transform 0.3s ease;
+        }
+    }
+
+    // ── Light ──────────────────────────────────────────────────
+    .gold {
+        --light: #f08a24;
+        --core: #ffe3b0;
+        --edge: 255, 196, 120;
+    }
+
+    .blue {
+        --light: #3f6dff;
+        --core: #c9dcff;
+        --edge: 160, 195, 255;
+    }
+
+    .beam {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+        will-change: opacity, filter;
+        transition: filter 0.6s ease;
+        mask-image: linear-gradient(#000 72%, transparent);
+    }
+
+    // A floating dark panel; .lit catches the beam on its upper edge
+    .panel {
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        background: rgba(8, 10, 16, 0.93);
+        box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.9);
+    }
+
+    .lit {
+        border-color: rgba(var(--edge), 0.3);
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 4%;
+            right: 4%;
+            height: 1px;
+            background: radial-gradient(50% 100% at var(--at, 50%) 50%, #ffffff, rgba(var(--edge), 0.85) 35%, transparent);
+            box-shadow: 0 0 14px 1px rgba(var(--edge), 0.35);
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: radial-gradient(42% 90% at var(--at, 50%) 0%, rgba(var(--edge), 0.2), transparent);
+        }
+    }
+
+    .online {
+        flex-shrink: 0;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #22c55e;
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+        animation: onlinePulse 2.4s ease-in-out infinite;
+    }
+
+    // ── 1. Spreads ─────────────────────────────────────────────
+    .spreads {
+        --at: 53%;
+        position: absolute;
+        top: 62px;
+        left: 50%;
+        width: min(400px, 100% - 40px);
+        transform: translateX(-50%);
+        mask-image: linear-gradient(#000 45%, transparent 100%);
+        // room for the glow, which the mask would cut off
+        margin: -30px 0;
+        padding: 30px;
+        box-sizing: content-box;
+    }
+
+    .row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 66px;
+        padding: 10px 16px;
+        border-radius: 16px;
+    }
+
+    .flag {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .rowText {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+
+        strong {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        small {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12.5px;
+        }
+    }
+
+    .goldPill {
+        padding: 9px 15px;
+        border: 1px solid rgba(255, 205, 140, 0.5);
+        border-radius: 9px;
+        background: linear-gradient(180deg, #b46a2a, #6f3b15);
+        box-shadow: inset 0 1px 0 rgba(255, 226, 180, 0.45);
+        color: #fff3df;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .price {
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .fade1 {
+        opacity: 0.72;
+    }
+
+    .fade2 {
+        opacity: 0.5;
+    }
+
+    .fade3 {
+        opacity: 0.4;
+    }
+
+    // ── 2. Execution ───────────────────────────────────────────
+    .speed {
+        --at: 56%;
+        position: absolute;
+        top: 58px;
+        left: 50%;
+        width: min(470px, 100% - 48px);
+        height: 240px;
+        transform: translateX(-50%);
+    }
+
+    .server {
+        width: 82%;
+        padding: 18px 20px 14px;
+
+        @include respond-to('sm') {
+            width: 100%;
+            padding: 14px 16px 10px;
+        }
+    }
+
+    .serverHead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .ghostPill {
+        padding: 6px 11px;
+        border: 1px solid rgba(160, 195, 255, 0.28);
+        border-radius: 8px;
+        background: rgba(120, 160, 255, 0.1);
+        color: #d5e4ff;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .metrics {
+        margin: 0;
+
+        div {
             display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 22px;
-
-            @include respond-to('sm') {
-                margin-bottom: 18px;
-                flex-wrap: wrap;
-                gap: 10px;
-            }
-
-            .iconCategoryGroup {
-                display: flex;
-                align-items: center;
-                gap: 16px;
-
-                @include respond-to('sm') {
-                    gap: 12px;
-                }
-
-                .iconWrap {
-                    width: 52px;
-                    height: 52px;
-                    border-radius: 16px;
-                    background: rgba(59, 130, 246, 0.1);
-                    border: 1px solid rgba(59, 130, 246, 0.25);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    transition: all 0.3s ease;
-                    flex-shrink: 0;
-
-                    @include respond-to('sm') {
-                        width: 44px;
-                        height: 44px;
-                        border-radius: 13px;
-
-                        svg {
-                            width: 20px;
-                            height: 20px;
-                        }
-                    }
-                }
-
-                .metaInfo {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 4px;
-
-                    .categoryLabel {
-                        font-family: monospace;
-                        font-size: 11px;
-                        font-weight: 700;
-                        color: #60a5fa;
-                        letter-spacing: 1px;
-                        text-transform: uppercase;
-                    }
-
-                    .cardTitle {
-                        font-size: 22px;
-                        font-weight: 700;
-                        color: #FFFFFF;
-                        margin: 0;
-                        letter-spacing: -0.3px;
-                        line-height: 1.25;
-
-                        @include respond-to('lg') {
-                            font-size: 20px;
-                        }
-
-                        @include respond-to('sm') {
-                            font-size: 18px;
-                        }
-                    }
-                }
-            }
-
-            .tag {
-                font-size: 12px;
-                font-weight: 600;
-                color: #22c55e;
-                background: rgba(34, 197, 94, 0.09);
-                border: 1px solid rgba(34, 197, 94, 0.25);
-                border-radius: 99px;
-                padding: 6px 14px;
-                letter-spacing: 0.3px;
-                white-space: nowrap;
-                flex-shrink: 0;
-
-                @include respond-to('sm') {
-                    font-size: 11px;
-                    padding: 4px 10px;
-                }
-            }
+            justify-content: flex-start;
+            padding: 9px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 13.5px;
         }
 
-        // ── Widget Wrapper ─────────────────────────────────────
-        .widgetWrapper {
-            position: relative;
-            z-index: 1;
-            margin-bottom: 22px;
-
-            @include respond-to('sm') {
-                margin-bottom: 18px;
-                flex-wrap: wrap;
-                gap: 10px;
-            }
+        dt {
+            width: 46%;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 400;
         }
 
-        // ── Widget 1: Low Spreads ──────────────────────────────
-        .widgetSpread {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            padding: 18px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
+        dd {
+            margin: 0;
+            color: #ffffff;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+    }
 
-            @include respond-to('sm') {
-                padding: 14px 16px;
-                gap: 12px;
-            }
+    .ping {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        width: 212px;
+        padding: 16px 18px;
+        border: 1px solid rgba(190, 212, 255, 0.3);
+        border-radius: 16px;
+        background: linear-gradient(160deg, rgba(92, 116, 190, 0.62), rgba(20, 26, 46, 0.86) 62%);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 26px 50px -14px #000000, inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
 
-            .spreadTicker {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
+    .pingValue {
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.8px;
 
-                .pairInfo {
-                    display: flex;
-                    align-items: center;
-                    gap: 8px;
+        small {
+            margin-left: 5px;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0;
+        }
+    }
 
-                    .pairName {
-                        font-size: 15px;
-                        font-weight: 700;
-                        color: #FFFFFF;
-                        letter-spacing: 0.2px;
-                    }
+    .fiber {
+        height: 3px;
+        overflow: hidden;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.14);
 
-                    .pairType {
-                        font-size: 11px;
-                        color: rgba(255, 255, 255, 0.5);
-                        background: rgba(255, 255, 255, 0.08);
-                        padding: 2px 7px;
-                        border-radius: 4px;
-                    }
-                }
+        i {
+            display: block;
+            width: 34%;
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, transparent, #a9c8ff);
+            animation: fiberRun 2s linear infinite;
+        }
+    }
 
-                .pipPill {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 6px;
-                    font-size: 11.5px;
-                    font-weight: 700;
-                    color: #22c55e;
-                    background: rgba(34, 197, 94, 0.12);
-                    border: 1px solid rgba(34, 197, 94, 0.3);
-                    border-radius: 99px;
-                    padding: 3px 10px;
+    .pingNote {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 12px;
+        line-height: 1.4;
+    }
 
-                    .pipDot {
-                        width: 6px;
-                        height: 6px;
-                        border-radius: 50%;
-                        background-color: #22c55e;
-                        animation: beaconPulse 2s infinite ease-in-out;
-                    }
-                }
-            }
+    // ── 3. Markets ─────────────────────────────────────────────
+    .markets {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 34px;
 
-            .ratesRow {
-                display: grid;
-                grid-template-columns: 1fr auto 1fr;
-                align-items: center;
-                gap: 12px;
-                background: rgba(255, 255, 255, 0.03);
-                border: 1px solid rgba(255, 255, 255, 0.06);
-                border-radius: 12px;
-                padding: 10px 14px;
-
-                @include respond-to('sm') {
-                    gap: 8px;
-                    padding: 8px 10px;
-                }
-
-                .rateBox {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 2px;
-
-                    .rateLabel {
-                        font-size: 10px;
-                        font-weight: 700;
-                        color: rgba(255, 255, 255, 0.45);
-                        letter-spacing: 0.8px;
-                    }
-
-                    .rateVal {
-                        font-family: monospace;
-                        font-size: 16px;
-                        font-weight: 700;
-                        color: #FFFFFF;
-
-                        @include respond-to('sm') {
-                            font-size: 14px;
-                        }
-
-                        .pipHighlight {
-                            color: #60a5fa;
-                            background: rgba(59, 130, 246, 0.15);
-                            padding: 1px 3px;
-                            border-radius: 3px;
-                        }
-                    }
-                }
-
-                .spreadDelta {
-                    display: flex;
-                    align-items: center;
-                    gap: 6px;
-
-                    .deltaLine {
-                        width: 14px;
-                        height: 1px;
-                        background: rgba(255, 255, 255, 0.18);
-                    }
-
-                    .deltaText {
-                        font-size: 11px;
-                        font-weight: 600;
-                        color: #22c55e;
-                        white-space: nowrap;
-                    }
-                }
-            }
-
-            .comparisonBar {
-                display: flex;
-                flex-direction: column;
-                gap: 6px;
-
-                .barHeader {
-                    display: flex;
-                    justify-content: space-between;
-                    font-size: 11px;
-                    color: rgba(255, 255, 255, 0.6);
-
-                    .savingText {
-                        color: #60a5fa;
-                        font-weight: 600;
-                    }
-                }
-
-                .barTrack {
-                    width: 100%;
-                    height: 6px;
-                    background: rgba(255, 255, 255, 0.08);
-                    border-radius: 99px;
-                    overflow: hidden;
-                    position: relative;
-
-                    .barFillFifo {
-                        width: 15%;
-                        height: 100%;
-                        background: linear-gradient(90deg, #22c55e 0%, #3b82f6 100%);
-                        border-radius: 99px;
-                        box-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
-                    }
-                }
-            }
+        .panel {
+            align-self: center;
+            width: calc(100% - 56px);
+            max-width: 500px;
         }
 
-        // ── Widget 2: Speed / Latency ──────────────────────────
-        .widgetSpeed {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            padding: 18px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
+        @include respond-to('sm') {
+            gap: 28px;
 
-            @include respond-to('sm') {
-                padding: 14px 16px;
-                gap: 12px;
-            }
-
-            .telemetryHeader {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-
-                .serverNode {
-                    display: flex;
-                    align-items: center;
-                    gap: 8px;
-                    font-size: 13.5px;
-                    font-weight: 600;
-                    color: #FFFFFF;
-
-                    .serverIcon {
-                        display: flex;
-                        align-items: center;
-                        color: #60a5fa;
-                    }
-                }
-
-                .livePingBadge {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 6px;
-                    font-size: 11.5px;
-                    font-weight: 700;
-                    color: #22c55e;
-                    background: rgba(34, 197, 94, 0.12);
-                    border: 1px solid rgba(34, 197, 94, 0.3);
-                    border-radius: 99px;
-                    padding: 3px 10px;
-
-                    .pingDot {
-                        width: 6px;
-                        height: 6px;
-                        border-radius: 50%;
-                        background-color: #22c55e;
-                        animation: beaconPulse 2s infinite ease-in-out;
-                    }
-                }
-            }
-
-            .speedMetricsGrid {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 8px;
-
-                .speedMetricCard {
-                    background: rgba(255, 255, 255, 0.03);
-                    border: 1px solid rgba(255, 255, 255, 0.06);
-                    border-radius: 10px;
-                    padding: 8px;
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    text-align: center;
-                    gap: 2px;
-
-                    .speedMetricVal {
-                        font-family: monospace;
-                        font-size: 15px;
-                        font-weight: 700;
-                        color: #60a5fa;
-
-                        @include respond-to('sm') {
-                            font-size: 13px;
-                        }
-                    }
-
-                    .speedMetricLabel {
-                        font-size: 10px;
-                        color: rgba(255, 255, 255, 0.5);
-                    }
-                }
-            }
-
-            .speedPulseBar {
-                display: flex;
-                flex-direction: column;
-                gap: 6px;
-
-                .pulseTrack {
-                    width: 100%;
-                    height: 4px;
-                    background: rgba(255, 255, 255, 0.08);
-                    border-radius: 99px;
-                    overflow: hidden;
-                    position: relative;
-
-                    .pulseBeam {
-                        position: absolute;
-                        top: 0;
-                        width: 35%;
-                        height: 100%;
-                        background: linear-gradient(90deg, transparent, #3b82f6 50%, #60a5fa 100%);
-                        border-radius: 99px;
-                        animation: laserSweep 2.2s infinite ease-in-out;
-                        box-shadow: 0 0 10px #3b82f6;
-                    }
-                }
-
-                .pulseStatus {
-                    font-size: 10.5px;
-                    color: rgba(255, 255, 255, 0.5);
-                    text-align: right;
-                }
-            }
-        }
-
-        // ── Widget 3: Multi-Assets ─────────────────────────────
-        .widgetAssets {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            padding: 18px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-
-            @include respond-to('sm') {
-                padding: 14px 16px;
-                gap: 12px;
-            }
-
-            .assetChipsGrid {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 8px;
-
-                @include respond-to('sm') {
-                    grid-template-columns: repeat(2, 1fr);
-                }
-
-                .assetChip {
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    background: rgba(255, 255, 255, 0.035);
-                    border: 1px solid rgba(255, 255, 255, 0.07);
-                    border-radius: 9px;
-                    padding: 7px 10px;
-
-                    .assetSymbol {
-                        font-size: 12px;
-                        font-weight: 700;
-                        color: #FFFFFF;
-                    }
-
-                    .assetBadgePositive {
-                        font-size: 10px;
-                        font-weight: 600;
-                        color: #22c55e;
-                        font-family: monospace;
-                    }
-                }
-            }
-
-            .assetSummaryStrip {
-                display: flex;
-                align-items: center;
-                justify-content: space-around;
-                background: rgba(59, 130, 246, 0.05);
-                border: 1px solid rgba(59, 130, 246, 0.18);
-                border-radius: 11px;
-                padding: 8px 10px;
-
-                .assetSummaryItem {
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    gap: 1px;
-
-                    strong {
-                        font-size: 14px;
-                        font-weight: 700;
-                        color: #60a5fa;
-                    }
-
-                    span {
-                        font-size: 10px;
-                        color: rgba(255, 255, 255, 0.55);
-                    }
-                }
-
-                .assetSummaryDivider {
-                    width: 1px;
-                    height: 22px;
-                    background: rgba(255, 255, 255, 0.1);
-                }
-            }
-        }
-
-        // ── Widget 4: 24/7 Support ─────────────────────────────
-        .widgetSupport {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            padding: 18px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-
-            @include respond-to('sm') {
-                padding: 14px 16px;
-                gap: 12px;
-            }
-
-            .supportStatusHeader {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-
-                .agentLiveBadge {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 8px;
-                    font-size: 12px;
-                    font-weight: 700;
-                    color: #22c55e;
-
-                    .liveBeacon {
-                        position: relative;
-                        width: 8px;
-                        height: 8px;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-
-                        .beaconDot {
-                            width: 7px;
-                            height: 7px;
-                            border-radius: 50%;
-                            background-color: #22c55e;
-                            animation: beaconPulse 2s infinite ease-in-out;
-                        }
-                    }
-                }
-
-                .responseSpeed {
-                    font-size: 11.5px;
-                    font-weight: 600;
-                    color: #60a5fa;
-                    background: rgba(59, 130, 246, 0.1);
-                    border: 1px solid rgba(59, 130, 246, 0.22);
-                    border-radius: 99px;
-                    padding: 3px 10px;
-                }
-            }
-
-            .supportChannelsRow {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 8px;
-
-                @include respond-to('sm') {
-                    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
-                }
-
-                .channelPill {
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 6px;
-                    background: rgba(255, 255, 255, 0.035);
-                    border: 1px solid rgba(255, 255, 255, 0.08);
-                    border-radius: 10px;
-                    padding: 8px 6px;
-                    font-size: 11.5px;
-                    font-weight: 600;
-                    color: #FFFFFF;
-                    transition: border-color 0.2s ease;
-
-                    svg {
-                        color: #3b82f6;
-                    }
-                }
-            }
-
-            .supportMetaBar {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 8px;
-
-                .languagesPills {
-                    display: flex;
-                    align-items: center;
-                    gap: 4px;
-                    flex-wrap: wrap;
-
-                    .langTag {
-                        font-size: 9.5px;
-                        font-weight: 700;
-                        color: rgba(255, 255, 255, 0.65);
-                        background: rgba(255, 255, 255, 0.06);
-                        padding: 2px 6px;
-                        border-radius: 4px;
-                    }
-                }
-
-                .ratingStars {
-                    display: flex;
-                    align-items: center;
-                    gap: 5px;
-
-                    .stars {
-                        color: #f59e0b;
-                        font-size: 12px;
-                        letter-spacing: 1px;
-                    }
-
-                    .ratingScore {
-                        font-size: 11px;
-                        font-weight: 700;
-                        color: #FFFFFF;
-                    }
-                }
-            }
-        }
-
-        // ── Card Body ──────────────────────────────────────────
-        .cardBody {
-            position: relative;
-            z-index: 1;
-            margin-bottom: 22px;
-
-            .cardDesc {
-                font-size: 15px;
-                line-height: 1.65;
-                color: rgba(255, 255, 255, 0.65);
-                margin: 0;
-
-                @include respond-to('md') {
-                    font-size: 14.5px;
-                }
-
-                @include respond-to('sm') {
-                    font-size: 13.5px;
-                }
-            }
-        }
-
-        // ── Card Footer ────────────────────────────────────────
-        .cardFooter {
-            position: relative;
-            z-index: 1;
-            padding-top: 18px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            @include respond-to('sm') {
-                padding-top: 14px;
-            }
-
-            .learnMore {
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                font-size: 14.5px;
-                font-weight: 600;
-                color: rgba(255, 255, 255, 0.65);
-                transition: color 0.22s ease;
-
-                @include respond-to('sm') {
-                    font-size: 13.5px;
-                }
-
-                svg {
-                    transition: transform 0.22s ease;
-                }
-            }
-
-            .cardIndex {
-                font-family: monospace;
-                font-size: 13px;
-                font-weight: 700;
-                color: rgba(255, 255, 255, 0.25);
-                transition: color 0.22s ease;
+            .panel {
+                width: calc(100% - 32px);
             }
         }
     }
 
-    // ── Bottom Institutional Trust Strip ───────────────────────
-    .bottomTrustBanner {
-        margin-top: 55px;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(13, 20, 36, 0.5) 100%);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 16px;
-        padding: 18px 28px;
+    .summary {
         display: flex;
-        align-items: center;
-        justify-content: space-around;
-        gap: 16px;
-        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 21px 26px;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 13.5px;
 
-        @include respond-to('tab') {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 16px 20px;
+        span {
+            white-space: nowrap;
         }
 
-        .trustItem {
+        strong {
+            margin-right: 3px;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        @include respond-to('lg') {
+            padding: 16px 18px;
+            text-align: center;
+
+            strong {
+                display: block;
+                margin: 0 0 2px;
+            }
+        }
+
+        @include respond-to('sm') {
+            font-size: 12px;
+        }
+    }
+
+    .ticker {
+        display: flex;
+        width: max-content;
+        will-change: transform;
+        animation: tickerSlide 36s linear infinite;
+    }
+
+    .reverse {
+        animation-direction: reverse;
+    }
+
+    .tickerHalf {
+        display: flex;
+    }
+
+    .quote {
+        padding: 0 22px;
+        color: rgba(255, 255, 255, 0.66);
+        font-size: 16px;
+        font-weight: 500;
+        white-space: nowrap;
+
+        em {
+            margin-left: 5px;
+            color: #6ee7a0;
+            font-size: 14px;
+            font-style: normal;
+        }
+    }
+
+    // ── 4. Support ─────────────────────────────────────────────
+    .dots {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle, rgba(255, 190, 120, 0.6) 1px, transparent 1.4px) 0 0 / 9px 9px;
+        mask-image: radial-gradient(24% 28% at 18% 20%, #000, transparent), radial-gradient(20% 20% at 56% 16%, rgba(0, 0, 0, 0.45), transparent);
+    }
+
+    .support {
+        position: absolute;
+        top: 76px;
+        left: 50%;
+        width: min(460px, 100% - 64px);
+        transform: translateX(-50%);
+    }
+
+    .desk {
+        position: relative;
+        padding: 1.5px;
+        border-radius: 18px;
+        background: linear-gradient(95deg, #ffb45e, rgba(255, 255, 255, 0.16) 26%, rgba(255, 255, 255, 0.16) 68%, #9fc0ff);
+    }
+
+    // gold spilling from the left end, blue from the right
+    .deskGlow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        will-change: opacity, filter;
+        transition: filter 0.6s ease;
+
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            inset: -9px -13px;
+            border-radius: 26px;
+            background: linear-gradient(97deg, #f08a24, rgba(240, 138, 36, 0) 38%, rgba(70, 115, 255, 0) 58%, #4a78ff);
+            filter: blur(24px);
+        }
+
+        &::after {
+            inset: -2px -3px;
+            border-radius: 20px;
+            background: linear-gradient(97deg, #ffbf73, rgba(255, 191, 115, 0) 26%, rgba(170, 200, 255, 0) 70%, #b4ccff);
+            filter: blur(5px);
+        }
+    }
+
+    .deskBody {
+        position: relative;
+        padding: 18px 18px 14px;
+        border-radius: 16.5px;
+        background: #06080d;
+    }
+
+    .deskHead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14.5px;
+        font-weight: 600;
+    }
+
+    .reply {
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 12.5px;
+        white-space: nowrap;
+    }
+
+    .channels {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .channel {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.045);
+        color: rgba(255, 255, 255, 0.86);
+        font-size: 12.5px;
+        font-weight: 500;
+        white-space: nowrap;
+
+        svg {
+            color: #8dbbff;
+        }
+
+        @include respond-to('sm') {
+            padding: 7px 9px;
+            font-size: 11.5px;
+
+            svg {
+                display: none;
+            }
+        }
+    }
+
+    .send {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        margin-left: auto;
+        border-radius: 50%;
+        background: linear-gradient(140deg, #7fb0ff, #2563eb);
+        box-shadow: 0 0 18px rgba(80, 135, 255, 0.65);
+        color: #ffffff;
+    }
+
+    .rating {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        width: max-content;
+        margin: 10px auto 0;
+        padding: 14px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        background: linear-gradient(180deg, #131722, #0a0d14);
+        box-shadow: 0 22px 40px -14px #000000;
+    }
+
+    .ratingTop {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 14px;
+    }
+
+    .stars {
+        color: #ffb84d;
+        letter-spacing: 2px;
+    }
+
+    .languages {
+        display: flex;
+        gap: 6px;
+
+        span {
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.07);
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 11.5px;
+            font-weight: 500;
+        }
+    }
+
+    // ── Trust line ─────────────────────────────────────────────
+    .trust {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px 24px;
+        margin: 0;
+        padding: 28px 16px 6px;
+        list-style: none;
+
+        li {
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 13px;
-            font-weight: 600;
-            color: rgba(255, 255, 255, 0.75);
-            letter-spacing: 0.2px;
+            color: rgba(226, 234, 248, 0.75);
+            font-size: 14px;
+            font-weight: 500;
 
-            @include respond-to('sm') {
-                font-size: 12px;
-            }
-
-            .trustDot {
-                width: 7px;
-                height: 7px;
-                border-radius: 50%;
-                background-color: #3b82f6;
-                box-shadow: 0 0 8px #3b82f6;
+            &::before {
+                content: '';
                 flex-shrink: 0;
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: #60a5fa;
+                box-shadow: 0 0 10px 1px rgba(96, 165, 250, 0.8);
             }
         }
 
-        .trustDivider {
-            width: 1px;
-            height: 20px;
-            background: rgba(255, 255, 255, 0.1);
+        @include respond-to('lg') {
+            display: grid;
+            grid-template-columns: repeat(2, auto);
+            justify-content: space-around;
+        }
 
-            @include respond-to('tab') {
-                display: none;
-            }
+        @include respond-to('sm') {
+            grid-template-columns: auto;
+            justify-content: start;
+            padding: 24px 6px 0;
+        }
+    }
+
+    // ── Panels in a narrow card ────────────────────────────────
+    @container (max-width: 480px) {
+        .spreads {
+            top: 48px;
+        }
+
+        .row {
+            min-height: 56px;
+            padding-block: 8px;
+        }
+
+        .speed {
+            top: 44px;
+            width: calc(100% - 40px);
+        }
+
+        .server {
+            width: 100%;
+            padding: 14px 16px 22px;
+        }
+
+        .serverHead {
+            margin-bottom: 8px;
+            font-size: 14.5px;
+        }
+
+        .ghostPill {
+            padding: 5px 9px;
+            font-size: 11.5px;
+        }
+
+        .metrics div {
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .metrics dt {
+            width: auto;
+        }
+
+        .ping {
+            left: 14px;
+            right: 14px;
+            bottom: auto;
+            top: 158px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: center;
+            gap: 8px 16px;
+            width: auto;
+            padding: 12px 16px;
+        }
+
+        .pingValue {
+            font-size: 24px;
+        }
+
+        .pingNote {
+            grid-column: 1 / -1;
+        }
+
+        .summary {
+            gap: 8px;
+            padding: 14px;
+            font-size: 11.5px;
+            text-align: center;
+        }
+
+        .summary strong {
+            display: block;
+            margin: 0 0 2px;
+        }
+
+        .support {
+            width: calc(100% - 40px);
+        }
+
+        .deskBody {
+            padding: 16px 14px 13px;
+        }
+
+        .status {
+            gap: 8px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .reply {
+            font-size: 11.5px;
+        }
+
+        .channels {
+            gap: 6px;
+        }
+
+        .channel {
+            padding: 7px 9px;
+            font-size: 11.5px;
+        }
+
+        .channel svg {
+            display: none;
+        }
+
+        .send {
+            width: 30px;
+            height: 30px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ticker,
+        .online,
+        .fiber i {
+            animation: none;
+        }
+
+        .fiber i {
+            width: 100%;
         }
     }
 }

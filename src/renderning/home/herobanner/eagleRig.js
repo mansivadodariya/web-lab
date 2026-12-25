@@ -147,6 +147,7 @@ uniform float uFade, uTime, uMirror, uDpr, uReach;
 uniform vec2 uRes;
 uniform vec4 uCam;
 uniform int uKind;
+uniform vec3 uVeil; // screen x where the glass has swallowed the feathers, x where it starts to, strength
 in vec2 vUv, vRest;
 in vec3 vPos, vRestPos;
 out vec4 o;
@@ -200,6 +201,8 @@ void main() {
   }
 
   float fade = uFade;
+  // the wing melts into the glass before it reaches the copy
+  fade *= 1.0 - uVeil.z * (1.0 - smoothstep(uVeil.x, uVeil.y, gl_FragCoord.x / uDpr));
   if (uMirror >= 0.0) {
     float y = uRes.y - gl_FragCoord.y / uDpr;
     fade *= 0.30 * smoothstep(uReach, 0.0, y - uMirror) * step(uMirror, y);
@@ -390,16 +393,19 @@ export function createEagle(gl, program, texture) {
     return {
         /** Works out this frame; call before draw. calm: 0..1, stills the wings. Returns the shadow for the floor and the eye. */
         update({ calm, time, dt, width, height, box, floor, clear, arrived, still }) {
-            // Next to the copy the bird fills the clear side; below it, the full width
+            // Next to the copy the bird fills the clear side and its wing reaches over the glass;
+            // upright tablets have no space for that. Below the copy, the full width
             const beside = box[0] > width * 0.51;
-            const room = beside ? (width - clear) * 0.85 : Math.min(box[2] * 1.28, width * 0.97);
+            const room = beside ? (width - clear) * (width < 1000 ? 0.85 : 1.02) : Math.min(box[2] * 1.28, width * 0.97);
             const k = Math.min(room / SPAN, (floor * 0.86) / 700);
             const x = beside ? width - 628 * k - 70 : width * 0.5;
             const fade = smooth(0, 0.35, arrived);
             const entry = Math.pow(1 - arrived, 3);
             // in the air rather than standing
             const altitude = still ? 34 : 62;
-            const home = { x, y: floor + (FEET - altitude) * k, k, fade };
+            // gone while it swoops in across the glass
+            const veil = beside ? [clear * 0.80, clear * 0.97, 1 - smooth(0, 0.12, entry)] : [0, 1, 0];
+            const home = { x, y: floor + (FEET - altitude) * k, k, fade, veil };
             // The wings never stop, and beat faster on the way in
             if (!still) wingClock += dt * lerp(4.3, 6.4, entry);
             now = { s: pose(time, wingClock, width, height, home, entry, still ? 0 : HOVER * (1 - 0.85 * calm)), home, time, width, height, floor };
@@ -434,6 +440,8 @@ export function createEagle(gl, program, texture) {
             gl.uniform1f(u.uDpr, dpr);
             gl.uniform1f(u.uTime, time);
             gl.uniform1f(u.uReach, 260 * home.k);
+            const [from, until, veil] = home.veil;
+            gl.uniform3f(u.uVeil, from, until, veil * (1 - smooth(1, 1.3, camera ? camera.zoom : 1)));
             if (!camera) {
                 gl.uniform4f(u.uCam, 0, 0, 0, 1);
                 gl.uniform2f(u.uCamTo, 0, 0);

@@ -9,19 +9,16 @@
 
 .track {
     // The next section waits underneath and is in place when the white dissolves
-    margin-bottom: -100dvh;
+    --journey: 300px; // scroll length of the journey into the eye: three clicks of a mouse wheel
+    --linger: 100vh; // the hero stays this much longer, so one big scroll still shows the journey to its end
+    margin-bottom: calc(-100dvh - var(--linger));
     background: #05080e; // that section's own colour, so its top edge does not show
     pointer-events: none;
 
-    // The scroll length of the journey into the eye
     &::after {
         content: '';
         display: block;
-        height: 190vh;
-
-        @include respond-to('tab') {
-            height: 150vh;
-        }
+        height: calc(var(--journey) + var(--linger));
     }
 
     &.still {
@@ -90,12 +87,12 @@
 // The copy leaves as the camera sets off; --leave (0..1) comes from glassScene.js
 .content,
 .bottomLeft,
-.scrollCue {
+.rightRail {
     opacity: calc(1 - var(--leave, 0));
     transform: translateX(calc(var(--leave, 0) * -70px));
 }
 
-.scrollCue {
+.rightRail {
     transform: none;
 }
 
@@ -121,7 +118,10 @@
     }
 }
 
+// Navy shadows lift the copy off the bright streaks in the glass:
+// a tight one for the edge of the letters, a wide one to calm what is behind them
 .headline {
+    text-shadow: 0 2px 3px rgba(2, 8, 28, 0.55), 0 6px 20px rgba(2, 8, 28, 0.6), 0 0 46px rgba(2, 8, 28, 0.5);
     font-size: clamp(34px, min(4.4vw, 8.2dvh), 72px);
     font-weight: 700;
     line-height: 1.06;
@@ -134,6 +134,16 @@
 
 .highlight {
     color: #8fc0ff;
+}
+
+.subtext,
+.actions,
+.bottomLeft {
+    text-shadow: 0 1px 2px rgba(2, 8, 28, 0.8), 0 2px 10px rgba(2, 8, 28, 0.75), 0 0 22px rgba(2, 8, 28, 0.55);
+
+    svg {
+        filter: drop-shadow(0 1px 3px rgba(2, 8, 28, 0.75));
+    }
 }
 
 .subtext {
@@ -207,10 +217,11 @@
 }
 
 .stage {
-    --size: min(80dvh, 56vw);
+    --size: min(100dvh, 70vw);
     position: absolute;
-    left: calc(48.4% - var(--size) * 0.33);
-    top: calc(50% - var(--size) * 0.47);
+    // the eagle sits right of the stage's centre, so these place its body, not the box
+    left: calc(57.5% - var(--size) * 0.557);
+    top: calc(52.3% - var(--size) * 0.511);
     width: var(--size);
     height: var(--size);
     pointer-events: none;
@@ -263,9 +274,52 @@
     }
 }
 
+// Desktop keeps the socials in the right rail; this copy is for small screens
+.socialsInline {
+    display: none;
+
+    @include respond-to('tab') {
+        display: flex;
+    }
+}
+
+// Socials, a hairline, then the scroll cue, down the right edge
+.rightRail {
+    position: absolute;
+    z-index: 2;
+    right: 40px;
+    top: 50%;
+    translate: 0 -50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+
+    .socials {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        filter: drop-shadow(0 1px 3px rgba(2, 8, 28, 0.75));
+
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+    }
+
+    @include respond-to('tab') {
+        display: none;
+    }
+}
+
+.railLine {
+    width: 1px;
+    height: 44px;
+    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+}
+
 .statsRow {
     display: flex;
-    gap: clamp(14px, 1.5vw, 22px);
 
     @include respond-to('md') {
         display: grid;
@@ -274,29 +328,130 @@
     }
 }
 
+// Thin vertical rules between the stats, and one between the socials and the first stat.
+// Faded at both ends so they read as hairlines, not boxes.
 .statItem {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 2px;
+    padding: 0 clamp(14px, 1.5vw, 22px);
     white-space: nowrap;
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 8%;
+        bottom: 8%;
+        width: 1px;
+        background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.55) 30%, rgba(255, 255, 255, 0.55) 70%, transparent);
+    }
+
+    // the row starts at the left edge, so the first stat has no rule before it
+    &:first-child {
+        padding-left: 0;
+
+        &::before {
+            display: none;
+        }
+    }
+
+    &:last-child {
+        padding-right: 0;
+    }
+
+    // a short blue line grows under the label on hover
+    &:hover .statLabel::after {
+        transform: scaleX(1);
+    }
+
+    // the 2×2 grid on smaller screens has no rules
+    @include respond-to('md') {
+        padding: 0;
+
+        &::before {
+            display: none;
+        }
+    }
 }
 
+// White fading into the headline's blue. Clipped text cannot take a text-shadow,
+// so the shadow comes from a filter instead.
 .statValue {
-    font-size: 20px;
-    font-weight: 600;
+    display: grid;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, #ffffff 35%, #b4d3ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 1px 1.5px rgba(2, 8, 28, 0.9)) drop-shadow(0 3px 12px rgba(2, 8, 28, 0.75));
+
+    // the final value, invisible, keeps the width steady while the number counts
+    > span {
+        grid-area: 1 / 1;
+    }
+}
+
+.statGhost {
+    visibility: hidden;
 }
 
 .statLabel {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
     font-size: 13px;
     color: #dbe7f8;
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -5px;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #3b82f6, #8fc0ff);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+}
+
+// a server-status light beside Execution Speed
+.liveDot {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: #22c55e;
+        animation: livePing 1.8s ease-out infinite;
+    }
+}
+
+@keyframes livePing {
+    to {
+        transform: scale(3);
+        opacity: 0;
+    }
 }
 
 .scrollCue {
-    position: absolute;
-    z-index: 2;
-    right: 40px;
-    top: 50%;
-    translate: 0 -50%;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -311,10 +466,6 @@
     svg {
         animation: cue 2s ease-in-out infinite;
     }
-
-    @include respond-to('tab') {
-        display: none;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -326,7 +477,8 @@
         }
     }
 
-    .scrollCue svg {
+    .scrollCue svg,
+    .liveDot::after {
         animation: none;
     }
 }

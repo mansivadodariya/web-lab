@@ -1,5 +1,5 @@
 // WebGL2 hero scene, drawn in three passes:
-//   1. SCENE: studio backdrop, lit floor, drifting light and the bird's
+//   1. SCENE: dotted globe and market chart, lit floor, drifting light and the bird's
 //      reflection, into a texture
 //   2. GLASS: that texture, refracted and frosted by fluted glass on the left
 //   3. EAGLE: the rigged bird in front of it all (see eagleRig.js)
@@ -9,6 +9,7 @@
 // Shader coordinates are CSS pixels with y pointing down.
 
 import { createEagle, RIG_FRAG, RIG_VERT } from './eagleRig';
+import { readLand } from './landMap';
 
 export const GLASS_SPLIT = 0.484; // share of the hero width covered by glass
 
@@ -17,6 +18,7 @@ const FILLED = 0.64; // the iris fills the screen
 const LIGHT = [0.46, 0.78]; // white light opens from the pupil
 const REVEAL = [0.81, 1]; // the white dissolves over the next section
 const NAV_WHITE = 0.63; // the white has reached the navigation bar
+const PACE = 1.1; // the camera's top speed, in journeys per second
 const MAX_FLUTES = 10; // glass strips on the left
 const MIN_FLUTE = 45; // CSS px, roughly; narrow screens get fewer strips instead of thinner ones
 
@@ -34,9 +36,71 @@ uniform vec4 uWind[7], uMotes[16];
 uniform vec4 uShadow;         // x, y, half width, strength
 uniform vec4 uView;           // camera: point it closes in on, 1 / zoom, brightness
 uniform vec2 uViewTo;         // where that point sits on screen
+uniform sampler2D uLand;      // world map: 1 for land
 out vec4 o;
 
 float blob(vec2 p, vec2 c, vec2 r) { vec2 d = (p - c) / r; return exp(-dot(d, d)); }
+float random(float x) { return fract(sin(x * 127.1) * 43758.5453); }
+// height of the market at t (0..1 across the hero), as a share of the chart
+float market(float t) { return 0.74 - 0.56 * pow(clamp(t, 0.0, 1.2), 1.35) + sin(t * 13.0) * 0.04; }
+
+// dotted world, turning slowly; q runs -1..1 across it, R is its radius in px
+vec3 globe(vec3 col, vec2 q, float R, float quiet) {
+  float r = length(q);
+  float rim = (r - 1.0) / 0.12;
+  col += vec3(0.12, 0.38, 1.0) * exp(-rim * rim) * 0.42 * smoothstep(0.4, -0.9, q.y + q.x * 0.2);
+  if (r >= 1.0) return col;
+  // tilted towards the viewer, so the northern continents show above the bird
+  vec3 s = vec3(q.x, -q.y, sqrt(1.0 - r * r));
+  s = vec3(s.x, s.y * 0.985 + s.z * 0.174, s.z * 0.985 - s.y * 0.174);
+  float lat = asin(clamp(s.y, -1.0, 1.0));
+  float ring = cos(lat);
+  float lon = atan(s.x, s.z) - uTime * 0.03 + 0.5;
+  // rows of evenly spaced dots, a whole number to each row
+  float gap = max(0.034, 9.0 / R);
+  float row = floor(lat / gap) + 0.5;
+  float count = max(6.0, floor(6.28318 * cos(row * gap) / gap));
+  float turn = lon / 6.28318 * count;
+  vec2 cell = vec2((fract(turn) - 0.5) / count * 6.28318 * ring, lat - row * gap) * R;
+  vec2 at = vec2(fract((floor(turn) + 0.5) / count + 0.5), 0.5 - row * gap / 3.14159);
+  float land = textureLod(uLand, at, 0.0).r;
+  float spot = smoothstep(3.6, 1.8, length(cell));
+  float shade = 0.30 + 0.85 * smoothstep(0.7, -0.8, q.y + q.x * 0.15);
+  col = mix(col, vec3(0.010, 0.035, 0.11) + vec3(0.015, 0.06, 0.18) * shade, 0.72);
+  col += mix(vec3(0.028, 0.077, 0.198), vec3(0.31, 0.60, 0.92), land) * spot * shade * quiet;
+  // meridians and parallels, every 30 degrees
+  float line = min(abs(fract(lon / 0.5236) - 0.5) * ring, abs(fract(lat / 0.5236) - 0.5)) * 0.5236 * R;
+  col += vec3(0.2, 0.45, 0.9) * exp(-line * line * 0.9) * 0.18 * shade * quiet;
+  return col + vec3(0.25, 0.58, 1.0) * pow(r, 9.0) * 0.55 * shade;
+}
+
+// candles and trend line; area: left, top, width, height
+vec3 chart(vec2 px, vec4 area, float from) {
+  vec2 p = px - area.xy;
+  float t = p.x / area.z;
+  float shown = smoothstep(from, from + 0.24, t);
+  if (shown <= 0.0) return vec3(0.0);
+  float w = clamp(area.z * 0.02, 15.0, 44.0);
+  vec3 sum = vec3(0.0);
+  float mid = floor(p.x / w);
+  for (float i = mid - 1.0; i <= mid + 1.0; i++) {
+    float tall = area.w * (0.026 + 0.07 * random(i * 3.7 + 3.0)) * (1.0 + 0.14 * sin(uTime * 1.3 + i * 2.4));
+    float y = market((i + 0.5) * w / area.z) + (random(i + 3.0) - 0.5) * 0.12 + 0.006 * sin(uTime * 0.9 + i * 1.7);
+    vec2 q = vec2(p.x - (i + 0.5) * w, p.y - y * area.w);
+    vec3 tint = random(i * 9.1 + 9.0) < 0.22 ? vec3(1.0, 0.64, 0.25) : vec3(0.20, 0.54, 1.0);
+    vec2 b = abs(q) - vec2(w * 0.30, tall);
+    float body = smoothstep(0.9, -0.9, max(b.x, b.y));
+    float wick = smoothstep(0.9, -0.9, max(abs(q.x) - 1.1, abs(q.y) - tall * 2.0));
+    vec2 g = q / vec2(w * 0.8, tall * 2.4);
+    sum += tint * (body * (0.40 + 0.60 * smoothstep(tall, -tall, q.y)) + wick * 0.6 + exp(-dot(g, g) * 1.6) * 0.18);
+  }
+  // the trend, with a glint running along it
+  float slope = (market(t + 0.002) - market(t - 0.002)) * area.w / (0.004 * area.z);
+  float e = abs(p.y - (market(t) - 0.02) * area.w) / sqrt(1.0 + slope * slope);
+  float glint = (t - mix(from - 0.1, 1.3, fract(uTime * 0.10))) / 0.035;
+  sum = sum * 0.62 + vec3(0.6, 0.84, 1.0) * (exp(-e * e * 0.35) * 0.9 + exp(-e / 14.0) * (0.25 + 0.55 * exp(-glint * glint)));
+  return sum * shown;
+}
 
 void main() {
   vec2 px = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
@@ -49,17 +113,16 @@ void main() {
   col += vec3(0.17, 0.33, 0.52) * blob(n, vec2(0.22 + 0.02 * sin(uTime * 0.3), 0.22), vec2(0.28, 0.30)) * 0.85;
   col += vec3(0.03, 0.08, 0.20) * blob(px, uStage.xy, vec2(unit * 0.62));
 
-  // curved studio panel, top right
-  float u = clamp((n.x - 0.544) / 0.456, 0.0, 1.0);
-  float lower = (0.387 * mix(u, u * u, 0.2) + 0.006 * sin(uTime * 0.45 + u * 3.0)) * uRes.y;
-  float v = clamp(n.y / 0.37, 0.0, 1.2);
-  float cut = (0.867 - 0.027 * v + 0.16 * v * v * v + 0.004 * sin(uTime * 0.4 + 1.0)) * uRes.x;
-  float panel = smoothstep(0.8, -0.8, px.y - lower) * step(0.544, n.x);
-  float sheen = 0.88 + 0.22 * sin(u * 5.0 - uTime * 0.55);
-  vec3 panelCol = mix(vec3(0.045, 0.10, 0.21), vec3(0.42, 0.61, 0.84), smoothstep(0.05, 1.05, u * 0.75 + n.y * 0.8)) * sheen;
-  vec3 back = mix(vec3(0.012, 0.026, 0.07), vec3(0.03, 0.07, 0.16), n.y / 0.4);
-  panelCol = mix(panelCol, back, smoothstep(-0.8, 0.8, px.x - cut));
-  col = mix(col, panelCol, panel);
+  // globe and chart: right of the copy, or on narrow screens around the bird below it
+  bool beside = uStage.x > uRes.x * 0.51;
+  vec2 centre = uStage.xy + (beside ? vec2(0.36, 0.06) : vec2(0.0, -0.02)) * unit;
+  float radius = unit * (beside ? 0.60 : 0.54);
+  float quiet = mix(0.45, 1.0, smoothstep(60.0, 150.0, px.y)); // dimmer behind the navigation
+  if (px.y < uFloor + 2.0) {
+    col = globe(col, (px - centre) / radius, radius, quiet);
+    float top = beside ? 0.0 : uStage.y - unit * 0.62;
+    col += chart(px, vec4(0.0, top, uRes.x, uFloor - top), beside ? 0.36 : 0.0) * quiet;
+  }
 
   // floor
   float d = (px.y - uFloor) / unit;
@@ -69,6 +132,13 @@ void main() {
   col = mix(col, vec3(0.07, 0.13, 0.27), smoothstep(0.02, 0.22, d) * 0.85);
   float across = blob(vec2(n.x, 0.0), vec2(0.6, 0.0), vec2(0.62, 1.0));
   col += vec3(0.62, 0.70, 0.80) * exp(-d * d * 210.0) * across * breathe;
+
+  // lines running away across the floor
+  if (px.y > uFloor) {
+    float z = uRes.y * 0.35 / (px.y - uFloor + 6.0);
+    float g = abs(fract((px.x - uStage.x) * z / 92.0) - 0.5) / z * 92.0;
+    col += vec3(0.35, 0.6, 1.0) * exp(-g * g * 0.8) * 0.26 * smoothstep(0.0, 40.0, px.y - uFloor);
+  }
 
   // the bird's shadow
   col *= 1.0 - uShadow.w * blob(px, uShadow.xy, vec2(uShadow.z, uShadow.z * 0.085) + 1.0);
@@ -338,6 +408,16 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
+    // The world map keeps texture unit 3 to itself
+    const land = gl.createTexture();
+    const world = readLand();
+    gl.activeTexture(gl.TEXTURE3);
+    gl.bindTexture(gl.TEXTURE_2D, land);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, world.width, world.height, 0, gl.RED, gl.UNSIGNED_BYTE, world.pixels);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.activeTexture(gl.TEXTURE0);
+
     const target = gl.createTexture();
     const fbo = gl.createFramebuffer();
     const pane = gl.createRenderbuffer(); // the finished backdrop, when below full resolution
@@ -418,11 +498,10 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     };
 
     // ── The journey into the eye ──
+    const journey = parseFloat(getComputedStyle(track).getPropertyValue('--journey')) || 300;
     const scrolled = () => {
-        const { top, height: length } = track.getBoundingClientRect();
-        const room = length - height;
         const pinnedAt = Math.min(0, window.innerHeight - height);
-        return room > 1 ? Math.min(1, Math.max(0, (pinnedAt - top) / room)) : 0;
+        return Math.min(1, Math.max(0, (pinnedAt - track.getBoundingClientRect().top) / journey));
     };
 
     // The parts of the page that follow along; written only when they change
@@ -436,10 +515,12 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     const moveCamera = (dt) => {
         if (reducedMotion) return;
         const goal = scrolled();
-        progress += (goal - progress) * (1 - Math.exp(-dt * 12));
-        // may trail the scroll a little, but not at the end, where the hero lets go
-        progress = Math.max(progress, 1 - (1 - goal) * 2.5);
-        if (Math.abs(goal - progress) < 0.0002) progress = goal;
+        // The scroll is short, so the camera keeps its own pace: smooth between
+        // wheel clicks, and about a second for the whole way however hard the flick
+        const step = (goal - progress) * (1 - Math.exp(-dt * 10));
+        progress += Math.min(dt * PACE, Math.max(-dt * PACE, step));
+        if (Math.abs(goal - progress) < (goal === 1 ? 0.015 : 0.002)) progress = goal;
+        guardWheel(progress < 0.93); // the next section shows through from here
 
         const leave = smooth(0.01, 0.17, progress);
         style('--leave', leave.toFixed(3));
@@ -525,6 +606,7 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         gl.uniform4f(u.uShadow, shadow[0], shadow[1], shadow[2], shadow[3] * early);
         gl.uniform4f(u.uView, camera.eye.x, camera.eye.y, 1 / wide, 1 - 0.6 * smooth(0.1, 0.45, progress));
         gl.uniform2f(u.uViewTo, ...camera.to);
+        gl.uniform1i(u.uLand, 3);
         gl.uniform4fv(u['uWind[0]'], wind);
         gl.uniform4fv(u['uMotes[0]'], motes);
         gl.activeTexture(gl.TEXTURE0);
@@ -657,11 +739,10 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     };
     const play = () => {
         const from = window.scrollY;
-        const rect = track.getBoundingClientRect();
-        const distance = rect.bottom - window.innerHeight;
+        const distance = Math.max(0, journey * (1 - scrolled()));
         const start = performance.now();
         const step = (now) => {
-            const t = Math.min(1, Math.max(0, (now - start) / 3600));
+            const t = Math.min(1, Math.max(0, (now - start) / 900));
             window.scrollTo({ top: from + distance * (0.5 - 0.5 * Math.cos(Math.PI * t)), behavior: 'instant' });
             playing = t < 1 ? requestAnimationFrame(step) : 0;
         };
@@ -669,10 +750,45 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         playing = requestAnimationFrame(step);
     };
 
+    // A big flick of the wheel stops where the next section starts, instead of
+    // running past its title while the camera is still on its way
+    let aimed = 0; // where the wheel has asked to go so far
+    let lastWheel = 0;
+    let landing = false;
+    const onWheel = (e) => {
+        if (e.ctrlKey || e.deltaY <= 0) {
+            landing = false;
+            lastWheel = 0;
+            return;
+        }
+        const line = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? window.innerHeight : 1;
+        const end = Math.round(window.scrollY + journey * (1 - scrolled()));
+        const fresh = e.timeStamp - lastWheel > 250;
+        aimed = (fresh ? window.scrollY : aimed) + e.deltaY * line;
+        lastWheel = e.timeStamp;
+        if (scrolled() < 1 && aimed < end) {
+            landing = false;
+            return;
+        }
+        e.preventDefault();
+        if (scrolled() < 1 && (!landing || fresh)) window.scrollTo({ top: end, behavior: 'smooth' });
+        landing = true;
+    };
+
+    // Listens only during the journey: a listener that may stop the scroll slows the rest of the page
+    let guarding = false;
+    const guardWheel = (on) => {
+        if (on === guarding) return;
+        guarding = on;
+        if (on) window.addEventListener('wheel', onWheel, { passive: false });
+        else window.removeEventListener('wheel', onWheel);
+    };
+
     const onLost = (e) => {
         e.preventDefault();
         cancelAnimationFrame(raf);
         dead = true;
+        guardWheel(false);
         onFail();
     };
 
@@ -681,6 +797,11 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     sizes.observe(stage);
     const views = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
+        if (!visible) {
+            // scrolled right past: finish now, so nothing is left over on the way back
+            progress = reducedMotion ? 0 : scrolled();
+            moveCamera(0);
+        }
         wake();
     });
     views.observe(canvas);
@@ -769,6 +890,7 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
             views.disconnect();
             window.removeEventListener('pointermove', onPointer);
             window.removeEventListener('wheel', stopPlaying);
+            guardWheel(false);
             window.removeEventListener('touchstart', stopPlaying);
             window.removeEventListener('keydown', stopPlaying);
             stopPlaying();
@@ -778,6 +900,7 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
             canvas.removeEventListener('webglcontextlost', onLost);
             eagle?.destroy();
             gl.deleteTexture(target);
+            gl.deleteTexture(land);
             gl.deleteFramebuffer(fbo);
             gl.deleteRenderbuffer(pane);
             gl.deleteFramebuffer(paneFbo);

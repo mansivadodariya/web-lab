@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { animate, motion } from 'framer-motion';
 import styles from './herobanner.module.scss';
 import { createGlassScene } from './glassScene';
 
@@ -46,12 +46,53 @@ const SOCIALS = [
     },
 ];
 
+// Each number counts to its value on load; spreads count down, to show them tightening
 const STATS = [
-    { value: '0.0 pips', label: 'Raw Spreads' },
-    { value: '< 12ms', label: 'Execution Speed' },
-    { value: '1,000+', label: 'Tradeable Assets' },
-    { value: '100%', label: 'Segregated Funds' },
+    { from: 2.4, to: 0, decimals: 1, suffix: ' pips', label: 'Raw Spreads' },
+    { from: 90, to: 12, prefix: '< ', suffix: 'ms', label: 'Execution Speed', live: true },
+    { from: 0, to: 1000, suffix: '+', label: 'Tradeable Assets' },
+    { from: 0, to: 100, suffix: '%', label: 'Segregated Funds' },
 ];
+
+const formatStat = ({ prefix = '', suffix = '', decimals = 0 }, n) =>
+    `${prefix}${n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${suffix}`;
+
+function CountUp({ stat, delay }) {
+    const ref = useRef(null);
+    useEffect(() => {
+        const el = ref.current;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        el.textContent = formatStat(stat, stat.from);
+        const controls = animate(stat.from, stat.to, {
+            duration: 1.4,
+            delay,
+            ease: [0.16, 1, 0.3, 1],
+            onUpdate: (n) => {
+                el.textContent = formatStat(stat, n);
+            },
+        });
+        return () => controls.stop();
+    }, [stat, delay]);
+
+    const final = formatStat(stat, stat.to);
+    return (
+        // the final value, hidden, holds the width so the row does not shift while counting
+        <span className={styles.statValue}>
+            <span className={styles.statGhost} aria-hidden="true">{final}</span>
+            <span ref={ref}>{final}</span>
+        </span>
+    );
+}
+
+const Socials = ({ className }) => (
+    <div className={className}>
+        {SOCIALS.map(({ name, href, icon }) => (
+            <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name}>
+                {icon}
+            </a>
+        ))}
+    </div>
+);
 
 // ── Variants ──────────────────────────────────────────────
 const containerVariants = {
@@ -193,13 +234,8 @@ export default function HeroBanner() {
                 <div className={styles.stage} ref={stageRef} aria-hidden="true" />
 
                 <div className={styles.bottomLeft}>
-                    <div className={styles.socials}>
-                        {SOCIALS.map(({ name, href, icon }) => (
-                            <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name}>
-                                {icon}
-                            </a>
-                        ))}
-                    </div>
+                    {/* on small screens the right rail is hidden, so the socials sit here */}
+                    <Socials className={`${styles.socials} ${styles.socialsInline}`} />
                     <div className={styles.statsRow}>
                         {STATS.map((stat, i) => (
                             <motion.div
@@ -210,19 +246,26 @@ export default function HeroBanner() {
                                 initial="hidden"
                                 animate="visible"
                             >
-                                <span className={styles.statValue}>{stat.value}</span>
-                                <span className={styles.statLabel}>{stat.label}</span>
+                                <CountUp stat={stat} delay={0.7 + i * 0.12} />
+                                <span className={styles.statLabel}>
+                                    {stat.live && <span className={styles.liveDot} aria-hidden="true" />}
+                                    {stat.label}
+                                </span>
                             </motion.div>
                         ))}
                     </div>
                 </div>
 
-                <button type="button" className={styles.scrollCue} onClick={scrollDown}>
-                    Scroll Down For More
-                    <svg width="9" height="62" viewBox="0 0 9 62" fill="none" stroke="currentColor" aria-hidden="true">
-                        <path d="M4.5 0v60M1.5 56l3 4 3-4" />
-                    </svg>
-                </button>
+                <div className={styles.rightRail}>
+                    <Socials className={styles.socials} />
+                    <span className={styles.railLine} aria-hidden="true" />
+                    <button type="button" className={styles.scrollCue} onClick={scrollDown}>
+                        Scroll Down For More
+                        <svg width="9" height="62" viewBox="0 0 9 62" fill="none" stroke="currentColor" aria-hidden="true">
+                            <path d="M4.5 0v60M1.5 56l3 4 3-4" />
+                        </svg>
+                    </button>
+                </div>
 
             </section>
         </div>
