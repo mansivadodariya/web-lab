@@ -26,13 +26,16 @@
         top: 10px;
     }
 
-    &.scrolled {
+    // ── Clear glass over a light section: navy logo and links ──
+    &.onLight {
         .headerAlignment {
-            background: rgba(255, 255, 255, 0.94);
-            border: 1px solid rgba(226, 232, 240, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 10px 30px -10px rgba(11, 22, 56, 0.12), 0 0 20px rgba(59, 130, 246, 0.06);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(232, 242, 255, 0.4) 55%, rgba(205, 225, 255, 0.5));
+            box-shadow: inset 0 1px 1px #ffffff, inset 0 -10px 18px -10px rgba(96, 165, 255, 0.4),
+                0 0 22px rgba(59, 130, 246, 0.2), 0 12px 30px -14px rgba(37, 99, 235, 0.35);
+
+            &::before {
+                background: linear-gradient(100deg, rgba(59, 130, 246, 0.6), rgba(147, 190, 255, 0.45) 25%, rgba(59, 130, 246, 0.5) 50%, rgba(147, 190, 255, 0.45) 75%, rgba(59, 130, 246, 0.6));
+            }
 
             @include respond-to('md') {
                 padding: 8px 18px;
@@ -113,10 +116,13 @@
 
     &.darkCapsule {
         .headerAlignment {
+            &::before {
+                display: none;
+            }
+
             background: rgba(8, 13, 23, 0.95);
             border: 1px solid rgba(255, 255, 255, 0.16);
             backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
             box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.65), 0 0 24px rgba(59, 130, 246, 0.12);
 
             .nav {
@@ -184,11 +190,14 @@
     .headerAlignment {
         display: flex;
         align-items: center;
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        border: 1px solid transparent; // the rim is drawn by ::before
         justify-content: space-between;
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(18px) saturate(1.6);
+        // light falling on the top edge, blue light gathering at the bottom
+        background: radial-gradient(60% 90% at 50% 115%, rgba(72, 140, 255, 0.24), rgba(72, 140, 255, 0) 100%),
+            linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.05) 48%, rgba(120, 175, 255, 0.09));
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28), inset 0 -10px 18px -10px rgba(96, 165, 255, 0.45),
+            0 0 26px rgba(59, 130, 246, 0.3), 0 12px 34px -12px rgba(37, 99, 235, 0.45);
         padding: 10px 30px;
         border-radius: 99px;
         position: relative;
@@ -196,6 +205,18 @@
             border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
             padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
             box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+        // Glass rim: bright where the light catches it, blue in between
+        &::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            padding: 1.2px;
+            border-radius: inherit;
+            pointer-events: none;
+            background: linear-gradient(100deg, rgba(255, 255, 255, 0.85), rgba(110, 170, 255, 0.35) 22%, rgba(150, 200, 255, 0.75) 50%, rgba(80, 145, 255, 0.35) 76%, rgba(255, 255, 255, 0.8));
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        }
 
         @include respond-to('xl') {
             padding: 10px 24px;
@@ -211,6 +232,34 @@
 
         @include respond-to('sm') {
             padding: 7px 14px;
+        }
+    }
+
+    // ── Homepage hero, before scrolling: no capsule, square glass button ──
+    &.bare {
+        .headerAlignment {
+            background: transparent;
+            border-color: transparent;
+            backdrop-filter: none;
+            box-shadow: none;
+
+            &::before {
+                opacity: 0;
+            }
+        }
+
+        .desktopCta button {
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .desktopCta .loginBtn button {
+            border-color: transparent;
+        }
+
+        .desktopCta > a:last-child button {
+            background: rgba(150, 185, 235, 0.24);
+            border-color: rgba(200, 222, 255, 0.2);
         }
     }
 
@@ -635,7 +684,6 @@
             inset: 0;
             background: rgba(0, 0, 0, 0.65);
             backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
             z-index: 998;
         }
     }
@@ -658,7 +706,6 @@
             padding: 22px 20px;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(59, 130, 246, 0.15);
             backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
             z-index: 999;
             max-height: calc(100vh - 100px);
             overflow-y: auto;

@@ -88,24 +88,77 @@ const OTHER_NAV_ITEMS = [
     { label: 'Contact', href: '/contact' },
 ];
 
+// Is the page behind the bar light or dark? Looks at what is painted there.
+// A section can answer for itself with data-nav-tone, e.g. when it is a canvas.
+const isLight = (color) => {
+    const [r, g, b, a = 1] = (color.match(/[\d.]+/g) || []).map(Number);
+    return a < 0.5 || b === undefined ? null : 0.299 * r + 0.587 * g + 0.114 * b > 140;
+};
+
+const lightAt = (x, y, header) => {
+    for (const el of document.elementsFromPoint(x, y)) {
+        if (header.contains(el)) continue;
+        const style = getComputedStyle(el);
+        const fill = isLight(style.backgroundColor);
+        const stops = (style.backgroundImage.match(/rgba?\([^)]+\)/g) || []).map(isLight).filter((s) => s !== null);
+        if (stops.length) return stops.filter(Boolean).length * 2 > stops.length;
+        if (fill !== null) return fill;
+    }
+    return true; // the bare page is white
+};
+
+const isLightBehind = (header) => {
+    const bar = header.getBoundingClientRect();
+    const y = bar.top + bar.height / 2;
+    for (const el of document.querySelectorAll('[data-nav-tone]')) {
+        const box = el.getBoundingClientRect();
+        if (box.top <= y && box.bottom > y && getComputedStyle(el).visibility !== 'hidden') {
+            return el.dataset.navTone === 'light';
+        }
+    }
+    const spots = [0.12, 0.3, 0.5, 0.7, 0.88].map((part) => lightAt(window.innerWidth * part, y, header));
+    return spots.filter(Boolean).length > 2;
+};
+
 export default function Header() {
+    const pathname = usePathname();
     const [isMarketsOpen, setIsMarketsOpen] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isMobileMarketsOpen, setIsMobileMarketsOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
 
+    const [isOverLight, setIsOverLight] = useState(false);
+
+    const headerRef = useRef(null);
     const timeoutRef = useRef(null);
 
     // ── Persistent Fixed Header on Scroll ────
     useEffect(() => {
+        let timer = null;
+        let settled = null;
+
+        const checkTone = () => {
+            timer = null;
+            if (headerRef.current) setIsOverLight(isLightBehind(headerRef.current));
+        };
+
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 30);
+            if (!timer) timer = setTimeout(checkTone, 90);
+            clearTimeout(settled);
+            settled = setTimeout(checkTone, 450); // once animations behind the bar have caught up
         };
 
         handleScroll();
         window.addEventListener('scroll', handleScroll, { passive: true });
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+        window.addEventListener('resize', handleScroll);
+        return () => {
+            clearTimeout(timer);
+            clearTimeout(settled);
+            window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener('resize', handleScroll);
+        };
+    }, [pathname]);
 
     // ── Close mobile menu on desktop resize ─────────────────────
     useEffect(() => {
@@ -146,7 +199,6 @@ export default function Header() {
         setIsMobileMenuOpen(false);
     };
 
-    const pathname = usePathname();
     const isLightPage = [
         '/risk-disclosure',
         '/privacy-policy',
@@ -155,10 +207,12 @@ export default function Header() {
         '/aml-kyc-policy',
         '/restricted-countries',
     ].includes(pathname);
+    const onLight = isScrolled && isOverLight && !isLightPage;
 
     return (
         <motion.header
-            className={`${styles.header} ${isScrolled ? styles.scrolled : ''} ${isLightPage ? styles.darkCapsule : ''}`}
+            ref={headerRef}
+            className={`${styles.header} ${onLight ? styles.onLight : ''} ${isLightPage ? styles.darkCapsule : ''} ${pathname === '/' && !isScrolled ? styles.bare : ''}`}
             initial={{ y: -20, opacity: 0 }}
             animate={{
                 y: 0,
@@ -177,12 +231,12 @@ export default function Header() {
                             <img
                                 src={LogoWhite}
                                 alt="FIFO Markets Logo"
-                                className={`${styles.logoImg} ${styles.whiteLogo} ${isScrolled && !isLightPage ? styles.hiddenLogo : ''}`}
+                                className={`${styles.logoImg} ${styles.whiteLogo} ${onLight ? styles.hiddenLogo : ''}`}
                             />
                             <img
                                 src={LogoBlue}
                                 alt="FIFO Markets Logo"
-                                className={`${styles.logoImg} ${styles.blueLogo} ${!isScrolled || isLightPage ? styles.hiddenLogo : ''}`}
+                                className={`${styles.logoImg} ${styles.blueLogo} ${onLight ? '' : styles.hiddenLogo}`}
                             />
                         </Link>
                     </div>
