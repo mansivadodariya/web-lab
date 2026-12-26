@@ -1,294 +1,844 @@
 @use '../../../scss/main.scss' as *;
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 
+$navy: #0b1f5c;
+$blue: #3b82f6;
+$blue-dark: #2563eb;
+$blue-deep: #1d4ed8;
+$gold: #d9ab20;
+$ink: #0f172a;
+$muted: #64748b;
+
+@keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+    70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+@keyframes floatSoft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
 .poweredTrading {
-    padding: 120px 0 110px 0;
-    background-color: #FFFFFF;
     position: relative;
+    padding: 110px 0 120px;
+    background: #ffffff;
     overflow: hidden;
 
-    @include respond-to('lg') {
-        padding: 95px 0 90px 0;
-    }
+    @include respond-to('md') { padding: 80px 0 90px; }
+    @include respond-to('tab') { padding: 64px 0 70px; }
+    @include respond-to('sm') { padding: 48px 0 56px; }
+}
 
-    @include respond-to('md') {
-        padding: 80px 0 75px 0;
-    }
+// ── Gradient backdrop ───────────────────────────────────────────
+.backdrop {
+    position: absolute;
+    top: 40px;
+    left: 24px;
+    right: 24px;
+    height: 68%;
+    border-radius: 56px;
+    overflow: hidden;
+    background:
+        radial-gradient(70% 90% at 100% 100%, rgba(29, 78, 216, 0.95) 0%, transparent 60%),
+        radial-gradient(60% 70% at 0% 0%, rgba(219, 234, 254, 0.95) 0%, transparent 70%),
+        linear-gradient(135deg, #c9dcff 0%, #93b8fb 38%, $blue 72%, $blue-deep 100%);
+    pointer-events: none;
 
     @include respond-to('tab') {
-        padding: 65px 0 70px 0;
+        left: 10px;
+        right: 10px;
+        border-radius: 32px;
+        height: 60%;
     }
 
     @include respond-to('sm') {
-        padding: 48px 0 55px 0;
+        top: 24px;
+        left: 0;
+        right: 0;
+        border-radius: 0 0 28px 28px;
+        height: 46%;
     }
 
-    // ── Ambient Soft Glows ─────────────────────────────────────
-    .glowCenter {
+    .ring {
         position: absolute;
-        top: 25%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 800px;
-        height: 500px;
-        background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
-        filter: blur(80px);
-        pointer-events: none;
-        z-index: 0;
+        width: 1400px;
+        height: 1400px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        left: -40%;
+        top: -30%;
+    }
 
-        @include respond-to('tab') {
-            display: none;
+    .ringTwo {
+        width: 1000px;
+        height: 1000px;
+        left: auto;
+        right: -18%;
+        top: -70%;
+        border-color: rgba(255, 255, 255, 0.16);
+    }
+}
+
+.ghostText {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+    font-size: clamp(64px, 9vw, 148px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    color: rgba(255, 255, 255, 0.2);
+
+    span:nth-child(2) { padding-left: 8%; }
+    span:nth-child(3) { padding-left: 3%; }
+}
+
+// ── Frame (outer translucent ring) ──────────────────────────────
+.frame {
+    position: relative;
+    z-index: 1;
+    margin: 120px auto 0;
+    max-width: 1200px;
+    padding: 14px;
+    border-radius: 44px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 40px 90px -30px rgba(29, 78, 216, 0.35);
+
+    @include respond-to('md') { margin-top: 90px; }
+
+    @include respond-to('tab') {
+        margin-top: 70px;
+        padding: 8px;
+        border-radius: 28px;
+    }
+
+    @include respond-to('sm') {
+        margin-top: 40px;
+        padding: 6px;
+        border-radius: 22px;
+    }
+}
+
+.panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 32px 32px 0 0;
+    padding: 72px 56px 56px;
+    background:
+        radial-gradient(55% 60% at 85% 35%, rgba(147, 184, 251, 0.55) 0%, transparent 70%),
+        radial-gradient(40% 50% at 70% 100%, rgba(191, 219, 254, 0.7) 0%, transparent 70%),
+        linear-gradient(115deg, #ffffff 0%, #f6f8ff 45%, #e6eeff 100%);
+
+    @include respond-to('lg') { padding: 64px 36px 48px; }
+
+    @include respond-to('tab') {
+        padding: 64px 22px 36px;
+        border-radius: 22px 22px 0 0;
+    }
+
+    @include respond-to('sm') {
+        padding: 58px 16px 28px;
+        border-radius: 17px 17px 0 0;
+    }
+}
+
+.liveDot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: livePulse 2s infinite;
+}
+
+.statusPill {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    font-size: 13px;
+    font-weight: 500;
+    color: $blue-dark;
+
+    @include respond-to('sm') {
+        top: 16px;
+        right: 16px;
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+
+    @include respond-to('md') {
+        grid-template-columns: 1fr;
+        gap: 56px;
+    }
+}
+
+// ── Left copy ───────────────────────────────────────────────────
+.copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+// Shared SectionHeader, left-aligned in this column
+.copy .header {
+    margin-bottom: 34px;
+
+    @include respond-to('sm') { margin-bottom: 24px; }
+}
+
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 7px 7px 7px 24px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, $navy 0%, $blue-dark 100%);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: 0 12px 28px -8px rgba(37, 99, 235, 0.55);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    .ctaArrow {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #ffffff;
+        transition: background 0.3s ease, transform 0.3s ease;
+
+        svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: $blue-dark;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: stroke 0.3s ease;
         }
     }
 
-    .wrapper {
-        position: relative;
-        z-index: 1;
-    }
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 34px -8px rgba(37, 99, 235, 0.6);
 
-    // ── Section Header ─────────────────────────────────────────
-    .header {
-        text-align: center;
-        max-width: 920px;
-        margin: 0 auto 50px auto;
-        padding: 0 20px;
+        .ctaArrow {
+            background: $gold;
+            transform: rotate(-45deg);
 
-        @include respond-to('md') {
-            margin-bottom: 35px;
-        }
-
-        @include respond-to('sm') {
-            margin-bottom: 24px;
-            padding: 0 16px;
-        }
-
-        .title {
-            font-size: clamp(34px, 4.5vw, 54px);
-            font-weight: 850;
-            line-height: 1.15;
-            letter-spacing: -1.2px;
-            color: #111307;
-            margin: 0 0 16px 0;
-
-            @include respond-to('md') {
-                font-size: 38px;
-            }
-
-            @include respond-to('sm') {
-                font-size: 28px;
-                line-height: 1.2;
-                letter-spacing: -0.6px;
-                margin-bottom: 10px;
-            }
-
-            .breakLine {
-                display: block;
-                color: #3b82f6;
-            }
-        }
-
-        .subtitle {
-            font-size: clamp(15.5px, 1.7vw, 17px);
-            line-height: 1.6;
-            color: #525252;
-            margin: 0 auto;
-            max-width: 680px;
-            font-weight: 450;
-
-            @include respond-to('sm') {
-                font-size: 14px;
-            }
+            svg { stroke: #ffffff; }
         }
     }
 
-    // ── 3D Laptop Scroll Stage ─────────────────────────────────
-    .laptopStage {
+    &:focus-visible {
+        outline: 2px solid $gold;
+        outline-offset: 3px;
+    }
+}
+
+.markets {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 72px;
+
+    @include respond-to('md') { margin-top: 40px; }
+
+    p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.35;
+        color: $muted;
+    }
+}
+
+.marketDots {
+    display: flex;
+
+    span {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        margin-left: -8px;
+        border-radius: 50%;
+        border: 2px solid #ffffff;
+        background: linear-gradient(135deg, #dbeafe, #93b8fb);
+        font-size: 11px;
+        font-weight: 600;
+        color: $navy;
+
+        &:first-child { margin-left: 0; }
+        &:nth-child(2) { background: linear-gradient(135deg, #fef3c7, $gold); }
+        &:nth-child(3) { background: linear-gradient(135deg, #bfdbfe, $blue); color: #fff; }
+        &:nth-child(4) { background: linear-gradient(135deg, $blue-dark, $navy); color: #fff; }
+    }
+}
+
+// ── Right: card stage ───────────────────────────────────────────
+.stage {
+    position: relative;
+    height: 600px;
+
+    @include respond-to('md') {
+        max-width: 640px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    @include respond-to('sm') {
+        height: auto;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        perspective: 1400px;
-        perspective-origin: center 70%;
+        gap: 16px;
+    }
+}
+
+.card {
+    position: absolute;
+    border-radius: 26px;
+    padding: 22px;
+    will-change: transform;
+
+    @include respond-to('sm') {
         position: relative;
-        margin: 10px 0 50px 0;
+        inset: auto !important;
+        width: 100% !important;
+        transform: none !important;
+    }
+}
 
-        @include respond-to('tab') {
-            perspective: 1000px;
-            margin: 0 0 35px 0;
-        }
+.cardLabel {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+}
 
-        @include respond-to('sm') {
-            margin: 0 0 24px 0;
-        }
+.cardText {
+    margin: 0 0 16px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.82);
+}
 
-        .laptopContainer {
-            position: relative;
-            max-width: 1020px;
-            width: 100%;
-            transform-origin: bottom center;
-            transform-style: preserve-3d;
-            will-change: transform;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+.cardTextMuted {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: $muted;
+}
 
-            .laptopImageWrapper {
-                position: relative;
-                width: 100%;
-                user-select: none;
+// Card A: stats
+.cardStats {
+    top: 0;
+    left: 22%;
+    width: 46%;
+    min-width: 260px;
+    z-index: 1;
+    color: #ffffff;
+    background: linear-gradient(170deg, $blue-deep 0%, $blue 55%, #dbe7ff 100%);
+    box-shadow: 0 30px 60px -20px rgba(29, 78, 216, 0.5);
 
-                img {
-                    width: 100%;
-                    height: auto;
-                    display: block;
-                    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.1));
-                }
+    @include respond-to('md') { left: 18%; }
+}
 
-                // Dynamic screen glare reflection as lid opens
-                .screenGlareOverlay {
-                    position: absolute;
-                    top: 2%;
-                    left: 11%;
-                    width: 78%;
-                    height: 84%;
-                    pointer-events: none;
-                    background: linear-gradient(135deg,
-                            rgba(255, 255, 255, 0.45) 0%,
-                            rgba(255, 255, 255, 0.15) 30%,
-                            transparent 60%);
-                    border-radius: 8px;
-                    transition: opacity 0.3s ease;
-                }
-            }
+.statRow {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin: 6px 0 12px;
 
-            // Realistic 3D Ground Shadow Beneath Laptop
-            .laptopShadow {
-                width: 86%;
-                height: 38px;
-                background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.08) 55%, transparent 75%);
-                filter: blur(14px);
-                margin-top: -16px;
-                border-radius: 50%;
-                pointer-events: none;
+    strong {
+        font-size: 40px;
+        font-weight: 500;
+        letter-spacing: -0.04em;
+        line-height: 1;
+    }
+}
 
-                @include respond-to('sm') {
-                    height: 24px;
-                    margin-top: -10px;
-                }
-            }
-        }
+.statMeta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-bottom: 3px;
+
+    small {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.85);
+    }
+}
+
+.badgeUp {
+    align-self: flex-start;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.25);
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.chartArea {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 112px;
+}
+
+.chartBox {
+    flex: 1;
+    height: 100%;
+    padding: 8px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.82);
+    display: flex;
+    flex-direction: column;
+}
+
+.chartHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.5px;
+    color: $muted;
+
+    em {
+        font-style: normal;
+        padding: 1px 6px;
+        border-radius: 999px;
+        background: #eef3ff;
+        color: $blue-dark;
+    }
+}
+
+.candles {
+    flex: 1;
+    width: 100%;
+    margin-top: 4px;
+
+    .gridLine {
+        stroke: rgba(15, 23, 42, 0.06);
+        stroke-width: 0.6;
     }
 
-    // ── Bottom Features Bar ────────────────────────────────────
-    .featuresBar {
+    .up {
+        line { stroke: $blue-dark; stroke-width: 1; }
+        rect { fill: $blue-dark; }
+    }
+
+    .down {
+        line { stroke: $gold; stroke-width: 1; }
+        rect { fill: $gold; }
+    }
+}
+
+.bar {
+    width: 26px;
+    border-radius: 8px;
+}
+
+.barBlue {
+    height: 100%;
+    background: linear-gradient(180deg, #93c5fd, #bfdbfe);
+}
+
+.barGold {
+    height: 86%;
+    background: linear-gradient(180deg, #f5d76e, #fdf0c2);
+}
+
+.legend {
+    display: flex;
+    gap: 14px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 10.5px;
+    color: $muted;
+
+    li {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 30px;
-        background: #FAFBFC;
-        border: 1px solid #EBECEF;
-        border-radius: 20px;
+        gap: 5px;
+    }
+
+    i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+    }
+
+    .dotWhite { background: #cbd5e1; }
+    .dotBlue { background: #60a5fa; }
+    .dotGold { background: $gold; }
+}
+
+// Card B: trades
+.cardTrades {
+    left: 0;
+    top: 56%;
+    width: 44%;
+    min-width: 250px;
+    z-index: 2;
+    padding: 14px 14px 22px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(219, 234, 254, 0.75) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 24px 50px -20px rgba(37, 99, 235, 0.35);
+
+    h3 {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: $navy;
+    }
+}
+
+.tradeStack {
+    position: relative;
+    height: 96px;
+    margin-bottom: 18px;
+}
+
+.tradeRow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+
+    > div:nth-child(2) { flex: 1; min-width: 0; }
+
+    b {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: $ink;
+    }
+
+    small {
+        display: block;
+        font-size: 10px;
+        color: #94a3b8;
+    }
+}
+
+.tradeRowBack {
+    top: 34px;
+    left: 8px;
+    right: 8px;
+    z-index: 2;
+    transform: scale(0.97);
+    opacity: 0.92;
+}
+
+.tradeRowGhost {
+    position: absolute;
+    top: 72px;
+    left: 26px;
+    right: 26px;
+    height: 20px;
+    border-radius: 0 0 12px 12px;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.tradeIcon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.iconBlue { background: linear-gradient(135deg, $blue, $blue-deep); }
+.iconGold { background: linear-gradient(135deg, #f0c94a, $gold); }
+
+.tradeValue {
+    text-align: right;
+
+    b { color: #16a34a !important; }
+}
+
+.tradesHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 0 6px;
+
+    + p { padding: 0 6px; }
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #ffffff;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: $blue-dark;
+
+    svg {
+        width: 11px;
+        height: 11px;
+        fill: $gold;
+    }
+}
+
+// Card C: AI signal
+.cardSignal {
+    right: 0;
+    top: 34%;
+    width: 47%;
+    min-width: 260px;
+    z-index: 3;
+    padding: 26px 24px;
+    color: #ffffff;
+    background:
+        radial-gradient(60% 40% at 15% 0%, rgba(255, 255, 255, 0.55), transparent 70%),
+        linear-gradient(165deg, rgba(147, 184, 251, 0.85) 0%, rgba(59, 130, 246, 0.92) 45%, rgba(29, 78, 216, 0.96) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 30px 60px -20px rgba(29, 78, 216, 0.55);
+}
+
+.signalMark {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.95);
+
+    svg {
+        width: 16px;
+        height: 16px;
+        fill: $gold;
+    }
+}
+
+.signalText {
+    margin: 0 0 20px;
+    font-size: 19px;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+
+    @include respond-to('lg') { font-size: 17px; }
+}
+
+.confidence {
+    margin-bottom: 20px;
+}
+
+.confidenceHead {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 7px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+
+    b { color: #ffffff; }
+}
+
+.meter {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.25);
+    overflow: hidden;
+
+    span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #fde68a, $gold);
+    }
+}
+
+.signalFoot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    b {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 500;
+    }
+
+    small {
+        display: block;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.75);
+    }
+}
+
+.signalAvatar {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    color: $blue-dark;
+}
+
+// ── Bottom strip ────────────────────────────────────────────────
+.bottomBar {
+    display: grid;
+    grid-template-columns: auto 1px minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+    padding: 26px 56px;
+    border-radius: 0 0 32px 32px;
+    background: #ffffff;
+    border-top: 1px solid #eef2f9;
+
+    @include respond-to('lg') {
         padding: 24px 36px;
-        max-width: 1020px;
-        margin: 0 auto;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+        gap: 28px;
+    }
 
-        @include respond-to('lg') {
-            padding: 20px 24px;
-            gap: 20px;
-        }
+    @include respond-to('md') {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
 
-        @include respond-to('md') {
-            flex-direction: column;
-            align-items: flex-start;
-            padding: 24px 20px;
-            gap: 20px;
-        }
+    @include respond-to('tab') {
+        padding: 22px;
+        border-radius: 0 0 22px 22px;
+    }
 
-        @include respond-to('sm') {
-            padding: 18px 16px;
-            border-radius: 16px;
-            gap: 14px;
-        }
+    @include respond-to('sm') {
+        padding: 18px 16px;
+        border-radius: 0 0 17px 17px;
+    }
+}
 
-        .featuresTitleCol {
-            flex-shrink: 0;
+.bottomDivider {
+    align-self: stretch;
+    width: 1px;
+    background: #e5eaf3;
 
-            h4 {
-                font-size: 19px;
-                font-weight: 800;
-                color: #111307;
-                letter-spacing: -0.3px;
-                margin: 0;
+    @include respond-to('md') {
+        width: 100%;
+        height: 1px;
+    }
+}
 
-                @include respond-to('sm') {
-                    font-size: 17px;
-                }
-            }
-        }
+.clock {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 170px;
+}
 
-        .divider {
-            width: 1px;
-            height: 48px;
-            background: #E5E7EB;
-            flex-shrink: 0;
+.clockZone {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+}
 
-            @include respond-to('md') {
-                width: 100%;
-                height: 1px;
-            }
-        }
+.clockTime {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: $navy;
+    font-variant-numeric: tabular-nums;
+}
 
-        .featuresCol {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            flex: 1;
+.clockNote {
+    font-size: 12px;
+    color: $muted;
+}
 
-            @include respond-to('md') {
-                width: 100%;
-            }
+.featureList {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 
-            @include respond-to('sm') {
-                gap: 10px;
-            }
+    @include respond-to('tab') { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @include respond-to('sm') { grid-template-columns: 1fr; gap: 12px; }
 
-            .featureItem {
-                display: flex;
-                align-items: center;
-                gap: 10px;
+    li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.3;
+        color: $ink;
+    }
+}
 
-                .featureIcon {
-                    width: 22px;
-                    height: 22px;
-                    flex-shrink: 0;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: #2563eb;
+.featureCheck {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(217, 171, 32, 0.14);
 
-                    svg {
-                        width: 18px;
-                        height: 18px;
-                    }
-                }
-
-                span {
-                    font-size: 14px;
-                    font-weight: 600;
-                    color: #2F333B;
-                    line-height: 1.3;
-                    white-space: nowrap;
-
-                    @include respond-to('lg') {
-                        white-space: normal;
-                    }
-
-                    @include respond-to('sm') {
-                        font-size: 13.5px;
-                    }
-                }
-            }
-        }
+    svg {
+        width: 12px;
+        height: 12px;
+        fill: none;
+        stroke: $gold;
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
     }
 }

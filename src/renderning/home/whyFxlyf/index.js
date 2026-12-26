@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import SectionHeader from '@/components/sectionHeader';
 import styles from './whyFxlyf.module.scss';
 
 // ── Custom Modern High-Tech SVG Icons ────────────────────────────
@@ -45,11 +46,6 @@ const SupportIcon = () => (
 );
 
 // ── Animation Variants ───────────────────────────────────────────
-const headerVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
-};
-
 const cardVariants = {
     hidden: { opacity: 0, y: 35 },
     visible: (column) => ({
@@ -339,27 +335,13 @@ export default function WhyFifoMarkets() {
 
             <div className="container-md">
                 <div className={styles.wrapper}>
-                    <motion.div
-                        className={styles.header}
-                        variants={headerVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.3 }}
-                    >
-                        <div className={styles.badge}>
-                            <span className={styles.badgeDot} />
-                            <span>Why Choose FIFO Markets</span>
-                        </div>
-
-                        <h2 className={styles.title}>
-                            Built For High-Performance <span className={styles.highlight}>Trading</span>
-                        </h2>
-
-                        <p className={styles.subtitle}>
-                            Discover the cutting-edge infrastructure and trader-first benefits designed to give you
-                            an unfair market advantage.
-                        </p>
-                    </motion.div>
+                    <SectionHeader
+                        tone="dark"
+                        badge="Why Choose FIFO Markets"
+                        title="Built For High-Performance"
+                        highlight="Trading"
+                        subtitle="Discover the cutting-edge infrastructure and trader-first benefits designed to give you an unfair market advantage."
+                    />
 
                     <div className={styles.tray}>
                         <div className={styles.grid}>

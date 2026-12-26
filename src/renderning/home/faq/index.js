@@ -1,14 +1,64 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useId, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import SectionHeader from '@/components/sectionHeader';
 import styles from './faq.module.scss';
 import Link from 'next/link';
+
+// ── Ways to reach support ─────────────────────────────────────────────
+const SUPPORT_OPTIONS = [
+    {
+        title: 'Join Telegram Community',
+        detail: 'Live chat with traders & our team',
+        href: '/telegram',
+        primary: true,
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+        ),
+    },
+    {
+        title: 'Email Support',
+        detail: 'support@fifomarkets.com',
+        href: 'mailto:support@fifomarkets.com',
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="M22 7l-10 6L2 7" />
+            </svg>
+        ),
+    },
+    {
+        title: 'Contact Support',
+        detail: 'Open a ticket or request a call',
+        href: '/contact',
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+            </svg>
+        ),
+    },
+];
+
+// ── Topics ────────────────────────────────────────────────────────────
+const TOPICS = [
+    { id: 'all', label: 'All questions' },
+    { id: 'general', label: 'General' },
+    { id: 'funding', label: 'Account & funding' },
+    { id: 'security', label: 'Security' },
+    { id: 'partners', label: 'Partners' },
+    { id: 'support', label: 'Support' },
+];
 
 // ── Complete FAQ Questions List ───────────────────────────────────────
 const FAQ_ITEMS = [
     {
         id: 'faq-1',
+        topic: 'general',
         question: 'What is FIFO Markets?',
         answer:
             'FIFO Markets is a next-generation multi-asset trading and fintech ecosystem designed for retail and institutional traders worldwide. We provide seamless access to global financial markets—including Forex, commodities, indices, and digital assets—with institutional-grade liquidity, ultra-tight spreads starting from 0.0 pips, and lightning-fast execution (<12ms). Built on high transparency, segregated fund security, and advanced trading infrastructure, FIFO Markets empowers you to trade with prime precision and confidence.',
@@ -16,6 +66,7 @@ const FAQ_ITEMS = [
     },
     {
         id: 'faq-2',
+        topic: 'partners',
         question: 'Does FIFO Markets offer an Introducing Broker (IB) or partner program?',
         answer:
             'Yes. FIFO Markets offers a transparent Introducing Broker (IB) and partner program. Qualified partners receive competitive, volume-based rebate commissions tied strictly to client trading activity and execution turnover, with full reporting transparency and no multi-level recruitment schemes.',
@@ -23,6 +74,7 @@ const FAQ_ITEMS = [
     },
     {
         id: 'faq-3',
+        topic: 'funding',
         question: 'What is the minimum deposit required to start trading?',
         answer:
             'You can begin trading with as little as $50 on our Standard account. FIFO Markets offers flexible account tiers designed to accommodate retail traders, algorithmic strategy developers, and high-volume professional traders alike. Every tier provides institutional-grade execution speeds and transparent pricing.',
@@ -30,6 +82,7 @@ const FAQ_ITEMS = [
     },
     {
         id: 'faq-4',
+        topic: 'security',
         question: 'How are my capital and private account data secured?',
         answer:
             'Security is our foundational priority. Platform funds are held across institutional cold-storage reserves and audited multi-signature smart contract vaults. Our infrastructure is secured with 256-bit SSL encryption, decentralized EVM custody mechanisms, and rigorous automated risk buffers preventing drawdown beyond calibrated limits.',
@@ -37,6 +90,7 @@ const FAQ_ITEMS = [
     },
     {
         id: 'faq-5',
+        topic: 'funding',
         question: 'How do withdrawals work and what is the processing time?',
         answer:
             'Withdrawals on FIFO Markets are automated and accessible 24/7. You can withdraw your trading capital, profits, and partner commissions securely via bank transfer, cards, or supported payment options. Requests are processed with high efficiency and zero arbitrary holding periods.',
@@ -44,6 +98,7 @@ const FAQ_ITEMS = [
     },
     {
         id: 'faq-6',
+        topic: 'general',
         question: 'Do I need prior trading experience or technical knowledge?',
         answer:
             'No prior financial knowledge, technical analysis skills, or programming experience is required. FIFO Markets is engineered for complete ease of use: once you select a plan and connect your account, our autonomous AI algorithms handle market surveillance, trend analysis, order sizing, and portfolio optimization automatically.',
@@ -52,6 +107,7 @@ const FAQ_ITEMS = [
 
     {
         id: 'faq-7',
+        topic: 'support',
         question: 'How can I contact customer support if I need assistance?',
         answer:
             'Our international support team is on standby 24/7. You can connect with us directly via our official Telegram support channel, open a high-priority ticket in your account dashboard, or email our support specialists at support@fifomarkets.com. We typically respond within minutes.',
@@ -59,142 +115,207 @@ const FAQ_ITEMS = [
     },
 ];
 
+function SearchIcon() {
+    return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+        </svg>
+    );
+}
+
+function FaqItem({ faq, index, isOpen, onToggle }) {
+    const uid = useId();
+    const buttonId = `${uid}-q`;
+    const panelId = `${uid}-a`;
+
+    return (
+        <motion.div
+            layout="position"
+            className={`${styles.item} ${isOpen ? styles.itemOpen : ''}`}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}
+            transition={{ duration: 0.45, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
+        >
+            <h3 className={styles.questionHeading}>
+                <button
+                    type="button"
+                    id={buttonId}
+                    className={styles.question}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={onToggle}
+                >
+                    <span className={styles.number}>{String(index + 1).padStart(2, '0')}</span>
+                    <span className={styles.questionText}>{faq.question}</span>
+                    <span className={styles.toggle} aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </span>
+                </button>
+            </h3>
+
+            <AnimatePresence initial={false}>
+                {isOpen && (
+                    <motion.div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={buttonId}
+                        className={styles.answerWrap}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{
+                            height: 'auto',
+                            opacity: 1,
+                            transition: {
+                                height: { duration: 0.4, ease: [0.16, 1, 0.3, 1] },
+                                opacity: { duration: 0.25, delay: 0.08 },
+                            },
+                        }}
+                        exit={{
+                            height: 0,
+                            opacity: 0,
+                            transition: {
+                                height: { duration: 0.3, ease: [0.16, 1, 0.3, 1] },
+                                opacity: { duration: 0.15 },
+                            },
+                        }}
+                    >
+                        <div className={styles.answer}>
+                            <p>{faq.answer}</p>
+                            {faq.tags?.length > 0 && (
+                                <ul className={styles.tags}>
+                                    {faq.tags.map((tag) => (
+                                        <li key={tag}>{tag}</li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </motion.div>
+    );
+}
+
 export default function Faq() {
     const [openId, setOpenId] = useState('faq-1'); // First question open by default
+    const [topic, setTopic] = useState('all');
+    const [query, setQuery] = useState('');
 
-    const toggleFaq = (id) => {
-        setOpenId((prev) => (prev === id ? null : id));
-    };
+    const counts = useMemo(() => {
+        const c = { all: FAQ_ITEMS.length };
+        FAQ_ITEMS.forEach((f) => { c[f.topic] = (c[f.topic] || 0) + 1; });
+        return c;
+    }, []);
+
+    const visible = useMemo(() => {
+        const q = query.trim().toLowerCase();
+        return FAQ_ITEMS.filter((f) =>
+            (topic === 'all' || f.topic === topic) &&
+            (!q || `${f.question} ${f.answer} ${f.tags.join(' ')}`.toLowerCase().includes(q)),
+        );
+    }, [topic, query]);
+
+    const toggleFaq = (id) => setOpenId((prev) => (prev === id ? null : id));
 
     return (
         <section className={styles.faqSection} id="faq">
             {/* Ambient Background Accents */}
-            <div className={styles.ambientGlowTop} />
-            <div className={styles.ambientGlowBottom} />
+            <div className={styles.ambientGlowTop} aria-hidden="true" />
+            <div className={styles.ambientGlowBottom} aria-hidden="true" />
 
             <div className={styles.container}>
-                {/* ── Section Header ────────────────────────────────────── */}
-                <motion.div
-                    className={styles.header}
-                    initial={{ opacity: 0, y: 25 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                >
-                    <div className={styles.badgePill}>
-                        <span className={styles.beaconDot} />
-                        <span>FAQ &amp; Knowledge Base</span>
-                    </div>
-                    <h2 className={styles.title}>
-                        Frequently Asked <span className={styles.highlight}>Questions</span>
-                    </h2>
-                    <p className={styles.subtitle}>
-                        Everything you need to know about FIFO Markets, multi-asset trading,
-                        algorithmic execution tools, and platform security.
-                    </p>
-                </motion.div>
+                <div className={styles.layout}>
+                    {/* ── Left: header, topics, quick help ── */}
+                    <aside className={styles.side}>
+                        <SectionHeader
+                            align="left"
+                            className={styles.header}
+                            badge="FAQ & Knowledge Base"
+                            title="Frequently Asked"
+                            highlight="Questions"
+                            breakTitle
+                            subtitle="Everything you need to know about FIFO Markets, multi-asset trading, algorithmic execution tools, and platform security."
+                        />
 
-                {/* ── Accordion List (Without Tabs) ─────────────────────── */}
-                <div className={styles.accordionList}>
-                    {FAQ_ITEMS.map((faq, idx) => {
-                        const isOpen = openId === faq.id;
-                        const indexStr = String(idx + 1).padStart(2, '0');
-
-                        return (
-                            <motion.div
-                                key={faq.id}
-                                className={`${styles.accordionItem} ${isOpen ? styles.itemOpen : ''
-                                    }`}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.2 }}
-                                transition={{
-                                    duration: 0.5,
-                                    delay: idx * 0.05,
-                                    ease: [0.16, 1, 0.3, 1],
-                                }}
-                            >
-                                <span className={styles.indicatorBar} />
-
-                                <div
-                                    className={styles.questionRow}
-                                    onClick={() => toggleFaq(faq.id)}
-                                    role="button"
-                                    tabIndex={0}
-                                    onKeyDown={(e) => {
-                                        if (e.key === 'Enter' || e.key === ' ') {
-                                            e.preventDefault();
-                                            toggleFaq(faq.id);
-                                        }
-                                    }}
-                                    aria-expanded={isOpen}
+                        <nav className={styles.topics} aria-label="FAQ topics">
+                            {TOPICS.map((t) => (
+                                <button
+                                    key={t.id}
+                                    type="button"
+                                    className={`${styles.topic} ${topic === t.id ? styles.topicActive : ''}`}
+                                    aria-pressed={topic === t.id}
+                                    onClick={() => setTopic(t.id)}
                                 >
-                                    <div className={styles.questionLeft}>
-                                        <span className={styles.indexBadge}>{indexStr}</span>
-                                        <h3 className={styles.questionText}>{faq.question}</h3>
-                                    </div>
+                                    <span>{t.label}</span>
+                                    <em>{counts[t.id] || 0}</em>
+                                </button>
+                            ))}
+                        </nav>
 
-                                    <div className={styles.iconButton} aria-hidden="true">
-                                        <svg
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="2.5"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        >
-                                            <line x1="12" y1="5" x2="12" y2="19" />
-                                            <line x1="5" y1="12" x2="19" y2="12" />
-                                        </svg>
-                                    </div>
+                        <Link href="/contact" className={styles.quickHelp}>
+                            <span className={styles.quickIcon} aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                    <path d="M8 9h8M8 13h5" />
+                                </svg>
+                            </span>
+                            <span className={styles.quickText}>
+                                <b>Can&apos;t find your answer?</b>
+                                <small>Ask our team, we reply 24/7</small>
+                            </span>
+                            <span className={styles.quickArrow} aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </span>
+                        </Link>
+                    </aside>
+
+                    {/* ── Right: search and questions ── */}
+                    <div className={styles.main}>
+                        <label className={styles.search}>
+                            <SearchIcon />
+                            <span className={styles.srOnly}>Search questions</span>
+                            <input
+                                type="search"
+                                value={query}
+                                onChange={(e) => setQuery(e.target.value)}
+                                placeholder="Search questions, e.g. withdrawals"
+                            />
+                            {query && (
+                                <button type="button" className={styles.clear} onClick={() => setQuery('')} aria-label="Clear search">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                                </button>
+                            )}
+                        </label>
+
+                        <div className={styles.list} aria-live="polite">
+                            <AnimatePresence mode="popLayout" initial={false}>
+                                {visible.map((faq, index) => (
+                                    <FaqItem
+                                        key={faq.id}
+                                        faq={faq}
+                                        index={index}
+                                        isOpen={openId === faq.id}
+                                        onToggle={() => toggleFaq(faq.id)}
+                                    />
+                                ))}
+                            </AnimatePresence>
+
+                            {visible.length === 0 && (
+                                <div className={styles.empty}>
+                                    <b>No questions match &ldquo;{query}&rdquo;</b>
+                                    <p>Try another word, or <Link href="/contact">ask our support team</Link> directly.</p>
                                 </div>
-
-                                <AnimatePresence initial={false}>
-                                    {isOpen && (
-                                        <motion.div
-                                            className={styles.answerWrap}
-                                            initial={{ height: 0, opacity: 0 }}
-                                            animate={{
-                                                height: 'auto',
-                                                opacity: 1,
-                                                transition: {
-                                                    height: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
-                                                    opacity: { duration: 0.25, delay: 0.05 },
-                                                },
-                                            }}
-                                            exit={{
-                                                height: 0,
-                                                opacity: 0,
-                                                transition: {
-                                                    height: { duration: 0.3, ease: [0.16, 1, 0.3, 1] },
-                                                    opacity: { duration: 0.2 },
-                                                },
-                                            }}
-                                        >
-                                            <div className={styles.answerContent}>
-                                                <p>{faq.answer}</p>
-                                                {faq.tags && faq.tags.length > 0 && (
-                                                    <div className={styles.tagPills}>
-                                                        {faq.tags.map((tag) => (
-                                                            <span
-                                                                key={tag}
-                                                                className={styles.tagPill}
-                                                            >
-                                                                #{tag}
-                                                            </span>
-                                                        ))}
-                                                    </div>
-                                                )}
-                                            </div>
-                                        </motion.div>
-                                    )}
-                                </AnimatePresence>
-                            </motion.div>
-                        );
-                    })}
+                            )}
+                        </div>
+                    </div>
                 </div>
 
-                {/* ── Support & Helpdesk CTA Banner ─────────────────────── */}
+                {/* ── Support & Helpdesk CTA ─────────────────────────────── */}
                 <motion.div
                     className={styles.supportCard}
                     initial={{ opacity: 0, y: 25 }}
@@ -202,39 +323,47 @@ export default function Faq() {
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    <div className={styles.supportGlow} />
+                    <div className={styles.supportGlow} aria-hidden="true" />
+                    <div className={styles.supportGrid} aria-hidden="true" />
 
                     <div className={styles.supportLeft}>
-                        <h3 className={styles.supportTitle}>Still have questions about FIFO Markets?</h3>
+                        <span className={styles.supportBadge}>
+                            <span className={styles.supportDot} aria-hidden="true" />
+                            Support online · 24/7
+                        </span>
+                        <h3 className={styles.supportTitle}>
+                            Still have questions?
+                            <span> We&apos;re here to help.</span>
+                        </h3>
                         <p className={styles.supportDesc}>
-                            Can&apos;t find the answer you&apos;re looking for? Our dedicated 24/7 technical
-                            desk and active global community of traders are here to help.
+                            Can&apos;t find the answer you&apos;re looking for? Our 24/7 support desk and global
+                            community of traders usually reply within minutes.
                         </p>
                     </div>
 
-                    <div className={styles.supportActions}>
-                        <a
-                            href="https://t.me"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.btnPrimary}
-                        >
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2.2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            >
-                                <line x1="22" y1="2" x2="11" y2="13" />
-                                <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                            </svg>
-                            <span>Telegram Community</span>
-                        </a>
-                        <Link href="/contact" className={styles.btnSecondary}>
-                            <span>Contact Support</span>
-                        </Link>
+                    <div className={styles.supportOptions}>
+                        {SUPPORT_OPTIONS.map((option) => {
+                            const inner = (
+                                <>
+                                    <span className={styles.optionIcon}>{option.icon}</span>
+                                    <span className={styles.optionText}>
+                                        <b>{option.title}</b>
+                                        <small>{option.detail}</small>
+                                    </span>
+                                    <span className={styles.optionArrow} aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M5 12h14M13 6l6 6-6 6" />
+                                        </svg>
+                                    </span>
+                                </>
+                            );
+                            const className = `${styles.option} ${option.primary ? styles.optionPrimary : ''}`;
+                            return option.href.startsWith('/') ? (
+                                <Link key={option.title} href={option.href} className={className}>{inner}</Link>
+                            ) : (
+                                <a key={option.title} href={option.href} className={className}>{inner}</a>
+                            );
+                        })}
                     </div>
                 </motion.div>
             </div>

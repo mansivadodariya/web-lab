@@ -3,6 +3,7 @@
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion } from 'framer-motion';
+import SectionHeader from '@/components/sectionHeader';
 import styles from './marketOverview.module.scss';
 
 const LOGIN_URL = 'https://client.fifomarkets.com/login';
@@ -318,39 +319,25 @@ export default function MarketOverview() {
             <Backdrop />
             <Candles />
 
-            <motion.div
+            <SectionHeader
                 className={styles.intro}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
-            >
-                <motion.span className={styles.badge} variants={rise}>
-                    <svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M1.5 14l6.5-7 5 5L22 2M16 1.800h6v6" />
+                badge="Explore Global Markets"
+                icon={
+                    <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M1.5 14l6.5-7 5 5L22 2M16 1.8h6v6" />
                     </svg>
-                    Explore Global Markets
-                </motion.span>
-                <motion.h2 variants={rise} custom={1}>
-                    Markets <span>Overview</span>
-                </motion.h2>
-                <motion.p variants={rise} custom={2}>
-                    Explore global financial markets from a single trading platform. Trade Forex, ETFs, Stocks, Commodities, and Indices with
-                    fast execution, deep liquidity, and real-time market access.
-                </motion.p>
-                <motion.a
-                    href={LOGIN_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.start}
-                    variants={rise}
-                    custom={3}
-                >
+                }
+                title="Markets"
+                highlight="Overview"
+                subtitle="Explore global financial markets from a single trading platform. Trade Forex, ETFs, Stocks, Commodities, and Indices with fast execution, deep liquidity, and real-time market access."
+            >
+                <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer" className={styles.start}>
                     Start Trading
                     <span>
                         <Arrow />
                     </span>
-                </motion.a>
-            </motion.div>
+                </a>
+            </SectionHeader>
 
             <motion.div
                 className={styles.loop}

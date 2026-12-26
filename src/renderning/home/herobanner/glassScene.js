@@ -19,6 +19,11 @@ const LIGHT = [0.46, 0.78]; // white light opens from the pupil
 const REVEAL = [0.81, 1]; // the white dissolves over the next section
 const NAV_WHITE = 0.63; // the white has reached the navigation bar
 const PACE = 1.1; // the camera's top speed, in journeys per second
+// About 60 frames a second at most: 120/144 Hz screens would otherwise draw twice as often for
+// no visible gain. 75 Hz screens still get every frame.
+const MIN_FRAME = 12.5; // ms
+const BACKDROP_PIXELS = 2.4e6; // most CSS-px-sized pixels the frosted backdrop is drawn at
+const BACKDROP_DPR = 1.5; // the frost hides anything finer
 const MAX_FLUTES = 10; // glass strips on the left
 const MIN_FLUTE = 45; // CSS px, roughly; narrow screens get fewer strips instead of thinner ones
 
@@ -343,7 +348,8 @@ void main() {
   o = vec4(mix(C, light, pow(white, 0.7)), mix(A, 1.0, white));
 }`;
 
-function program(gl, fragment, vertex = VERT) {
+// Starts compiling; asking for the result before the driver is done would stall the page
+function compile(gl, fragment, vertex = VERT) {
     const prog = gl.createProgram();
     [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]].forEach(([type, source]) => {
         const shader = gl.createShader(type);
@@ -354,6 +360,10 @@ function program(gl, fragment, vertex = VERT) {
     });
     gl.bindAttribLocation(prog, 0, 'p');
     gl.linkProgram(prog);
+    return prog;
+}
+
+function program(gl, prog) {
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
         const log = [gl.getProgramInfoLog(prog), ...gl.getAttachedShaders(prog).map((s) => gl.getShaderInfoLog(s))].join('\n');
         gl.deleteProgram(prog);
@@ -389,9 +399,13 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
     if (!gl) throw new Error('WebGL2 is not available');
 
-    const scenePass = program(gl, SCENE);
-    const glassPass = program(gl, GLASS);
-    const eyePass = program(gl, EYE);
+    // All four compile at once, in the background where the browser allows it
+    const parallel = gl.getExtension('KHR_parallel_shader_compile');
+    const pending = [compile(gl, SCENE), compile(gl, GLASS), compile(gl, EYE), compile(gl, RIG_FRAG, RIG_VERT)];
+    const compiled = (prog) => !parallel || gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR);
+    let scenePass, glassPass, eyePass, rigPass;
+    let started = false;
+    let waiting = 0; // animation frame while the shaders compile
     const hero = canvas.parentElement;
     let eagle = null;
     let shadow = [0, 0, 1, 0];
@@ -520,6 +534,7 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         const step = (goal - progress) * (1 - Math.exp(-dt * 10));
         progress += Math.min(dt * PACE, Math.max(-dt * PACE, step));
         if (Math.abs(goal - progress) < (goal === 1 ? 0.015 : 0.002)) progress = goal;
+        if (progress > 0) refineSoon(); // the journey has begun: the close-ups are needed now
         guardWheel(progress < 0.93); // the next section shows through from here
 
         const leave = smooth(0.01, 0.17, progress);
@@ -646,6 +661,10 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     const frame = (now) => {
         raf = 0;
         if (dead) return;
+        if (now - last < MIN_FRAME) {
+            raf = requestAnimationFrame(frame);
+            return;
+        }
         const elapsed = (now - last) / 1000;
         const dt = Math.min(elapsed, 0.05);
         last = now;
@@ -658,11 +677,11 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
             const average = sampled / samples;
             sampled = 0;
             samples = 0;
-            tooSlow = average > 0.0195 && quality > 0.65 && !reducedMotion;
+            tooSlow = average > 0.0195 && quality > 0.5 && !reducedMotion;
         }
         if (tooSlow) {
             tooSlow = false;
-            quality = Math.max(0.65, quality * 0.85);
+            quality = Math.max(0.5, quality * 0.85);
             resize();
         }
         if (!reducedMotion) time += dt;
@@ -678,7 +697,7 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
 
     // Runs only while the hero is on screen (rAF itself stops in hidden tabs)
     const wake = () => {
-        if (!raf && !dead && visible) raf = requestAnimationFrame(frame);
+        if (!raf && !dead && started && visible) raf = requestAnimationFrame(frame);
     };
 
     const resize = () => {
@@ -689,8 +708,8 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         height = c.height;
         track.style.setProperty('--hero-height', `${height}px`);
         dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(8.3e6 / (width * height)));
-        // about 3.2M pixels of glass at most, so 4K screens stay smooth
-        soft = Math.min(dpr, Math.sqrt(3.2e6 / (width * height))) * quality;
+        // the backdrop is frosted and soft: retina and 4K screens draw it at a lower resolution
+        soft = Math.min(dpr, BACKDROP_DPR, Math.sqrt(BACKDROP_PIXELS / (width * height))) * quality;
         box = [s.left - c.left + s.width / 2, s.top - c.top + s.height / 2, s.width];
         floor = s.top - c.top + s.height * 0.9;
         const cw = Math.round(width * dpr);
@@ -713,8 +732,10 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
             gl.bindFramebuffer(gl.FRAMEBUFFER, paneFbo);
             gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, pane);
             // Resizing clears the canvas; repaint at once to avoid a flash
-            moveEagle(0);
-            draw();
+            if (started) {
+                moveEagle(0);
+                draw();
+            }
         }
         wake();
     };
@@ -797,7 +818,7 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     sizes.observe(stage);
     const views = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
-        if (!visible) {
+        if (!visible && started) {
             // scrolled right past: finish now, so nothing is left over on the way back
             progress = reducedMotion ? 0 : scrolled();
             moveCamera(0);
@@ -814,10 +835,7 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     }
     canvas.addEventListener('webglcontextlost', onLost);
 
-    progress = reducedMotion ? 0 : scrolled(); // the page may open part-way down
     resize();
-    last = performance.now();
-    onReady();
 
     const upload = (picture) => {
         const texture = gl.createTexture();
@@ -857,23 +875,67 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         }
     };
 
-    const img = new Image();
-    img.onload = () => {
-        if (dead) return;
-        const texture = upload(img);
+    // The close-ups (about 1 MB) wait until the page has loaded and is idle, or until the
+    // journey into the eye begins, whichever is first
+    let refining = false;
+    const refineSoon = () => {
+        if (refining || !eagle) return;
+        refining = true;
+        refine();
+    };
+    let idle = 0;
+    const whenIdle = () => {
+        idle = window.requestIdleCallback
+            ? window.requestIdleCallback(refineSoon, { timeout: 4000 })
+            : window.setTimeout(refineSoon, 2000);
+    };
+    const refineWhenIdle = () => {
+        if (document.readyState === 'complete') whenIdle();
+        else window.addEventListener('load', whenIdle, { once: true });
+    };
+
+    // The bird's picture, decoded off the main thread
+    const loadEagle = async () => {
+        let texture = null;
         try {
-            eagle = createEagle(gl, program(gl, RIG_FRAG, RIG_VERT), texture);
+            texture = await fetchTexture(art.layers);
+            if (!texture || dead) return;
+            eagle = createEagle(gl, rigPass, texture);
         } catch (error) {
-            gl.deleteTexture(texture);
-            console.warn(error);
+            if (texture) gl.deleteTexture(texture);
+            console.warn(error); // the hero still works without the bird
             return;
         }
         moveEagle(0);
         wake();
-        refine();
+        refineWhenIdle();
     };
-    img.onerror = () => console.warn(`Could not load ${art.layers}`); // the hero still works without it
-    img.src = art.layers;
+
+    const start = () => {
+        waiting = 0;
+        if (dead) return;
+        if (!pending.every(compiled)) {
+            waiting = requestAnimationFrame(start);
+            return;
+        }
+        try {
+            [scenePass, glassPass, eyePass, rigPass] = pending.map((prog) => program(gl, prog));
+        } catch (error) {
+            console.warn(error);
+            dead = true;
+            onFail();
+            return;
+        }
+        started = true;
+        progress = reducedMotion ? 0 : scrolled(); // the page may open part-way down
+        last = performance.now();
+        moveEagle(0);
+        draw();
+        onReady(); // fades the canvas in with its first picture already drawn
+        wake();
+        loadEagle();
+    };
+    start();
 
     return {
         leave() {
@@ -886,6 +948,10 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
             destroyed = true;
             dead = true;
             cancelAnimationFrame(raf);
+            cancelAnimationFrame(waiting);
+            window.removeEventListener('load', whenIdle);
+            if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+            else window.clearTimeout(idle);
             sizes.disconnect();
             views.disconnect();
             window.removeEventListener('pointermove', onPointer);
@@ -906,9 +972,7 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
             gl.deleteFramebuffer(paneFbo);
             gl.deleteBuffer(quad);
             gl.deleteVertexArray(screen);
-            gl.deleteProgram(scenePass.prog);
-            gl.deleteProgram(glassPass.prog);
-            gl.deleteProgram(eyePass.prog);
+            pending.forEach((prog) => gl.deleteProgram(prog));
         },
     };
 }

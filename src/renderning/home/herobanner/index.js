@@ -14,6 +14,16 @@ const EAGLE = {
 
 const LOGIN_URL = 'https://client.fifomarkets.com/login';
 
+// Runs fn when the browser is idle, or after `timeout` ms at the latest
+function whenIdle(fn, timeout) {
+    if (window.requestIdleCallback) {
+        const id = window.requestIdleCallback(fn, { timeout });
+        return { cancel: () => window.cancelIdleCallback(id) };
+    }
+    const id = window.setTimeout(fn, Math.min(timeout, 200));
+    return { cancel: () => window.clearTimeout(id) };
+}
+
 const SOCIALS = [
     {
         name: 'Instagram',
@@ -136,24 +146,32 @@ export default function HeroBanner() {
     const sceneRef = useRef(null);
     const [sceneState, setSceneState] = useState('loading'); // loading | ready | failed
 
+    // The copy paints and the page hydrates first; the scene starts in the next idle moment
     useEffect(() => {
         let scene;
-        try {
-            scene = createGlassScene({
-                canvas: canvasRef.current,
-                stage: stageRef.current,
-                track: trackRef.current,
-                art: EAGLE,
-                reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-                onReady: () => setSceneState('ready'),
-                onFail: () => setSceneState('failed'),
-            });
-            sceneRef.current = scene;
-        } catch (error) {
-            console.warn(error);
-            setSceneState('failed');
-        }
+        let cancelled = false;
+        const begin = () => {
+            if (cancelled) return;
+            try {
+                scene = createGlassScene({
+                    canvas: canvasRef.current,
+                    stage: stageRef.current,
+                    track: trackRef.current,
+                    art: EAGLE,
+                    reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+                    onReady: () => setSceneState('ready'),
+                    onFail: () => setSceneState('failed'),
+                });
+                sceneRef.current = scene;
+            } catch (error) {
+                console.warn(error);
+                setSceneState('failed');
+            }
+        };
+        const idle = whenIdle(begin, 400);
         return () => {
+            cancelled = true;
+            idle.cancel();
             sceneRef.current = null;
             scene?.destroy();
         };
@@ -170,16 +188,27 @@ export default function HeroBanner() {
         const licenseCardSlot = licenseCardSlotRef.current;
         if (!licenseCardSlot) return;
 
-        const script = document.createElement('script');
-        script.async = true;
-        script.src = 'https://fx-web-config.oss-accelerate.aliyuncs.com/wikilicense-v2.js';
-        script.dataset.wlId = '66d4e3fd-8a32-4fb3-9f1d-43bcdc80d878';
-        script.dataset.wlClass = 'wikilicense-card-style18';
-        script.dataset.wlCode = '4016968854';
-        script.dataset.wlScale = '150';
-        licenseCardSlot.appendChild(script);
+        // A third-party script: kept until the page has loaded, so it never competes with the hero
+        const add = () => {
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://fx-web-config.oss-accelerate.aliyuncs.com/wikilicense-v2.js';
+            script.dataset.wlId = '66d4e3fd-8a32-4fb3-9f1d-43bcdc80d878';
+            script.dataset.wlClass = 'wikilicense-card-style18';
+            script.dataset.wlCode = '4016968854';
+            script.dataset.wlScale = '150';
+            licenseCardSlot.appendChild(script);
+        };
+        let idle = null;
+        const afterLoad = () => {
+            idle = whenIdle(add, 2000);
+        };
+        if (document.readyState === 'complete') afterLoad();
+        else window.addEventListener('load', afterLoad, { once: true });
 
         return () => {
+            window.removeEventListener('load', afterLoad);
+            idle?.cancel();
             licenseCardSlot.replaceChildren();
         };
     }, []);

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
+import SectionHeader from '@/components/sectionHeader';
 import styles from './stepsToAutomated.module.scss';
 
 const LOGIN_URL = 'https://client.fifomarkets.com/login';
@@ -9,11 +10,6 @@ const EASE = [0.16, 1, 0.3, 1];
 
 // Desktop pins the section and scrolling moves through the steps; smaller screens tap instead
 const PIN_QUERY = '(min-width: 1025px) and (min-height: 640px)';
-
-const headerVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
-};
 
 // What is on a screen comes in a little low and blurred, and leaves upward
 const screenSwap = {
@@ -401,29 +397,15 @@ export default function StepsToAutomated() {
                 <div className={styles.scenery} aria-hidden="true" />
 
                 <div className={`container-md ${styles.inner}`}>
-                    <motion.div
+                    <SectionHeader
+                        tone="dark"
                         className={styles.header}
-                        variants={headerVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.3 }}
-                    >
-                        <div className={styles.badge}>
-                            <span className={styles.badgePulse}>
-                                <span className={styles.badgeDot} />
-                            </span>
-                            <span>Simple 3-Step Setup</span>
-                        </div>
-
-                        <h2 className={styles.title}>
-                            Start Trading in <span className={styles.highlight}>Three Simple Steps</span>
-                        </h2>
-
-                        <p className={styles.subtitle}>
-                            Choose your account type, fund securely, and access institutional platforms and advanced
-                            trading tools.
-                        </p>
-                    </motion.div>
+                        titleClassName={styles.headerTitle}
+                        badge="Simple 3-Step Setup"
+                        title="Start Trading in"
+                        highlight="Three Simple Steps"
+                        subtitle="Choose your account type, fund securely, and access institutional platforms and advanced trading tools."
+                    />
 
                     <div className={styles.stage}>
                         <ol className={styles.stepList}>
