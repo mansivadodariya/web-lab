@@ -272,21 +272,21 @@ export default function Header() {
                     {/* Actions: Desktop CTA + Mobile Login + Hamburger */}
                     <div className={styles.headerActions}>
                         <div className={styles.desktopCta}>
-                            <a href='https://client.fifomarkets.com/login' target='_blank' className={styles.loginLink}>
+                            <a href='https://app.fifomarkets.com/login' target='_blank' className={styles.loginLink}>
                                 <Button
                                     text="Login"
                                     white
                                     className={styles.loginBtn}
                                 />
                             </a>
-                            <a href='https://client.fifomarkets.com/login' target='_blank'>
+                            <a href='https://app.fifomarkets.com/register' target='_blank'>
                                 <Button text="Open Live Account" />
                             </a>
                         </div>
 
                         {/* Mobile & Tablet Header Login Button */}
                         <a
-                            href='https://client.fifomarkets.com/login'
+                            href='https://app.fifomarkets.com/login'
                             target='_blank'
                             className={styles.mobileLoginBtn}
                         >
@@ -412,10 +412,10 @@ export default function Header() {
                         {/* Mobile CTA */}
                         <div className={styles.mobileCtaBox}>
                             <div className={styles.mobileCtaGrid}>
-                                <a href='https://client.fifomarkets.com/login' target='_blank'>
+                                <a href='https://app.fifomarkets.com/login' target='_blank'>
                                     <Button text="Login" white onClick={closeAll} />
                                 </a>
-                                <a href='https://client.fifomarkets.com/login' target='_blank'>
+                                <a href='https://app.fifomarkets.com/register' target='_blank'>
                                     <Button text="Open Live Account" onClick={closeAll} />
                                 </a>
                             </div>

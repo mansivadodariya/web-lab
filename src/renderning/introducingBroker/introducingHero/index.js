@@ -78,7 +78,7 @@ export default function IntroducingHero() {
                         variants={fadeUpVariants}
                         transition={{ delay: 0.3 }}
                     >
-                        <a href="https://client.fifomarkets.com/login" target="_blank" rel="noopener noreferrer">
+                        <a href="https://app.fifomarkets.com/login" target="_blank" rel="noopener noreferrer">
                             <Button text="Become an Introducing Broker" />
                         </a>
                         <a href="#rebate-structure">

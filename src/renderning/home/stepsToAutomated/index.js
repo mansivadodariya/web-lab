@@ -271,7 +271,7 @@ export default function StepsToAutomated() {
                                                 <span>Deposit Fee: <strong>$0.00 (Zero Fee)</strong></span>
                                                 <span>Processing: <strong>Instant / Same-Day</strong></span>
                                             </div>
-                                            <a href='https://client.fifomarkets.com/login' target='_blank'>
+                                            <a href='https://app.fifomarkets.com/login' target='_blank'>
                                                 <button type="button" className={styles.confirmBtn}>
                                                     <span>Proceed to Deposit</span>
                                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

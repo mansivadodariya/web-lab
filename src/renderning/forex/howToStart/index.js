@@ -92,7 +92,7 @@ export default function HowToStart({ steps = STEPS } = {}) {
                         viewport={{ once: true }}
                         transition={{ duration: 0.7 }}
                     >
-                        <a href='https://client.fifomarkets.com/login' target='_blank'>
+                        <a href='https://app.fifomarkets.com/register' target='_blank'>
                             <Button text="Start Trading" />
                         </a>
                     </motion.div>

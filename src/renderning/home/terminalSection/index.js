@@ -206,7 +206,7 @@ export default function TerminalSection() {
                     </div>
                     <div className={styles.stripRight}>
                         <a
-                            href="https://client.fifomarkets.com/login"
+                            href="https://app.fifomarkets.com/login"
                             target="_blank"
                             rel="noopener noreferrer"
                             className={styles.webTraderBtn}
