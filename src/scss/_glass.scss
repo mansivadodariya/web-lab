@@ -1,0 +1,87 @@
+// ════════════════════════════════════════════════════════════════
+// Liquid glass, shared by every landing-page section.
+//   @use '../../../scss/glass' as *;
+//   .panel { @include glass-dark; }       on dark sections
+//   .panel { @include glass-light; }      on light sections
+//   .chip  { @include glass-chip-dark; }  small pills: no blur, so they cost nothing
+// Change the look here and every section follows.
+// ════════════════════════════════════════════════════════════════
+
+$glass-blur: blur(20px) saturate(170%);
+$glass-blur-soft: blur(12px) saturate(160%);
+
+// Light catching the edges of a thick pane: a bright top rim, a faint bottom one
+$glass-rim-dark:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    inset 1px 0 0 rgba(255, 255, 255, 0.07),
+    inset -1px 0 0 rgba(255, 255, 255, 0.04);
+
+$glass-rim-light:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    inset 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset -1px 0 0 rgba(255, 255, 255, 0.25);
+
+// Sheen across the top of the pane, fading downwards (a background layer, so no pseudo-element is used)
+$glass-sheen-dark: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 42%);
+$glass-sheen-light: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 40%);
+
+/// Glass on a dark section
+/// $tint   colour of the glass itself; keep its alpha low so the scene shows through
+/// $shadow drop shadow under the pane
+@mixin glass-dark($tint: rgba(148, 178, 255, 0.06), $shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.75)) {
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background:
+        $glass-sheen-dark,
+        linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.01) 60%),
+        $tint;
+    -webkit-backdrop-filter: $glass-blur;
+    backdrop-filter: $glass-blur;
+    box-shadow: $glass-rim-dark, $shadow;
+
+    @media (prefers-reduced-transparency: reduce) {
+        background: #0d1628;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+/// Glass on a light section
+@mixin glass-light($tint: rgba(255, 255, 255, 0.3), $shadow: 0 24px 60px -28px rgba(30, 58, 138, 0.45)) {
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background:
+        $glass-sheen-light,
+        linear-gradient(145deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.06) 55%),
+        $tint;
+    -webkit-backdrop-filter: $glass-blur;
+    backdrop-filter: $glass-blur;
+    box-shadow: $glass-rim-light, $shadow;
+
+    @media (prefers-reduced-transparency: reduce) {
+        background: #ffffff;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+/// A small glass chip or inner panel on a dark section: tint and rims only, no blur
+@mixin glass-chip-dark($tint: rgba(255, 255, 255, 0.05)) {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: $glass-sheen-dark, $tint;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/// A coloured glass button or badge (blue by default) on any section
+@mixin glass-tinted($tint: rgba(37, 99, 235, 0.72), $glow: rgba(37, 99, 235, 0.55)) {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 52%),
+        $tint;
+    -webkit-backdrop-filter: $glass-blur-soft;
+    backdrop-filter: $glass-blur-soft;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+        0 12px 28px -12px $glow;
+}
