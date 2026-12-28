@@ -6,7 +6,7 @@ import { motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion 
 import SectionHeader from '@/components/sectionHeader';
 import styles from './marketOverview.module.scss';
 
-const LOGIN_URL = 'https://client.fifomarkets.com/login';
+const LOGIN_URL = 'https://app.fifomarkets.com/login';
 const ART = '/assets/images/markets';
 
 const icon = (children) => (
