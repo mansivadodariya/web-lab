@@ -1,11 +1,28 @@
 @use '../../scss/main.scss' as *;
 @use '../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../scss/glass' as *;
 
 .footer {
-    background-color: #05080E;
+    // a faint blue glow from the top, like the dark sections above it
+    background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0) 70%),
+        #05080E;
     color: #FFFFFF;
     position: relative;
+    overflow: hidden;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    // a thin lit edge along the top
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 10%;
+        right: 10%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.55), transparent);
+        pointer-events: none;
+    }
     font-family: var(--font-intertight-sans), sans-serif;
     padding-top: 60px;
 
@@ -117,31 +134,64 @@
                 padding-top: 2px;
             }
 
+            // --brand and --glow are set per icon in index.js
             .socialBtn {
-                width: 32px;
-                height: 32px;
+                width: 38px;
+                height: 38px;
                 border-radius: 50%;
-                background: rgba(255, 255, 255, 0.08);
-                border: 1px solid rgba(255, 255, 255, 0.12);
+                background: var(--brand);
+                border: 1px solid rgba(255, 255, 255, 0.16);
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                color: rgba(255, 255, 255, 0.85);
+                color: #FFFFFF;
                 text-decoration: none;
-                transition: all 0.22s ease;
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+                transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 
-                &:hover {
-                    background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
-                    border-color: #3b82f6;
-                    color: #FFFFFF;
-                    transform: translateY(-2px);
-                    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+                @include respond-to('sm') {
+                    width: 34px;
+                    height: 34px;
+                }
+
+                &:hover,
+                &:focus-visible {
+                    transform: translateY(-3px);
+                    border-color: rgba(255, 255, 255, 0.35);
+                    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 20px -4px var(--glow);
                 }
             }
         }
     }
 
-    // ── Generic Column Header ──────────────────────────────
+    // ── Column Headers (every column) ──────────────────────
+    .titleWrap {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .colTitle {
+        font-size: 15.5px;
+        font-weight: 600;
+        color: #FFFFFF;
+        letter-spacing: 0.2px;
+        margin: 0;
+
+        @include respond-to('sm') {
+            font-size: 14.5px;
+        }
+    }
+
+    .accentBar {
+        display: inline-block;
+        width: 28px;
+        height: 2.5px;
+        background: linear-gradient(90deg, #60a5fa 0%, #2563eb 100%);
+        border-radius: 2px;
+        box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+    }
+
     .col {
         display: flex;
         flex-direction: column;
@@ -149,32 +199,6 @@
 
         @include respond-to('sm') {
             gap: 12px;
-        }
-
-        .titleWrap {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .colTitle {
-            font-size: 15.5px;
-            font-weight: 600;
-            color: #FFFFFF;
-            letter-spacing: 0.2px;
-            margin: 0;
-
-            @include respond-to('sm') {
-                font-size: 14.5px;
-            }
-        }
-
-        .accentBar {
-            display: inline-block;
-            width: 28px;
-            height: 2.5px;
-            background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
-            border-radius: 2px;
         }
     }
 
@@ -252,17 +276,30 @@
             }
 
             &:hover {
-                color: #3b82f6;
+                color: #60a5fa;
                 transform: translateX(3px);
             }
         }
     }
 
+    .inlineLink {
+        color: #60a5fa;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+
+        &:hover {
+            color: #93c5fd;
+        }
+    }
+
     // ── Column 5: Subscribe to Newsletter ──────────────────
     .subscribeCol {
+        @include glass-dark;
         display: flex;
         flex-direction: column;
         gap: 14px;
+        padding: 22px;
+        border-radius: 20px;
 
         @include respond-to('lg') {
             grid-column: span 2;
@@ -275,18 +312,8 @@
         @include respond-to('sm') {
             grid-column: auto;
             gap: 12px;
-        }
-
-        .colTitle {
-            font-size: 15.5px;
-            font-weight: 600;
-            color: #FFFFFF;
-            letter-spacing: 0.2px;
-            margin: 0;
-
-            @include respond-to('sm') {
-                font-size: 14.5px;
-            }
+            padding: 18px;
+            border-radius: 16px;
         }
 
         .subscribeDesc {
@@ -314,8 +341,7 @@
         .inputWrap {
             display: flex;
             align-items: center;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            @include glass-chip-dark(rgba(0, 0, 0, 0.25));
             border-radius: 99px;
             padding: 4px 4px 4px 16px;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -348,8 +374,7 @@
             }
 
             .submitBtn {
-                background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
-                border: 1px solid #2563eb;
+                @include glass-tinted;
                 color: #ffffff;
                 border-radius: 99px;
                 padding: 9px 20px;
@@ -365,11 +390,8 @@
                 }
 
                 &:hover {
-                    background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
-                    border-color: #2563eb;
-                    color: #ffffff;
                     transform: scale(1.02);
-                    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.45);
+                    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 22px -6px rgba(37, 99, 235, 0.75);
                 }
 
                 &:active {
@@ -444,19 +466,25 @@
 
     // ── Legal & Compliance Section ─────────────────────────
     .legalSection {
+        @include glass-chip-dark(rgba(255, 255, 255, 0.025));
         display: flex;
         flex-direction: column;
-        gap: 16px;
-        padding-bottom: 40px;
+        gap: 18px;
+        padding: 26px 28px;
+        margin-bottom: 40px;
+        border-radius: 18px;
 
         @include respond-to('md') {
             gap: 14px;
-            padding-bottom: 30px;
+            padding: 22px;
+            margin-bottom: 30px;
         }
 
         @include respond-to('sm') {
             gap: 12px;
-            padding-bottom: 24px;
+            padding: 16px;
+            margin-bottom: 24px;
+            border-radius: 14px;
         }
 
         .legalBlock {
@@ -467,7 +495,7 @@
             .legalHeading {
                 font-size: 12px;
                 font-weight: 700;
-                color: rgba(255, 255, 255, 0.70);
+                color: rgba(255, 255, 255, 0.82);
                 letter-spacing: 0.2px;
 
                 @include respond-to('sm') {
@@ -477,8 +505,8 @@
 
             .legalText {
                 font-size: 11.5px;
-                line-height: 1.65;
-                color: rgba(255, 255, 255, 0.42);
+                line-height: 1.7;
+                color: rgba(255, 255, 255, 0.5);
                 margin: 0;
 
                 @include respond-to('sm') {
@@ -490,19 +518,33 @@
     }
 
     // ── Bottom Banner (Copyright Bar) ─────────────────────
+    // a blue gradient, brightest in the middle and fading to the footer's dark at both ends
     .bottomBar {
-        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        position: relative;
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 60%),
+            linear-gradient(90deg, #05080E 0%, #0f2a6b 22%, #2563eb 50%, #0f2a6b 78%, #05080E 100%);
         width: 100%;
-        padding: 13px 20px;
+        padding: 18px 20px;
         text-align: center;
 
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(147, 197, 253, 0.9) 50%, transparent 100%);
+        }
+
         @include respond-to('sm') {
-            padding: 10px 16px;
+            padding: 14px 16px;
         }
 
         p {
             margin: 0;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 600;
             color: #FFFFFF;
             letter-spacing: 0.3px;

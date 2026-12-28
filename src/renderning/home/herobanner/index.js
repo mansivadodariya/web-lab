@@ -245,13 +245,13 @@ export default function HeroBanner() {
                     <motion.div className={styles.actions} variants={fadeUpVariants}>
                         <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className={styles.primary}>
                             Open Live Account
-                            <svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                            <svg width="26" height="11" viewBox="0 0 34 14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                                 <path d="M0 7h32M26 1l6 6-6 6" />
                             </svg>
                         </a>
                         <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer" className={styles.secondary}>
                             Login
-                            <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                            <svg width="8" height="13" viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                                 <path d="M1 1l7 7-7 7" />
                             </svg>
                         </a>

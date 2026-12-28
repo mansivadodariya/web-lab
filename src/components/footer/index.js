@@ -5,23 +5,26 @@ import styles from './footer.module.scss';
 
 const Logo = '/assets/logo/logo-white.png';
 
+// Each icon wears its brand's own colours: `brand` fills the button, `glow` lights it on hover
 const SOCIAL_LINKS = [
-
-
     {
         name: 'Facebook',
         href: 'https://www.facebook.com/fifomarkets',
+        brand: '#1877F2',
+        glow: 'rgba(24, 119, 242, 0.55)',
         icon: (
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M15.12 5.32H17V2.14A26 26 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.03.28-1.73 1.76-1.73z" />
             </svg>
         ),
     },
     {
         name: 'Twitter',
         href: 'https://x.com/fifomarkets',
+        brand: '#000000',
+        glow: 'rgba(255, 255, 255, 0.28)',
         icon: (
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
             </svg>
         ),
@@ -29,25 +32,27 @@ const SOCIAL_LINKS = [
     {
         name: 'Instagram',
         href: 'https://www.instagram.com/fifomarkets/',
+        brand: 'radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)',
+        glow: 'rgba(214, 36, 159, 0.55)',
         icon: (
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5.2" />
+                <circle cx="12" cy="12" r="4.2" />
+                <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none" />
             </svg>
         ),
     },
     {
         name: 'YouTube',
         href: 'https://www.youtube.com/@Fifomarkets',
+        brand: '#FF0000',
+        glow: 'rgba(255, 0, 0, 0.5)',
         icon: (
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
-                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" />
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8.5 6.2v11.6L18 12z" />
             </svg>
         ),
     },
-
 ];
 
 const QUICK_LINKS = [
@@ -100,6 +105,7 @@ export default function Footer() {
                                     rel="noopener noreferrer"
                                     aria-label={item.name}
                                     className={styles.socialBtn}
+                                    style={{ '--brand': item.brand, '--glow': item.glow }}
                                 >
                                     {item.icon}
                                 </a>
@@ -109,7 +115,10 @@ export default function Footer() {
 
                     {/* Column 2: Company Information */}
                     <div className={styles.col}>
-                        <h4 className={styles.colTitle}>Company Information</h4>
+                        <div className={styles.titleWrap}>
+                            <h4 className={styles.colTitle}>Company Information</h4>
+                            <span className={styles.accentBar} />
+                        </div>
                         <div className={styles.companyInfo}>
                             <div className={styles.infoBlock}>
                                 <span className={styles.infoLabel}>Legal Entity:</span>
@@ -161,7 +170,10 @@ export default function Footer() {
 
                     {/* Column 5: Subscribe */}
                     <div className={styles.subscribeCol}>
-                        <h4 className={styles.colTitle}>Subscribe to Newsletter</h4>
+                        <div className={styles.titleWrap}>
+                            <h4 className={styles.colTitle}>Subscribe to Newsletter</h4>
+                            <span className={styles.accentBar} />
+                        </div>
                         <p className={styles.subscribeDesc}>
                             Get market insights and platform updates,
                             monthly. No spam.
@@ -189,7 +201,7 @@ export default function Footer() {
                                 />
                                 <span className={styles.checkboxCustom} />
                                 <span className={styles.checkboxText}>
-                                    I agree to the <a href="/assets/pdf/FIFO-Privacy_Policy.pdf" target="_blank" rel="noopener noreferrer" style={{ color: '#3b82f6', textDecoration: 'underline' }}>Privacy Policy</a>
+                                    I agree to the <a href="/assets/pdf/FIFO-Privacy_Policy.pdf" target="_blank" rel="noopener noreferrer" className={styles.inlineLink}>Privacy Policy</a>
                                 </span>
                             </label>
                         </form>
