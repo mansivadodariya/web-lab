@@ -7,7 +7,7 @@ import Button from '@/components/button';
 
 export default function VisionSection() {
     const handleSignup = () => {
-        window.open('https://client.fifomarkets.com/login', '_blank');
+        window.open('https://app.fifomarkets.com/login', '_blank');
     };
 
     return (
@@ -42,7 +42,7 @@ export default function VisionSection() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.7, delay: 0.25 }}
                 >
-                    <a href='https://client.fifomarkets.com/login' target='_blank'>
+                    <a href='https://app.fifomarkets.com/register' target='_blank'>
 
                         <Button text="Open Live account" onClick={handleSignup} />
                     </a>

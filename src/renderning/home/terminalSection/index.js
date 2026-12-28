@@ -6,7 +6,7 @@ import SectionHeader from '@/components/sectionHeader';
 import styles from './terminalSection.module.scss';
 
 const SERVER = 'FIFOMarkets-Server';
-const WEBTRADER_URL = 'https://client.fifomarkets.com/login';
+const WEBTRADER_URL = 'https://app.fifomarkets.com/login';
 
 // ── Icons ─────────────────────────────────────────────────────────
 const WindowsIcon = () => (

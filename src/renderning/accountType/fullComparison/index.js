@@ -77,7 +77,7 @@ export default function FullComparison() {
     const [viewMode, setViewMode] = useState('cards'); // 'cards' | 'matrix'
 
     const handleSignup = () => {
-        window.open('https://client.fifomarkets.com/login', '_blank');
+        window.open('https://app.fifomarkets.com/login', '_blank');
     };
 
     return (

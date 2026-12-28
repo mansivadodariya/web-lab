@@ -12,7 +12,8 @@ const EAGLE = {
     eye: `${HERO}/eagle-eye.webp`,
 };
 
-const LOGIN_URL = 'https://client.fifomarkets.com/login';
+const LOGIN_URL = 'https://app.fifomarkets.com/login';
+const REGISTER_URL = 'https://app.fifomarkets.com/register';
 
 // Runs fn when the browser is idle, or after `timeout` ms at the latest
 function whenIdle(fn, timeout) {
@@ -242,7 +243,7 @@ export default function HeroBanner() {
                     </motion.p>
 
                     <motion.div className={styles.actions} variants={fadeUpVariants}>
-                        <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer" className={styles.primary}>
+                        <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className={styles.primary}>
                             Open Live Account
                             <svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                                 <path d="M0 7h32M26 1l6 6-6 6" />

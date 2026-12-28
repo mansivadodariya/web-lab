@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform }
 import SectionHeader from '@/components/sectionHeader';
 import styles from './stepsToAutomated.module.scss';
 
-const LOGIN_URL = 'https://client.fifomarkets.com/login';
+const LOGIN_URL = 'https://app.fifomarkets.com/login';
 const EASE = [0.16, 1, 0.3, 1];
 
 // Desktop pins the section and scrolling moves through the steps; smaller screens tap instead
@@ -308,7 +308,7 @@ function Monitor({ step }) {
                         <i />
                         <i />
                         <i />
-                        <span>client.fifomarkets.com</span>
+                        <span>app.fifomarkets.com</span>
                     </div>
                     <div className={styles.screenBody}>
                         <AnimatePresence mode="wait" initial={false}>

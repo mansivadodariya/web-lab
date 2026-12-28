@@ -51,10 +51,10 @@ export default function VisionSection() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.7, delay: 0.2 }}
                     >
-                        <a href="https://client.fifomarkets.com/login" target="_blank" rel="noopener noreferrer">
+                        <a href="https://app.fifomarkets.com/register" target="_blank" rel="noopener noreferrer">
                             <Button text="Open Live account" />
                         </a>
-                        <a href="https://client.fifomarkets.com/login" target="_blank" rel="noopener noreferrer">
+                        <a href="https://app.fifomarkets.com/login" target="_blank" rel="noopener noreferrer">
                             <Button text="Register Now" dark />
                         </a>
                     </motion.div>

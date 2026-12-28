@@ -52,7 +52,7 @@ const PLANS = [
 
 export default function AccountTypePlan() {
     const handleSignup = () => {
-        window.open('https://client.fifomarkets.com/login', '_blank');
+        window.open('https://app.fifomarkets.com/login', '_blank');
     };
 
     return (

@@ -27,7 +27,7 @@ export default function ExpectedMonthly() {
     };
 
     const handleSignup = () => {
-        window.open('https://client.fifomarkets.com/login', '_blank');
+        window.open('https://app.fifomarkets.com/login', '_blank');
     };
 
     return (

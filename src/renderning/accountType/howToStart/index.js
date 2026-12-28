@@ -69,7 +69,7 @@ export default function HowToStart() {
     const activeStep = STEPS[activeStepIndex];
 
     const handleSignup = () => {
-        window.open('https://client.fifomarkets.com/login', '_blank');
+        window.open('https://app.fifomarkets.com/login', '_blank');
     };
 
     return (

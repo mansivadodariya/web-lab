@@ -88,7 +88,7 @@ export default function AccountTypeBanner() {
                             <Button
                                 text="Open Live Account"
                                 white
-                                onClick={() => window.open('https://client.fifomarkets.com/login', '_blank')}
+                                onClick={() => window.open('https://app.fifomarkets.com/register', '_blank')}
                             />
                         </motion.div>
                     </motion.div>
