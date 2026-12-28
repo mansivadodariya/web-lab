@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import SectionHeader from '@/components/sectionHeader';
 import styles from './poweredTrading.module.scss';
 
@@ -24,35 +24,20 @@ const FEATURES = [
 
 const MARKETS = ['Forex', 'Metals', 'Indices', 'Crypto'];
 
-// Fixed candle data (open, close, high, low) so server and client render the same chart
-const CANDLES = [
-    [38, 46, 50, 34], [46, 42, 49, 38], [42, 52, 55, 40], [52, 49, 57, 45], [49, 58, 61, 47],
-    [58, 54, 60, 50], [54, 63, 66, 52], [63, 60, 68, 57], [60, 70, 74, 58], [70, 66, 72, 62],
-    [66, 74, 79, 64], [74, 71, 77, 67], [71, 80, 84, 69], [80, 76, 83, 72], [76, 86, 90, 74],
-];
+// Bar heights (%) for a decorative growth chart; no figures are shown
+const BARS = [42, 55, 50, 72, 64, 88, 100];
 
-function CandleChart() {
-    const w = 180;
-    const h = 96;
-    const step = w / CANDLES.length;
-    const y = (v) => h - (v / 100) * h;
-
+function BusinessChart() {
     return (
-        <svg className={styles.candles} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true">
-            {[0.25, 0.5, 0.75].map((g) => (
-                <line key={g} x1="0" x2={w} y1={h * g} y2={h * g} className={styles.gridLine} />
+        <div className={styles.bizBars} aria-hidden="true">
+            {BARS.map((h, i) => (
+                <span
+                    key={i}
+                    className={`${styles.bizBar} ${i === BARS.length - 1 ? styles.bizBarActive : ''}`}
+                    style={{ height: `${h}%` }}
+                />
             ))}
-            {CANDLES.map(([o, c, hi, lo], i) => {
-                const x = i * step + step / 2;
-                const up = c >= o;
-                return (
-                    <g key={i} className={up ? styles.up : styles.down}>
-                        <line x1={x} x2={x} y1={y(hi)} y2={y(lo)} />
-                        <rect x={x - step * 0.28} width={step * 0.56} y={y(Math.max(o, c))} height={Math.max(2, Math.abs(y(o) - y(c)))} rx="1.2" />
-                    </g>
-                );
-            })}
-        </svg>
+        </div>
     );
 }
 
@@ -88,13 +73,7 @@ export default function PoweredTrading() {
     const reduce = useReducedMotion();
 
     const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
-    const spring = { stiffness: 80, damping: 24 };
-    const yA = useSpring(useTransform(scrollYProgress, [0, 1], [60, -60]), spring);
-    const yB = useSpring(useTransform(scrollYProgress, [0, 1], [90, -40]), spring);
-    const yC = useSpring(useTransform(scrollYProgress, [0, 1], [40, -80]), spring);
     const ghostX = useTransform(scrollYProgress, [0, 1], ['4%', '-14%']);
-
-    const motionStyle = (v) => (reduce ? undefined : { y: v });
 
     return (
         <section ref={sectionRef} className={styles.poweredTrading} aria-labelledby="powered-trading-title">
@@ -164,103 +143,40 @@ export default function PoweredTrading() {
                                 </div>
                             </div>
 
-                            {/* ── Right: floating glass cards ── */}
+                            {/* ── Right: the dashboard, with two cards of equal height below it ── */}
                             <div className={styles.stage}>
-                                {/* Card A: performance */}
-                                <motion.div className={`${styles.card} ${styles.cardStats}`} style={motionStyle(yA)}>
-                                    <span className={styles.cardLabel}>AI portfolio profit</span>
-                                    <div className={styles.statRow}>
-                                        <strong>$12,856</strong>
-                                        <div className={styles.statMeta}>
-                                            <span className={styles.badgeUp}>+28%</span>
-                                            <small>This month</small>
-                                        </div>
+                                {/* The real member dashboard, landscape, full width */}
+                                <div className={`${styles.card} ${styles.cardDashboard}`}>
+                                    <div className={styles.dashboardShot}>
+                                        <img
+                                            src="/assets/images/laptop.png"
+                                            alt="FIFO Markets member dashboard showing income, team size, referral link and wallet distribution"
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
                                     </div>
-                                    <p className={styles.cardText}>
-                                        Net return generated by automated strategies across every connected market.
-                                    </p>
-                                    <div className={styles.chartArea}>
-                                        <div className={styles.chartBox}>
-                                            <div className={styles.chartHead}>
-                                                <span>EUR/USD</span>
-                                                <em>1H</em>
-                                            </div>
-                                            <CandleChart />
-                                        </div>
-                                        <span className={`${styles.bar} ${styles.barBlue}`} />
-                                        <span className={`${styles.bar} ${styles.barGold}`} />
-                                    </div>
-                                    <ul className={styles.legend}>
-                                        <li><i className={styles.dotWhite} />Forex</li>
-                                        <li><i className={styles.dotBlue} />Indices</li>
-                                        <li><i className={styles.dotGold} />Metals</li>
-                                    </ul>
-                                </motion.div>
+                                </div>
 
-                                {/* Card B: live executions */}
-                                <motion.div className={`${styles.card} ${styles.cardTrades}`} style={motionStyle(yB)}>
-                                    <div className={styles.tradeStack}>
-                                        <div className={styles.tradeRow}>
-                                            <span className={`${styles.tradeIcon} ${styles.iconBlue}`}>€</span>
-                                            <div>
-                                                <b>EUR/USD · Buy</b>
-                                                <small>Executed by AI</small>
-                                            </div>
-                                            <div className={styles.tradeValue}>
-                                                <b>+$214.50</b>
-                                                <small>+0.82%</small>
-                                            </div>
-                                        </div>
-                                        <div className={`${styles.tradeRow} ${styles.tradeRowBack}`}>
-                                            <span className={`${styles.tradeIcon} ${styles.iconGold}`}>Au</span>
-                                            <div>
-                                                <b>XAU/USD · Sell</b>
-                                                <small>Executed by AI</small>
-                                            </div>
-                                            <div className={styles.tradeValue}>
-                                                <b>+$561.25</b>
-                                                <small>+1.14%</small>
-                                            </div>
-                                        </div>
-                                        <span className={styles.tradeRowGhost} />
-                                    </div>
-                                    <div className={styles.tradesHead}>
-                                        <h3>Multi-market automation</h3>
-                                        <span className={styles.chip}>
-                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></svg>
-                                            live
-                                        </span>
-                                    </div>
-                                    <p className={styles.cardTextMuted}>
-                                        Trades are opened, managed and closed automatically across forex,
-                                        metals, indices and crypto, with no manual input.
-                                    </p>
-                                </motion.div>
+                                {/* Card A: earnings, no figures */}
+                                <div className={`${styles.card} ${styles.cardStats}`}>
+                                    <span className={styles.cardLabel}>Earnings</span>
+                                    <p className={styles.cardTitle}>Track every income stream</p>
+                                    <p className={styles.cardSub}>Income, deposits and business volume, updated live.</p>
+                                    <BusinessChart />
+                                </div>
 
-                                {/* Card C: AI signal */}
-                                <motion.div className={`${styles.card} ${styles.cardSignal}`} style={motionStyle(yC)}>
+                                {/* Card C: referral link */}
+                                <div className={`${styles.card} ${styles.cardSignal}`}>
                                     <span className={styles.signalMark} aria-hidden="true">
-                                        <svg viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z" /></svg>
+                                        <svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" /></svg>
                                     </span>
-                                    <p className={styles.signalText}>
-                                        Bullish momentum on EUR/USD. Entry placed with a risk-adjusted stop loss and
-                                        take profit, monitored in real time.
-                                    </p>
-                                    <div className={styles.confidence}>
-                                        <div className={styles.confidenceHead}>
-                                            <span>AI confidence</span>
-                                            <b>92%</b>
-                                        </div>
-                                        <div className={styles.meter}><span style={{ width: '92%' }} /></div>
+                                    <p className={styles.cardTitle}>Invite &amp; earn together</p>
+                                    <p className={styles.cardSub}>One personal link to invite friends and grow your team.</p>
+                                    <div className={styles.linkField} aria-hidden="true">
+                                        <span>fifomarkets.com/referral/your-id</span>
+                                        <em>Copy</em>
                                     </div>
-                                    <div className={styles.signalFoot}>
-                                        <span className={styles.signalAvatar} aria-hidden="true">AI</span>
-                                        <div>
-                                            <b>Predictive signal</b>
-                                            <small>Risk management on</small>
-                                        </div>
-                                    </div>
-                                </motion.div>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -4,7 +4,7 @@
 //   2. GLASS: that texture, refracted and frosted by fluted glass on the left
 //   3. EAGLE: the rigged bird in front of it all (see eagleRig.js)
 //   4. EYE: close up, the bird's eye in full detail, and the light inside it
-// Scrolling moves the camera into the eye, through white, to the next section.
+// Scrolling moves the camera into the eye, through darkness, to the next section.
 // Slow GPUs get passes 1 and 2 at a lower resolution; the bird stays sharp.
 // Shader coordinates are CSS pixels with y pointing down.
 
@@ -15,9 +15,8 @@ export const GLASS_SPLIT = 0.484; // share of the hero width covered by glass
 
 // The journey, in shares of the pinned scroll
 const FILLED = 0.64; // the iris fills the screen
-const LIGHT = [0.46, 0.78]; // white light opens from the pupil
-const REVEAL = [0.81, 1]; // the white dissolves over the next section
-const NAV_WHITE = 0.63; // the white has reached the navigation bar
+const LIGHT = [0.46, 0.78]; // darkness opens from the pupil, edged with blue light
+const REVEAL = [0.81, 1]; // the darkness dissolves over the next section
 const PACE = 1.1; // the camera's top speed, in journeys per second
 // About 60 frames a second at most: 120/144 Hz screens would otherwise draw twice as often for
 // no visible gain. 75 Hz screens still get every frame.
@@ -280,7 +279,8 @@ precision highp float;
 uniform vec2 uRes, uAt;                  // the eye's place on screen
 uniform float uDpr, uTime, uRadius;      // iris radius
 uniform float uDetail, uReach, uLight;   // 0..1; screen's half diagonal; 0..1
-uniform float uDissolve;                 // 0..1, white cooling to blue as it clears
+uniform float uDissolve;                 // 0..1, as it clears into the next section
+uniform float uTravel;                   // 0..1, how far the journey has gone, up to the reveal
 out vec4 o;
 
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -337,15 +337,54 @@ void main() {
   float A = 1.0 - (1.0 - a) * (1.0 - dark);
   vec3 C = col * a + vec3(0.05, 0.20, 0.60) * exp(-d * 0.75) * uDetail * (1.0 - a) * 0.5;
 
-  // white light, from the centre outwards
+  // darkness, from the centre outwards (white is how far it has covered).
+  // Ink bloom: its edge ripples and flows like ink in water, calming as it fills the screen.
+  float spreading = smoothstep(0.0, 0.3, uLight) * (1.0 - smoothstep(0.7, 1.0, uLight));
+  float ink = threads(dir, uTime * 0.22, 6.0) * 0.65 + threads(dir, uTime * 0.37 + 9.0, 15.0) * 0.35;
+  float inkFar = far * (1.0 + (ink - 0.5) * 0.7 * spreading);
   float grown = uLight * uLight * 1.9 * uReach + 1.0;
-  float white = smoothstep(grown, grown * 0.30, far) * smoothstep(0.0, 0.12, uLight);
-  float halo = exp(-far / (grown * 0.9)) * smoothstep(0.0, 0.25, uLight) * 0.55;
+  float white = smoothstep(grown, grown * 0.30, inkFar) * smoothstep(0.0, 0.12, uLight);
+  float halo = exp(-inkFar / (grown * 0.9)) * smoothstep(0.0, 0.25, uLight) * 0.55;
   white = max(clamp(white + halo * (1.0 - white), 0.0, 1.0), smoothstep(0.82, 1.0, uLight));
-  // thin light is blue, never grey
-  vec3 light = mix(vec3(0.42, 0.72, 1.0), vec3(1.0), smoothstep(0.1, 0.85, white));
-  light = mix(light, vec3(0.10, 0.27, 0.66), uDissolve);
+  // its thin edge glows blue; the core is the next section's black (#05080e), so the hand-over is seamless
+  vec3 light = mix(vec3(0.10, 0.36, 0.90), vec3(0.0196, 0.0314, 0.0549), smoothstep(0.1, 0.85, white));
+  light = mix(light, vec3(0.0196, 0.0314, 0.0549), uDissolve);
   o = vec4(mix(C, light, pow(white, 0.7)), mix(A, 1.0, white));
+
+  // Warp streaks: thin rays of light rushing outwards past the camera while it travels in.
+  // Scrolling pushes them faster; they stop as the next section arrives.
+  float warp = smoothstep(0.12, 0.45, uTravel) * (1.0 - smoothstep(0.78, 0.98, uTravel));
+  if (warp > 0.0) {
+    float turn = atan(dir.y, dir.x) / 6.2831853 + 0.5;
+    float lane = turn * 150.0;
+    float pick = hash(vec2(floor(lane), 7.0));
+    float thin = 1.0 - smoothstep(0.0, 0.16, abs(fract(lane) - 0.5));
+    float run = fract(log(max(far, 1.0)) * 1.3 - uTime * (0.9 + pick) - uTravel * 5.0 - pick * 13.0);
+    float dash = smoothstep(0.0, 0.04, run) * smoothstep(0.42, 0.06, run);
+    float streak = thin * dash * step(0.55, pick) * smoothstep(24.0, 160.0, far) * warp;
+    vec3 ray = mix(vec3(0.35, 0.65, 1.0), vec3(0.85, 0.94, 1.0), smoothstep(0.85, 1.0, pick));
+    o.rgb += ray * streak * 0.85;
+  }
+
+  // Stardust: sparkles of the site's blue and gold, densest along the spreading edge, drifting
+  // in the dark and settling as the next section arrives.
+  float dusk = clamp(white * 0.7 + white * (1.0 - white) * 3.2, 0.0, 1.0) * (1.0 - uDissolve);
+  if (dusk > 0.0) {
+    vec2 sp = px + uAt + vec2(sin(uTime * 0.31) * 14.0, -uTime * 16.0);
+    vec2 cell = floor(sp / 44.0);
+    float h = hash(cell);
+    if (h > 0.62) {
+      vec2 at = (vec2(hash(cell + 3.1), hash(cell + 7.7)) - 0.5) * 30.0;
+      vec2 k = sp - (cell + 0.5) * 44.0 - at;
+      float twinkle = 0.35 + 0.65 * pow(0.5 + 0.5 * sin(uTime * (2.0 + h * 3.0) + h * 40.0), 3.0);
+      float size = 0.9 + 1.4 * hash(cell + 1.3);
+      float star = exp(-dot(k, k) / (size * size));
+      // the brightest few wear a four-pointed glint
+      float glint = step(0.9, h) * (exp(-abs(k.y) * 1.4) * exp(-abs(k.x) / 7.0) + exp(-abs(k.x) * 1.4) * exp(-abs(k.y) / 7.0)) * 0.6;
+      vec3 tint = hash(cell + 5.5) < 0.25 ? vec3(1.0, 0.74, 0.36) : vec3(0.62, 0.84, 1.0);
+      o.rgb += tint * (star + glint) * twinkle * dusk;
+    }
+  }
 }`;
 
 // Starts compiling; asking for the result before the driver is done would stall the page
@@ -543,8 +582,8 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         style('opacity', (1 - smooth(REVEAL[0], REVEAL[1], progress)).toFixed(3));
         style('visibility', progress >= 1 ? 'hidden' : 'visible');
 
-        // tells the header what is behind it; the section after the white is dark
-        const tone = progress < NAV_WHITE ? 'dark' : progress < (REVEAL[0] + REVEAL[1]) / 2 ? 'light' : 'dark';
+        // tells the header what is behind it: dark all the way, the journey now ends in black
+        const tone = 'dark';
         if (hero.dataset.navTone !== tone) hero.dataset.navTone = tone;
     };
 
@@ -587,6 +626,8 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         gl.uniform1f(u.uReach, camera.reach);
         gl.uniform1f(u.uLight, Math.min(1, Math.max(0, (progress - LIGHT[0]) / (LIGHT[1] - LIGHT[0]))));
         gl.uniform1f(u.uDissolve, smooth(REVEAL[0] + 0.03, REVEAL[1], progress));
+        if (u.uTravel) gl.uniform1f(u.uTravel, Math.min(1, progress / REVEAL[0]));
+        if (u.uTime) gl.uniform1f(u.uTime, time);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         gl.disable(gl.BLEND);
     };

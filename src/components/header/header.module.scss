@@ -122,6 +122,59 @@
         }
     }
 
+    // ── Markets dropdown over a light section: bright frosted white, navy text ──
+    // Nearly opaque: the capsule's own backdrop-filter stops this panel's blur from seeing the page.
+    &.onLight .dropdownWrapper .dropdownCard {
+        @include glass-light(rgba(255, 255, 255, 0.9), 0 30px 70px -20px rgba(30, 58, 138, 0.35));
+
+        &::before {
+            background: radial-gradient(60% 70% at 0% 0%, rgba(59, 130, 246, 0.12), rgba(59, 130, 246, 0) 70%);
+        }
+
+        .dropdownHeader {
+            border-bottom-color: rgba(11, 22, 56, 0.1);
+
+            span {
+                color: #2563eb;
+            }
+        }
+
+        .marketsGrid .marketItem {
+            .iconSquircle {
+                border: 1px solid rgba(59, 130, 246, 0.25);
+                background: linear-gradient(180deg, #ffffff 0%, #e6efff 100%);
+                box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px -4px rgba(37, 99, 235, 0.3);
+                color: #2563eb;
+            }
+
+            .itemContent {
+                .marketTitle {
+                    color: #0b1638;
+                }
+
+                .marketDesc {
+                    color: #5b6b85;
+                }
+            }
+
+            &:hover {
+                background: rgba(59, 130, 246, 0.08);
+                box-shadow: none;
+
+                .iconSquircle {
+                    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+                    border-color: #2563eb;
+                    color: #ffffff;
+                    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+                }
+
+                .marketTitle {
+                    color: #2563eb;
+                }
+            }
+        }
+    }
+
     &.darkCapsule {
         .headerAlignment {
             &::before {
@@ -453,7 +506,7 @@
         // Dark liquid glass. The tint is fairly dense on purpose: the header capsule has its own
         // backdrop-filter, which can stop this one from seeing the page, and the text must still read.
         .dropdownCard {
-            @include glass-dark(rgba(8, 14, 32, 0.78), 0 30px 70px -18px rgba(0, 0, 0, 0.8));
+            @include glass-dark(rgba(8, 14, 32, 0.92), 0 30px 70px -18px rgba(0, 0, 0, 0.8));
             border-radius: 24px;
             padding: 24px 28px 24px 28px;
             position: relative;

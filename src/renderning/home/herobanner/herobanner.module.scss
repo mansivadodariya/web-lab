@@ -8,7 +8,7 @@
 }
 
 .track {
-    // The next section waits underneath and is in place when the white dissolves
+    // The next section waits underneath and is in place when the darkness dissolves
     --journey: 300px; // scroll length of the journey into the eye: three clicks of a mouse wheel
     --linger: 100vh; // the hero stays this much longer, so one big scroll still shows the journey to its end
     margin-bottom: calc(-100dvh - var(--linger));

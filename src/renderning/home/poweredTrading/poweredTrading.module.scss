@@ -302,9 +302,12 @@ $muted: #64748b;
 }
 
 // ── Right: card stage ───────────────────────────────────────────
+// The dashboard across the top, two cards side by side below it; nothing overlaps.
+// Grid rows stretch, so the two cards are always the same height.
 .stage {
-    position: relative;
-    height: 600px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
 
     @include respond-to('md') {
         max-width: 640px;
@@ -313,24 +316,20 @@ $muted: #64748b;
     }
 
     @include respond-to('sm') {
-        height: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
     }
 }
 
 .card {
-    position: absolute;
+    position: relative;
+    min-width: 0;
     border-radius: 26px;
     padding: 22px;
-    will-change: transform;
 
     @include respond-to('sm') {
-        position: relative;
-        inset: auto !important;
-        width: 100% !important;
-        transform: none !important;
+        border-radius: 20px;
+        padding: 18px;
     }
 }
 
@@ -339,301 +338,67 @@ $muted: #64748b;
     color: rgba(255, 255, 255, 0.75);
 }
 
-.cardText {
-    margin: 0 0 16px;
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.82);
-}
-
-.cardTextMuted {
-    margin: 0;
-    font-size: 12.5px;
-    line-height: 1.55;
-    color: $muted;
-}
-
-// Card A: stats
-.cardStats {
-    top: 0;
-    left: 22%;
-    width: 46%;
-    min-width: 260px;
-    z-index: 1;
-    color: #ffffff;
-    background: linear-gradient(170deg, $blue-deep 0%, $blue 55%, #dbe7ff 100%);
-    box-shadow: 0 30px 60px -20px rgba(29, 78, 216, 0.5);
-
-    @include respond-to('md') { left: 18%; }
-}
-
-.statRow {
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-    margin: 6px 0 12px;
-
-    strong {
-        font-size: 40px;
-        font-weight: 500;
-        letter-spacing: -0.04em;
-        line-height: 1;
-    }
-}
-
-.statMeta {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding-bottom: 3px;
-
-    small {
-        font-size: 11px;
-        color: rgba(255, 255, 255, 0.85);
-    }
-}
-
-.badgeUp {
-    align-self: flex-start;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.25);
-    font-size: 10.5px;
-    font-weight: 600;
-}
-
-.chartArea {
-    display: flex;
-    align-items: flex-end;
-    gap: 6px;
-    height: 112px;
-}
-
-.chartBox {
-    flex: 1;
-    height: 100%;
+// The dashboard screenshot in a landscape glass frame, spanning both columns
+.cardDashboard {
+    grid-column: 1 / -1;
     padding: 8px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.82);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 30px 70px -24px rgba(29, 78, 216, 0.45);
+
+    @include respond-to('sm') {
+        padding: 5px;
+        border-radius: 16px;
+    }
+}
+
+// laptop.png is a laptop mockup (1240×735). Its screen runs from x 137 to 1102 and y 18 to 645,
+// right against a black bezel. The crop stays 5px inside the screen on every side: scaled down,
+// the browser blends neighbouring pixels, and a crop on the exact edge shows the bezel as dark lines.
+// Crop: x 142 to 1098, y 23 to 641 (956 × 618).
+.dashboardShot {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 956 / 618;
+    border-radius: 15px;
+    background: #ffffff;
+
+    img {
+        position: absolute;
+        left: calc(-142 / 956 * 100%);
+        top: calc(-23 / 618 * 100%);
+        width: calc(1240 / 956 * 100%);
+        height: auto;
+        max-width: none;
+    }
+
+    @include respond-to('sm') { border-radius: 11px; }
+}
+
+// The two cards below the dashboard: short and wide, words only, no figures.
+// Both are columns, so the last item (chart, link field) sits on the bottom edge
+// and the two line up at the same height.
+.cardStats,
+.cardSignal {
     display: flex;
     flex-direction: column;
-}
-
-.chartHead {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 9.5px;
-    color: $muted;
-
-    em {
-        font-style: normal;
-        padding: 1px 6px;
-        border-radius: 999px;
-        background: #eef3ff;
-        color: $blue-dark;
-    }
-}
-
-.candles {
-    flex: 1;
-    width: 100%;
-    margin-top: 4px;
-
-    .gridLine {
-        stroke: rgba(15, 23, 42, 0.06);
-        stroke-width: 0.6;
-    }
-
-    .up {
-        line { stroke: $blue-dark; stroke-width: 1; }
-        rect { fill: $blue-dark; }
-    }
-
-    .down {
-        line { stroke: $gold; stroke-width: 1; }
-        rect { fill: $gold; }
-    }
-}
-
-.bar {
-    width: 26px;
-    border-radius: 8px;
-}
-
-.barBlue {
-    height: 100%;
-    background: linear-gradient(180deg, #93c5fd, #bfdbfe);
-}
-
-.barGold {
-    height: 86%;
-    background: linear-gradient(180deg, #f5d76e, #fdf0c2);
-}
-
-.legend {
-    display: flex;
-    gap: 14px;
-    margin: 10px 0 0;
-    padding: 0;
-    list-style: none;
-    font-size: 10.5px;
-    color: $muted;
-
-    li {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-    }
-
-    i {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-    }
-
-    .dotWhite { background: #cbd5e1; }
-    .dotBlue { background: #60a5fa; }
-    .dotGold { background: $gold; }
-}
-
-// Card B: trades
-.cardTrades {
-    left: 0;
-    top: 56%;
-    width: 44%;
-    min-width: 250px;
-    z-index: 2;
-    padding: 14px 14px 22px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(219, 234, 254, 0.75) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 24px 50px -20px rgba(37, 99, 235, 0.35);
-
-    h3 {
-        margin: 0;
-        font-size: 19px;
-        font-weight: 500;
-        letter-spacing: -0.02em;
-        color: $navy;
-    }
-}
-
-.tradeStack {
-    position: relative;
-    height: 96px;
-    margin-bottom: 18px;
-}
-
-.tradeRow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 14px;
-    background: #ffffff;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-
-    > div:nth-child(2) { flex: 1; min-width: 0; }
-
-    b {
-        display: block;
-        font-size: 12px;
-        font-weight: 600;
-        color: $ink;
-    }
-
-    small {
-        display: block;
-        font-size: 10px;
-        color: #94a3b8;
-    }
-}
-
-.tradeRowBack {
-    top: 34px;
-    left: 8px;
-    right: 8px;
-    z-index: 2;
-    transform: scale(0.97);
-    opacity: 0.92;
-}
-
-.tradeRowGhost {
-    position: absolute;
-    top: 72px;
-    left: 26px;
-    right: 26px;
-    height: 20px;
-    border-radius: 0 0 12px 12px;
-    background: rgba(255, 255, 255, 0.7);
-}
-
-.tradeIcon {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    font-size: 11px;
-    font-weight: 700;
+    padding: 18px 20px;
     color: #ffffff;
 }
 
-.iconBlue { background: linear-gradient(135deg, $blue, $blue-deep); }
-.iconGold { background: linear-gradient(135deg, #f0c94a, $gold); }
-
-.tradeValue {
-    text-align: right;
-
-    b { color: #16a34a !important; }
+// Card A: earnings
+.cardStats {
+    background:
+        radial-gradient(60% 50% at 100% 0%, rgba(147, 184, 251, 0.5), transparent 70%),
+        linear-gradient(160deg, $blue-deep 0%, $blue 100%);
+    box-shadow: 0 30px 60px -20px rgba(29, 78, 216, 0.5);
 }
 
-.tradesHead {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 10px;
-    padding: 0 6px;
-
-    + p { padding: 0 6px; }
-}
-
-.chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: #ffffff;
-    font-size: 10.5px;
-    font-weight: 600;
-    color: $blue-dark;
-
-    svg {
-        width: 11px;
-        height: 11px;
-        fill: $gold;
-    }
-}
-
-// Card C: AI signal
+// Card C: referral link
 .cardSignal {
-    right: 0;
-    top: 34%;
-    width: 47%;
-    min-width: 260px;
-    z-index: 3;
-    padding: 26px 24px;
-    color: #ffffff;
     background:
         radial-gradient(60% 40% at 15% 0%, rgba(255, 255, 255, 0.55), transparent 70%),
         linear-gradient(165deg, rgba(147, 184, 251, 0.85) 0%, rgba(59, 130, 246, 0.92) 45%, rgba(29, 78, 216, 0.96) 100%);
@@ -643,88 +408,95 @@ $muted: #64748b;
     box-shadow: 0 30px 60px -20px rgba(29, 78, 216, 0.55);
 }
 
-.signalMark {
-    display: inline-grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    margin-bottom: 14px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.95);
-
-    svg {
-        width: 16px;
-        height: 16px;
-        fill: $gold;
-    }
-}
-
-.signalText {
-    margin: 0 0 20px;
-    font-size: 19px;
-    line-height: 1.32;
-    letter-spacing: -0.01em;
+.cardTitle {
+    margin: 4px 0 4px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
 
     @include respond-to('lg') { font-size: 17px; }
 }
 
-.confidence {
-    margin-bottom: 20px;
-}
-
-.confidenceHead {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 7px;
-    font-size: 12px;
+.cardSub {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    line-height: 1.45;
     color: rgba(255, 255, 255, 0.85);
-
-    b { color: #ffffff; }
 }
 
-.meter {
-    height: 6px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.25);
-    overflow: hidden;
+// Decorative growth bars, no values
+.bizBars {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    min-height: 44px;
+}
 
-    span {
-        display: block;
-        height: 100%;
-        border-radius: inherit;
-        background: linear-gradient(90deg, #fde68a, $gold);
+.bizBar {
+    flex: 1;
+    border-radius: 5px 5px 2px 2px;
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.bizBarActive {
+    background: linear-gradient(180deg, #fde68a, $gold);
+}
+
+.signalMark {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.95);
+
+    svg {
+        width: 14px;
+        height: 14px;
+        fill: none;
+        stroke: $gold;
+        stroke-width: 2.4;
+        stroke-linecap: round;
     }
 }
 
-.signalFoot {
+// The referral link field with its Copy button, as on the dashboard
+.linkField {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    margin-top: auto;
+    padding: 5px 5px 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.4);
 
-    b {
-        display: block;
-        font-size: 13.5px;
-        font-weight: 500;
+    span {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.95);
     }
 
-    small {
-        display: block;
+    em {
+        flex-shrink: 0;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: #ffffff;
+        font-style: normal;
         font-size: 11px;
-        color: rgba(255, 255, 255, 0.75);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: $blue-dark;
     }
 }
 
-.signalAvatar {
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: #ffffff;
-    font-size: 11px;
-    font-weight: 700;
-    color: $blue-dark;
-}
 
 // ── Bottom strip ────────────────────────────────────────────────
 .bottomBar {
