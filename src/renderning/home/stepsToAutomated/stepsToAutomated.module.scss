@@ -14,6 +14,47 @@
     70%, 100% { transform: scale(3.3); opacity: 0; }
 }
 
+// The background's coloured light drifts slowly on its own, mouse or not
+@keyframes orbDriftA {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(-4%, 3%, 0) scale(1.08); }
+}
+
+@keyframes glowDrift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(4%, -3%, 0) scale(1.06); }
+    100% { transform: translate3d(-3%, 4%, 0) scale(0.97); }
+}
+
+@keyframes orbDriftB {
+    0% { transform: translate3d(0, 0, 0) scale(1.05); }
+    100% { transform: translate3d(5%, -3%, 0) scale(1); }
+}
+
+// Aurora ribbons flow sideways and swell very slowly
+@keyframes auroraFlowA {
+    0% { transform: translate3d(-5%, 2%, 0) rotate(-13deg) scale(1, 0.9); opacity: 0.75; }
+    50% { opacity: 1; }
+    100% { transform: translate3d(5%, -2%, 0) rotate(-9deg) scale(1.08, 1.15); opacity: 0.8; }
+}
+
+@keyframes auroraFlowB {
+    0% { transform: translate3d(4%, -1%, 0) rotate(-18deg) scale(1.05, 1); opacity: 0.6; }
+    100% { transform: translate3d(-4%, 3%, 0) rotate(-14deg) scale(0.95, 1.2); opacity: 1; }
+}
+
+// Volumetric light breathes
+@keyframes shaftBreath {
+    0%, 100% { opacity: 0.65; }
+    50% { opacity: 1; }
+}
+
+// Particles rise one tile, then loop seamlessly
+@keyframes dustRise {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(0, calc(var(--tile) * -1), 0); }
+}
+
 @mixin beacon {
     position: relative;
     animation: beaconPulse 2s infinite ease-in-out;
@@ -66,39 +107,267 @@
         }
     }
 
-    // A dark take on the reference's horizon: a lit sky band and a reflective floor
+    // ── Background: cinematic midnight-blue atmosphere ─────────
+    // Back to front: near-black navy base → volumetric haze → aurora ribbons →
+    // large electric-blue / indigo light sources → a soft light shaft → two depths of
+    // fine particles → a vignette that keeps the edges and the heading area dark → grain.
+    // --mx / --my (-1..1) come from useSoftPointer in index.js. Every layer moves a little
+    // against the mouse, nearer layers more, so it reads as depth. Only transform and
+    // opacity animate; soft edges come from gradients, not filters.
     .scenery {
+        --mx: 0;
+        --my: 0;
         position: absolute;
         inset: 0;
+        overflow: hidden;
         pointer-events: none;
         background:
-            radial-gradient(60% 45% at 70% 62%, rgba(59, 130, 246, 0.16), transparent 70%),
-            radial-gradient(40% 30% at 15% 20%, rgba(37, 99, 235, 0.08), transparent 70%),
-            linear-gradient(180deg, #05080e 0%, #071024 52%, #0a1a38 62%, #060b17 63%, #05080e 100%);
+            radial-gradient(120% 70% at 50% 120%, #07102e 0%, transparent 60%),
+            linear-gradient(180deg, #02030a 0%, #030716 30%, #050b22 68%, #03050f 100%);
 
-        // horizon line
-        &::before {
-            content: '';
+        // :where keeps this generic rule weak, so each layer below can set its own box
+        > :where(i) {
             position: absolute;
-            left: 0;
-            right: 0;
-            top: 62%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(143, 192, 255, 0.45) 30%, rgba(143, 192, 255, 0.7) 70%, transparent);
-            box-shadow: 0 0 24px 4px rgba(59, 130, 246, 0.25);
+            inset: 0;
+            display: block;
         }
+    }
 
-        // distant ridge
+    // Farthest: volumetric haze. Wide, low-alpha pools of blue that diffuse into each other,
+    // so the light sources in front sit in air rather than on a flat colour.
+    .haze {
+        inset: -60px;
+        transform: translate3d(calc(var(--mx) * -6px), calc(var(--my) * -4px), 0);
+        will-change: transform;
+
+        &::before,
         &::after {
             content: '';
             position: absolute;
-            left: 0;
-            right: 0;
-            top: calc(62% - 46px);
-            height: 46px;
-            background: rgba(20, 40, 80, 0.55);
-            clip-path: polygon(0 100%, 0 70%, 8% 40%, 16% 62%, 27% 28%, 38% 58%, 46% 46%, 55% 75%, 63% 38%, 74% 60%, 84% 30%, 92% 55%, 100% 42%, 100% 100%);
-            filter: blur(1px);
+            inset: 0;
+        }
+
+        // Blue diffusion around the device, fading up into the dark
+        &::before {
+            background:
+                radial-gradient(48% 55% at 70% 62%, rgba(29, 78, 216, 0.26), rgba(30, 58, 138, 0.1) 45%, transparent 72%),
+                radial-gradient(70% 40% at 60% 100%, rgba(30, 64, 175, 0.22), transparent 70%),
+                radial-gradient(30% 28% at 88% 18%, rgba(37, 99, 235, 0.12), transparent 70%);
+            animation: orbDriftA 30s ease-in-out infinite alternate;
+        }
+
+        // Indigo along the left edge and the floor
+        &::after {
+            background:
+                radial-gradient(40% 60% at -2% 62%, rgba(67, 56, 202, 0.24), transparent 72%),
+                radial-gradient(60% 34% at 18% 104%, rgba(55, 48, 163, 0.28), transparent 70%),
+                radial-gradient(40% 30% at 50% 110%, rgba(49, 46, 129, 0.2), transparent 70%);
+            animation: orbDriftB 36s ease-in-out infinite alternate;
+        }
+    }
+
+    // Aurora: two long, thin, tilted ribbons of blue light that flow slowly sideways.
+    // They run below the heading, through the cards and behind the device.
+    .aurora {
+        inset: -20% -30%;
+        transform: translate3d(calc(var(--mx) * -10px), calc(var(--my) * -6px), 0);
+        will-change: transform;
+        mask-image: linear-gradient(180deg, transparent 22%, #000 48%, #000 82%, transparent 100%);
+
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            transform-origin: 50% 50%;
+        }
+
+        &::before {
+            background:
+                radial-gradient(46% 7% at 52% 58%, rgba(96, 165, 250, 0.16), rgba(59, 130, 246, 0.06) 55%, transparent 100%),
+                radial-gradient(40% 12% at 56% 60%, rgba(37, 99, 235, 0.12), transparent 100%);
+            animation: auroraFlowA 26s ease-in-out infinite alternate;
+        }
+
+        &::after {
+            background:
+                radial-gradient(38% 5% at 46% 66%, rgba(129, 140, 248, 0.11), transparent 100%),
+                radial-gradient(34% 10% at 60% 64%, rgba(59, 130, 246, 0.08), transparent 100%);
+            animation: auroraFlowB 34s ease-in-out infinite alternate;
+        }
+    }
+
+    // Large soft light sources; the gradient sits on ::before so it can drift slowly
+    // on its own while the element itself follows the mouse.
+    .glow {
+        inset: auto;
+        left: var(--x);
+        top: var(--y);
+        width: var(--w);
+        height: var(--h);
+        transform: translate3d(calc(var(--mx) * var(--px)), calc(var(--my) * var(--px) * 0.6), 0);
+        will-change: transform;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: var(--paint);
+            animation: glowDrift var(--dur) ease-in-out infinite alternate;
+        }
+    }
+
+    // Main: electric blue with a soft pale core, centred behind the device
+    .glowA {
+        --x: 40%;
+        --y: 26%;
+        --w: 60vw;
+        --h: 52vw;
+        --px: -14px;
+        --dur: 24s;
+        --paint:
+            radial-gradient(closest-side at 55% 48%, rgba(147, 197, 253, 0.2), transparent 42%),
+            radial-gradient(closest-side, rgba(37, 99, 235, 0.46), rgba(29, 78, 216, 0.18) 48%, rgba(30, 58, 138, 0.06) 72%, transparent 100%);
+    }
+
+    // Secondary: deeper blue, high on the right, kept away from the heading
+    .glowB {
+        --x: 66%;
+        --y: -18%;
+        --w: 44vw;
+        --h: 40vw;
+        --px: -10px;
+        --dur: 30s;
+        --paint: radial-gradient(closest-side, rgba(37, 99, 235, 0.26), rgba(30, 64, 175, 0.08) 55%, transparent 100%);
+    }
+
+    // Indigo, low on the left, under the steps
+    .glowC {
+        --x: -18%;
+        --y: 46%;
+        --w: 56vw;
+        --h: 52vw;
+        --px: -8px;
+        --dur: 36s;
+        --paint: radial-gradient(closest-side, rgba(67, 56, 202, 0.34), rgba(55, 48, 163, 0.1) 55%, transparent 100%);
+    }
+
+    // Volumetric light: faint diagonal shafts falling from the top right onto the device
+    .shaft {
+        inset: -10% -5% 0 28%;
+        transform: translate3d(calc(var(--mx) * -12px), calc(var(--my) * -6px), 0);
+        background:
+            linear-gradient(112deg, transparent 34%, rgba(96, 165, 250, 0.06) 44%, transparent 56%),
+            linear-gradient(122deg, transparent 44%, rgba(59, 130, 246, 0.05) 52%, transparent 62%),
+            linear-gradient(104deg, transparent 54%, rgba(147, 197, 253, 0.035) 60%, transparent 68%);
+        mask-image: radial-gradient(70% 75% at 62% 30%, #000 15%, transparent 72%);
+        mix-blend-mode: screen;
+        animation: shaftBreath 14s ease-in-out infinite;
+    }
+
+    // Fine floating particles in two depths. The tile drifts up by exactly one tile and
+    // loops; the element itself follows the mouse. Masked so they thin out at the edges
+    // and stay sparse behind the heading.
+    .dust {
+        transform: translate3d(calc(var(--mx) * var(--px)), calc(var(--my) * var(--px)), 0);
+        mask-image:
+            radial-gradient(90% 80% at 50% 60%, #000 35%, transparent 85%);
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 calc(var(--tile) * -1) 0;
+            background-size: var(--tile) var(--tile);
+            animation: dustRise var(--dur) linear infinite;
+            will-change: transform;
+        }
+    }
+
+    .dustFar {
+        --tile: 220px;
+        --px: -4px;
+        --dur: 70s;
+        opacity: 0.55;
+
+        &::before {
+            background-image:
+                radial-gradient(circle at 18px 34px, rgba(191, 219, 254, 0.7) 0 0.6px, transparent 1.2px),
+                radial-gradient(circle at 96px 12px, rgba(191, 219, 254, 0.5) 0 0.5px, transparent 1.1px),
+                radial-gradient(circle at 160px 88px, rgba(147, 197, 253, 0.6) 0 0.6px, transparent 1.2px),
+                radial-gradient(circle at 54px 140px, rgba(191, 219, 254, 0.45) 0 0.5px, transparent 1.1px),
+                radial-gradient(circle at 128px 176px, rgba(165, 180, 252, 0.5) 0 0.6px, transparent 1.2px),
+                radial-gradient(circle at 200px 204px, rgba(191, 219, 254, 0.4) 0 0.5px, transparent 1.1px);
+        }
+    }
+
+    .dustNear {
+        --tile: 340px;
+        --px: -12px;
+        --dur: 48s;
+        opacity: 0.5;
+
+        &::before {
+            background-image:
+                radial-gradient(circle at 40px 70px, rgba(219, 234, 254, 0.75) 0 0.9px, transparent 1.8px),
+                radial-gradient(circle at 250px 30px, rgba(147, 197, 253, 0.6) 0 0.8px, transparent 1.7px),
+                radial-gradient(circle at 180px 230px, rgba(191, 219, 254, 0.65) 0 1px, transparent 2px),
+                radial-gradient(circle at 300px 300px, rgba(165, 180, 252, 0.5) 0 0.8px, transparent 1.7px);
+        }
+    }
+
+    // Keeps the frame cinematic: dark top under the navbar, a dim pool behind the
+    // heading so the text never sits on bright light, and soft dark corners
+    .vignette {
+        background:
+            radial-gradient(42% 26% at 50% 24%, rgba(2, 4, 12, 0.5), transparent 80%),
+            linear-gradient(180deg, rgba(2, 3, 10, 0.75) 0%, rgba(2, 3, 10, 0) 20%),
+            radial-gradient(130% 100% at 50% 50%, transparent 58%, rgba(1, 2, 8, 0.65) 100%);
+    }
+
+    // Fine grain so the gradients never band
+    .grain {
+        opacity: 0.16;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+    }
+
+    // Tablet / mobile: the content stacks and the device sits below the steps, so the
+    // light sources grow and move down to follow it; the shaft and near particles calm down.
+    @include respond-to('md') {
+        .glowA {
+            --x: -10%;
+            --y: 48%;
+            --w: 120vw;
+            --h: 110vw;
+        }
+
+        .glowB {
+            --x: 40%;
+            --y: -6%;
+            --w: 90vw;
+            --h: 80vw;
+        }
+
+        .glowC {
+            --x: -40%;
+            --y: 20%;
+            --w: 100vw;
+            --h: 100vw;
+        }
+
+        .aurora {
+            inset: -10% -60%;
+        }
+
+        .shaft {
+            inset: 0;
+            opacity: 0.6;
+            animation: none;
+        }
+
+        .dustNear {
+            opacity: 0.35;
         }
     }
 
@@ -1453,5 +1722,233 @@
         margin-left: 60px;
 
         @include respond-to('sm') { margin-left: 54px; }
+    }
+
+    // ════════════════════════════════════════════════════════════
+    // Frosted glass in soft blues and whites (the last word on the look).
+    // Milky white-blue panes with heavy blur, so the aurora behind turns into
+    // soft ambient light. One glossy highlight along the top edge, a bright
+    // top rim and a faint lower one; shadows are wide and soft, never harsh.
+    // Small chips are lighter frost; the main action is glossy blue.
+    // ════════════════════════════════════════════════════════════
+    $clear-rim:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+        inset 0 -18px 30px -24px rgba(147, 197, 253, 0.5);
+
+    // frost: white over a hint of blue, nearly even top to bottom, with a glossy band at the top
+    $clear-fill:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 34%, rgba(255, 255, 255, 0) 35%),
+        linear-gradient(180deg, rgba(219, 234, 254, 0.13) 0%, rgba(191, 219, 254, 0.07) 100%);
+
+    $soft-shadow: 0 24px 60px -28px rgba(2, 8, 30, 0.6);
+
+    @mixin clear-glass($shadow: $soft-shadow) {
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: $clear-fill;
+        -webkit-backdrop-filter: blur(30px) saturate(140%);
+        backdrop-filter: blur(30px) saturate(140%);
+        box-shadow: $clear-rim, $shadow;
+
+        @media (prefers-reduced-transparency: reduce) {
+            background: #1c2c52;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+    }
+
+    // a small frosted chip inside a pane: lighter frost, bright top rim
+    @mixin smoked {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    // glossy blue: a bright cap over the top half, a lit rim and a soft glow
+    @mixin glossy-blue($glow: rgba(96, 165, 250, 0.5)) {
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.1) 48%, rgba(255, 255, 255, 0) 52%),
+            linear-gradient(180deg, #4f8ff7 0%, #2563eb 100%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 10px 28px -10px $glow;
+    }
+
+    // ── Step list ──
+    .stepItem {
+        @include clear-glass;
+        border-radius: 22px;
+
+        &:not(.active):hover {
+            border-color: rgba(255, 255, 255, 0.34);
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.07) 34%, rgba(255, 255, 255, 0) 35%),
+                linear-gradient(180deg, rgba(219, 234, 254, 0.17) 0%, rgba(191, 219, 254, 0.09) 100%);
+        }
+
+        // the sliding highlight below is the glass of the active step
+        &.active {
+            border-color: transparent;
+            background: none;
+            box-shadow: none;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+    }
+
+    // the open step: brighter frost with a soft blue glow
+    .highlightBg {
+        @include clear-glass(($soft-shadow, 0 0 50px -14px rgba(96, 165, 250, 0.45)));
+        border-color: rgba(255, 255, 255, 0.34);
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 34%, rgba(255, 255, 255, 0) 35%),
+            linear-gradient(180deg, rgba(219, 234, 254, 0.2) 0%, rgba(147, 197, 253, 0.12) 100%);
+    }
+
+    .stepIndex {
+        @include smoked;
+    }
+
+    .active .stepIndex {
+        @include glossy-blue;
+    }
+
+    // ── Devices: the monitor ("TV") and phone in frosted glass ──
+    // the bezel is thick frost with a glossy top edge
+    .monitorFrame,
+    .phone {
+        @include clear-glass(0 40px 90px -36px rgba(2, 8, 30, 0.75));
+        border-color: rgba(255, 255, 255, 0.3);
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 18%, rgba(255, 255, 255, 0) 19%),
+            linear-gradient(180deg, rgba(226, 238, 255, 0.2) 0%, rgba(191, 219, 254, 0.1) 100%);
+    }
+
+    // the screen: a softer, deeper blue frost so the cards on it stand out
+    .screen,
+    .phoneScreen {
+        background: linear-gradient(180deg, rgba(30, 58, 138, 0.34) 0%, rgba(15, 30, 80, 0.42) 100%);
+        -webkit-backdrop-filter: blur(26px) saturate(140%);
+        backdrop-filter: blur(26px) saturate(140%);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .browserBar {
+        background: rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .monitorNeck {
+        background: linear-gradient(90deg, rgba(219, 234, 254, 0.1), rgba(255, 255, 255, 0.32) 50%, rgba(219, 234, 254, 0.1));
+    }
+
+    .monitorBase {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(219, 234, 254, 0.12));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 14px 30px -14px rgba(2, 8, 30, 0.6);
+    }
+
+    // ── Cards on the screens ──
+    .glassCard {
+        @include clear-glass(0 18px 44px -24px rgba(2, 8, 30, 0.55));
+
+        &:hover {
+            border-color: rgba(255, 255, 255, 0.36);
+            box-shadow: $clear-rim, 0 22px 50px -24px rgba(2, 8, 30, 0.6), 0 0 36px -10px rgba(147, 197, 253, 0.45);
+        }
+    }
+
+    .plansGrid .planCol {
+        @include smoked;
+
+        &.activePlan {
+            border-color: rgba(147, 197, 253, 0.5);
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 50%),
+                rgba(37, 99, 235, 0.22);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 24px -4px rgba(59, 130, 246, 0.45);
+        }
+    }
+
+    .depositContent {
+        .networkSelector .networkPills .netPill {
+            @include smoked;
+
+            &.activeNet {
+                @include glossy-blue(rgba(59, 130, 246, 0.4));
+            }
+        }
+
+        .amountInputRow {
+            @include smoked;
+        }
+
+        .confirmBtn {
+            @include glossy-blue;
+
+            &:hover {
+                background:
+                    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.1) 48%, rgba(255, 255, 255, 0) 52%),
+                    linear-gradient(165deg, #60a5fa 0%, #2563eb 100%);
+            }
+        }
+    }
+
+    .earningsContent {
+        .chartContainer,
+        .telemetryRow {
+            @include smoked;
+        }
+    }
+
+    // ── Phone app ──
+    .appLive {
+        @include smoked;
+    }
+
+    .tradeBar {
+        .sell {
+            @include smoked;
+            color: #fca5a5;
+        }
+
+        .buy {
+            @include glossy-blue;
+            color: #ffffff;
+        }
+    }
+
+    // ── Pop-out cards ──
+    .popout {
+        @include clear-glass(($soft-shadow, 0 0 40px -14px rgba(147, 197, 253, 0.4)));
+        border-radius: 20px;
+    }
+
+    .method {
+        @include smoked;
+
+        &.on {
+            border-color: rgba(147, 197, 253, 0.5);
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 50%),
+                rgba(37, 99, 235, 0.24);
+        }
+    }
+
+    .methodIcon {
+        @include glossy-blue(rgba(59, 130, 246, 0.35));
+    }
+}
+
+// Reduced motion: the background holds still (the pointer script is off too)
+@media (prefers-reduced-motion: reduce) {
+    .stepsSection .haze::before,
+    .stepsSection .haze::after,
+    .stepsSection .glow::before,
+    .stepsSection .aurora::before,
+    .stepsSection .aurora::after,
+    .stepsSection .shaft,
+    .stepsSection .dust::before {
+        animation: none;
     }
 }

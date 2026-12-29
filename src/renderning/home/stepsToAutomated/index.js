@@ -357,8 +357,57 @@ function Phone({ step }) {
     );
 }
 
+// Eases --mx / --my (-1..1, the pointer's place in the box) towards the pointer,
+// slowly, so the background glides after it instead of jumping.
+// Only for a mouse, and not with reduced motion; it sleeps when the values settle.
+function useSoftPointer(ref) {
+    useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+        const target = { x: 0, y: 0 };
+        const now = { x: 0, y: 0 };
+        let raf = 0;
+
+        const step = () => {
+            now.x += (target.x - now.x) * 0.035;
+            now.y += (target.y - now.y) * 0.035;
+            el.style.setProperty('--mx', now.x.toFixed(4));
+            el.style.setProperty('--my', now.y.toFixed(4));
+            const settled = Math.abs(target.x - now.x) < 0.001 && Math.abs(target.y - now.y) < 0.001;
+            raf = settled ? 0 : requestAnimationFrame(step);
+        };
+        const wake = () => {
+            if (!raf) raf = requestAnimationFrame(step);
+        };
+        const move = (e) => {
+            const r = el.getBoundingClientRect();
+            target.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+            target.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+            wake();
+        };
+        const leave = () => {
+            target.x = 0;
+            target.y = 0;
+            wake();
+        };
+
+        el.addEventListener('pointermove', move, { passive: true });
+        el.addEventListener('pointerleave', leave);
+        return () => {
+            el.removeEventListener('pointermove', move);
+            el.removeEventListener('pointerleave', leave);
+            cancelAnimationFrame(raf);
+        };
+    }, [ref]);
+}
+
 export default function StepsToAutomated() {
     const trackRef = useRef(null);
+    const pinRef = useRef(null);
+    useSoftPointer(pinRef);
     const [active, setActive] = useState(0);
     const [pinned, setPinned] = useState(true);
 
@@ -393,8 +442,21 @@ export default function StepsToAutomated() {
 
     return (
         <section ref={trackRef} className={`${styles.stepsSection} ${pinned ? '' : styles.static}`} data-nav-tone="dark">
-            <div className={styles.pin}>
-                <div className={styles.scenery} aria-hidden="true" />
+            <div className={styles.pin} ref={pinRef}>
+                {/* Cinematic midnight-blue atmosphere: layered light, aurora waves, fine particles.
+                    Layers at different depths drift with the pointer. */}
+                <div className={styles.scenery} aria-hidden="true">
+                    <i className={styles.haze} />
+                    <i className={styles.aurora} />
+                    <i className={`${styles.glow} ${styles.glowA}`} />
+                    <i className={`${styles.glow} ${styles.glowB}`} />
+                    <i className={`${styles.glow} ${styles.glowC}`} />
+                    <i className={styles.shaft} />
+                    <i className={`${styles.dust} ${styles.dustFar}`} />
+                    <i className={`${styles.dust} ${styles.dustNear}`} />
+                    <i className={styles.vignette} />
+                    <i className={styles.grain} />
+                </div>
 
                 <div className={`container-md ${styles.inner}`}>
                     <SectionHeader

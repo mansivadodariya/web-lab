@@ -110,12 +110,15 @@ const lightAt = (x, y, header) => {
 const isLightBehind = (header) => {
     const bar = header.getBoundingClientRect();
     const y = bar.top + bar.height / 2;
+    // the last match wins: when two overlap (a black curtain over a light section), the later one is on top
+    let tone = null;
     for (const el of document.querySelectorAll('[data-nav-tone]')) {
         const box = el.getBoundingClientRect();
         if (box.top <= y && box.bottom > y && getComputedStyle(el).visibility !== 'hidden') {
-            return el.dataset.navTone === 'light';
+            tone = el.dataset.navTone;
         }
     }
+    if (tone) return tone === 'light';
     const spots = [0.12, 0.3, 0.5, 0.7, 0.88].map((part) => lightAt(window.innerWidth * part, y, header));
     return spots.filter(Boolean).length > 2;
 };
