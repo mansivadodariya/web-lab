@@ -315,7 +315,7 @@ const CardLoop = () => {
 
 export default function MarketOverview() {
     return (
-        <section className={styles.marketOverview}>
+        <section className={styles.marketOverview} data-nav-tone="light">
             <Backdrop />
             <Candles />
 

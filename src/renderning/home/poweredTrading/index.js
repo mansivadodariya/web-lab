@@ -76,7 +76,7 @@ export default function PoweredTrading() {
     const ghostX = useTransform(scrollYProgress, [0, 1], ['4%', '-14%']);
 
     return (
-        <section ref={sectionRef} className={styles.poweredTrading} aria-labelledby="powered-trading-title">
+        <section ref={sectionRef} className={styles.poweredTrading} data-nav-tone="light" aria-labelledby="powered-trading-title">
             {/* ── Gradient backdrop with oversized ghost type ── */}
             <div className={styles.backdrop} aria-hidden="true">
                 <span className={styles.ring} />

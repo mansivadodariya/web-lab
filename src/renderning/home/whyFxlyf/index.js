@@ -330,7 +330,7 @@ const TRUST = [
 
 export default function WhyFifoMarkets() {
     return (
-        <section className={styles.whyFifoMarkets}>
+        <section className={styles.whyFifoMarkets} data-nav-tone="dark">
             <div className={styles.ambient} aria-hidden="true" />
 
             <div className="container-md">

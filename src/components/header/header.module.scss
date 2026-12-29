@@ -183,7 +183,7 @@
 
             background: rgba(8, 13, 23, 0.95);
             border: 1px solid rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(20px);
+            backdrop-filter: none; // 95% opaque: a blur would cost every scroll frame and not show
             box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.65), 0 0 24px rgba(59, 130, 246, 0.12);
 
             .nav {
@@ -253,7 +253,8 @@
         align-items: center;
         border: 1px solid transparent; // the rim is drawn by ::before
         justify-content: space-between;
-        backdrop-filter: blur(18px) saturate(1.6);
+        // kept light: the bar is fixed, so its blur is redrawn on every scroll frame
+        backdrop-filter: blur(12px) saturate(1.4);
         // light falling on the top edge, blue light gathering at the bottom
         background: radial-gradient(60% 90% at 50% 115%, rgba(72, 140, 255, 0.24), rgba(72, 140, 255, 0) 100%),
             linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.05) 48%, rgba(120, 175, 255, 0.09));

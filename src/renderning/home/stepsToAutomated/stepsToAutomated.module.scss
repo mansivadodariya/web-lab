@@ -2,18 +2,29 @@
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 @use '../../../scss/glass' as *;
 
+// The dot breathes; its ring is a scaled copy on ::after, not a box-shadow,
+// so both run on transform and opacity and skip repainting
 @keyframes beaconPulse {
-    0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-    }
-    70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
-    }
-    100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    0%, 100% { transform: scale(0.95); }
+    70% { transform: scale(1); }
+}
+
+@keyframes beaconRing {
+    0% { transform: scale(1); opacity: 0.7; }
+    70%, 100% { transform: scale(3.3); opacity: 0; }
+}
+
+@mixin beacon {
+    position: relative;
+    animation: beaconPulse 2s infinite ease-in-out;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: inherit;
+        animation: beaconRing 2s infinite ease-in-out;
     }
 }
 
@@ -218,7 +229,7 @@
                     height: 6px;
                     border-radius: 50%;
                     background-color: #22c55e;
-                    animation: beaconPulse 2s infinite ease-in-out;
+                    @include beacon;
                 }
             }
 
@@ -1075,7 +1086,7 @@
             height: 6px;
             border-radius: 50%;
             background: #22c55e;
-            animation: beaconPulse 2s infinite ease-in-out;
+            @include beacon;
         }
     }
 

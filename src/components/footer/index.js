@@ -83,7 +83,7 @@ export default function Footer() {
     };
 
     return (
-        <footer className={styles.footer}>
+        <footer className={styles.footer} data-nav-tone="dark">
             <div className={styles.footerContainer}>
                 {/* ── Top Grid Section ───────────────────────────── */}
                 <div className={styles.topGrid}>

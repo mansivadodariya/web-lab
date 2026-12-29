@@ -392,7 +392,7 @@ export default function StepsToAutomated() {
     const step = STEPS[active];
 
     return (
-        <section ref={trackRef} className={`${styles.stepsSection} ${pinned ? '' : styles.static}`}>
+        <section ref={trackRef} className={`${styles.stepsSection} ${pinned ? '' : styles.static}`} data-nav-tone="dark">
             <div className={styles.pin}>
                 <div className={styles.scenery} aria-hidden="true" />
 

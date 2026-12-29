@@ -221,7 +221,7 @@ export default function Faq() {
     const toggleFaq = (id) => setOpenId((prev) => (prev === id ? null : id));
 
     return (
-        <section className={styles.faqSection} id="faq">
+        <section className={styles.faqSection} data-nav-tone="light" id="faq">
             {/* Ambient Background Accents */}
             <div className={styles.ambientGlowTop} aria-hidden="true" />
             <div className={styles.ambientGlowBottom} aria-hidden="true" />

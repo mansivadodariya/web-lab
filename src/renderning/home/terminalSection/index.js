@@ -210,7 +210,7 @@ function ServerCopy() {
 
 export default function TerminalSection() {
     return (
-        <section className={styles.terminalSection} id="terminals" aria-labelledby="terminals-title">
+        <section className={styles.terminalSection} data-nav-tone="light" id="terminals" aria-labelledby="terminals-title">
             <div className={styles.ambient} aria-hidden="true" />
 
             <div className="container-md">
