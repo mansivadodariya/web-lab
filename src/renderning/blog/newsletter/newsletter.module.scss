@@ -1,211 +1,181 @@
 @use '../../../scss/main.scss' as *;
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 
+// A letter sealed with the FIFO mark, next to the signup form.
 .newsletter {
-    background: #05080e;
-    padding: 120px 0;
     position: relative;
+    display: flex;
+    align-items: center;
+    min-height: max(660px, 48vw);
+    background: #050a1a;
+    color: #FFFFFF;
     overflow: hidden;
 
-    &::before {
-        content: '';
+    @include respond-to('tab') {
+        display: block;
+        min-height: 0;
+        padding-bottom: 70px;
+    }
+
+    .artwork {
         position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(5, 8, 14, 0) 70%);
-        pointer-events: none;
-        z-index: 0;
-    }
+        inset: 0;
 
-    @include respond-to('tab') {
-        padding: 80px 0;
-    }
-
-    @include respond-to('sm') {
-        padding: 60px 0;
-    }
-}
-
-.inner {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 16px;
-    background: rgba(59, 130, 246, 0.12);
-    border: 1px solid rgba(59, 130, 246, 0.3);
-    border-radius: 99px;
-    margin-bottom: 24px;
-    color: #3b82f6;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-
-    .badgeDot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #3b82f6;
-        box-shadow: 0 0 8px #3b82f6;
-    }
-}
-
-.headline {
-    color: #ffffff;
-    font-size: clamp(38px, 6.5vw, 86px);
-    font-weight: 700;
-    line-height: 0.95;
-    letter-spacing: -0.02em;
-    margin: 0 0 20px;
-
-    .accentSpan {
-        color: #3b82f6;
-        background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-
-    @include respond-to('md') {
-        font-size: 52px;
-    }
-
-    @include respond-to('tab') {
-        font-size: 42px;
-        line-height: 1.05;
-    }
-
-    @include respond-to('sm') {
-        font-size: 30px;
-        line-height: 1.1;
-        margin-bottom: 16px;
-    }
-}
-
-.subText {
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 18px;
-    line-height: 1.6;
-    max-width: 580px;
-    margin: 0 auto;
-
-    @include respond-to('md') {
-        font-size: 16.5px;
-    }
-
-    @include respond-to('sm') {
-        font-size: 14.5px;
-        padding: 0 10px;
-    }
-}
-
-.inputGrid {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: stretch;
-    gap: 12px;
-    width: 100%;
-    max-width: 580px;
-    margin: 48px auto 0;
-
-    @include respond-to('tab') {
-        margin-top: 36px;
-    }
-
-    @include respond-to('sm') {
-        grid-template-columns: 1fr;
-        margin-top: 28px;
-    }
-}
-
-.inputWrapper {
-    flex: 1;
-
-    .emailInput {
-        width: 100%;
-        height: 52px;
-        padding: 0 24px;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 99px;
-        color: #ffffff;
-        font-size: 15px;
-        outline: none;
-        transition: all 0.22s ease;
-
-        &::placeholder {
-            color: rgba(255, 255, 255, 0.45);
+        img {
+            object-fit: cover;
+            object-position: 0 50%;
         }
 
-        &:focus {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        // Blends the desk into the page and keeps the form side dark
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(48vw 420px at 0 0, rgba(5, 10, 26, 0.8), transparent),
+                linear-gradient(#050a1a, transparent 22%, transparent 84%, rgba(5, 10, 26, 0.85)),
+                linear-gradient(90deg, transparent 48%, rgba(5, 10, 28, 0.62) 64%);
+        }
+
+        @include respond-to('tab') {
+            position: relative;
+            inset: auto;
+            height: 80vw;
+
+            &::after {
+                background: linear-gradient(#050a1a, transparent 22%, transparent 70%, #050a1a);
+            }
         }
     }
-}
 
-.btnWrapper {
-    display: flex;
+    .layout {
+        position: relative;
+        display: flex;
+        justify-content: flex-end;
+    }
 
-    @include respond-to('sm') {
-        width: 100%;
+    .inner {
+        width: 540px;
 
-        a,
-        button,
-        > div {
+        @include respond-to('lg') {
+            width: 46%;
+        }
+
+        @include respond-to('tab') {
             width: 100%;
         }
     }
-}
 
-.successMessage {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 28px;
-    background: rgba(59, 130, 246, 0.12);
-    border: 1px solid rgba(59, 130, 246, 0.35);
-    border-radius: 99px;
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 500;
-    margin-top: 40px;
+    .eyebrow {
+        margin-bottom: 20px;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #efc274;
 
-    @include respond-to('sm') {
-        font-size: 13px;
-        padding: 12px 20px;
-        border-radius: 14px;
-    }
-}
-
-.legalText {
-    margin-top: 24px;
-
-    p {
-        color: rgba(255, 255, 255, 0.6);
-        font-size: 14px;
-        margin: 0;
-
-        .policyLink {
-            color: #3b82f6;
-            text-decoration: underline;
-            transition: color 0.2s ease;
-
-            &:hover {
-                color: #ffffff;
-            }
+        @include respond-to('sm') {
+            margin-bottom: 14px;
+            font-size: 11px;
         }
+    }
+
+    .headline {
+        margin: 0 0 20px;
+        font-size: 62px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: #FFFFFF;
+
+        @include respond-to('lg') {
+            font-size: 50px;
+        }
+
+        @include respond-to('sm') {
+            margin-bottom: 16px;
+            font-size: 42px;
+        }
+    }
+
+    .subText {
+        margin: 0 0 30px;
+        font-size: 17px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.82);
+
+        @include respond-to('sm') {
+            margin-bottom: 24px;
+            font-size: 15.5px;
+        }
+    }
+
+    .inputGrid {
+        display: flex;
+        align-items: center;
+        padding: 7px;
+        border-radius: 40px;
+        background: #F8FAFF;
+
+        &:focus-within {
+            box-shadow: 0 0 0 3px rgba(239, 194, 116, 0.7);
+        }
+    }
+
+    .inputWrapper {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .emailInput {
+        width: 100%;
+        padding: 12px 12px 12px 22px;
+        border: 0;
+        outline: 0;
+        background: none;
+        font: inherit;
+        font-size: 16px;
+        color: #0d276f;
+
+        &::placeholder {
+            color: #5a6788;
+            opacity: 1;
+        }
+
+        @include respond-to('sm') {
+            padding-left: 16px;
+        }
+    }
+
+    .btnWrapper {
+        flex-shrink: 0;
+    }
+
+    .successMessage {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 20px 24px;
+        border: 1px solid rgba(239, 194, 116, 0.5);
+        border-radius: 20px;
+        background: rgba(5, 10, 28, 0.6);
+        font-weight: 600;
+        line-height: 1.45;
+
+        svg {
+            flex-shrink: 0;
+        }
+    }
+
+    .legalText p {
+        margin: 18px 0 0;
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.74);
+    }
+
+    .policyLink {
+        color: #a9c6ff;
+        text-decoration: underline;
+        text-underline-offset: 3px;
     }
 }

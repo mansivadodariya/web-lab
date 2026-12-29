@@ -1,261 +1,442 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import SectionHeader from '@/components/sectionHeader';
 import styles from './otherWays.module.scss';
 
-const CONTACT_METHODS = [
+const EMAIL = 'support@fifomarkets.com';
+const PHONE = '+44 7735 831152';
+const PHONE_RAW = '+447735831152';
+const WHATSAPP_URL = 'https://wa.me/447735831152';
+const OFFICE = 'Unit 1, La Place Creole Building, Rodney Village, Rodney Bay, Gros-Islet, Saint Lucia';
+const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(OFFICE)}`;
+
+const EASE = [0.16, 1, 0.3, 1];
+
+// ── Icons ────────────────────────────────────────────────────────
+const Icon = ({ children, size = 20 }) => (
+    <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+    >
+        {children}
+    </svg>
+);
+
+const MailIcon = (p) => (
+    <Icon {...p}>
+        <rect x="3" y="5" width="18" height="14" rx="3" />
+        <path d="m4 7 8 6 8-6" />
+    </Icon>
+);
+const HeadsetIcon = (p) => (
+    <Icon {...p}>
+        <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+        <rect x="3" y="13" width="4" height="6" rx="1.5" />
+        <rect x="17" y="13" width="4" height="6" rx="1.5" />
+        <path d="M19 19a3 3 0 0 1-3 3h-3" />
+    </Icon>
+);
+const HandshakeIcon = (p) => (
+    <Icon {...p}>
+        <path d="m11 17 2 2a1 1 0 1 0 3-3" />
+        <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+        <path d="m21 3 1 11h-2" />
+        <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+        <path d="M3 4h8" />
+    </Icon>
+);
+const WhatsAppIcon = (p) => (
+    <Icon {...p}>
+        <path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3 3z" />
+        <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8a4 4 0 0 1-2.1-2.1l.8-1-1-2z" />
+    </Icon>
+);
+const PhoneIcon = (p) => (
+    <Icon {...p}>
+        <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+    </Icon>
+);
+const PinIcon = (p) => (
+    <Icon {...p}>
+        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+        <circle cx="12" cy="10" r="3" />
+    </Icon>
+);
+const ClockIcon = (p) => (
+    <Icon {...p}>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+    </Icon>
+);
+const ArrowIcon = () => (
+    <Icon size={15}>
+        <path d="M7 17 17 7M8 7h9v9" />
+    </Icon>
+);
+
+// ── Motion ───────────────────────────────────────────────────────
+const cardVariants = {
+    hidden: { opacity: 0, y: 40 },
+    visible: (order) => ({
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.75, delay: 0.1 + order * 0.1, ease: EASE },
+    }),
+};
+
+// The light comes on once its card is in place
+const beamVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { duration: 1.2, delay: 0.5, ease: 'easeOut' } },
+};
+
+// The panel under the light floats up a moment after the card
+const panelVariants = {
+    hidden: { opacity: 0, y: 18, scale: 0.96 },
+    visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, delay: 0.35, ease: EASE } },
+};
+
+const bubbleVariants = {
+    hidden: { opacity: 0, y: 10, scale: 0.85 },
+    visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, delay: 0.95, ease: EASE } },
+};
+
+const dayVariants = {
+    hidden: { opacity: 0.25, y: 6 },
+    visible: (i) => ({ opacity: 1, y: 0, transition: { duration: 0.45, delay: 0.6 + i * 0.08, ease: EASE } }),
+};
+
+// ── Light ────────────────────────────────────────────────────────
+const BEAMS = {
+    left: {
+        path: 'M95 -30 C150 10 200 34 262 62 L330 62 C290 30 240 0 205 -30 Z',
+        core: 'M140 -30 C190 8 235 34 285 60 L312 60 C272 30 228 0 192 -30 Z',
+    },
+    center: {
+        path: 'M205 -30 C235 15 262 38 282 66 L352 66 C350 34 336 4 322 -30 Z',
+        core: 'M250 -30 C268 12 288 40 303 64 L336 64 C332 36 318 4 304 -30 Z',
+    },
+    right: {
+        path: 'M380 -30 C360 15 335 40 318 66 L250 66 C262 34 276 4 290 -30 Z',
+        core: 'M340 -30 C325 12 310 40 300 64 L268 64 C276 36 288 4 300 -30 Z',
+    },
+};
+
+const Beam = ({ id, shape }) => {
+    const { path, core } = BEAMS[shape];
+    return (
+        <motion.svg
+            className={styles.beam}
+            viewBox="0 0 600 320"
+            preserveAspectRatio="xMidYMin slice"
+            aria-hidden="true"
+            variants={beamVariants}
+        >
+            <defs>
+                <filter id={`${id}-wide`} x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="22" />
+                </filter>
+                <filter id={`${id}-near`} x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="7" />
+                </filter>
+                <radialGradient id={`${id}-halo`}>
+                    <stop offset="0" stopColor="var(--light)" stopOpacity="0.55" />
+                    <stop offset="0.5" stopColor="var(--light)" stopOpacity="0.16" />
+                    <stop offset="1" stopColor="var(--light)" stopOpacity="0" />
+                </radialGradient>
+            </defs>
+            <ellipse cx="300" cy="10" rx="270" ry="190" fill={`url(#${id}-halo)`} />
+            <path d={path} fill="var(--light)" opacity="0.85" filter={`url(#${id}-wide)`} />
+            <path d={core} fill="var(--core)" opacity="0.9" filter={`url(#${id}-near)`} />
+        </motion.svg>
+    );
+};
+
+// ── Copy button ──────────────────────────────────────────────────
+function CopyButton({ text }) {
+    const [copied, setCopied] = useState(false);
+
+    const copy = async (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        try {
+            await navigator.clipboard.writeText(text);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1800);
+        } catch {
+            // Clipboard blocked: the email link still works
+        }
+    };
+
+    return (
+        <button type="button" className={`${styles.ghostPill} ${copied ? styles.copied : ''}`} onClick={copy}>
+            {copied ? 'Copied ✓' : 'Copy'}
+        </button>
+    );
+}
+
+// ── Card visuals ─────────────────────────────────────────────────
+const SupportVisual = () => (
+    <>
+        <Beam id="ow-support" shape="center" />
+        <motion.div className={`${styles.panel} ${styles.row}`} variants={panelVariants}>
+            <span className={styles.flag}>
+                <MailIcon size={17} />
+            </span>
+            <span className={styles.rowText}>
+                <strong>{EMAIL}</strong>
+                <small>Email support</small>
+            </span>
+            <CopyButton text={EMAIL} />
+        </motion.div>
+    </>
+);
+
+const PartnerVisual = () => (
+    <>
+        <Beam id="ow-partner" shape="left" />
+        <motion.div className={`${styles.panel} ${styles.row}`} variants={panelVariants}>
+            <span className={styles.flag}>
+                <HandshakeIcon size={17} />
+            </span>
+            <span className={styles.rowText}>
+                <strong>IB &amp; Affiliates</strong>
+                <small>{EMAIL}</small>
+            </span>
+            <span className={styles.goldPill}>Partner</span>
+        </motion.div>
+    </>
+);
+
+const WhatsAppVisual = () => (
+    <>
+        <Beam id="ow-whatsapp" shape="right" />
+        <div className={styles.chat}>
+            <motion.div className={`${styles.panel} ${styles.row}`} variants={panelVariants}>
+                <span className={`${styles.flag} ${styles.flagGreen}`}>
+                    <WhatsAppIcon size={17} />
+                </span>
+                <span className={styles.rowText}>
+                    <strong>FIFO Support</strong>
+                    <small>
+                        <span className={styles.online} />
+                        Online now
+                    </small>
+                </span>
+                <span className={styles.greenPill}>Chat</span>
+            </motion.div>
+            <motion.div className={styles.bubble} variants={bubbleVariants}>
+                How do I open a live account?
+            </motion.div>
+            <motion.div className={styles.typing} variants={bubbleVariants} aria-hidden="true">
+                <i />
+                <i />
+                <i />
+            </motion.div>
+        </div>
+    </>
+);
+
+const PhoneVisual = () => (
+    <>
+        <Beam id="ow-phone" shape="left" />
+        <motion.div className={styles.callWrap} variants={panelVariants}>
+            <span className={styles.wave} aria-hidden="true" />
+            <span className={styles.wave} aria-hidden="true" />
+            <span className={`${styles.panel} ${styles.call}`}>
+                <PhoneIcon size={28} />
+            </span>
+        </motion.div>
+    </>
+);
+
+const OfficeVisual = () => (
+    <>
+        <motion.div className={styles.dots} variants={beamVariants} aria-hidden="true" />
+        <motion.div className={styles.pin} variants={panelVariants}>
+            <span className={`${styles.panel} ${styles.pinLabel}`}>Rodney Bay, Saint Lucia</span>
+            <span className={styles.pinDot} />
+        </motion.div>
+    </>
+);
+
+const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+const HoursVisual = () => (
+    <>
+        <Beam id="ow-hours" shape="center" />
+        <motion.div className={`${styles.panel} ${styles.desk}`} variants={panelVariants}>
+            <div className={styles.deskHead}>
+                <span>
+                    <span className={styles.online} />
+                    Desk: ONLINE
+                </span>
+                <span className={styles.deskTag}>24h</span>
+            </div>
+            <div className={styles.week}>
+                {DAYS.map((day, i) => (
+                    <motion.i
+                        key={`${day}-${i}`}
+                        className={i < 5 ? styles.open : undefined}
+                        variants={dayVariants}
+                        custom={i}
+                    >
+                        {day}
+                    </motion.i>
+                ))}
+            </div>
+        </motion.div>
+    </>
+);
+
+// ── Content ──────────────────────────────────────────────────────
+const METHODS = [
     {
+        id: 'support',
+        tone: 'blue',
         title: 'Support',
-        linkText: 'support@fifomarkets.com',
-        href: 'mailto:support@fifomarkets.com',
-        isLink: true,
-        icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
-                <path
-                    d="M42.5 27.0111C42.5 26.1471 42.5 25.7151 42.6301 25.3299C43.0081 24.2111 44.0045 23.7769 45.0027 23.3222C46.125 22.811 46.6861 22.5555 47.2421 22.5105C47.8732 22.4595 48.5056 22.5954 49.045 22.8982C49.7602 23.2996 50.2591 24.0623 50.7697 24.6825C53.1281 27.5471 54.3073 28.9794 54.7388 30.5589C55.0871 31.8335 55.0871 33.1665 54.7388 34.4411C54.1095 36.7448 52.1212 38.6759 50.6495 40.4635C49.8966 41.3779 49.5202 41.8351 49.045 42.1018C48.5056 42.4046 47.8732 42.5405 47.2421 42.4895C46.6861 42.4445 46.125 42.189 45.0027 41.6778C44.0045 41.2231 43.0081 40.7889 42.6301 39.6701C42.5 39.2849 42.5 38.8529 42.5 37.9889L42.5 27.0111Z"
-                    stroke="#0B1638"
-                    strokeWidth="1.73333"
-                />
-                <path
-                    d="M17.5 27.0115C17.5 25.9234 17.4694 24.9455 16.5898 24.1805C16.2698 23.9022 15.8456 23.709 14.9973 23.3226C13.875 22.8115 13.3139 22.5559 12.7579 22.5109C11.0898 22.376 10.1923 23.5145 9.23031 24.6829C6.87187 27.5475 5.69265 28.9798 5.26116 30.5593C4.91295 31.8339 4.91295 33.1669 5.26116 34.4415C5.89051 36.7452 7.8788 38.6763 9.35053 40.4639C10.2782 41.5907 11.1644 42.6188 12.7579 42.4899C13.3139 42.4449 13.875 42.1894 14.9973 41.6782C15.8456 41.2918 16.2698 41.0986 16.5898 40.8203C17.4694 40.0553 17.5 39.0774 17.5 37.9893L17.5 27.0115Z"
-                    stroke="#0B1638"
-                    strokeWidth="1.73333"
-                />
-                <path
-                    opacity="0.15"
-                    d="M12.5 22.5C12.5 14.2157 20.335 7.5 30 7.5C39.665 7.5 47.5 14.2157 47.5 22.5"
-                    stroke="#0B1638"
-                    strokeWidth="1.73333"
-                    strokeLinecap="square"
-                    strokeLinejoin="round"
-                />
-                <path
-                    opacity="0.15"
-                    d="M47.5 42.5V44.5C47.5 48.9183 43.0228 52.5 37.5 52.5H32.5"
-                    stroke="#0B1638"
-                    strokeWidth="1.73333"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                />
-            </svg>
-        ),
+        icon: <HeadsetIcon />,
+        text: 'Account, funding and platform help from our trading specialists.',
+        action: 'Email support',
+        href: `mailto:${EMAIL}`,
+        visual: <SupportVisual />,
     },
     {
+        id: 'partners',
+        tone: 'gold',
         title: 'Partnerships / IB',
-        linkText: 'support@fifomarkets.com',
-        href: 'mailto:support@fifomarkets.com',
-        isLink: true,
-        icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
-                <path
-                    opacity="0.15"
-                    d="M54.064 21.25C55.7007 15.584 55.2412 10.6654 52.2879 7.7121C46.04 1.46416 30.9964 6.37783 18.6871 18.6871C17.3721 20.0021 16.1416 21.3482 15 22.7115M45 37.2885C43.8584 38.6518 42.6279 39.9979 41.3129 41.3129C29.0036 53.6222 13.96 58.5358 7.7121 52.2879C4.5436 49.1194 4.24562 43.6888 6.32699 37.5"
-                    stroke="#0B1638"
-                    strokeWidth="1.73333"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                />
-                <path
-                    d="M31.875 22.5L27.0109 28.251C26.4171 29.0209 26.1202 29.4058 26.3041 29.7029C26.4881 30 27.0233 30 28.0937 30H31.9063C32.9767 30 33.5119 30 33.6959 30.2971C33.8798 30.5942 33.5829 30.9791 32.9891 31.749L28.0937 37.5"
-                    stroke="#0B1638"
-                    strokeWidth="1.73333"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                />
-                <path
-                    opacity="0.15"
-                    d="M23.75 45.8498C22.0318 44.4761 20.3349 42.9608 18.6871 41.3129C6.37783 29.0036 1.46415 13.96 7.7121 7.7121C10.8806 4.5436 16.3112 4.24562 22.5 6.32699M36.25 53.2242C42.9532 55.7814 48.9077 55.6681 52.2879 52.2879C58.5358 46.04 53.6222 30.9964 41.3129 18.6871C39.6651 17.0392 37.9682 15.5239 36.25 14.1502"
-                    stroke="#0B1638"
-                    strokeWidth="1.73333"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                />
-            </svg>
-        ),
+        icon: <HandshakeIcon />,
+        text: 'Grow with FIFO Markets as an Introducing Broker or affiliate.',
+        action: 'Become a partner',
+        href: `mailto:${EMAIL}?subject=${encodeURIComponent('Partnership / IB enquiry')}`,
+        visual: <PartnerVisual />,
     },
     {
+        id: 'whatsapp',
+        tone: 'green',
         title: 'WhatsApp',
-        linkText: '+447735831152',
-        href: 'https://wa.me/447735831152',
-        target: '_blank',
-        isLink: true,
-        icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
-                <path
-                    opacity="0.15"
-                    d="M42 12C46.5 14.8 50 19.5 51.5 25M47 7C53 10.5 57.5 17 58.5 24.5"
-                    stroke="#0B1638"
-                    strokeWidth="1.73333"
-                    strokeLinecap="round"
-                />
-                <path
-                    d="M30 7C17.85 7 8 16.85 8 29c0 4.2 1.18 8.13 3.23 11.48L7.5 52.5l12.35-3.63C22.98 50.45 26.38 51 30 51c12.15 0 22-9.85 22-22S42.15 7 30 7z"
-                    stroke="#0B1638"
-                    strokeWidth="1.73333"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                />
-                <path
-                    d="M41.2 35.8c-.6-.3-3.5-1.7-4-1.9-.5-.2-.9-.3-1.3.3-.4.6-1.5 1.9-1.9 2.3-.4.4-.7.4-1.3.1-.6-.3-2.5-.9-4.8-3-1.8-1.6-3-3.5-3.3-4.1-.3-.6 0-.9.3-1.2.3-.3.6-.7.9-1 .3-.4.4-.6.6-1 .2-.4.1-.7 0-1-.1-.3-1.3-3.2-1.8-4.4-.5-1.2-1-1-1.3-1h-1.1c-.4 0-1 .1-1.6.7-.5.6-2.1 2-2.1 5 0 2.9 2.1 5.8 2.4 6.2.3.4 4.2 6.4 10.2 9 .7.3 2.5 1 3.4 1.3 1.4.5 2.7.4 3.8.2 1.2-.2 3.5-1.4 4-2.8.5-1.4.5-2.6.3-2.8-.2-.3-.6-.4-1.2-.7z"
-                    fill="#0B1638"
-                />
-            </svg>
-        ),
+        icon: <WhatsAppIcon />,
+        text: `${PHONE} · the fastest way to reach our desk.`,
+        action: 'Start chat',
+        href: WHATSAPP_URL,
+        external: true,
+        visual: <WhatsAppVisual />,
     },
     {
+        id: 'phone',
+        tone: 'blue',
         title: 'Phone',
-        linkText: '+447735831152',
-        href: 'https://wa.me/447735831152',
-        target: '_blank',
-        isLink: true,
-        icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
-                <path
-                    d="M9.44406 29.8559C7.074 25.7233 5.92962 22.3487 5.23959 18.928C4.21906 13.8689 6.55453 8.92702 10.4235 5.77368C12.0586 4.44096 13.9331 4.8963 14.9 6.631L17.083 10.5473C18.8132 13.6514 19.6784 15.2035 19.5068 16.849C19.3352 18.4945 18.1684 19.8347 15.8349 22.515L9.44406 29.8559ZM9.44406 29.8559C14.2413 38.2207 21.7696 45.7532 30.1441 50.5559M30.1441 50.5559C34.2767 52.926 37.6513 54.0704 41.072 54.7604C46.1311 55.7809 51.073 53.4455 54.2263 49.5766C55.559 47.9414 55.1037 46.0669 53.369 45.1L49.4527 42.917C46.3486 41.1868 44.7965 40.3216 43.151 40.4932C41.5055 40.6648 40.1653 41.8316 37.485 44.1651L30.1441 50.5559Z"
-                    stroke="#0B1638"
-                    strokeWidth="1.73333"
-                    strokeLinejoin="round"
-                />
-                <path
-                    opacity="0.15"
-                    d="M35 17.0796C38.5581 18.5906 41.4095 21.4419 42.9205 25M36.6351 5C45.4781 7.5519 52.4478 14.5213 55 23.3641"
-                    stroke="#0B1638"
-                    strokeWidth="1.73333"
-                    strokeLinecap="round"
-                />
-            </svg>
-        ),
+        icon: <PhoneIcon />,
+        text: `${PHONE} · speak directly with a specialist.`,
+        action: 'Call now',
+        href: `tel:${PHONE_RAW}`,
+        visual: <PhoneVisual />,
     },
     {
+        id: 'office',
+        tone: 'gold',
         title: 'Registered Office',
-        linkText: 'Unit 1, La Place Creole Building, Rodney Village, Rodney Bay, Gros-Islet, Saint Lucia',
-        isLink: false,
-        icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
-                <path
-                    opacity="0.15"
-                    d="M47.2771 45C49.5618 48.4201 50.5283 50.5075 49.7161 52.2499C49.6165 52.4636 49.4999 52.6699 49.3672 52.8669C47.9309 55 44.2187 55 36.7944 55L23.2056 55C15.7813 55 12.0691 55 10.6328 52.8669C10.5001 52.6699 10.3835 52.4636 10.2839 52.2499C9.47173 50.5075 10.4382 48.4201 12.7229 45"
-                    stroke="#0B1638"
-                    strokeWidth="1.73333"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                />
-                <path
-                    d="M37.5 23.75C37.5 27.8921 34.1421 31.25 30 31.25C25.8579 31.25 22.5 27.8921 22.5 23.75C22.5 19.6079 25.8579 16.25 30 16.25C34.1421 16.25 37.5 19.6079 37.5 23.75Z"
-                    stroke="#0B1638"
-                    strokeWidth="1.73333"
-                />
-                <path
-                    d="M30 5C40.147 5 48.75 13.5701 48.75 23.9673C48.75 34.53 40.0069 41.9425 31.9313 46.983C31.3427 47.3218 30.6772 47.5 30 47.5C29.3228 47.5 28.6573 47.3218 28.0687 46.983C20.0081 41.8933 11.25 34.5665 11.25 23.9673C11.25 13.5701 19.853 5 30 5Z"
-                    stroke="#0B1638"
-                    strokeWidth="1.73333"
-                />
-            </svg>
-        ),
+        icon: <PinIcon />,
+        text: OFFICE,
+        action: 'Get directions',
+        href: MAP_URL,
+        external: true,
+        visual: <OfficeVisual />,
     },
     {
+        id: 'hours',
+        tone: 'blue',
         title: 'Support Hours',
-        linkText: 'Monday – Friday\n24-Hour Multi-Language Desk',
-        isLink: false,
-        icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
-                <path
-                    opacity="0.15"
-                    d="M35 45C46.0457 45 55 36.0457 55 25C55 13.9543 46.0457 5 35 5C23.9543 5 15 13.9543 15 25C15 36.0457 23.9543 45 35 45Z"
-                    stroke="#0B1638"
-                    strokeWidth="1.3"
-                    strokeLinecap="round"
-                />
-                <path
-                    d="M7.89142 27.5C6.06306 30.2939 5 33.6338 5 37.2221C5 47.0406 12.9594 55 22.7779 55C26.3662 55 29.7061 53.9369 32.5 52.1086"
-                    stroke="#0B1638"
-                    strokeWidth="1.3"
-                    strokeLinecap="round"
-                />
-                <path
-                    d="M35.6123 15C35.6123 14.641 35.3213 14.35 34.9623 14.35C34.6033 14.35 34.3123 14.641 34.3123 15L34.9623 15L35.6123 15ZM34.3123 35C34.3123 35.359 34.6033 35.65 34.9623 35.65C35.3213 35.65 35.6123 35.359 35.6123 35H34.9623H34.3123ZM38.8735 20.6833C38.9441 21.0353 39.2866 21.2634 39.6386 21.1929C39.9906 21.1223 40.2187 20.7798 40.1482 20.4278L39.5109 20.5556L38.8735 20.6833ZM30.635 29.3058C30.5585 28.9551 30.2121 28.7328 29.8614 28.8094C29.5106 28.886 29.2884 29.2324 29.365 29.5831L30 29.4444L30.635 29.3058ZM34.9623 24.7124V24.0624C33.3398 24.0624 32.3637 23.7612 31.7991 23.311C31.2679 22.8875 30.9944 22.2436 30.9944 21.2556H30.3444H29.6944C29.6944 22.4949 30.0505 23.5794 30.9887 24.3274C31.8934 25.0488 33.2262 25.3624 34.9623 25.3624V24.7124ZM30.3444 21.2556H30.9944C30.9944 19.4671 32.6854 17.8727 34.9623 17.8727V17.2227V16.5727C32.1384 16.5727 29.6944 18.5894 29.6944 21.2556H30.3444ZM40 28.7453H39.35C39.35 29.9903 38.876 30.7945 38.1478 31.3122C37.3867 31.8534 36.2785 32.1282 34.9623 32.1282V32.7782V33.4282C36.4283 33.4282 37.839 33.1269 38.9011 32.3718C39.9962 31.5932 40.65 30.3809 40.65 28.7453H40ZM34.9623 24.7124V25.3624C36.5913 25.3624 37.6742 25.6466 38.3434 26.1631C38.975 26.6507 39.35 27.4358 39.35 28.7453H40H40.65C40.65 27.1741 40.1854 25.9428 39.1378 25.1341C38.1277 24.3543 36.6917 24.0624 34.9623 24.0624V24.7124ZM34.9623 17.2227L35.6123 17.2227L35.6123 15L34.9623 15L34.3123 15L34.3123 17.2227L34.9623 17.2227ZM34.9623 32.7782H34.3123V35H34.9623H35.6123V32.7782H34.9623ZM34.9623 17.2227V17.8727C36.9859 17.8727 38.5654 19.1454 38.8735 20.6833L39.5109 20.5556L40.1482 20.4278C39.6974 18.1784 37.4927 16.5727 34.9623 16.5727V17.2227ZM34.9623 32.7782V32.1282C32.6886 32.1282 30.9651 30.8176 30.635 29.3058L30 29.4444L29.365 29.5831C29.862 31.8594 32.2671 33.4282 34.9623 33.4282V32.7782Z"
-                    fill="#0B1638"
-                />
-            </svg>
-        ),
+        icon: <ClockIcon />,
+        text: 'Monday – Friday · 24-Hour Multi-Language Desk',
+        action: 'Contact support',
+        href: `mailto:${EMAIL}`,
+        visual: <HoursVisual />,
     },
 ];
 
+const TRUST = ['Email, WhatsApp & phone', 'Multi-language desk', '24-hour desk, Mon – Fri', 'Registered in Saint Lucia'];
+
 export default function OtherWays() {
     return (
-        <section className={styles.otherWays}>
-            <div className="container-xl">
-                {/* Title */}
-                <div className={styles.title}>
-                    <motion.h2
-                        initial={{ opacity: 0, y: 35, filter: 'blur(6px)' }}
-                        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                        Other ways to reach us
-                    </motion.h2>
-                </div>
+        <section className={styles.otherWays} data-nav-tone="dark">
+            <div className={styles.ambient} aria-hidden="true" />
+            <div className={styles.stars} aria-hidden="true" />
 
-                {/* 6 Method Cards Grid */}
-                <motion.div
-                    className={styles.grid}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.1 }}
-                >
-                    {CONTACT_METHODS.map((item, index) => (
-                        <motion.div
-                            key={item.title}
-                            className={styles.items}
-                            tabIndex={0}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{
-                                duration: 0.6,
-                                delay: 0.1 + index * 0.08,
-                                ease: [0.16, 1, 0.3, 1],
-                            }}
-                            whileHover={{ y: -5, transition: { duration: 0.25 } }}
-                            onClick={() => {
-                                if (item.isLink && item.href) {
-                                    if (item.target === '_blank' || item.href.startsWith('http')) {
-                                        window.open(item.href, '_blank', 'noopener,noreferrer');
-                                    } else {
-                                        window.location.href = item.href;
-                                    }
-                                }
-                            }}
-                        >
-                            <div className={styles.icon}>
-                                {item.icon}
-                            </div>
-                            <h3>{item.title}</h3>
-                            {item.isLink ? (
-                                <a
-                                    href={item.href}
-                                    target={item.target || (item.href?.startsWith('http') ? '_blank' : undefined)}
-                                    rel={item.target === '_blank' || item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-                                    onClick={(e) => e.stopPropagation()}
+            <div className="container-md">
+                <div className={styles.wrapper}>
+                    <SectionHeader
+                        tone="dark"
+                        badge="We're here 24/5"
+                        title="Other ways to"
+                        highlight="reach us"
+                        subtitle="Talk to a real specialist by email, WhatsApp or phone, in your language."
+                    />
+
+                    <motion.div
+                        className={styles.tray}
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.1 }}
+                        transition={{ duration: 0.9, ease: EASE }}
+                    >
+                        <div className={styles.grid}>
+                            {METHODS.map((item, index) => (
+                                <motion.article
+                                    key={item.id}
+                                    className={`${styles.card} ${styles[item.tone]}`}
+                                    variants={cardVariants}
+                                    custom={(index % 3) + Math.floor(index / 3) * 0.5}
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ once: true, amount: 0.3 }}
                                 >
-                                    {item.linkText}
-                                </a>
-                            ) : (
-                                <span>
-                                    {item.linkText.split('\n').map((line, i) => (
-                                        <React.Fragment key={i}>
-                                            {line}
-                                            {i < item.linkText.split('\n').length - 1 && <br />}
-                                        </React.Fragment>
-                                    ))}
-                                </span>
-                            )}
-                        </motion.div>
-                    ))}
-                </motion.div>
+                                    <div className={styles.visual}>{item.visual}</div>
+
+                                    <div className={styles.cardBody}>
+                                        <h3 className={styles.cardTitle}>
+                                            {item.icon}
+                                            {item.title}
+                                        </h3>
+                                        <p className={styles.cardText}>{item.text}</p>
+                                        <a
+                                            className={styles.action}
+                                            href={item.href}
+                                            target={item.external ? '_blank' : undefined}
+                                            rel={item.external ? 'noopener noreferrer' : undefined}
+                                        >
+                                            {item.action}
+                                            <ArrowIcon />
+                                        </a>
+                                    </div>
+                                </motion.article>
+                            ))}
+                        </div>
+
+                        <ul className={styles.trust}>
+                            {TRUST.map((text, i) => (
+                                <motion.li
+                                    key={text}
+                                    initial={{ opacity: 0, y: 12 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 0.6, delay: 0.3 + i * 0.1, ease: EASE }}
+                                >
+                                    {text}
+                                </motion.li>
+                            ))}
+                        </ul>
+                    </motion.div>
+                </div>
             </div>
         </section>
     );

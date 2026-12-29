@@ -8,6 +8,28 @@ import styles from './blogList.module.scss';
 import { BLOG_CATEGORIES, BLOG_POSTS } from '@/data/blogData';
 
 const ITEMS_PER_PAGE = 6;
+const EASE = [0.16, 1, 0.3, 1];
+
+function Meta({ post, hideReadTime }) {
+    return (
+        <div className={styles.meta}>
+            <strong>{post.category}</strong>
+            <span>{post.date}{!hideReadTime && ` • ${post.readTime}`}</span>
+        </div>
+    );
+}
+
+// Visual cue only: the title link covers the whole card
+function ReadMore() {
+    return (
+        <span className={styles.readMore} aria-hidden="true">
+            READ MORE
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+        </span>
+    );
+}
 
 export default function BlogList() {
     const [activeCategory, setActiveCategory] = useState('All');
@@ -25,51 +47,29 @@ export default function BlogList() {
         setCurrentPage(1);
     };
 
-    // Split into featured top 3 and remaining
-    const isFirstPage = currentPage === 1;
-    const showFeaturedSplit = isFirstPage && filteredPosts.length >= 3;
+    // The first three posts are featured on page one; the rest fill the grid
+    const hasFeatured = filteredPosts.length >= 3;
+    const showFeatured = hasFeatured && currentPage === 1;
+    const [lead, ...others] = filteredPosts.slice(0, 3);
 
-    const featuredLead = showFeaturedSplit ? filteredPosts[0] : null;
-    const featuredSubList = showFeaturedSplit ? [filteredPosts[1], filteredPosts[2]] : [];
-    
-    // Remaining posts for the 3-column grid
-    const remainingPosts = useMemo(() => {
-        if (showFeaturedSplit) {
-            return filteredPosts.slice(3);
-        }
-        return filteredPosts;
-    }, [filteredPosts, showFeaturedSplit]);
+    const gridPosts = useMemo(
+        () => (hasFeatured ? filteredPosts.slice(3) : filteredPosts),
+        [filteredPosts, hasFeatured]
+    );
+    const totalPages = Math.max(1, Math.ceil(gridPosts.length / ITEMS_PER_PAGE));
+    const pagePosts = gridPosts.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
 
-    // Pagination for remaining posts
-    const totalPages = Math.max(1, Math.ceil(remainingPosts.length / ITEMS_PER_PAGE));
-    const paginatedGridPosts = useMemo(() => {
-        const start = (currentPage - 1) * ITEMS_PER_PAGE;
-        return remainingPosts.slice(start, start + ITEMS_PER_PAGE);
-    }, [remainingPosts, currentPage]);
+    // Posts left over from full rows of three become wide cards, so no row has a hole
+    const firstWide = pagePosts.length - (pagePosts.length % 3);
+    const rows = [pagePosts.slice(0, firstWide), pagePosts.slice(firstWide)];
 
     return (
-        <section className={styles.blogSection}>
-            <div className="container-xl">
-                {/* ── Quick Links / Category Filter ───────────────────────────── */}
+        <section className={styles.blogSection} data-nav-tone="dark">
+            <div className="container-md">
+                {/* ── Quick Links / Category Filter ── */}
                 <div className={styles.quickLinks}>
-                    <div className={styles.titleWrap}>
-                        <motion.h2
-                            initial={{ opacity: 0, y: 15 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5 }}
-                        >
-                            Quick links
-                        </motion.h2>
-                    </div>
-
-                    <motion.div
-                        className={styles.categoriesBar}
-                        initial={{ opacity: 0, y: 15 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.1 }}
-                    >
+                    <h2>Quick links</h2>
+                    <div className={styles.tabs}>
                         {BLOG_CATEGORIES.map((cat) => {
                             const isActive = activeCategory === cat;
                             return (
@@ -77,102 +77,55 @@ export default function BlogList() {
                                     key={cat}
                                     type="button"
                                     onClick={() => handleCategoryClick(cat)}
-                                    className={`${styles.categoryBtn} ${isActive ? styles.active : ''}`}
+                                    className={isActive ? styles.active : undefined}
                                     aria-label={`Filter by ${cat}`}
+                                    aria-pressed={isActive}
                                 >
-                                    <span>{cat}</span>
+                                    {cat}
                                     {isActive && (
-                                        <motion.div
-                                            className={styles.activePillHighlight}
-                                            layoutId="activePill"
-                                            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                                        <motion.span
+                                            className={styles.tabLine}
+                                            layoutId="blogTabLine"
+                                            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                                         />
                                     )}
                                 </button>
                             );
                         })}
-                    </motion.div>
+                    </div>
                 </div>
 
-                {/* ── Featured Split Layout (Lead + 2 Stacked Subcards) ───────── */}
+                {/* ── Featured: lead story + two beside it ── */}
                 <AnimatePresence mode="wait">
-                    {showFeaturedSplit && (
+                    {showFeatured && (
                         <motion.div
                             key={`featured-${activeCategory}`}
-                            className={styles.featuredGrid}
-                            initial={{ opacity: 0, y: 20 }}
+                            className={styles.featured}
+                            initial={{ opacity: 0, y: 24 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -10 }}
-                            transition={{ duration: 0.5 }}
+                            transition={{ duration: 0.55, ease: EASE }}
                         >
-                            {/* Lead Feature Article */}
-                            {featuredLead && (
-                                <article className={styles.leadCard}>
-                                    <div className={styles.leadImageWrap}>
-                                        <Link href={`/blog/${featuredLead.slug}`} className={styles.imgLink}>
-                                            <Image
-                                                src={featuredLead.image}
-                                                alt={featuredLead.title}
-                                                width={800}
-                                                height={490}
-                                                className={styles.leadImg}
-                                            />
-                                        </Link>
-                                    </div>
+                            <article className={styles.lead}>
+                                <Image src={lead.image} alt="" fill sizes="(max-width: 1024px) 100vw, 800px" />
+                                <div className={styles.leadText}>
+                                    <Meta post={lead} />
+                                    <h3><Link href={`/blog/${lead.slug}`}>{lead.title}</Link></h3>
+                                    <p>{lead.summary}</p>
+                                    <ReadMore />
+                                </div>
+                            </article>
 
-                                    <div className={styles.leadDetails}>
-                                        <div className={styles.cardHeaderRow}>
-                                            <span className={styles.categoryBadge}>{featuredLead.category}</span>
-                                            <span className={styles.dateMeta}>{featuredLead.date} • {featuredLead.readTime}</span>
+                            <div className={styles.side}>
+                                {others.map((post) => (
+                                    <article key={post.id} className={styles.sideCard}>
+                                        <Image src={post.image} alt="" fill sizes="(max-width: 1024px) 100vw, 450px" />
+                                        <div className={styles.sideText}>
+                                            <Meta post={post} hideReadTime />
+                                            <h3><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3>
+                                            <p>{post.summary}</p>
+                                            <ReadMore />
                                         </div>
-
-                                        <h3 className={styles.cardTitle}>
-                                            <Link href={`/blog/${featuredLead.slug}`}>
-                                                {featuredLead.title}
-                                            </Link>
-                                        </h3>
-
-                                        <p className={styles.cardExcerpt}>{featuredLead.summary}</p>
-
-                                        <div className={styles.cardDivider} />
-
-                                        <Link href={`/blog/${featuredLead.slug}`} className={styles.readMoreLink}>
-                                            <span>READ MORE</span>
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                                <line x1="5" y1="12" x2="19" y2="12" />
-                                                <polyline points="12 5 19 12 12 19" />
-                                            </svg>
-                                        </Link>
-                                    </div>
-                                </article>
-                            )}
-
-                            {/* 2 Stacked Subgrid Articles */}
-                            <div className={styles.subGridCol}>
-                                {featuredSubList.map((post) => (
-                                    <article key={post.id} className={styles.subCard}>
-                                        <div className={styles.subHeader}>
-                                            <span className={styles.categoryBadge}>{post.category}</span>
-                                            <span className={styles.dateMeta}>{post.date}</span>
-                                        </div>
-
-                                        <h3 className={styles.subTitle}>
-                                            <Link href={`/blog/${post.slug}`}>
-                                                {post.title}
-                                            </Link>
-                                        </h3>
-
-                                        <p className={styles.subExcerpt}>{post.summary}</p>
-
-                                        <div className={styles.cardDivider} />
-
-                                        <Link href={`/blog/${post.slug}`} className={styles.readMoreLink}>
-                                            <span>READ MORE</span>
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                                <line x1="5" y1="12" x2="19" y2="12" />
-                                                <polyline points="12 5 19 12 12 19" />
-                                            </svg>
-                                        </Link>
                                     </article>
                                 ))}
                             </div>
@@ -180,79 +133,45 @@ export default function BlogList() {
                     )}
                 </AnimatePresence>
 
-                {/* ── Latest Articles Heading (if featured is shown) ──────────── */}
-                {paginatedGridPosts.length > 0 && (
+                {pagePosts.length > 0 && (
                     <div className={styles.latestHeader}>
-                        <h3>{showFeaturedSplit ? 'Latest Articles' : `Articles in ${activeCategory}`}</h3>
-                        <span className={styles.articlesCount}>{filteredPosts.length} Insights</span>
+                        <h2>{showFeatured || activeCategory === 'All' ? 'Latest Articles' : `Articles in ${activeCategory}`}</h2>
+                        <span>{filteredPosts.length} {filteredPosts.length === 1 ? 'Insight' : 'Insights'}</span>
                     </div>
                 )}
 
-                {/* ── 3-Column Articles Grid ─────────────────────────────────── */}
-                {paginatedGridPosts.length > 0 ? (
-                    <motion.div
-                        className={styles.articlesGrid}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.5, staggerChildren: 0.08 }}
+                {rows.map((posts, row) => posts.length > 0 && (
+                    <div
+                        key={`${activeCategory}-${currentPage}-${row}`}
+                        className={row === 0 ? styles.grid : `${styles.wideGrid} ${posts.length === 1 ? styles.single : ''}`}
                     >
-                        {paginatedGridPosts.map((post, index) => (
+                        {posts.map((post, index) => (
                             <motion.article
                                 key={post.id}
-                                className={styles.blogCard}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.45, delay: index * 0.06 }}
+                                className={styles.card}
+                                initial={{ opacity: 0, y: 28 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, amount: 0.15 }}
+                                transition={{ duration: 0.6, delay: index * 0.08, ease: EASE }}
                             >
-                                <div className={styles.thumbnailWrapper}>
-                                    <Link href={`/blog/${post.slug}`} className={styles.thumbLink}>
-                                        <Image
-                                            src={post.image}
-                                            alt={post.title}
-                                            width={600}
-                                            height={340}
-                                            className={styles.thumbImg}
-                                        />
-                                    </Link>
-                                    <span className={styles.thumbPill}>{post.category}</span>
+                                <div className={styles.picture}>
+                                    <Image src={post.image} alt="" fill sizes="(max-width: 768px) 100vw, 430px" />
                                 </div>
-
-                                <div className={styles.cardBody}>
-                                    <div className={styles.cardMeta}>
-                                        <span>{post.date}</span>
-                                        <span className={styles.metaDot}>•</span>
-                                        <span>{post.readTime}</span>
-                                    </div>
-
-                                    <h4 className={styles.cardHeading}>
-                                        <Link href={`/blog/${post.slug}`}>
-                                            {post.title}
-                                        </Link>
-                                    </h4>
-
-                                    <p className={styles.cardDesc}>{post.summary}</p>
-
-                                    <div className={styles.cardDivider} />
-
-                                    <Link href={`/blog/${post.slug}`} className={styles.cardAction}>
-                                        <span>READ MORE</span>
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                            <line x1="5" y1="12" x2="19" y2="12" />
-                                            <polyline points="12 5 19 12 12 19" />
-                                        </svg>
-                                    </Link>
+                                <div>
+                                    <Meta post={post} />
+                                    <h3><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3>
+                                    <p>{post.summary}</p>
+                                    <ReadMore />
                                 </div>
                             </motion.article>
                         ))}
-                    </motion.div>
-                ) : (
+                    </div>
+                ))}
+
+                {filteredPosts.length === 0 && (
                     <div className={styles.emptyState}>
                         <p>No articles found for the selected category.</p>
-                        <button
-                            type="button"
-                            className={styles.resetBtn}
-                            onClick={() => handleCategoryClick('All')}
-                        >
+                        <button type="button" onClick={() => handleCategoryClick('All')}>
                             View All Articles
                         </button>
                     </div>

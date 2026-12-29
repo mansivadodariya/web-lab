@@ -13,7 +13,7 @@ const SOCIAL_LINKS = [
         brand: '#1877F2',
         glow: 'rgba(24, 119, 242, 0.55)',
         icon: (
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M15.12 5.32H17V2.14A26 26 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.03.28-1.73 1.76-1.73z" />
             </svg>
         ),
@@ -24,7 +24,7 @@ const SOCIAL_LINKS = [
         brand: '#000000',
         glow: 'rgba(255, 255, 255, 0.28)',
         icon: (
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
             </svg>
         ),
@@ -35,7 +35,7 @@ const SOCIAL_LINKS = [
         brand: 'radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)',
         glow: 'rgba(214, 36, 159, 0.55)',
         icon: (
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5.2" />
                 <circle cx="12" cy="12" r="4.2" />
                 <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none" />
@@ -48,7 +48,7 @@ const SOCIAL_LINKS = [
         brand: '#FF0000',
         glow: 'rgba(255, 0, 0, 0.5)',
         icon: (
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M8.5 6.2v11.6L18 12z" />
             </svg>
         ),

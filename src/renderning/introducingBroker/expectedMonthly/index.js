@@ -4,10 +4,37 @@ import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import styles from './expectedMonthly.module.scss';
 import Button from '@/components/button';
+import SectionTitle from '../sectionTitle';
 
 const STEPS = [10, 100, 200, 300, 400];
 const MIN_CLIENTS = 10;
 const MAX_CLIENTS = 400;
+
+// Dial scale: 270 degrees, starting at the lower left
+const DIAL_START = -225;
+const DIAL_SWEEP = 270;
+const TICK_COUNT = 109;
+
+const round = (value) => Math.round(value * 100) / 100;
+
+const TICKS = Array.from({ length: TICK_COUNT }, (_, index) => {
+    const position = index / (TICK_COUNT - 1);
+    const angle = ((DIAL_START + DIAL_SWEEP * position) * Math.PI) / 180;
+    const isMajor = index % 9 === 0;
+    const inner = isMajor ? 186 : 196;
+    const outer = 212;
+
+    return {
+        percent: position * 100,
+        isMajor,
+        x1: round(270 + inner * Math.cos(angle)),
+        y1: round(270 + inner * Math.sin(angle)),
+        x2: round(270 + outer * Math.cos(angle)),
+        y2: round(270 + outer * Math.sin(angle)),
+    };
+});
+
+const toPercent = (clients) => ((clients - MIN_CLIENTS) / (MAX_CLIENTS - MIN_CLIENTS)) * 100;
 
 export default function ExpectedMonthly() {
     const [tier, setTier] = useState('above50k'); // 'above50k' | 'below50k'
@@ -17,10 +44,8 @@ export default function ExpectedMonthly() {
     const ratePerClient = useMemo(() => (tier === 'below50k' ? 106 : 132), [tier]);
     const monthlyIncome = useMemo(() => clients * ratePerClient, [clients, ratePerClient]);
 
-    // Percentage for custom slider progress track
-    const progressPercent = useMemo(() => {
-        return Math.min(100, Math.max(0, ((clients - MIN_CLIENTS) / (MAX_CLIENTS - MIN_CLIENTS)) * 100));
-    }, [clients]);
+    const progressPercent = toPercent(clients);
+    const needleAngle = DIAL_START + (DIAL_SWEEP * progressPercent) / 100;
 
     const handleSliderChange = (e) => {
         setClients(Number(e.target.value));
@@ -31,49 +56,18 @@ export default function ExpectedMonthly() {
     };
 
     return (
-        <section className={styles.expectedMonthly}>
-            <div className="container-xl">
-                <div className={styles.calculatorCard}>
-                    {/* Header Section */}
-                    <div className={styles.header}>
-                        <motion.div
-                            className={styles.eyebrow}
-                            initial={{ opacity: 0, y: 15 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5 }}
-                        >
-                            <span>CALCULATE YOUR EARNINGS</span>
-                        </motion.div>
+        <section className={styles.expectedMonthly} data-nav-tone="dark">
+            <div className={`container-md ${styles.inner}`}>
+                <div className={styles.calculator}>
+                    <div className={styles.controls}>
+                        <SectionTitle
+                            align="left"
+                            eyebrow="CALCULATE YOUR EARNINGS"
+                            title="Expected Monthly Deposits"
+                            text="Select your projected monthly client deposit volume to estimate your monthly commission rebate."
+                        />
 
-                        <motion.h2
-                            className={styles.title}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6, delay: 0.1 }}
-                        >
-                            Expected Monthly Deposits
-                        </motion.h2>
-
-                        <motion.p
-                            className={styles.subtitle}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6, delay: 0.15 }}
-                        >
-                            Select your projected monthly client deposit volume to estimate your monthly commission rebate.
-                        </motion.p>
-
-                        {/* Tier Toggle Switcher */}
-                        <motion.div
-                            className={styles.toggleGroup}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6, delay: 0.2 }}
-                        >
+                        <div className={styles.toggleGroup}>
                             <button
                                 type="button"
                                 className={`${styles.toggleBtn} ${tier === 'above50k' ? styles.active : ''}`}
@@ -90,49 +84,31 @@ export default function ExpectedMonthly() {
                             >
                                 Below $50,000
                             </button>
-                        </motion.div>
-                    </div>
-
-                    {/* Calculator Main Interactive Row */}
-                    <motion.div
-                        className={styles.calculatorRow}
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.7, delay: 0.25 }}
-                    >
-                        {/* 1. Left: Total Accumulated Clients */}
-                        <div className={styles.clientsCard}>
-                            <div className={styles.statNumber}>{clients}</div>
-                            <div className={styles.statLabel}>total accumulated clients</div>
                         </div>
 
-                        {/* 2. Center: Slider & Marks */}
-                        <div className={styles.sliderSection}>
-                            <div className={styles.sliderTrackWrapper}>
-                                <div
-                                    className={styles.progressFill}
-                                    style={{ width: `${progressPercent}%` }}
-                                />
-                                <input
-                                    type="range"
-                                    min={MIN_CLIENTS}
-                                    max={MAX_CLIENTS}
-                                    step={1}
-                                    value={clients}
-                                    onChange={handleSliderChange}
-                                    className={styles.rangeInput}
-                                    aria-label="Total accumulated clients slider"
-                                />
-                            </div>
+                        <div className={styles.clients}>
+                            <strong>{clients}</strong>
+                            <span>total accumulated clients</span>
+                        </div>
 
-                            {/* Step Marks (10, 100, 200, 300, 400) */}
+                        <div className={styles.slider} style={{ '--progress': progressPercent / 100 }}>
+                            <input
+                                type="range"
+                                min={MIN_CLIENTS}
+                                max={MAX_CLIENTS}
+                                step={1}
+                                value={clients}
+                                onChange={handleSliderChange}
+                                className={styles.rangeInput}
+                                aria-label="Total accumulated clients slider"
+                            />
                             <div className={styles.stepsRow}>
                                 {STEPS.map((step) => (
                                     <button
                                         key={step}
                                         type="button"
                                         className={`${styles.stepMark} ${clients === step ? styles.activeStep : ''}`}
+                                        style={{ '--mark': toPercent(step) / 100 }}
                                         onClick={() => setClients(step)}
                                         aria-label={`Set clients to ${step}`}
                                     >
@@ -141,46 +117,46 @@ export default function ExpectedMonthly() {
                                 ))}
                             </div>
                         </div>
+                    </div>
 
-                        {/* 3. Divider: Double Chevron */}
-                        <div className={styles.arrowWrapper} aria-hidden="true">
-                            <svg
-                                width="32"
-                                height="32"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2.8"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            >
-                                <polyline points="7 18 13 12 7 6" />
-                                <polyline points="13 18 19 12 13 6" />
-                            </svg>
-                        </div>
-
-                        {/* 4. Right: Your Income Per Month */}
-                        <div className={styles.incomeCard}>
-                            <div className={styles.incomeNumber}>
-                                ${monthlyIncome.toLocaleString()}
-                            </div>
-                            <div className={styles.statLabel}>your income per month</div>
-                            <div className={styles.rateBadge}>
-                                <span>Rate: ${ratePerClient} / client</span>
-                            </div>
+                    <motion.div
+                        className={styles.dial}
+                        initial={{ opacity: 0, scale: 0.94 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                        <svg viewBox="0 0 540 540" aria-hidden="true">
+                            {TICKS.map((tick, index) => (
+                                <line
+                                    key={index}
+                                    x1={tick.x1}
+                                    y1={tick.y1}
+                                    x2={tick.x2}
+                                    y2={tick.y2}
+                                    strokeWidth={tick.isMajor ? 4 : 2}
+                                    strokeLinecap="round"
+                                    className={tick.percent <= progressPercent ? styles.tickOn : styles.tick}
+                                />
+                            ))}
+                            <g className={styles.needle} style={{ transform: `rotate(${needleAngle}deg)` }}>
+                                <path d="M434 270l44-9v18z" />
+                            </g>
+                        </svg>
+                        <div className={styles.reading}>
+                            <strong>${monthlyIncome.toLocaleString('en-US')}</strong>
+                            <span>your income per month</span>
+                            <em>Rate: ${ratePerClient} / client</em>
                         </div>
                     </motion.div>
+                </div>
 
-                    {/* Bottom CTA Banner */}
-                    <div className={styles.bottomCta}>
-                        <div className={styles.ctaText}>
-                            <h4>Ready to start earning daily commission rebates?</h4>
-                            <p>Register as an Introducing Broker in under 3 minutes with zero lock-in contracts.</p>
-                        </div>
-                        <div className={styles.ctaAction}>
-                            <Button text="Become an IB" onClick={handleSignup} />
-                        </div>
+                <div className={styles.bottomCta}>
+                    <div>
+                        <h4>Ready to start earning daily commission rebates?</h4>
+                        <p>Register as an Introducing Broker in under 3 minutes with zero lock-in contracts.</p>
                     </div>
+                    <Button text="Become an IB" onClick={handleSignup} />
                 </div>
             </div>
         </section>

@@ -1,234 +1,279 @@
-@use '../../../scss/main.scss' as *;
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 
-.ourValues {
-    padding: 100px 0 110px;
-    background: #FFFFFF;
-    position: relative;
+@keyframes tour {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
 
-    @include respond-to('xl') {
-        padding: 90px 0 100px;
+// The section is never taller than the screen: header and rail keep their size and the
+// stage gives way, with everything on it sized from the height it is left with.
+.ourValues {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: 100vh;
+    max-height: 100svh;
+    padding: clamp(94px, 11.8svh, 120px) 0 clamp(14px, 3.4svh, 44px); // top clears the fixed header
+    overflow: hidden;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5fb 34%, #dbe6f5 68%, #f6f9fd 100%);
+
+    @include respond-to('sm') { padding-top: 78px; }
+
+    > * { flex-shrink: 0; }
+
+    .header {
+        margin-bottom: 0;
+
+        > span { margin-bottom: clamp(6px, 1.4svh, 16px); }
+
+        h2 {
+            margin-bottom: clamp(4px, 1.4svh, 16px);
+            font-size: clamp(30px, 5.4svh, 54px);
+
+            @include respond-to('sm') { font-size: 30px; }
+        }
+    }
+}
+
+.showcase {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
+
+    > :last-child { flex-shrink: 0; }
+}
+
+// ── Stage ───────────────────────────────────────────────────────
+// The object stands in front of its faint, oversized name; clear space under the platform.
+.stage {
+    --word: min(11cqw, 23cqh, 140px); // font size of the name
+    --orbit: min(33cqw, 84cqh, 500px); // how far the side objects stand from the centre
+    --gap: clamp(16px, 7cqh, 48px); // clear space between the platform and the texts
+    --u: calc(var(--orbit) / 500); // one unit of the platform drawing
+    --centre: calc(172 * var(--u) + var(--gap)); // platform centre, from the stage bottom
+    // front object: all the height that is left
+    --object: min(100cqh - 0.42 * var(--word) - 112 * var(--u) - var(--gap), 62cqw, 420px);
+
+    position: relative;
+    flex: 0 1 640px;
+    min-height: 150px;
+    container-type: size;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+
+    &:active { cursor: grabbing; }
+
+    @include respond-to('md') { flex-basis: 540px; }
+
+    @include respond-to('sm') {
+        --orbit: min(38cqw, 84cqh);
+        flex-basis: 325px;
+    }
+}
+
+.word {
+    position: absolute;
+    // its lower part is behind the top of the object
+    bottom: calc(var(--centre) - 60 * var(--u) + var(--object) - 0.72 * var(--word));
+    right: 0;
+    left: 0;
+    // room for the tails of p and y, which background-clip would cut
+    padding-bottom: 0.14em;
+    font-size: var(--word);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-align: center;
+    white-space: nowrap;
+    background: linear-gradient(180deg, rgba(13, 39, 111, 0.2) 12%, rgba(37, 99, 235, 0.15) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    pointer-events: none;
+}
+
+.platform {
+    position: absolute;
+    bottom: calc(var(--centre) - 210 * var(--u));
+    left: 50%;
+    display: block;
+    width: calc(1360 * var(--u));
+    height: calc(340 * var(--u));
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.object {
+    position: absolute;
+    bottom: calc(var(--centre) - 60 * var(--u));
+    left: 50%;
+    height: calc(var(--object) * var(--size));
+    transform-origin: 50% 100%;
+    will-change: transform;
+
+    // contact shadow
+    &::before {
+        content: '';
+        position: absolute;
+        right: -2%;
+        bottom: -12px;
+        left: -2%;
+        height: 36px;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(11, 22, 56, 0.6), rgba(11, 22, 56, 0));
     }
 
-    @include respond-to('lg') {
-        padding: 80px 0 90px;
+    img {
+        position: relative;
+        display: block;
+        width: auto;
+        max-width: none;
+        height: 100%;
+    }
+}
+
+// ── Rail: all four values, the one on stage lit ─────────────────
+.rail {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    // small screens: four names in a row, the active one's text below them
+    @include respond-to('md') {
+        gap: 14px;
+        padding-bottom: 88px;
+    }
+
+    @include respond-to('sm') { gap: 8px; }
+}
+
+.value {
+    position: relative;
+
+    h3 {
+        margin: 0 0 6px;
+        font-size: clamp(20px, 2.8svh, 27px);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
     }
 
     @include respond-to('md') {
-        padding: 70px 0 80px;
-    }
+        position: static;
 
-    @include respond-to('tab') {
-        padding: 60px 0 70px;
+        h3 {
+            position: relative;
+            margin: 0;
+            font-size: 19px;
+        }
+
+        .tag,
+        p {
+            position: absolute;
+            right: 0;
+            left: 0;
+            visibility: hidden;
+        }
+
+        .tag { bottom: 46px; }
+
+        p {
+            top: calc(100% - 48px);
+            height: 48px;
+        }
+
+        &.active .tag,
+        &.active p { visibility: visible; }
     }
 
     @include respond-to('sm') {
-        padding: 45px 0 55px;
+        h3 { font-size: 13px; }
     }
 
-    .titleWrap {
-        text-align: center;
-        padding-bottom: 60px;
+    button {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #4b5a7a;
+        font: inherit;
+        letter-spacing: inherit;
+        cursor: pointer;
+        transition: color 0.35s ease;
 
-        @include respond-to('tab') {
-            padding-bottom: 40px;
+        // the whole column is the click target
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
         }
 
-        @include respond-to('sm') {
-            padding-bottom: 28px;
-        }
+        &:focus-visible { outline: none; }
 
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 6px 18px;
-            background: #F4F4F6;
-            border: 1px solid #E5E7EB;
-            border-radius: 100px;
-            margin-bottom: 20px;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            color: #0B1638;
-
-            @include respond-to('sm') {
-                font-size: 11px;
-                padding: 5px 14px;
-                margin-bottom: 14px;
-            }
-        }
-
-        h2 {
-            color: #0B1638;
-            font-size: clamp(38px, 4.8vw, 68px);
-            font-weight: 700;
-            line-height: 0.95;
-            letter-spacing: -1.5px;
-            margin: 0;
-
-            @include respond-to('lg') {
-                font-size: 48px;
-            }
-
-            @include respond-to('tab') {
-                font-size: 38px;
-                letter-spacing: -1px;
-            }
-
-            @include respond-to('sm') {
-                font-size: 28px;
-                letter-spacing: -0.5px;
-            }
+        &:focus-visible::after {
+            outline: 2px solid #2563eb;
+            outline-offset: 8px;
+            border-radius: 6px;
         }
     }
 
-    .grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 28px;
+    p {
+        margin: 0;
+        color: #4a5568;
+        font-size: 15px;
+        line-height: 1.5;
+        text-wrap: pretty;
 
-        @include respond-to('xl') {
-            gap: 24px;
-        }
-
-        @include respond-to('lg') {
-            gap: 22px;
-        }
-
-        @include respond-to('md') {
-            gap: 20px;
-        }
-
-        @include respond-to('tab') {
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-
-        @include respond-to('sm') {
-            gap: 16px;
-        }
     }
 
-    .cardBox {
-        background: #F7F7F8;
-        border: 1px solid #ECEEF3;
-        border-radius: 26px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 48px 40px 0 40px;
-        overflow: hidden;
-        transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    &:hover button,
+    &.active button { color: #0b1638; }
+}
 
-        &:hover {
-            border-color: #CBD5E1;
-            box-shadow: 0 20px 45px rgba(11, 22, 56, 0.08);
+.tag {
+    display: block;
+    margin-bottom: 6px;
+    color: #1d4ed8;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.3;
+}
 
-            .imgWrap img {
-                transform: translateY(-8px) scale(1.03);
-                filter: drop-shadow(0 25px 40px rgba(11, 22, 56, 0.16));
-            }
-        }
+.track {
+    display: block;
+    height: 3px;
+    margin-bottom: clamp(9px, 1.6svh, 18px);
+    overflow: hidden;
+    border-radius: 3px;
+    background: rgba(13, 39, 111, 0.16);
+}
 
-        @include respond-to('lg') {
-            padding: 40px 32px 16px;
-            border-radius: 22px;
-        }
+.progress {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #2563eb;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+}
 
-        @include respond-to('md') {
-            padding: 34px 26px 14px;
-        }
+.active .progress { transform: scaleX(1); }
 
-        @include respond-to('tab') {
-            padding: 32px 24px 14px;
-            border-radius: 20px;
-        }
+// while touring, the bar fills and its end brings the next value to the front
+.touring .active .progress {
+    animation: tour 5s linear both;
+    animation-play-state: paused;
+}
 
-        @include respond-to('sm') {
-            padding: 24px 18px 12px;
-            border-radius: 18px;
-        }
+.touring.running .active .progress { animation-play-state: running; }
 
-        .textWrap {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+.touring.running:focus-within .active .progress { animation-play-state: paused; }
 
-            .tag {
-                display: inline-block;
-                padding: 4px 12px;
-                background: #FFFFFF;
-                border: 1px solid #E5E7EB;
-                border-radius: 100px;
-                font-size: 11px;
-                font-weight: 700;
-                letter-spacing: 0.5px;
-                text-transform: uppercase;
-                color: #64748B;
-                margin-bottom: 16px;
-            }
-
-            h3 {
-                color: #0B1638;
-                font-size: clamp(26px, 2.5vw, 36px);
-                font-weight: 700;
-                line-height: 1.1;
-                margin: 0 0 16px;
-                letter-spacing: -0.5px;
-
-                @include respond-to('sm') {
-                    font-size: 22px;
-                    margin-bottom: 10px;
-                }
-            }
-
-            p {
-                max-width: 440px;
-                color: #4A5568;
-                font-size: 17px;
-                font-weight: 400;
-                line-height: 1.5;
-                margin: 0 auto 24px;
-
-                @include respond-to('tab') {
-                    font-size: 16px;
-                }
-
-                @include respond-to('sm') {
-                    font-size: 14px;
-                    margin-bottom: 18px;
-                }
-            }
-        }
-
-        .imgWrap {
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-            margin-top: auto;
-            position: relative;
-            padding-top: 10px;
-
-            img {
-                width: 100%;
-                max-width: 480px;
-                object-fit: contain;
-                display: block;
-                filter: drop-shadow(0 15px 30px rgba(11, 22, 56, 0.1));
-                transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
-
-                @include respond-to('tab') {
-                    height: 230px;
-                    max-width: 320px;
-                }
-
-                @include respond-to('sm') {
-                    height: 190px;
-                    max-width: 270px;
-                }
-            }
-        }
-    }
+@media (hover: hover) {
+    .touring.running:hover .active .progress { animation-play-state: paused; }
 }

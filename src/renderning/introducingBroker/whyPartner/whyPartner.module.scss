@@ -2,258 +2,191 @@
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 
 .whyPartner {
-    padding: 100px 0;
-    background-color: #F8F9FB;
     position: relative;
-
-    @include respond-to('xl') {
-        padding: 90px 0;
-    }
-
-    @include respond-to('lg') {
-        padding: 80px 0;
-    }
-
-    @include respond-to('md') {
-        padding: 70px 0;
-    }
+    padding: 110px 0 130px;
+    background: #050a1c;
+    color: #FFFFFF;
+    overflow: hidden;
 
     @include respond-to('tab') {
-        padding: 60px 0;
-    }
-
-    @include respond-to('sm') {
-        padding: 45px 0;
-    }
-
-    .title {
-        text-align: center;
-        padding-bottom: 64px;
-
-        @include respond-to('tab') {
-            padding-bottom: 36px;
-        }
-
-        @include respond-to('sm') {
-            padding-bottom: 24px;
-        }
-
-        .eyebrow {
-            display: inline-block;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: #5B8DEF;
-            margin-bottom: 12px;
-        }
-
-        h2 {
-            color: #0b1638;
-            font-size: 64px;
-            font-weight: 600;
-            line-height: 1.05;
-            letter-spacing: -1.2px;
-            margin: 0;
-
-            @include respond-to('xl') {
-                font-size: 56px;
-            }
-
-            @include respond-to('lg') {
-                font-size: 48px;
-            }
-
-            @include respond-to('md') {
-                font-size: 40px;
-            }
-
-            @include respond-to('tab') {
-                font-size: 34px;
-
-                br {
-                    display: none;
-                }
-            }
-
-            @include respond-to('sm') {
-                font-size: 26px;
-                line-height: 1.15;
-            }
-        }
+        padding: 72px 0;
     }
 
     .grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
-
-        @include respond-to('xl') {
-            gap: 22px;
-        }
-
-        @include respond-to('lg') {
-            gap: 20px;
-        }
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-rows: 450px 380px;
+        gap: 22px;
+        margin-top: 60px;
 
         @include respond-to('md') {
-            gap: 18px;
+            grid-template-rows: 420px 340px;
+            gap: 16px;
         }
 
         @include respond-to('tab') {
-            grid-template-columns: 1fr;
-            max-width: 500px;
-            margin: 0 auto;
-            gap: 18px;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: none;
+            margin-top: 40px;
+        }
+    }
+
+    .item {
+        position: relative;
+        grid-column: span 3;
+        border-radius: 26px;
+        background: radial-gradient(110% 90% at 70% 100%, #1d49ae, #0c1f55 48%, #091335);
+        overflow: hidden;
+
+        h3 {
+            position: absolute;
+            left: 34px;
+            top: 32px;
+            z-index: 1;
+            width: 230px;
+            margin: 0;
+            font-size: 23px;
+            font-weight: 700;
+            line-height: 1.28;
+            letter-spacing: -0.018em;
+            color: #FFFFFF;
         }
 
-        @include respond-to('sm') {
-            gap: 14px;
-            max-width: 100%;
+        img {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            height: auto;
         }
 
-        .item {
-            background: #FFFFFF;
-            border: 1px solid rgba(11, 22, 56, 0.08);
-            border-radius: 24px;
+        @include respond-to('md') {
+            grid-column: span 2;
+
+            h3 {
+                left: 24px;
+                right: 24px;
+                top: 26px;
+                width: auto;
+                font-size: 20px;
+            }
+        }
+
+        // Stacked: title first, artwork resting on the lower edge
+        @include respond-to('tab') {
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            gap: 24px;
-            padding: 56px 24px 0;
-            box-shadow: 0 4px 18px rgba(11, 22, 56, 0.03);
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-            overflow: hidden;
+            align-items: center;
+            grid-column: auto;
 
-            &:hover {
-                transform: translateY(-6px);
-                box-shadow: 0 18px 40px rgba(11, 22, 56, 0.08);
-                border-color: rgba(91, 141, 239, 0.25);
-
-                .img img {
-                    transform: scale(1.03);
-                }
+            h3 {
+                position: static;
+                align-self: stretch;
+                padding: 28px 26px 24px;
             }
 
-            @include respond-to('xl') {
-                padding: 48px 22px 0;
+            img {
+                position: static;
+                margin-top: auto;
             }
+        }
+    }
+
+    .dashboard {
+        grid-column: span 4;
+
+        h3 {
+            width: 236px;
+        }
+
+        img {
+            right: -6px;
+            width: 575px;
+            filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6));
 
             @include respond-to('lg') {
-                padding: 40px 20px 0;
+                width: 62%;
+            }
+        }
+
+        @include respond-to('md') {
+            grid-column: 1 / -1;
+
+            h3 {
+                right: auto;
+                width: 250px;
+            }
+        }
+
+        @include respond-to('tab') {
+            grid-column: auto;
+
+            h3 {
+                width: auto;
             }
 
+            img {
+                width: 100%;
+                max-width: 560px;
+            }
+        }
+    }
+
+    .dedicated {
+        grid-column: span 2;
+        background: radial-gradient(90% 70% at 50% 72%, #2a5ccc, #0c1f55 55%, #081130);
+
+        h3 {
+            right: 34px;
+            width: auto;
+        }
+
+        img {
+            right: 50%;
+            width: 362px;
+            max-width: 92%;
+            transform: translateX(50%);
+
             @include respond-to('md') {
-                padding: 36px 18px 0;
+                width: 80%;
             }
 
             @include respond-to('tab') {
-                border-radius: 20px;
-                padding: 32px 18px 0;
+                width: 300px;
+                transform: none;
             }
+        }
+    }
 
-            @include respond-to('sm') {
-                border-radius: 16px;
-                padding: 24px 14px 0;
-                gap: 16px;
-            }
+    .materials img {
+        width: 440px;
 
-            .contentWrapper {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-            }
+        @include respond-to('md') {
+            width: 100%;
+        }
 
-            .iconCenter {
-                display: flex;
-                justify-content: center;
-                padding-bottom: 24px;
+        @include respond-to('tab') {
+            max-width: 420px;
+        }
+    }
 
-                svg {
-                    width: 60px;
-                    height: 60px;
-                    transition: transform 0.3s;
-                }
+    .referred img {
+        right: 20px;
+        width: 360px;
 
-                @include respond-to('tab') {
-                    svg {
-                        width: 50px;
-                        height: 50px;
-                    }
-                }
+        @include respond-to('md') {
+            right: 0;
+            width: 100%;
+        }
 
-                @include respond-to('sm') {
-                    padding-bottom: 14px;
+        @include respond-to('tab') {
+            max-width: 320px;
+        }
+    }
 
-                    svg {
-                        width: 42px;
-                        height: 42px;
-                    }
-                }
-            }
-
-            p {
-                color: #0b1638;
-                font-size: 19px;
-                font-weight: 500;
-                line-height: 1.45;
-                max-width: 430px;
-                margin: 0 auto;
-
-                @include respond-to('lg') {
-                    font-size: 17px;
-                }
-
-                @include respond-to('md') {
-                    font-size: 16px;
-                }
-
-                @include respond-to('tab') {
-                    max-width: 100%;
-                    font-size: 15.5px;
-                }
-
-                @include respond-to('sm') {
-                    font-size: 14px;
-                    line-height: 1.45;
-                    padding: 0 4px;
-                }
-            }
-
-            .img {
-                display: flex;
-                justify-content: center;
-                align-items: flex-end;
-                margin-top: auto;
-                width: 100%;
-
-                img {
-                    width: 100%;
-                    max-width: 420px;
-                    height: auto;
-                    object-fit: contain;
-                    display: block;
-                    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-                    filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.08));
-
-                    @include respond-to('lg') {
-                        max-width: 380px;
-                    }
-
-                    @include respond-to('md') {
-                        max-width: 350px;
-                    }
-
-                    @include respond-to('tab') {
-                        max-width: 320px;
-                    }
-
-                    @include respond-to('sm') {
-                        max-width: 240px;
-                    }
-                }
-            }
+    @include respond-to('tab') {
+        .dedicated,
+        .dashboard {
+            grid-column: auto;
         }
     }
 }

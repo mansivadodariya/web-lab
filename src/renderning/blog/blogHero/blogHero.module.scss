@@ -1,256 +1,139 @@
 @use '../../../scss/main.scss' as *;
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 
-.blogBanner {
+.blogHero {
     position: relative;
-    background: #05080e;
-    padding: 140px 0 60px;
+    display: flex;
+    align-items: center;
+    min-height: max(720px, min(56.9vw, 100vh));
+    background: #050a1a;
+    color: #FFFFFF;
     overflow: hidden;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
-    &::before {
-        content: '';
-        position: absolute;
-        top: -120px;
-        right: 10%;
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(5, 8, 14, 0) 70%);
-        pointer-events: none;
-        z-index: 0;
-    }
-
+    // Melts into the article section below
     &::after {
         content: '';
         position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.4), transparent);
+        inset: auto 0 0;
+        height: 200px;
+        background: linear-gradient(transparent, #050a1a);
+        pointer-events: none;
     }
 
-    @include respond-to("xl") {
-        padding: 130px 0 55px;
+    @include respond-to('md') {
+        flex-direction: column;
+        align-items: stretch;
+        min-height: 0;
+        padding-top: 130px;
     }
 
-    @include respond-to("lg") {
-        padding: 120px 0 50px;
+    @include respond-to('sm') {
+        padding-top: 108px;
     }
 
-    @include respond-to("md") {
-        padding: 110px 0 45px;
-    }
+    .artwork {
+        // Sized from the space under the header, so the books never reach it
+        position: absolute;
+        inset: 70px 0 0 auto;
+        height: min(100% - 70px, 50vw);
+        margin-block: auto;
+        aspect-ratio: 1920 / 1094;
 
-    @include respond-to("tab") {
-        padding: 100px 0 40px;
-    }
+        img {
+            object-fit: cover;
+            object-position: 100% 50%;
+            // Fade the picture's edges into the section background
+            mask-image:
+                linear-gradient(90deg, transparent, #000 34%),
+                linear-gradient(transparent, #000 14%, #000 80%, transparent);
+            mask-composite: intersect;
+        }
 
-    @include respond-to("sm") {
-        padding: 90px 0 30px;
-    }
-}
-
-.grid {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 1fr 680px;
-    align-items: center;
-    gap: 40px;
-
-    @include respond-to("xl") {
-        grid-template-columns: 1fr 540px;
-        gap: 32px;
-    }
-
-    @include respond-to("lg") {
-        grid-template-columns: 1fr 440px;
-        gap: 28px;
-    }
-
-    @include respond-to("md") {
-        grid-template-columns: 1fr;
-        gap: 36px;
-    }
-
-    @include respond-to("tab") {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-
-    @include respond-to("sm") {
-        gap: 24px;
-    }
-}
-
-.contentCol {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.pillBadge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 18px;
-    background: rgba(59, 130, 246, 0.12);
-    border: 1px solid rgba(59, 130, 246, 0.3);
-    border-radius: 99px;
-    margin-bottom: 24px;
-    color: #3b82f6;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-
-    @include respond-to("sm") {
-        padding: 6px 14px;
-        font-size: 11.5px;
-        margin-bottom: 16px;
-    }
-
-    .pillDot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #3b82f6;
-        box-shadow: 0 0 10px #3b82f6;
-        animation: pulseDot 2s infinite ease-in-out;
-    }
-}
-
-@keyframes pulseDot {
-
-    0%,
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-
-    50% {
-        transform: scale(1.3);
-        opacity: 0.6;
-    }
-}
-
-.title {
-    color: #ffffff;
-    font-size: clamp(40px, 6vw, 86px);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    margin: 0 0 24px;
-
-    @include respond-to("md") {
-        font-size: 54px;
-        margin-bottom: 20px;
-    }
-
-    @include respond-to("tab") {
-        font-size: 42px;
-        margin-bottom: 18px;
-        line-height: 1.05;
-    }
-
-    @include respond-to("sm") {
-        font-size: 32px;
-        margin-bottom: 14px;
-        line-height: 1.1;
-    }
-
-    .accentText {
-        color: #3b82f6;
-        background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        position: relative;
-        display: inline-block;
-    }
-}
-
-.description {
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 18px;
-    line-height: 1.6;
-    max-width: 580px;
-    margin: 0;
-
-    @include respond-to("md") {
-        font-size: 16.5px;
-        max-width: 100%;
-    }
-
-    @include respond-to("tab") {
-        font-size: 16px;
-    }
-
-    @include respond-to("sm") {
-        font-size: 14.5px;
-        line-height: 1.55;
-    }
-}
-
-.imageCol {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.imageWrapper {
-    position: relative;
-    width: 100%;
-    max-width: 680px;
-
-    @include respond-to("md") {
-        max-width: 540px;
-        margin: 0 auto;
-    }
-
-    @include respond-to("tab") {
-        max-width: 440px;
-    }
-
-    @include respond-to("sm") {
-        max-width: 300px;
-    }
-
-    .floatingGraphic {
-        position: relative;
-        z-index: 1;
-        animation: floatGraphic 5s infinite ease-in-out;
-
-        .heroImg {
+        @include respond-to('md') {
+            position: relative;
+            inset: auto;
+            order: 2;
             width: 100%;
-            height: auto;
-            object-fit: contain;
-            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+            margin: 0;
+            aspect-ratio: auto;
+            height: 62vw;
+
+            @media (max-width: 768px) {
+                height: 88vw;
+            }
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset: 0 0 auto;
+                z-index: 1;
+                height: 30%;
+                background: linear-gradient(#050a1a, transparent);
+            }
         }
     }
 
-    .ambientGlow {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 70%;
-        height: 70%;
-        background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, rgba(5, 8, 14, 0) 70%);
-        pointer-events: none;
-        z-index: 0;
-        filter: blur(40px);
-    }
-}
-
-@keyframes floatGraphic {
-
-    0%,
-    100% {
-        transform: translateY(0);
+    .inner {
+        position: relative;
+        z-index: 1;
     }
 
-    50% {
-        transform: translateY(-12px);
+    .content {
+        max-width: 560px;
+        padding: 130px 0 70px;
+
+        @include respond-to('lg') {
+            max-width: 440px;
+        }
+
+        @include respond-to('md') {
+            max-width: none;
+            padding: 0;
+        }
+    }
+
+    .eyebrow {
+        margin-bottom: 22px;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #efc274;
+
+        @include respond-to('sm') {
+            margin-bottom: 16px;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+        }
+    }
+
+    h1 {
+        margin: 0 0 26px;
+        font-size: 76px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        color: #FFFFFF;
+
+        @include respond-to('lg') {
+            font-size: 60px;
+        }
+
+        @include respond-to('sm') {
+            margin-bottom: 18px;
+            font-size: 46px;
+        }
+    }
+
+    p {
+        max-width: 500px;
+        margin: 0;
+        font-size: 19px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.8);
+
+        @include respond-to('sm') {
+            font-size: 16px;
+        }
     }
 }

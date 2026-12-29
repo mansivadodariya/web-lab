@@ -1,244 +1,198 @@
-@use '../../../scss/main.scss' as *;
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 
 .regulatoryStatement {
-    background: #05080e;
-    padding: 130px 0 0;
+    // height of the image band; the title overlaps its faded lower edge
+    --visual: clamp(560px, 54vw, 1030px);
+
     position: relative;
-    overflow: hidden;
-    color: #F7F4EC;
-
-    @include respond-to('xl') {
-        padding: 110px 0 0;
-    }
-
-    @include respond-to('lg') {
-        padding: 90px 0 0;
-    }
+    z-index: 1; // the lower fade lies over the next section
+    padding: calc(var(--visual) * 0.765) 0 100px;
+    background: #05080e;
+    color: #ffffff;
 
     @include respond-to('md') {
-        padding: 80px 0 0;
-    }
-
-    @include respond-to('tab') {
-        padding: 65px 0 0;
+        --visual: 560px;
+        padding-bottom: 72px;
     }
 
     @include respond-to('sm') {
-        padding: 50px 0 0;
+        --visual: 420px;
+        padding-bottom: 52px;
+    }
+}
+
+// Melts the black into the section below
+.regulatoryStatement::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 90px;
+    background: linear-gradient(180deg, #05080e 0%, rgba(5, 8, 14, 0.74) 30%, rgba(5, 8, 14, 0.3) 65%, rgba(5, 8, 14, 0) 100%);
+    pointer-events: none;
+
+    @include respond-to('sm') { height: 40px; }
+}
+
+// ── Image band ──────────────────────────────────────────────────
+.visual {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--visual);
+    overflow: hidden;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 62%;
+
+        // narrow band: show the pillar and one full pan instead of only the middle
+        @include respond-to('sm') { object-position: 0 center; }
     }
 
-    .ambientGlow {
+    &::after {
+        content: '';
         position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 800px;
-        height: 400px;
-        background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, rgba(11, 22, 56, 0.5) 60%, transparent 80%);
-        filter: blur(80px);
-        pointer-events: none;
-        z-index: 1;
-
-        @include respond-to('sm') {
-            width: 320px;
-            height: 240px;
-            filter: blur(50px);
-        }
+        inset: 0;
+        background: linear-gradient(180deg, rgba(5, 8, 14, 0) 59%, rgba(5, 8, 14, 0.72) 83%, #05080e 100%);
     }
+}
 
-    .contentWrap {
-        position: relative;
-        z-index: 2;
-        max-width: 860px;
-        margin: 0 auto;
-        text-align: center;
-        padding-left: 32px;
-        padding-right: 32px;
+// Melts the image into the light section above: starts from its last colour (#f6f9fd)
+// and passes through light blue, so the middle does not turn grey.
+.fadeTop {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 13%;
 
-        @include respond-to('tab') {
-            padding-left: 24px;
-            padding-right: 24px;
-        }
-
-        @include respond-to('sm') {
-            padding-left: 16px;
-            padding-right: 16px;
-        }
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 215%;
+        background: linear-gradient(
+            180deg,
+            #f6f9fd 0%,
+            rgba(240, 246, 254, 0.95) 14%,
+            rgba(214, 229, 252, 0.8) 32%,
+            rgba(160, 193, 245, 0.55) 50%,
+            rgba(94, 144, 230, 0.3) 68%,
+            rgba(50, 105, 210, 0.1) 86%,
+            rgba(37, 90, 200, 0) 100%
+        );
     }
+}
 
-    .badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 6px 16px;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 100px;
-        margin-bottom: 24px;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        color: #3b82f6;
+// ── Title ───────────────────────────────────────────────────────
+.content {
+    position: relative;
+    z-index: 1;
+}
 
-        @include respond-to('sm') {
-            font-size: 11px;
-            padding: 5px 12px;
-            margin-bottom: 18px;
-        }
-    }
+.titleWrap {
+    container-type: inline-size;
 
+    // sized from the container, so it fills the width on one line
     h2 {
-        color: #F7F4EC;
-        font-size: clamp(40px, 5.5vw, 84px);
-        font-weight: 700;
-        line-height: 0.94;
-        letter-spacing: -2px;
-        margin: 0 0 26px;
+        margin: 0 0 0 -0.04em;
+        font-size: 10.3cqw;
+        font-weight: 750;
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        white-space: nowrap;
 
-        @include respond-to('lg') {
-            font-size: 60px;
-            letter-spacing: -1.5px;
-        }
-
-        @include respond-to('md') {
-            font-size: 48px;
-        }
-
-        @include respond-to('tab') {
-            font-size: 38px;
-            margin-bottom: 18px;
-            letter-spacing: -1px;
-        }
-
+        // phone: two big lines instead of one small one
         @include respond-to('sm') {
-            font-size: 28px;
-            margin-bottom: 14px;
-            letter-spacing: -0.5px;
+            font-size: 16.5cqw;
+            line-height: 0.98;
+            white-space: normal;
         }
     }
+}
 
-    p {
-        color: #E2E8F0;
-        font-size: 18px;
-        font-weight: 400;
-        line-height: 1.6;
-        margin: 0 auto 20px;
-        max-width: 720px;
+// ── Text and actions ────────────────────────────────────────────
+.columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 270px;
+    gap: 56px;
+    margin-top: 28px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
 
-        @include respond-to('tab') {
-            font-size: 16px;
-            max-width: 600px;
-            margin-bottom: 16px;
-        }
+    @include respond-to('lg') { gap: 40px; }
 
-        @include respond-to('sm') {
-            font-size: 14.5px;
-            padding: 0 4px;
-            line-height: 1.5;
-        }
+    @include respond-to('md') {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px 40px;
     }
 
-    .subParagraph {
-        color: #94A3B8;
-        font-size: 16px;
-        margin-bottom: 0;
-
-        @include respond-to('sm') {
-            font-size: 13.5px;
-        }
+    @include respond-to('tab') {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        margin-top: 20px;
+        padding-top: 24px;
     }
+}
 
-    .buttonCenter {
-        display: flex;
-        justify-content: center;
-        padding: 48px 0 24px;
+.lead,
+.sub {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    text-wrap: pretty;
 
-        @include respond-to('tab') {
-            padding: 36px 0 20px;
-        }
+    @include respond-to('sm') { font-size: 15.5px; }
+}
 
-        @include respond-to('sm') {
-            padding: 28px 0 16px;
+.lead { color: #e2e8f0; }
+.sub { color: #a3b1c6; }
 
-            a,
-            button,
-            > div {
-                width: 100%;
-                max-width: 280px;
-            }
-        }
-    }
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
 
-    .linksRow {
-        display: flex;
-        justify-content: center;
+    @include respond-to('md') {
+        grid-column: 1 / -1;
+        flex-direction: row;
         align-items: center;
-        gap: 16px;
-        flex-wrap: wrap;
-
-        @include respond-to('sm') {
-            gap: 10px 14px;
-        }
-
-        .dividerLine {
-            width: 1px;
-            height: 16px;
-            background: rgba(247, 244, 236, 0.3);
-
-            @include respond-to('sm') {
-                display: none;
-            }
-        }
-
-        .linkText {
-            color: #F7F4EC;
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.7px;
-            text-decoration: underline;
-            text-underline-offset: 4px;
-            transition: opacity 0.2s ease, color 0.2s ease;
-
-            &:hover {
-                color: #3b82f6;
-            }
-
-            @include respond-to('sm') {
-                font-size: 11.5px;
-                letter-spacing: 0.4px;
-            }
-        }
+        gap: 32px;
     }
 
-    .videoWrap {
-        position: relative;
-        z-index: 2;
-        margin-top: 50px;
-        display: flex;
-        justify-content: center;
+    @include respond-to('tab') { margin-top: 12px; }
 
-        @include respond-to('sm') {
-            margin-top: 30px;
-        }
+    @include respond-to('sm') {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+}
 
-        .graphicFrame {
-            width: 100%;
-            max-width: 1200px;
-            border-radius: 28px 28px 0 0;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-bottom: none;
-            box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.4);
-            background: #0D162E;
+.cta button {
+    width: 100%;
+    min-height: 52px;
+    padding-inline: 32px;
+    font-size: 16px;
+}
 
-            img {
-                width: 100%;
-                height: auto;
-                display: block;
-                object-fit: cover;
-            }
+.links {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+
+    a {
+        padding-bottom: 3px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+        color: #ffffff;
+        font-size: 14.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: color 0.2s ease, border-color 0.2s ease;
+
+        &:hover {
+            border-color: #60a5fa;
+            color: #93c5fd;
         }
     }
 }

@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
 import styles from './whyYumePrime.module.scss';
 
 const WHY_ITEMS = [
@@ -95,90 +95,176 @@ const WHY_ITEMS = [
     },
 ];
 
-const cardVariants = {
-    hidden: { opacity: 0, y: 36, scale: 0.97 },
-    visible: (custom) => ({
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        transition: {
-            duration: 0.65,
-            delay: (custom % 3) * 0.1,
-            ease: [0.16, 1, 0.3, 1],
-        },
-    }),
-};
+const TOTAL = WHY_ITEMS.length;
+const AUTOPLAY_MS = 3000;
 
 export default function WhyYumePrime() {
+    const trackRef = useRef(null);
+    const touchingRef = useRef(false);
+    const [active, setActive] = useState(0);
+    const inView = useInView(trackRef, { amount: 0.4 });
+
+    // Distance between the left edges of two neighbouring cards.
+    const getStep = useCallback(() => {
+        const track = trackRef.current;
+        if (!track) return 1;
+        const cards = track.querySelectorAll('[data-card]');
+        if (cards.length < 2) return track.clientWidth || 1;
+        return cards[1].offsetLeft - cards[0].offsetLeft;
+    }, []);
+
+    const goTo = useCallback(
+        (index) => {
+            const track = trackRef.current;
+            if (!track) return;
+            const next = Math.max(0, Math.min(TOTAL - 1, index));
+            track.scrollTo({ left: next * getStep(), behavior: 'smooth' });
+            setActive(next);
+        },
+        [getStep]
+    );
+
+    useEffect(() => {
+        const track = trackRef.current;
+        if (!track) return undefined;
+        let frame = 0;
+        const onScroll = () => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                const index = Math.round(track.scrollLeft / getStep());
+                setActive(Math.max(0, Math.min(TOTAL - 1, index)));
+            });
+        };
+        track.addEventListener('scroll', onScroll, { passive: true });
+        return () => {
+            cancelAnimationFrame(frame);
+            track.removeEventListener('scroll', onScroll);
+        };
+    }, [getStep]);
+
+    // Auto-advance one card at a time, looping back to the first. The timer
+    // restarts whenever the active card changes, so manual moves get a full pause.
+    useEffect(() => {
+        if (!inView || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+        const canHover = window.matchMedia('(hover: hover)').matches;
+        const timer = setInterval(() => {
+            const track = trackRef.current;
+            if (!track || document.hidden || touchingRef.current) return;
+            // Hold while someone is reading a card or navigating by keyboard.
+            if (canHover && track.querySelector('[data-card]:hover')) return;
+            if (track.closest('section').querySelector(':focus-visible')) return;
+            goTo((active + 1) % TOTAL);
+        }, AUTOPLAY_MS);
+        return () => clearInterval(timer);
+    }, [active, goTo, inView]);
+
+    const progress = (active / (TOTAL - 1)) * 100;
+
     return (
-        <section className={styles.whyYumePrime}>
+        <section className={styles.whyYumePrime} data-nav-tone="dark">
             <div className="container-xl">
-                <div className={styles.grid}>
-                    {/* Sticky Left Column */}
-                    <div className={styles.leftCol}>
-                        <div className={styles.stickyWrap}>
-                            <motion.button
-                                type="button"
-                                className={styles.tagBtn}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.6 }}
-                            >
-                                Why FIFO Markets
-                            </motion.button>
+                <div className={styles.top}>
+                    <div className={styles.heading}>
+                        <motion.span
+                            className={styles.tag}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                        >
+                            Why FIFO Markets
+                        </motion.span>
 
-                            <motion.h2
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                            >
-                                Built for precision <br />
-                                and control.
-                            </motion.h2>
+                        <motion.h2
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                        >
+                            Built for precision and control.
+                        </motion.h2>
 
-                            <motion.h3
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                            >
-                                FIFO Markets <br />
-                                connects you to <br />
-                                global markets.
-                            </motion.h3>
-                        </div>
+                        <motion.h3
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                        >
+                            FIFO Markets connects you <br />
+                            to global markets.
+                        </motion.h3>
                     </div>
 
-                    {/* Right Timeline Column */}
-                    <div className={styles.rightCol}>
+                    <div className={styles.nav}>
+                        <button
+                            type="button"
+                            aria-label="Previous step"
+                            onClick={() => goTo(active - 1)}
+                            disabled={active === 0}
+                        >
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Next step"
+                            className={styles.navNext}
+                            onClick={() => goTo(active + 1)}
+                            disabled={active === TOTAL - 1}
+                        >
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div className={styles.progress}>
+                    <div className={styles.rail}>
+                        <span className={styles.fill} style={{ width: `${progress}%` }} />
+                    </div>
+                    {WHY_ITEMS.map((item, index) => (
+                        <button
+                            key={item.num}
+                            type="button"
+                            aria-label={`Step ${index + 1}: ${item.title}`}
+                            aria-current={index === active ? 'step' : undefined}
+                            className={`${styles.dot} ${index < active ? styles.done : ''} ${index === active ? styles.current : ''}`}
+                            onClick={() => goTo(index)}
+                        >
+                            {index + 1}
+                        </button>
+                    ))}
+                </div>
+
+                <div className={styles.viewport}>
+                    <div
+                        className={styles.track}
+                        ref={trackRef}
+                        onTouchStart={() => { touchingRef.current = true; }}
+                        onTouchEnd={() => { touchingRef.current = false; }}
+                        onTouchCancel={() => { touchingRef.current = false; }}
+                    >
                         {WHY_ITEMS.map((item, index) => (
-                            <motion.div
+                            <motion.article
                                 key={item.num}
-                                className={styles.mainGrid}
-                                custom={index}
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                                variants={cardVariants}
+                                data-card
+                                className={`${styles.card} ${index === active ? styles.cardActive : ''} ${index < active ? styles.cardPast : ''}`}
+                                initial={{ opacity: 0, y: 36 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, amount: 0.01 }}
+                                transition={{ duration: 0.65, delay: Math.min(index, 4) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                                onClick={() => goTo(index)}
                             >
-                                <div className={styles.counter}>{item.num}</div>
-                                <motion.div
-                                    className={styles.box}
-                                    whileHover={{
-                                        y: -4,
-                                        boxShadow: '0 16px 36px rgba(11, 22, 56, 0.08)',
-                                    }}
-                                    transition={{ duration: 0.25 }}
-                                >
-                                    <div className={styles.iconWrap}>{item.icon}</div>
-                                    <h3>{item.title}</h3>
+                                <span className={styles.bigNum} aria-hidden="true">{index + 1}</span>
+                                <div className={styles.iconWrap}>{item.icon}</div>
+                                <div className={styles.body}>
+                                    <span className={styles.step}>Step {index + 1}</span>
+                                    <h4>{item.title}</h4>
                                     <p>{item.desc}</p>
-                                </motion.div>
-                            </motion.div>
+                                </div>
+                            </motion.article>
                         ))}
+                        <span className={styles.spacer} aria-hidden="true" />
                     </div>
+                    <span className={styles.fade} aria-hidden="true" />
                 </div>
             </div>
         </section>

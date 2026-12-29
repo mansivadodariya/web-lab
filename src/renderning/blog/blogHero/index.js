@@ -5,62 +5,49 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import styles from './blogHero.module.scss';
 
+const EASE = [0.16, 1, 0.3, 1];
+
+const rise = (delay) => ({
+    initial: { opacity: 0, y: 26 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.75, delay, ease: EASE },
+});
+
 export default function BlogHero() {
     return (
-        <section className={styles.blogBanner}>
-            <div className="container-xl">
-                <div className={styles.grid}>
-                    <div className={styles.contentCol}>
-                        <motion.div
-                            className={styles.pillBadge}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, ease: 'easeOut' }}
-                        >
-                            <span className={styles.pillDot} />
-                            <span>Market Intelligence & Analysis</span>
-                        </motion.div>
+        <section className={styles.blogHero} data-nav-tone="dark">
+            {/* Five volumes, one for each blog category */}
+            <motion.div
+                className={styles.artwork}
+                initial={{ opacity: 0, scale: 1.05 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1.6, ease: EASE }}
+            >
+                <Image
+                    src="/assets/images/blog/insights-library.webp"
+                    alt="A stack of FIFO Markets volumes: Market Analysis, Forex Strategies, Risk Management, Platforms & Tools, Crypto & Metals"
+                    fill
+                    sizes="(max-width: 768px) 170vw, 90vw"
+                    loading="eager"
+                    fetchPriority="high"
+                />
+            </motion.div>
 
-                        <motion.h1
-                            className={styles.title}
-                            initial={{ opacity: 0, y: 25 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                        >
-                            FIFO Markets <span className={styles.accentText}>Insights.</span>
-                        </motion.h1>
+            <div className={`container-md ${styles.inner}`}>
+                <div className={styles.content}>
+                    <motion.div className={styles.eyebrow} {...rise(0)}>
+                        Market Intelligence &amp; Analysis
+                    </motion.div>
 
-                        <motion.p
-                            className={styles.description}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
-                        >
-                            Markets move on information. Here’s ours: daily analysis, plain-language guides,
-                            and the institutional trading strategies our team actually uses.
-                        </motion.p>
-                    </div>
+                    <motion.h1 {...rise(0.1)}>
+                        FIFO Markets <br />
+                        Insights.
+                    </motion.h1>
 
-                    <div className={styles.imageCol}>
-                        <motion.div
-                            className={styles.imageWrapper}
-                            initial={{ opacity: 0, scale: 0.92, y: 30 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                        >
-                            <div className={styles.floatingGraphic}>
-                                <Image
-                                    src="/assets/images/blog-img.png"
-                                    alt="FIFO Markets Insights Knowledge Base"
-                                    width={780}
-                                    height={520}
-                                    priority
-                                    className={styles.heroImg}
-                                />
-                            </div>
-                            <div className={styles.ambientGlow} />
-                        </motion.div>
-                    </div>
+                    <motion.p {...rise(0.2)}>
+                        Markets move on information. Here’s ours: daily analysis, plain-language guides,
+                        and the institutional trading strategies our team actually uses.
+                    </motion.p>
                 </div>
             </div>
         </section>

@@ -6,100 +6,74 @@ import { motion } from 'framer-motion';
 import styles from './regulatoryStatement.module.scss';
 import Button from '@/components/button';
 
-const RegulatoryGraphic = '/assets/images/company/regulatory-coins.png';
+const GRAPHIC = '/assets/images/company/regulatory-scales';
+
+const EASE = [0.16, 1, 0.3, 1];
+
+const rise = {
+    hidden: { opacity: 0, y: 30 },
+    visible: (order = 0) => ({
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.85, delay: order * 0.1, ease: EASE },
+    }),
+};
 
 export default function RegulatoryStatement() {
     return (
-        <section className={styles.regulatoryStatement}>
-            <div className={styles.ambientGlow} />
+        <section
+            className={styles.regulatoryStatement}
+            data-nav-tone="dark"
+            aria-labelledby="regulatory-statement-title"
+        >
+            {/* Decorative: the scales run edge to edge and fade into the section */}
+            <div className={styles.visual} aria-hidden="true">
+                <img
+                    src={`${GRAPHIC}-1920.webp`}
+                    srcSet={`${GRAPHIC}-1920.webp 1920w, ${GRAPHIC}-3840.webp 3840w`}
+                    sizes="(max-width: 1024px) 830px, 100vw"
+                    alt=""
+                    width={3840}
+                    height={2944}
+                    loading="lazy"
+                    decoding="async"
+                />
+                {/* light colour of the section above; "light" keeps the header readable over it */}
+                <span className={styles.fadeTop} data-nav-tone="light" />
+            </div>
 
-            <div className="container-xl">
-                <div className={styles.contentWrap}>
-                    <motion.div
-                        className={styles.badge}
-                        initial={{ opacity: 0, y: 15 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                    >
-                        <span>Compliance &amp; Governance</span>
-                    </motion.div>
-
-                    <motion.h2
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    >
+            <motion.div
+                className={`container-md ${styles.content}`}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.25 }}
+            >
+                <div className={styles.titleWrap}>
+                    <motion.h2 id="regulatory-statement-title" variants={rise}>
                         Regulatory Statement
                     </motion.h2>
+                </div>
 
-                    <motion.p
-                        initial={{ opacity: 0, y: 25 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.75, delay: 0.15 }}
-                    >
+                <div className={styles.columns}>
+                    <motion.p className={styles.lead} variants={rise} custom={1}>
                         FIFO Markets Financial Ltd is a registered and authorised international financial brokerage.
                         We operate under strict regulatory standards designed to ensure operational integrity, market fairness, and robust risk management.
                     </motion.p>
 
-                    <motion.p
-                        className={styles.subParagraph}
-                        initial={{ opacity: 0, y: 25 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.75, delay: 0.25 }}
-                    >
+                    <motion.p className={styles.sub} variants={rise} custom={2}>
                         Client funds are held in segregated tier-1 accounts, completely isolated from company operating capital.
                         Our financial reporting adheres to high-governance transparency standards for maximum client peace of mind.
                     </motion.p>
 
-                    {/* Button Center */}
-                    <motion.div
-                        className={styles.buttonCenter}
-                        initial={{ opacity: 0, y: 25 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.7, delay: 0.35 }}
-                    >
-                        <Button text="Open an Account" />
-                    </motion.div>
-
-                    {/* Links Row */}
-                    <motion.div
-                        className={styles.linksRow}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.65, delay: 0.45 }}
-                    >
-                        <Link href="/forex" className={styles.linkText}>
-                            Compare Account Types
-                        </Link>
-                        <span className={styles.dividerLine} />
-                        <Link href="/contact" className={styles.linkText}>
-                            Talk to Us
-                        </Link>
+                    <motion.div className={styles.actions} variants={rise} custom={3}>
+                        <Button text="Open an Account" className={styles.cta} />
+                        <div className={styles.links}>
+                            <Link href="/forex">Compare Account Types</Link>
+                            <Link href="/contact">Talk to Us</Link>
+                        </div>
                     </motion.div>
                 </div>
-
-                {/* 3D Regulatory Floating Coins Illustration */}
-                <motion.div
-                    className={styles.videoWrap}
-                    initial={{ opacity: 0, y: 40, scale: 0.97 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                >
-                    <div className={styles.graphicFrame}>
-                        <img
-                            src={RegulatoryGraphic}
-                            alt="FIFO Markets Regulatory Tier-1 Security 3D Vector"
-                        />
-                    </div>
-                </motion.div>
-            </div>
+            </motion.div>
         </section>
     );
 }

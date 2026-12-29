@@ -1,83 +1,97 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import styles from './introducingHero.module.scss';
 import Button from '@/components/button';
+import GearMovement from './gearMovement';
 
-const RebateBanner = '/assets/images/introducingBroker/Rebate-banner.png';
+const PERKS = [
+    { icon: '⚡', title: 'Instant Payouts', text: 'Real-time IB wallet credit' },
+    { icon: '💰', title: 'Up to 80%', text: 'Top-tier commission share' },
+    { icon: '🔓', title: 'Zero Minimum Lock-In', text: 'Withdraw your rebate instantly' },
+];
 
-const fadeUpVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
-    },
+const STATS = [
+    { value: '15$', unit: 'Per Lot', label: 'Max Rebate Share' },
+    { value: 'Instant', label: 'IB Account Setup' },
+    { value: '0s', label: 'Payout Latency' },
+    { value: 'Unlimited', label: 'Earning Potential' },
+];
+
+const SOFT = { stiffness: 40, damping: 18, mass: 1 };
+
+const stagger = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.1 } },
 };
 
-const visualVariants = {
-    hidden: { opacity: 0, scale: 0.92, y: 35 },
+const fadeUp = {
+    hidden: { opacity: 0, y: 28 },
     visible: {
         opacity: 1,
-        scale: 1,
         y: 0,
-        transition: { duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] },
+        transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
     },
 };
 
 export default function IntroducingHero() {
-    return (
-        <section className={styles.introducingHero}>
-            {/* Ambient Background Glows */}
-            <div className={styles.glowCenter} />
-            <div className={styles.glowLeft} />
-            <div className={styles.glowRight} />
+    const reduceMotion = useReducedMotion();
 
-            <div className="container-xl">
-                <div className={styles.heroInner}>
-                    {/* Live Badge */}
-                    <motion.div
-                        className={styles.badge}
-                        initial="hidden"
-                        animate="visible"
-                        variants={fadeUpVariants}
-                    >
-                        <span className={styles.badgeDot} />
-                        <span>FIFO Markets Partnership &bull; Up to 80% Rebate</span>
+    // The artwork drifts slightly against the pointer, so it reads as depth behind the copy.
+    const pointerX = useSpring(0, SOFT);
+    const pointerY = useSpring(0, SOFT);
+    const x = useTransform(pointerX, [-1, 1], [14, -14]);
+    const y = useTransform(pointerY, [-1, 1], [9, -9]);
+
+    const handlePointerMove = (e) => {
+        if (reduceMotion || e.pointerType !== 'mouse') return;
+        const box = e.currentTarget.getBoundingClientRect();
+        pointerX.set(((e.clientX - box.left) / box.width) * 2 - 1);
+        pointerY.set(((e.clientY - box.top) / box.height) * 2 - 1);
+    };
+
+    const handlePointerLeave = () => {
+        pointerX.set(0);
+        pointerY.set(0);
+    };
+
+    return (
+        <section
+            className={styles.introducingHero}
+            data-nav-tone="dark"
+            onPointerMove={handlePointerMove}
+            onPointerLeave={handlePointerLeave}
+        >
+            <motion.div className={styles.artwork} style={{ x, y }} aria-hidden="true">
+                <GearMovement />
+            </motion.div>
+            <div className={styles.lightSweep} aria-hidden="true" />
+            <div className={styles.veil} aria-hidden="true" />
+
+            <div className="container-md">
+                <motion.div
+                    className={styles.heroInner}
+                    initial="hidden"
+                    animate="visible"
+                    variants={stagger}
+                >
+                    <motion.div className={styles.eyebrow} variants={fadeUp}>
+                        FIFO Markets Partnership &bull; Up to 80% Rebate
                     </motion.div>
 
-                    {/* Headline */}
-                    <motion.h1
-                        initial="hidden"
-                        animate="visible"
-                        variants={fadeUpVariants}
-                        transition={{ delay: 0.1 }}
-                    >
+                    <motion.h1 variants={fadeUp}>
                         Partner with FIFO Markets <br />
                         <span className={styles.highlight}>Earn Up to 15$ <sub>Per lot</sub></span> <br />
                         Commission Rebate Share
                     </motion.h1>
 
-                    {/* Subtext */}
-                    <motion.p
-                        initial="hidden"
-                        animate="visible"
-                        variants={fadeUpVariants}
-                        transition={{ delay: 0.2 }}
-                    >
+                    <motion.p variants={fadeUp}>
                         Refer traders to FIFO Markets and earn a share of the commission generated by every trade they place
                         for as long as they trade. No caps, no complicated tiers to unlock, and payouts you can withdraw instantly.
                     </motion.p>
 
-                    {/* CTA Buttons */}
-                    <motion.div
-                        className={styles.buttonCenter}
-                        initial="hidden"
-                        animate="visible"
-                        variants={fadeUpVariants}
-                        transition={{ delay: 0.3 }}
-                    >
+                    <motion.div className={styles.buttonCenter} variants={fadeUp}>
                         <a href="https://app.fifomarkets.com/login" target="_blank" rel="noopener noreferrer">
                             <Button text="Become an Introducing Broker" />
                         </a>
@@ -86,108 +100,30 @@ export default function IntroducingHero() {
                         </a>
                     </motion.div>
 
-                    {/* 3D Visual Stage */}
-                    <motion.div
-                        className={styles.visualStage}
-                        initial="hidden"
-                        animate="visible"
-                        variants={visualVariants}
-                    >
-                        <div className={styles.stageBackdrop} />
+                    <motion.ul className={styles.perks} variants={fadeUp}>
+                        {PERKS.map(({ icon, title, text }) => (
+                            <li key={title}>
+                                <span className={styles.perkIcon} aria-hidden="true">{icon}</span>
+                                <span>
+                                    <strong>{title}</strong>
+                                    {text}
+                                </span>
+                            </li>
+                        ))}
+                    </motion.ul>
 
-                        {/* Floating Micro-Badge 1: Instant Payouts */}
-                        <motion.div
-                            className={`${styles.floatingBadge} ${styles.badgeTopLeft}`}
-                            animate={{
-                                y: [0, -10, 0],
-                                x: [0, 4, 0],
-                            }}
-                            transition={{
-                                duration: 5,
-                                repeat: Infinity,
-                                ease: 'easeInOut',
-                            }}
-                        >
-                            <div className={styles.badgeIcon}>⚡</div>
-                            <div className={styles.badgeInfo}>
-                                <span className={styles.badgeTitle}>Instant Payouts</span>
-                                <span className={styles.badgeDesc}>Real-time IB wallet credit</span>
+                    <motion.div className={styles.stats} variants={fadeUp}>
+                        {STATS.map(({ value, unit, label }) => (
+                            <div className={styles.statItem} key={label}>
+                                <span className={styles.statNumber}>
+                                    {value}
+                                    {unit && <small>{unit}</small>}
+                                </span>
+                                <span className={styles.statLabel}>{label}</span>
                             </div>
-                        </motion.div>
-
-                        {/* Floating Micro-Badge 2: 80% Rebate */}
-                        <motion.div
-                            className={`${styles.floatingBadge} ${styles.badgeTopRight}`}
-                            animate={{ y: [0, 12, 0], x: [0, -4, 0], }}
-                            transition={{
-                                duration: 5.6,
-                                repeat: Infinity,
-                                ease: 'easeInOut',
-                                delay: 0.3,
-                            }}
-                        >
-                            <div className={styles.badgeIcon}>💰</div>
-                            <div className={styles.badgeInfo}>
-                                <span className={styles.badgeTitle}>Up to 80%</span>
-                                <span className={styles.badgeDesc}>Top-tier commission share</span>
-                            </div>
-                        </motion.div>
-
-                        {/* Floating Micro-Badge 3: Zero Lock-In */}
-                        <motion.div
-                            className={`${styles.floatingBadge} ${styles.badgeBottomCenter}`}
-                            animate={{
-                                y: [0, -8, 0],
-                            }}
-                            transition={{
-                                duration: 4.6,
-                                repeat: Infinity,
-                                ease: 'easeInOut',
-                                delay: 0.6,
-                            }}
-                        >
-                            <div className={styles.badgeIcon}>🔓</div>
-                            <div className={styles.badgeInfo}>
-                                <span className={styles.badgeTitle}>Zero Minimum Lock-In</span>
-                                <span className={styles.badgeDesc}>Withdraw your rebate instantly</span>
-                            </div>
-                        </motion.div>
-
-                        {/* Center 3D Glass Pyramid Medallion Graphic */}
-                        <div className={styles.centerImageWrapper}>
-                            <img
-                                src={RebateBanner}
-                                alt="FIFO Markets Introducing Broker 3D Rebate Medallion"
-                            />
-                        </div>
+                        ))}
                     </motion.div>
-
-                    {/* Live Stats Strip */}
-                    <motion.div
-                        className={styles.statsStrip}
-                        initial={{ opacity: 0, y: 25 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.75, delay: 0.2 }}
-                    >
-                        <div className={styles.statItem}>
-                            <span className={styles.statNumber}>15$ <sub>Per Lot</sub></span>
-                            <span className={styles.statLabel}>Max Rebate Share</span>
-                        </div>
-                        <div className={styles.statItem}>
-                            <span className={styles.statNumber}>Instant</span>
-                            <span className={styles.statLabel}>IB Account Setup</span>
-                        </div>
-                        <div className={styles.statItem}>
-                            <span className={styles.statNumber}>0s</span>
-                            <span className={styles.statLabel}>Payout Latency</span>
-                        </div>
-                        <div className={styles.statItem}>
-                            <span className={styles.statNumber}>Unlimited</span>
-                            <span className={styles.statLabel}>Earning Potential</span>
-                        </div>
-                    </motion.div>
-                </div>
+                </motion.div>
             </div>
         </section>
     );

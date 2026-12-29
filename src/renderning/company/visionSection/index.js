@@ -1,63 +1,106 @@
 'use client';
 
-import React from 'react';
+import React, { useRef } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import styles from './visionSection.module.scss';
 import Button from '@/components/button';
+import GlassPanel from './glassPanel';
+
+const TRUST = ['Fast execution', 'Secure funds', '24/7 support'];
 
 export default function VisionSection() {
+    const cardRef = useRef(null);
+
     return (
-        <section className={styles.visionSection}>
+        <section className={styles.visionSection} data-nav-tone="dark">
+            <GlassPanel cardRef={cardRef} className={styles.canvas} />
             <div className="container-xl">
-                <div className={styles.containerInner}>
-                    {/* Eyebrow */}
-                    <motion.div
-                        className={styles.badge}
+                <div ref={cardRef} className={styles.card}>
+                    <div className={styles.content}>
+                        {/* Eyebrow */}
+                        <motion.div
+                            className={styles.badge}
+                            initial={{ opacity: 0, y: 15 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                        >
+                            <span>Start Trading</span>
+                        </motion.div>
 
-                        initial={{ opacity: 0, y: 15 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        {/* Headline */}
+                        <motion.h2
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                        >
+                            Your vision. <br />
+                            <span className={styles.highlight}>Our execution.</span>
+                        </motion.h2>
+
+                        {/* Subtitle */}
+                        <motion.p
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.75, delay: 0.12 }}
+                        >
+                            Your vision sets the course. We handle the rest with precision and care.
+                        </motion.p>
+
+                        {/* Action Buttons */}
+                        <motion.div
+                            className={styles.btnAlignment}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.7, delay: 0.2 }}
+                        >
+                            <a href="https://app.fifomarkets.com/register" target="_blank" rel="noopener noreferrer" className={styles.primaryBtn}>
+                                <Button text="Open Live account" />
+                            </a>
+                            <a href="https://app.fifomarkets.com/login" target="_blank" rel="noopener noreferrer">
+                                <Button text="Register Now" white />
+                            </a>
+                        </motion.div>
+
+                        <motion.ul
+                            className={styles.trust}
+                            initial={{ opacity: 0 }}
+                            whileInView={{ opacity: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.7, delay: 0.3 }}
+                        >
+                            {TRUST.map((item) => (
+                                <li key={item}>{item}</li>
+                            ))}
+                        </motion.ul>
+                    </div>
+
+                    {/* Gold FIFO coin set inside the glass */}
+                    <motion.div
+                        className={styles.stage}
+                        aria-hidden="true"
+                        initial={{ opacity: 0, scale: 0.92 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
+                        transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        <span>Start Trading</span>
+                        <span className={styles.shadow} />
+                        <Image
+                            className={styles.coin}
+                            src="/assets/images/company/vision-gold-coin.webp"
+                            alt=""
+                            width={900}
+                            height={900}
+                            sizes="(max-width: 568px) 320px, 480px"
+                        />
                     </motion.div>
 
-                    {/* Headline */}
-                    <motion.h2
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                        Your vision. <br />
-                        <span className={styles.highlight}>Our execution.</span>
-                    </motion.h2>
-
-                    {/* Subtitle */}
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.75, delay: 0.12 }}
-                    >
-                        Your vision sets the course. We handle the rest with precision and care.
-                    </motion.p>
-
-                    {/* Action Buttons */}
-                    <motion.div
-                        className={styles.btnAlignment}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.7, delay: 0.2 }}
-                    >
-                        <a href="https://app.fifomarkets.com/register" target="_blank" rel="noopener noreferrer">
-                            <Button text="Open Live account" />
-                        </a>
-                        <a href="https://app.fifomarkets.com/login" target="_blank" rel="noopener noreferrer">
-                            <Button text="Register Now" dark />
-                        </a>
-                    </motion.div>
+                    {/* Reflections on the front of the glass, over the coin */}
+                    <span className={styles.glare} aria-hidden="true" />
                 </div>
             </div>
         </section>

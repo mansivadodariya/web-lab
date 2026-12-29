@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import styles from './newsletter.module.scss';
@@ -20,8 +21,11 @@ export default function Newsletter() {
     };
 
     return (
-        <section className={styles.newsletter}>
-            <div className="container-xl">
+        <section className={styles.newsletter} data-nav-tone="dark">
+            <div className={styles.artwork} aria-hidden="true">
+                <Image src="/assets/images/blog/sealed-letter.webp" alt="" fill sizes="(max-width: 768px) 170vw, 100vw" />
+            </div>
+            <div className={`container-md ${styles.layout}`}>
                 <motion.div
                     className={styles.inner}
                     initial={{ opacity: 0, y: 30 }}
@@ -29,13 +33,11 @@ export default function Newsletter() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
                 >
-                    <div className={styles.badge}>
-                        <span className={styles.badgeDot} />
-                        <span>FIFO Markets Dispatch</span>
-                    </div>
+                    <div className={styles.eyebrow}>FIFO Markets Dispatch</div>
 
                     <h2 className={styles.headline}>
-                        Newsletter <span className={styles.accentSpan}>signup</span>
+                        Newsletter <br />
+                        signup
                     </h2>
 
                     <p className={styles.subText}>
@@ -48,7 +50,7 @@ export default function Newsletter() {
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                         >
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#efc274" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                 <polyline points="20 6 9 17 4 12" />
                             </svg>
                             <span>Thank you for subscribing! Check your inbox soon for market briefings.</span>
@@ -67,7 +69,7 @@ export default function Newsletter() {
                                 />
                             </div>
                             <div className={styles.btnWrapper}>
-                                <Button text="Subscribe" />
+                                <Button text="Subscribe" type="submit" />
                             </div>
                         </form>
                     )}

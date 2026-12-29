@@ -1,500 +1,349 @@
 @use '../../../scss/main.scss' as *;
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 
+// Earnings calculator read out on a steel watch dial.
 .expectedMonthly {
+    --thumb: 32px;
     position: relative;
-    padding: 90px 0;
-    background-color: #F8F9FB;
-    overflow: hidden;
-
-    @include respond-to('xl') {
-        padding: 80px 0;
-    }
-
-    @include respond-to('lg') {
-        padding: 70px 0;
-    }
+    padding: 110px 0 96px;
+    background: #050a1c;
+    color: #FFFFFF;
 
     @include respond-to('tab') {
-        padding: 55px 0;
+        padding: 72px 0 64px;
     }
 
-    @include respond-to('sm') {
-        padding: 42px 0;
+    // The hero's engraved plate carries on underneath
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(90deg, rgba(5, 10, 28, 0.94) 20%, rgba(5, 10, 28, 0.35) 62%),
+            url('/assets/images/introducingBroker/movement/plate.webp') 50% 30% / cover;
+        opacity: 0.62;
+        mask-image: linear-gradient(transparent, #000 30%, #000 60%, transparent);
+
+        @include respond-to('tab') {
+            opacity: 0.4;
+        }
     }
 
-    .calculatorCard {
-        background: #FFFFFF;
-        border: 1px solid rgba(11, 22, 56, 0.08);
-        border-radius: 28px;
-        padding: 56px 52px;
-        box-shadow: 0 20px 50px -15px rgba(11, 22, 56, 0.06), 0 2px 8px rgba(0, 0, 0, 0.02);
+    // Lets the gears sink into this section instead of ending on a hard line
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 100%;
+        height: 80px;
+        background: linear-gradient(transparent, #050a1c);
+        pointer-events: none;
+
+        @include respond-to('tab') {
+            height: 48px;
+        }
+    }
+
+    .inner {
         position: relative;
-
-        @include respond-to('lg') {
-            padding: 44px 38px;
-            border-radius: 24px;
-        }
-
-        @include respond-to('tab') {
-            padding: 36px 24px;
-            border-radius: 20px;
-        }
-
-        @include respond-to('sm') {
-            padding: 28px 18px;
-            border-radius: 18px;
-        }
+        z-index: 1;
     }
 
-    // Header Section
-    .header {
-        display: flex;
-        flex-direction: column;
+    .calculator {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+        gap: 70px;
         align-items: center;
-        text-align: center;
-        margin-bottom: 50px;
 
-        @include respond-to('tab') {
-            margin-bottom: 38px;
+        @include respond-to('lg') {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+            gap: 48px;
         }
 
-        @include respond-to('sm') {
-            margin-bottom: 28px;
-        }
-
-        .eyebrow {
-            display: inline-block;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: #2563EB;
-            margin-bottom: 12px;
-
-            @include respond-to('sm') {
-                font-size: 12px;
-                margin-bottom: 8px;
-            }
-        }
-
-        .title {
-            color: #0B1638;
-            font-size: clamp(28px, 3.5vw, 44px);
-            font-weight: 700;
-            letter-spacing: -0.8px;
-            line-height: 1.15;
-            margin: 0 0 14px 0;
-
-            @include respond-to('sm') {
-                margin-bottom: 10px;
-            }
-        }
-
-        .subtitle {
-            color: #64748B;
-            font-size: 16px;
-            line-height: 1.55;
-            max-width: 620px;
-            margin: 0 0 28px 0;
-
-            @include respond-to('tab') {
-                font-size: 15px;
-                margin-bottom: 24px;
-            }
-
-            @include respond-to('sm') {
-                font-size: 14px;
-                margin-bottom: 20px;
-            }
-        }
-
-        // Tier Switcher Pills
-        .toggleGroup {
-            display: inline-flex;
-            align-items: center;
-            background: #F1F5F9;
-            border: 1px solid rgba(11, 22, 56, 0.08);
-            border-radius: 999px;
-            padding: 5px;
-            gap: 6px;
-
-            @include respond-to('sm') {
-                width: 100%;
-                max-width: 320px;
-            }
-
-            .toggleBtn {
-                border: none;
-                background: transparent;
-                color: #64748B;
-                font-size: 14.5px;
-                font-weight: 600;
-                padding: 10px 24px;
-                border-radius: 999px;
-                cursor: pointer;
-                transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-                white-space: nowrap;
-
-                @include respond-to('sm') {
-                    flex: 1;
-                    padding: 9px 14px;
-                    font-size: 13.5px;
-                }
-
-                &:hover {
-                    color: #0B1638;
-                }
-
-                &.active {
-                    background: #0B1638;
-                    color: #FFFFFF;
-                    font-weight: 600;
-                    box-shadow: 0 4px 14px rgba(11, 22, 56, 0.18);
-                }
-            }
+        @include respond-to('md') {
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 
-    // Main Calculator Interactive Row
-    .calculatorRow {
+    .toggleGroup {
+        display: inline-flex;
+        margin: 32px 0 46px;
+        padding: 5px;
+        border-radius: 40px;
+        background: rgba(3, 8, 26, 0.72);
+        box-shadow: inset 0 0 0 1px rgba(150, 180, 255, 0.22);
+
+        @include respond-to('sm') {
+            display: flex;
+            margin: 28px 0 36px;
+        }
+    }
+
+    .toggleBtn {
+        padding: 12px 24px;
+        border: 0;
+        border-radius: 40px;
+        background: transparent;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.76);
+        cursor: pointer;
+        transition: color 0.25s ease;
+
+        &:hover {
+            color: #FFFFFF;
+        }
+
+        &.active {
+            background: linear-gradient(#f6d394, #d79a3c);
+            color: #1b1203;
+        }
+
+        @include respond-to('sm') {
+            flex: 1;
+            padding: 12px 8px;
+        }
+    }
+
+    .toggleBtn:focus-visible,
+    .stepMark:focus-visible {
+        outline: 2px solid #a9c6ff;
+        outline-offset: 3px;
+    }
+
+    .clients {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 36px;
-        padding-bottom: 48px;
-        border-bottom: 1px solid rgba(11, 22, 56, 0.08);
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 12px;
 
-        @include respond-to('lg') {
-            gap: 28px;
-            padding-bottom: 40px;
-        }
-
-        @include respond-to('tab') {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            grid-template-areas:
-                "clients arrow income"
-                "slider slider slider";
-            gap: 28px 20px;
-            padding-bottom: 36px;
-        }
-
-        @include respond-to('sm') {
-            grid-template-columns: 1fr auto 1fr;
-            gap: 22px 10px;
-            padding-bottom: 28px;
-        }
-    }
-
-    // Left: Total Accumulated Clients
-    .clientsCard {
-        flex: 0 0 170px;
-        text-align: left;
-
-        @include respond-to('lg') {
-            flex: 0 0 150px;
-        }
-
-        @include respond-to('tab') {
-            grid-area: clients;
-            flex: none;
-            text-align: left;
-        }
-
-        .statNumber {
-            color: #0B1638;
-            font-size: clamp(40px, 4.4vw, 58px);
+        strong {
+            font-size: 52px;
             font-weight: 800;
             line-height: 1;
-            letter-spacing: -1.5px;
-            margin-bottom: 10px;
-
-            @include respond-to('sm') {
-                font-size: clamp(26px, 7.5vw, 34px);
-                margin-bottom: 6px;
-            }
+            letter-spacing: -0.03em;
+            font-variant-numeric: tabular-nums;
         }
 
-        .statLabel {
-            color: #64748B;
-            font-size: 14px;
-            line-height: 1.35;
-            font-weight: 600;
-            max-width: 150px;
-
-            @include respond-to('sm') {
-                font-size: 12.5px;
-            }
+        span {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.76);
         }
     }
 
-    // Center: Range Slider & Steps
-    .sliderSection {
-        flex: 1;
-        min-width: 220px;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
+    .slider {
+        max-width: 560px;
 
-        @include respond-to('tab') {
-            grid-area: slider;
-            width: 100%;
+        @include respond-to('md') {
+            max-width: none;
         }
+    }
 
-        .sliderTrackWrapper {
-            position: relative;
-            width: 100%;
+    .rangeInput {
+        --track: linear-gradient(90deg, #8a5a17, #f0c06a) 0 50% / calc(var(--thumb) / 2 + var(--progress) * (100% - var(--thumb))) 100% no-repeat, rgba(3, 8, 26, 0.8);
+        display: block;
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        background: none;
+        appearance: none;
+        cursor: pointer;
+
+        &::-webkit-slider-runnable-track {
             height: 10px;
-            background: #E2E8F0;
-            border-radius: 999px;
-            display: flex;
-            align-items: center;
-
-            .progressFill {
-                position: absolute;
-                left: 0;
-                top: 0;
-                bottom: 0;
-                border-radius: 999px;
-                background: linear-gradient(90deg, #2563EB 0%, #3B82F6 60%, #10B981 100%);
-                pointer-events: none;
-                transition: width 0.08s ease-out;
-            }
-
-            .rangeInput {
-                position: absolute;
-                top: 50%;
-                left: 0;
-                transform: translateY(-50%);
-                width: 100%;
-                height: 32px;
-                margin: 0;
-                appearance: none;
-                background: transparent;
-                cursor: pointer;
-                z-index: 2;
-
-                &::-webkit-slider-runnable-track {
-                    height: 10px;
-                    background: transparent;
-                }
-
-                &::-moz-range-track {
-                    height: 10px;
-                    background: transparent;
-                }
-
-                &::-webkit-slider-thumb {
-                    appearance: none;
-                    width: 24px;
-                    height: 24px;
-                    border-radius: 50%;
-                    background: #2563EB;
-                    border: 3.5px solid #FFFFFF;
-                    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45), 0 1px 3px rgba(0, 0, 0, 0.15);
-                    cursor: pointer;
-                    margin-top: -7px;
-                    transition: transform 0.15s ease, box-shadow 0.15s ease;
-
-                    &:hover {
-                        transform: scale(1.15);
-                        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.6), 0 2px 4px rgba(0, 0, 0, 0.2);
-                    }
-                }
-
-                &::-moz-range-thumb {
-                    width: 24px;
-                    height: 24px;
-                    border-radius: 50%;
-                    background: #2563EB;
-                    border: 3.5px solid #FFFFFF;
-                    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45), 0 1px 3px rgba(0, 0, 0, 0.15);
-                    cursor: pointer;
-                    transition: transform 0.15s ease;
-
-                    &:hover {
-                        transform: scale(1.15);
-                    }
-                }
-            }
+            border-radius: 9px;
+            background: var(--track);
+            box-shadow: inset 0 0 0 1px rgba(150, 180, 255, 0.22);
         }
 
-        // Step numbers row
-        .stepsRow {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 4px;
+        &::-moz-range-track {
+            height: 10px;
+            border-radius: 9px;
+            background: var(--track);
+            box-shadow: inset 0 0 0 1px rgba(150, 180, 255, 0.22);
+        }
 
-            .stepMark {
-                border: none;
-                background: transparent;
-                color: #64748B;
-                font-size: 14px;
-                font-weight: 500;
-                padding: 4px 6px;
-                cursor: pointer;
-                transition: all 0.2s ease;
+        &::-webkit-slider-thumb {
+            width: var(--thumb);
+            height: var(--thumb);
+            margin-top: -11px;
+            border: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle at 34% 28%, #fff, #c9d6f2 38%, #7488b8);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+            appearance: none;
+        }
 
-                @include respond-to('sm') {
-                    font-size: 12.5px;
-                    padding: 2px 4px;
-                }
+        &::-moz-range-thumb {
+            width: var(--thumb);
+            height: var(--thumb);
+            border: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle at 34% 28%, #fff, #c9d6f2 38%, #7488b8);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+        }
 
-                &:hover {
-                    color: #0B1638;
-                    font-weight: 600;
-                    transform: translateY(-1px);
-                }
-
-                &.activeStep {
-                    color: #2563EB;
-                    font-weight: 700;
-                }
-            }
+        &:focus-visible {
+            outline: 2px solid #a9c6ff;
+            outline-offset: 2px;
+            border-radius: 12px;
         }
     }
 
-    // Directional Arrow Divider
-    .arrowWrapper {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #10B981;
-        flex-shrink: 0;
+    .stepsRow {
+        position: relative;
+        height: 36px;
+    }
 
-        @include respond-to('tab') {
-            grid-area: arrow;
-            align-self: center;
+    // Each label sits exactly where the slider handle lands
+    .stepMark {
+        position: absolute;
+        left: calc(var(--thumb) / 2 + var(--mark) * (100% - var(--thumb)));
+        padding: 8px 10px;
+        border: 0;
+        background: none;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.7);
+        transform: translateX(-50%);
+        cursor: pointer;
+        transition: color 0.25s ease;
+
+        &:hover,
+        &.activeStep {
+            color: #f3cd86;
+        }
+    }
+
+    .dial {
+        position: relative;
+        width: 100%;
+        max-width: 540px;
+        aspect-ratio: 1;
+        margin: 0 auto;
+        border-radius: 50%;
+        background: conic-gradient(from 40deg, #f4f7ff, #8c9cc2 9%, #46557c 20%, #c6d2ee 31%, #fff 36%, #7686ae 48%, #36456c 60%, #aebddf 72%, #f4f7ff 80%, #6b7ba5 90%, #f4f7ff);
+        box-shadow: 0 50px 90px -20px rgba(0, 0, 0, 0.85), inset 0 0 0 2px rgba(255, 255, 255, 0.4);
+        container-type: inline-size;
+
+        @include respond-to('md') {
+            max-width: 460px;
+        }
+
+        // Face
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 4.8%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 30%, #17377f, #0a1c4d 48%, #050d2a);
+            box-shadow: inset 0 14px 40px rgba(0, 0, 0, 0.85), inset 0 0 0 3px #04091c, 0 0 0 2px rgba(255, 255, 255, 0.35);
+        }
+
+        // Crystal reflection
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 5.5%;
+            border-radius: 50%;
+            background: linear-gradient(150deg, rgba(255, 255, 255, 0.2), transparent 34%);
+            pointer-events: none;
         }
 
         svg {
-            display: block;
-            animation: pulseArrow 2.2s infinite ease-in-out;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
         }
     }
 
-    // Right: Your Income Per Month
-    .incomeCard {
-        flex: 0 0 220px;
-        text-align: right;
+    .tick,
+    .tickOn {
+        stroke: rgba(93, 120, 184, 0.55);
+        transition: stroke 0.35s ease;
+    }
 
-        @include respond-to('lg') {
-            flex: 0 0 190px;
-        }
+    .tickOn {
+        stroke: #f0c06a;
+    }
 
-        @include respond-to('tab') {
-            grid-area: income;
-            flex: none;
-            text-align: right;
-        }
+    .needle {
+        fill: #f0c06a;
+        transform-origin: 270px 270px;
+        transition: transform 0.5s cubic-bezier(0.3, 1.25, 0.5, 1);
+    }
 
-        .incomeNumber {
-            color: #0B1638;
-            font-size: clamp(40px, 4.4vw, 58px);
+    .reading {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-top: 2.6cqw;
+
+        strong {
+            font-size: 14cqw;
             font-weight: 800;
             line-height: 1;
-            letter-spacing: -1.5px;
-            margin-bottom: 10px;
-            white-space: nowrap;
-
-            @include respond-to('sm') {
-                font-size: clamp(26px, 7.5vw, 34px);
-                margin-bottom: 6px;
-            }
+            letter-spacing: -0.045em;
         }
 
-        .statLabel {
-            color: #64748B;
-            font-size: 14px;
-            line-height: 1.35;
-            font-weight: 600;
-            max-width: 170px;
-            margin-left: auto;
-
-            @include respond-to('sm') {
-                font-size: 12.5px;
-            }
+        span {
+            margin: 8px 0 3cqw;
+            font-size: max(13.5px, 3cqw);
+            color: rgba(255, 255, 255, 0.8);
         }
 
-        .rateBadge {
-            display: inline-block;
-            margin-top: 8px;
-            background: rgba(16, 185, 129, 0.1);
-            color: #059669;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 3px 10px;
-            border-radius: 999px;
-
-            @include respond-to('sm') {
-                font-size: 11px;
-                padding: 2px 8px;
-            }
+        em {
+            font-size: max(13px, 2.6cqw);
+            font-style: normal;
+            font-weight: 700;
+            color: #f3cd86;
         }
     }
 
-    // Bottom Call to Action Strip
     .bottomCta {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 24px;
-        margin-top: 36px;
+        gap: 28px;
+        margin-top: 76px;
+        padding-top: 32px;
+        border-top: 1px solid rgba(150, 180, 255, 0.2);
 
-        @include respond-to('md') {
+        h4 {
+            margin: 0 0 4px;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: -0.015em;
+            color: #FFFFFF;
+        }
+
+        p {
+            margin: 0;
+            font-size: 15.5px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.76);
+        }
+
+        @include respond-to('tab') {
             flex-direction: column;
-            text-align: center;
-            gap: 20px;
-        }
-
-        .ctaText {
-            h4 {
-                color: #0B1638;
-                font-size: 18px;
-                font-weight: 700;
-                margin: 0 0 4px 0;
-
-                @include respond-to('sm') {
-                    font-size: 16px;
-                }
-            }
-
-            p {
-                color: #64748B;
-                font-size: 14px;
-                margin: 0;
-
-                @include respond-to('sm') {
-                    font-size: 13px;
-                }
-            }
-        }
-
-        .ctaAction {
-            flex-shrink: 0;
-
-            @include respond-to('md') {
-                width: 100%;
-
-                a,
-                button,
-                > div {
-                    width: 100%;
-                }
-            }
+            align-items: flex-start;
+            margin-top: 52px;
         }
     }
-}
 
-@keyframes pulseArrow {
-    0%, 100% {
-        transform: translateX(0);
-        opacity: 0.85;
-    }
-    50% {
-        transform: translateX(3px);
-        opacity: 1;
+    @media (prefers-reduced-motion: reduce) {
+        .needle,
+        .tick,
+        .tickOn {
+            transition: none;
+        }
     }
 }

@@ -1,106 +1,209 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import classNames from 'classnames';
+import {
+    AnimatePresence,
+    motion,
+    useInView,
+    useReducedMotion,
+    useSpring,
+    useTransform,
+} from 'framer-motion';
+import SectionHeader from '@/components/sectionHeader';
+import Platform from './platform';
 import styles from './ourValues.module.scss';
 
+// The images are trimmed to the object, so every one stands on the same floor line.
+// `size` is the object's height as a share of the tallest one.
 const VALUES_DATA = [
     {
         title: 'Precision',
         desc: 'Every published number is a commitment, not a marketing range',
-        image: '/assets/images/company/Precision.png',
+        image: '/assets/images/company/value-precision.webp',
+        width: 545,
+        height: 671,
+        size: 0.96,
         tag: 'Absolute Accuracy',
     },
     {
         title: 'Security',
         desc: 'Segregated funds and strong account security as a baseline, not a premium feature',
-        image: '/assets/images/company/Security.png',
+        image: '/assets/images/company/value-security.webp',
+        width: 639,
+        height: 795,
+        size: 1,
         tag: 'Tier-1 Protection',
     },
     {
         title: 'Transparency',
         desc: 'No condition buried in fine print',
-        image: '/assets/images/company/Transparency.png',
+        image: '/assets/images/company/value-transparency.webp',
+        width: 699,
+        height: 751,
+        size: 0.94,
         tag: 'Zero Hidden Fees',
     },
     {
         title: 'Longevity',
         desc: 'We’d rather keep traders for years than chase quick sign-ups',
-        image: '/assets/images/company/Longevity.png',
+        image: '/assets/images/company/value-longevity.webp',
+        width: 728,
+        height: 780,
+        size: 0.97,
         tag: 'Sustainable Partnerships',
     },
 ];
 
-const cardVariants = {
-    hidden: { opacity: 0, y: 40, scale: 0.95 },
-    visible: (index) => ({
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        transition: {
-            duration: 0.75,
-            delay: (index % 2) * 0.15,
-            ease: [0.16, 1, 0.3, 1],
-        },
-    }),
-};
+const COUNT = VALUES_DATA.length;
+const EASE = [0.16, 1, 0.3, 1];
+
+/** One object on the orbit. `turn` counts quarter turns; the object at angle 0 is in front. */
+function OrbitObject({ item, index, turn, onSelect }) {
+    const angle = (t) => ((index - t) / COUNT) * Math.PI * 2;
+    // 1 in front, 0.5 at the sides, 0 at the back
+    const depth = (t) => (Math.cos(angle(t)) + 1) / 2;
+
+    const transform = useTransform(turn, (t) => {
+        const d = depth(t);
+        const x = Math.sin(angle(t)).toFixed(4);
+        const back = ((d - 1) * 120).toFixed(3); // platform units
+        const scale = (0.18 + d * 0.82).toFixed(4);
+        return `translate(calc(-50% + ${x} * var(--orbit)), calc(${back} * var(--u))) scale(${scale})`;
+    });
+    const opacity = useTransform(turn, (t) => Math.min(1, Math.max(0, (depth(t) - 0.2) / 0.28)).toFixed(3));
+    const zIndex = useTransform(turn, (t) => 2 + Math.round(depth(t) * 10));
+    const pointerEvents = useTransform(turn, (t) => (depth(t) > 0.35 ? 'auto' : 'none'));
+
+    return (
+        <motion.div
+            className={styles.object}
+            style={{ transform, opacity, zIndex, pointerEvents, '--size': item.size }}
+            onTap={onSelect}
+        >
+            <img
+                src={item.image}
+                alt=""
+                width={item.width}
+                height={item.height}
+                draggable={false}
+                decoding="async"
+            />
+        </motion.div>
+    );
+}
 
 export default function OurValues() {
+    const showcaseRef = useRef(null);
+    const inView = useInView(showcaseRef, { amount: 0.35 });
+    const reduceMotion = useReducedMotion();
+
+    // unbounded, so the ring always keeps turning the short way round
+    const [turn, setTurn] = useState(0);
+    // the tour stops for good once the visitor takes over
+    const [touring, setTouring] = useState(true);
+    const active = ((turn % COUNT) + COUNT) % COUNT;
+
+    const spin = useSpring(0, { stiffness: 62, damping: 17, mass: 1 });
+
+    useEffect(() => {
+        if (reduceMotion) spin.jump(turn);
+        else spin.set(turn);
+    }, [turn, reduceMotion, spin]);
+
+    const step = (by) => {
+        setTouring(false);
+        setTurn((t) => t + by);
+    };
+
+    const select = (index) => {
+        const ahead = (index - active + COUNT) % COUNT;
+        step(ahead > COUNT / 2 ? ahead - COUNT : ahead);
+    };
+
+    const value = VALUES_DATA[active];
+
     return (
-        <section className={styles.ourValues}>
-            <div className="container-xl">
-                <div className={styles.titleWrap}>
-                    <motion.div
-                        className={styles.badge}
-                        initial={{ opacity: 0, y: 15 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                    >
-                        <span>Foundational Pillars</span>
-                    </motion.div>
+        <section className={styles.ourValues} aria-labelledby="our-values-title">
+            <div className="container-md">
+                <SectionHeader
+                    id="our-values-title"
+                    className={styles.header}
+                    badge="Foundational Pillars"
+                    title="Our"
+                    highlight="Values"
+                />
+            </div>
 
-                    <motion.h2
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                        Our Values
-                    </motion.h2>
-                </div>
-
-                <div className={styles.grid}>
-                    {VALUES_DATA.map((item, index) => (
+            <div
+                ref={showcaseRef}
+                className={classNames(styles.showcase, {
+                    [styles.touring]: touring && !reduceMotion,
+                    [styles.running]: inView,
+                })}
+            >
+                <motion.div
+                    className={styles.stage}
+                    aria-hidden="true"
+                    onPanEnd={(_, { offset }) => {
+                        if (Math.abs(offset.x) > 45 && Math.abs(offset.x) > Math.abs(offset.y)) {
+                            step(offset.x < 0 ? 1 : -1);
+                        }
+                    }}
+                >
+                    <AnimatePresence initial={false}>
                         <motion.div
-                            key={item.title}
-                            className={styles.cardBox}
-                            custom={index}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, amount: 0.2 }}
-                            variants={cardVariants}
-                            whileHover={{
-                                y: -6,
-                                transition: { duration: 0.25 },
-                            }}
+                            key={value.title}
+                            className={styles.word}
+                            initial={{ opacity: 0, y: reduceMotion ? 0 : 70 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: reduceMotion ? 0 : -50 }}
+                            transition={{ duration: 0.8, ease: EASE }}
                         >
-                            <div className={styles.textWrap}>
-                                <div className={styles.tag}>{item.tag}</div>
-                                <h3>{item.title}</h3>
-                                <p>{item.desc}</p>
-                            </div>
-
-                            <div className={styles.imgWrap}>
-                                <motion.img
-                                    src={item.image}
-                                    alt={`${item.title} 3D Vector`}
-                                    whileHover={{ scale: 1.04 }}
-                                    transition={{ duration: 0.3 }}
-                                />
-                            </div>
+                            {value.title}
                         </motion.div>
+                    </AnimatePresence>
+
+                    <Platform className={styles.platform} turn={spin} quarters={COUNT} />
+
+                    {VALUES_DATA.map((item, index) => (
+                        <OrbitObject
+                            key={item.title}
+                            item={item}
+                            index={index}
+                            turn={spin}
+                            onSelect={() => index !== active && select(index)}
+                        />
                     ))}
+                </motion.div>
+
+                <div className="container-md">
+                    <ul className={styles.rail}>
+                        {VALUES_DATA.map((item, index) => (
+                            <li
+                                key={item.title}
+                                className={classNames(styles.value, { [styles.active]: index === active })}
+                            >
+                                <span className={styles.track} aria-hidden="true">
+                                    <span
+                                        className={styles.progress}
+                                        onAnimationEnd={() => setTurn((t) => t + 1)}
+                                    />
+                                </span>
+                                <span className={styles.tag}>{item.tag}</span>
+                                <h3>
+                                    <button
+                                        type="button"
+                                        aria-pressed={index === active}
+                                        onClick={() => select(index)}
+                                    >
+                                        {item.title}
+                                    </button>
+                                </h3>
+                                <p>{item.desc}</p>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </div>
         </section>
