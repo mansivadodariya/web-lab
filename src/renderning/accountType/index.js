@@ -4,7 +4,7 @@ import AccountTypePlan from './accountTypePlan';
 import FullComparison from './fullComparison';
 import HowToStart from './howToStart';
 import FlexibleFunding from './flexibleFunding';
-import VisionSection from './visionSection';
+import VisionSection from '../company/visionSection';
 
 export default function AccountType() {
     return (

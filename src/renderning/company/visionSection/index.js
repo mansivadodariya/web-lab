@@ -9,7 +9,13 @@ import GlassPanel from './glassPanel';
 
 const TRUST = ['Fast execution', 'Secure funds', '24/7 support'];
 
-export default function VisionSection() {
+// The object shown in the glass. Pages can pass their own picture; everything else stays the same.
+//   src, width, height   the picture and its real size
+//   zoom                 how much bigger than the coin's box it is drawn (wide pictures need more)
+const GOLD_COIN = { src: '/assets/images/company/vision-gold-coin.webp', width: 900, height: 900 };
+
+export default function VisionSection({ image = GOLD_COIN }) {
+    const isCoin = image.src === GOLD_COIN.src;
     const cardRef = useRef(null);
 
     return (
@@ -79,7 +85,7 @@ export default function VisionSection() {
                         </motion.ul>
                     </div>
 
-                    {/* Gold FIFO coin set inside the glass */}
+                    {/* The gold FIFO coin, or the page's own object, set inside the glass */}
                     <motion.div
                         className={styles.stage}
                         aria-hidden="true"
@@ -88,14 +94,15 @@ export default function VisionSection() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        <span className={styles.shadow} />
+                        {isCoin && <span className={styles.shadow} />}
                         <Image
-                            className={styles.coin}
-                            src="/assets/images/company/vision-gold-coin.webp"
+                            className={`${styles.coin} ${isCoin ? '' : styles.object}`}
+                            style={isCoin ? undefined : { '--zoom': image.zoom ?? 1, '--ratio': image.width / image.height }}
+                            src={image.src}
                             alt=""
-                            width={900}
-                            height={900}
-                            sizes="(max-width: 568px) 320px, 480px"
+                            width={image.width}
+                            height={image.height}
+                            sizes={isCoin ? '(max-width: 568px) 320px, 480px' : '(max-width: 568px) 420px, 680px'}
                         />
                     </motion.div>
 

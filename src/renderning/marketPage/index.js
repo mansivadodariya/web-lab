@@ -10,7 +10,7 @@ import MarketWhyTrade from './whyTrade';
 import MarketBestPlatforms from './bestPlatforms';
 import MarketInstrumentsPricing from './instrumentsPricing';
 import HowToStart from '@/renderning/forex/howToStart';
-import VisionSection from '@/renderning/forex/visionSection';
+import VisionSection from '@/renderning/company/visionSection';
 
 export default function MarketPage({ marketKey }) {
     const data = MARKETS_DATA[marketKey];
@@ -67,7 +67,7 @@ export default function MarketPage({ marketKey }) {
             <HowToStart steps={data.howToStart} />
 
             {/* 8. Your Vision. Our Execution. */}
-            <VisionSection />
+            <VisionSection image={{ src: '/assets/images/crypto_3d_transparent.png', width: 1024, height: 1024 }} />
         </main>
     );
 }

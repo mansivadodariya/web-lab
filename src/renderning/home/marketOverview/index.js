@@ -18,7 +18,7 @@ const icon = (children) => (
 const MARKETS = [
     {
         id: 'forex',
-        title: 'FOREX',
+        title: 'Forex',
         description: 'Access major, minor, and selected exotic currency pairs with deep liquidity and competitive spreads.',
         href: '/forex',
         icon: icon(

@@ -6,7 +6,6 @@ $navy: #0b1220;
 $blue: #3b82f6;
 $blue-dark: #2563eb;
 $blue-deep: #1d4ed8;
-$gold: #d9ab20;
 $muted: #64748b;
 $line: #e6ebf3;
 $ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -18,7 +17,7 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
     padding-inline: 20px;
     background: #ffffff;
     color: $navy;
-    overflow: clip; // clip, not hidden, so the topic column can stay sticky
+    overflow: clip;
 
     @include respond-to('sm') { padding-inline: 16px; }
 
@@ -68,53 +67,26 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
         white-space: nowrap;
     }
 
-    // ── Two columns ────────────────────────────────────────────
+    // ── One centered column ────────────────────────────────────
     .layout {
-        display: grid;
-        grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
-        align-items: start;
-        gap: 72px;
-
-        @include respond-to('lg') { gap: 48px; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
-        @include respond-to('md') { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    }
-
-    .side,
-    .main {
-        min-width: 0;
-    }
-
-    .side {
-        position: sticky;
-        top: 120px;
-
-        @include respond-to('md') { position: static; }
-    }
-
-    .side .header {
-        margin-bottom: 32px;
-
-        @include respond-to('md') { margin-bottom: 24px; }
+        width: 100%;
+        max-width: 860px;
+        margin-inline: auto;
     }
 
     // ── Topics ─────────────────────────────────────────────────
     .topics {
         display: flex;
-        flex-direction: column;
-        gap: 4px;
-        margin-bottom: 28px;
-        padding: 6px;
-        border: 1px solid $line;
-        border-radius: 20px;
-        background: #f8fafd;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 18px;
 
-        @include respond-to('md') {
-            flex-direction: row;
-            gap: 8px;
-            margin-bottom: 0;
-            padding: 0;
-            border: 0;
-            background: none;
+        // one row to swipe on phones, where the pills would take three
+        @include respond-to('sm') {
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            margin-bottom: 10px;
             overflow-x: auto;
             scrollbar-width: none;
 
@@ -124,20 +96,21 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
 
     .topic {
         display: flex;
+        flex-shrink: 0;
         align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 12px 14px 12px 16px;
-        border: 0;
-        border-radius: 14px;
-        background: transparent;
+        gap: 10px;
+        min-height: 44px;
+        padding: 6px 10px 6px 16px;
+        border: 1px solid $line;
+        border-radius: 999px;
+        background: #ffffff;
         font: inherit;
-        font-size: 14.5px;
+        font-size: 15px;
         font-weight: 500;
         color: #475569;
-        text-align: left;
+        white-space: nowrap;
         cursor: pointer;
-        transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+        transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 
         em {
             min-width: 26px;
@@ -152,25 +125,17 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
             transition: background 0.25s ease, color 0.25s ease;
         }
 
-        &:hover { background: #ffffff; color: $navy; }
+        &:hover { border-color: #cfdaeb; color: $navy; }
 
         &:focus-visible {
             outline: 2px solid $blue;
-            outline-offset: 2px;
-        }
-
-        @include respond-to('md') {
-            flex-shrink: 0;
-            padding: 9px 10px 9px 16px;
-            border: 1px solid $line;
-            border-radius: 999px;
-            background: #ffffff;
-            white-space: nowrap;
+            outline-offset: -2px;
         }
     }
 
-    .topicActive {
-        background: #ffffff;
+    .topicActive,
+    .topicActive:hover {
+        border-color: rgba(59, 130, 246, 0.45);
         color: $navy;
         font-weight: 600;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 20px -12px rgba(37, 99, 235, 0.35);
@@ -179,76 +144,6 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
             background: $blue-dark;
             color: #ffffff;
         }
-
-        @include respond-to('md') {
-            border-color: rgba(59, 130, 246, 0.45);
-        }
-    }
-
-    // ── Quick help ─────────────────────────────────────────────
-    .quickHelp {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 16px;
-        border-radius: 20px;
-        background: linear-gradient(135deg, #0a1124 0%, #13265a 100%);
-        color: #ffffff;
-        text-decoration: none;
-        box-shadow: 0 20px 40px -24px rgba(15, 23, 42, 0.7);
-        transition: transform 0.35s $ease;
-
-        &:hover {
-            transform: translateY(-2px);
-
-            .quickArrow {
-                background: $gold;
-                transform: rotate(-45deg);
-            }
-        }
-
-        &:focus-visible {
-            outline: 2px solid $blue;
-            outline-offset: 3px;
-        }
-
-        @include respond-to('md') { display: none; }
-    }
-
-    .quickIcon {
-        display: grid;
-        place-items: center;
-        width: 42px;
-        height: 42px;
-        flex-shrink: 0;
-        border-radius: 13px;
-        background: rgba(96, 165, 250, 0.16);
-        color: #93c5fd;
-
-        svg { width: 20px; height: 20px; }
-    }
-
-    .quickText {
-        display: flex;
-        flex: 1;
-        flex-direction: column;
-        gap: 2px;
-
-        b { font-size: 14.5px; font-weight: 600; }
-        small { font-size: 12.5px; color: rgba(255, 255, 255, 0.62); }
-    }
-
-    .quickArrow {
-        display: grid;
-        place-items: center;
-        width: 34px;
-        height: 34px;
-        flex-shrink: 0;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.1);
-        transition: background 0.3s ease, transform 0.35s $ease;
-
-        svg { width: 15px; height: 15px; }
     }
 
     // ── Search ─────────────────────────────────────────────────
@@ -720,66 +615,7 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 // ── Fit the screen ──────────────────────────────────────────────
 .faqSection {
-    .layout {
-        gap: 56px;
-
-        @include respond-to('lg') { gap: 40px; }
-        @include respond-to('md') { gap: 10px; }
-
-        // phones held sideways: heading left, questions right
-        @include landscape-phone {
-            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-            gap: 20px;
-        }
-    }
-
-    .side {
-        top: var(--nav-clear);
-
-        .header {
-            margin-bottom: var(--sh-gap);
-
-            // room for the whole title on one line
-            @media (min-width: 701px) and (max-width: 1024px) and (min-height: 501px) {
-                br { display: none; }
-            }
-        }
-    }
-
-    .topics {
-        margin-bottom: 16px;
-
-        @include respond-to('md') {
-            margin-bottom: 0;
-        }
-
-        // two short columns of pills instead of a tall list
-        @include laptop {
-            flex-direction: row;
-            flex-wrap: wrap;
-            margin-bottom: 0;
-            padding: 0;
-            border: 0;
-            background: none;
-        }
-    }
-
-    .topic {
-        min-height: 44px;
-        font-size: 15px;
-
-        @include laptop {
-            padding: 6px 10px 6px 14px;
-            border: 1px solid $line;
-            border-radius: 999px;
-            background: #ffffff;
-        }
-    }
-
-    // the support strip right below says the same
-    .quickHelp {
-        @include laptop { display: none; }
-    }
+    .header { margin-bottom: var(--sh-gap); }
 
     .search {
         height: 48px;

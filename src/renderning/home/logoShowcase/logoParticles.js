@@ -60,8 +60,10 @@ function sample(img, parts, step) {
         for (let gy = 0; gy < h; gy += s) {
             for (let gx = 0; gx < w; gx += s) {
                 // a little jitter: even enough to read as a field, loose enough not to look like a grid
-                const x = Math.min(w - 1, Math.round(gx + s * (0.2 + Math.random() * 0.6)));
-                const y = Math.min(h - 1, Math.round(gy + s * (0.2 + Math.random() * 0.6)));
+                // the rim gets less of it, for a crisp outline
+                const loose = fine ? 0.2 : 0.6;
+                const x = Math.min(w - 1, Math.round(gx + s * (0.5 + (Math.random() - 0.5) * loose)));
+                const y = Math.min(h - 1, Math.round(gy + s * (0.5 + (Math.random() - 0.5) * loose)));
                 if (!inside(x, y)) continue;
                 const edge = isEdge(x, y, 3);
                 if (fine !== edge) continue; // the coarse pass fills, the fine pass draws the rim
@@ -79,10 +81,11 @@ function sample(img, parts, step) {
 /**
  * canvas        the canvas to draw on (sized by CSS)
  * src, parts    the logo image, and where each piece of it goes ({ crop, x, y, w, h }); the whole image if left out
+ * above         an element over the lower part of the canvas; the logo stays above it
  * reducedMotion draw the logo once, still
  * Returns { destroy }.
  */
-export function createLogoParticles({ canvas, src, parts, reducedMotion = false }) {
+export function createLogoParticles({ canvas, src, parts, above, reducedMotion = false }) {
     const ctx = canvas.getContext('2d');
     let particles = [];
     let aspect = 3;
@@ -110,11 +113,12 @@ export function createLogoParticles({ canvas, src, parts, reducedMotion = false 
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
         // as big as the screen allows, the whole logo always in view: clear of the header at the top
-        const top = Math.min(120, Math.max(100, height * 0.14));
-        const bottom = Math.max(24, height * 0.06);
+        const top = height < 500 ? 66 : width < 640 ? 72 : Math.min(120, Math.max(100, height * 0.14));
+        const gap = Math.max(24, height * 0.05);
+        const bottom = gap + (above ? r.bottom - above.getBoundingClientRect().top : 0);
         const side = Math.max(16, width * 0.03);
         const room = height - top - bottom;
-        let w = Math.min(width - side * 2, 1280); // no wider than the header bar
+        let w = Math.min(width - side * 2, 1200);
         let h = w / aspect;
         if (h > room) {
             h = room;
@@ -129,10 +133,10 @@ export function createLogoParticles({ canvas, src, parts, reducedMotion = false 
 
     const build = (points) => {
         particles = points.map((p) => {
-            const spin = -Math.PI / 2 + (Math.random() - 0.5) * 0.6;
+            const spin = -Math.PI / 2 + (Math.random() - 0.5) * (p.edge ? 0.15 : 0.5);
             return {
                 ...p,
-                size: (p.edge ? 1.45 : 1.25) + Math.random() * 0.9,
+                size: p.edge ? 1.35 + Math.random() * 0.3 : 1.35 + Math.random() * 0.8,
                 home: spin, // the angle it settles back to
                 spin,
                 turn: 0, // how fast it is tumbling
@@ -240,7 +244,7 @@ export function createLogoParticles({ canvas, src, parts, reducedMotion = false 
         for (const [colour, path] of groups) {
             ctx.fillStyle = colour;
             ctx.strokeStyle = colour;
-            ctx.globalAlpha = 0.22; // the tinted pane
+            ctx.globalAlpha = 0.34; // the tinted pane
             ctx.fill(path);
             ctx.globalAlpha = 1; // crisp outline
             ctx.lineWidth = 1;
@@ -294,6 +298,7 @@ export function createLogoParticles({ canvas, src, parts, reducedMotion = false 
     }, { threshold: [0, 0.7] });
     const sizes = new ResizeObserver(resize);
 
+    if (above) document.fonts.ready.then(() => !dead && ready && resize()); // its height depends on its font
     canvas.addEventListener('pointermove', onMove, { passive: true });
     canvas.addEventListener('pointerdown', onMove, { passive: true });
     canvas.addEventListener('pointerleave', onLeave);

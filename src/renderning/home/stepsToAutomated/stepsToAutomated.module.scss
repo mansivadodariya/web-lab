@@ -1,2101 +1,899 @@
-@use '../../../scss/main.scss' as *;
-@use '../../../scss/breakpoints/breakpoints.scss' as *;
-@use '../../../scss/fit' as *;
-@use '../../../scss/glass' as *;
+// Three steps as a zigzag down a glass spine: text on one side, a clear glass card on the other.
+// The background is the city picture, coloured in the site's navy gradient.
 
-// The dot breathes; its ring is a scaled copy on ::after, not a box-shadow,
-// so both run on transform and opacity and skip repainting
-@keyframes beaconPulse {
-    0%, 100% { transform: scale(0.95); }
-    70% { transform: scale(1); }
-}
+// The site's navy, as on the terminal section
+$navy-dark: #0a1430;
+$navy-mid: #0f1f4d;
+$navy-light: #1d3a8a;
+$navy: linear-gradient(120deg, $navy-dark 0%, $navy-mid 55%, $navy-light 100%);
 
-@keyframes beaconRing {
-    0% { transform: scale(1); opacity: 0.7; }
-    70%, 100% { transform: scale(3.3); opacity: 0; }
-}
+$shade: $navy-dark; // used for every shadow and scrim
+$ink: #0b2a80; // text on the white controls
 
-// The background's coloured light drifts slowly on its own, mouse or not
-@keyframes orbDriftA {
-    0% { transform: translate3d(0, 0, 0) scale(1); }
-    100% { transform: translate3d(-4%, 3%, 0) scale(1.08); }
-}
+$stack: 900px; // below this the zigzag becomes one column with the spine on the left
 
-@keyframes glowDrift {
-    0% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(4%, -3%, 0) scale(1.06); }
-    100% { transform: translate3d(-3%, 4%, 0) scale(0.97); }
-}
-
-@keyframes orbDriftB {
-    0% { transform: translate3d(0, 0, 0) scale(1.05); }
-    100% { transform: translate3d(5%, -3%, 0) scale(1); }
-}
-
-// Aurora ribbons flow sideways and swell very slowly
-@keyframes auroraFlowA {
-    0% { transform: translate3d(-5%, 2%, 0) rotate(-13deg) scale(1, 0.9); opacity: 0.75; }
-    50% { opacity: 1; }
-    100% { transform: translate3d(5%, -2%, 0) rotate(-9deg) scale(1.08, 1.15); opacity: 0.8; }
-}
-
-@keyframes auroraFlowB {
-    0% { transform: translate3d(4%, -1%, 0) rotate(-18deg) scale(1.05, 1); opacity: 0.6; }
-    100% { transform: translate3d(-4%, 3%, 0) rotate(-14deg) scale(0.95, 1.2); opacity: 1; }
-}
-
-// Volumetric light breathes
-@keyframes shaftBreath {
-    0%, 100% { opacity: 0.65; }
-    50% { opacity: 1; }
-}
-
-// Particles rise one tile, then loop seamlessly
-@keyframes dustRise {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(0, calc(var(--tile) * -1), 0); }
-}
-
-@mixin beacon {
+.stepsSection {
     position: relative;
-    animation: beaconPulse 2s infinite ease-in-out;
+    isolation: isolate;
+    overflow-x: clip; // clip, not hidden: hidden would stop the stage from pinning
+    background: $navy;
+    color: #fff;
+}
 
+// ── Background ────────────────────────────────────────────────────
+// The picture stays pinned to the screen while the steps scroll over it
+.photo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    // the top fades in from the black section above, the bottom settles into the navy
     &::after {
         content: '';
         position: absolute;
         inset: 0;
-        border-radius: inherit;
-        background: inherit;
-        animation: beaconRing 2s infinite ease-in-out;
+        background:
+            linear-gradient(180deg, #000 0, rgba(0, 0, 0, 0.72) 90px, rgba(0, 0, 0, 0) 340px),
+            linear-gradient(180deg, rgba(#060c1f, 0) calc(100% - 260px), rgba(#060c1f, 0.92) 100%);
     }
 }
 
-// The section is a tall scroll track; .pin stays on screen while the steps change.
-// overflow: clip (not hidden) so the sticky .pin still sticks.
-.stepsSection {
-    --steps: 3;
+.photoPin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100lvh;
+    background: url('/assets/images/home/steps-city.webp') 50% 42% / cover no-repeat;
+    filter: saturate(1.1) contrast(1.12) brightness(0.6);
 
-    // short lines, clear of the card that pops out of the monitor
-    @media (min-width: 1025px) {
-        --sh-text-width: 620px;
-    }
-
-    position: relative;
-    height: calc(100dvh + var(--steps) * 75dvh);
-    background-color: #05080E;
-    color: #FFFFFF;
-    overflow: clip;
-
-    &.static {
-        height: auto;
-    }
-
-    // ── Pinned stage ───────────────────────────────────────────
-    .pin {
-        position: sticky;
-        top: 0;
-        @include section-fit;
-        overflow: clip; // the glows only; the content always has room
-    }
-
-    &.static .pin {
-        position: relative;
-        height: auto;
-    }
-
-    // ── Background: cinematic midnight-blue atmosphere ─────────
-    // Back to front: near-black navy base → volumetric haze → aurora ribbons →
-    // large electric-blue / indigo light sources → a soft light shaft → two depths of
-    // fine particles → a vignette that keeps the edges and the heading area dark → grain.
-    // --mx / --my (-1..1) come from useSoftPointer in index.js. Every layer moves a little
-    // against the mouse, nearer layers more, so it reads as depth. Only transform and
-    // opacity animate; soft edges come from gradients, not filters.
-    .scenery {
-        --mx: 0;
-        --my: 0;
+    // takes the picture's colours and puts the site's navy in their place
+    &::before {
+        content: '';
         position: absolute;
         inset: 0;
+        background: $navy;
+        mix-blend-mode: color;
+    }
+
+    // a dark tint and the navy gradient laid over the picture, so the city is a texture in it
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(rgba(1, 4, 14, 0.5), rgba(1, 4, 14, 0.5)),
+            linear-gradient(120deg, rgba($navy-dark, 0.86) 0%, rgba($navy-mid, 0.66) 55%, rgba($navy-light, 0.42) 100%);
+    }
+}
+
+// Everything the section shows. Plain layout by default; .pinned (below) makes it stick to the screen
+.stage {
+    position: relative;
+    padding: clamp(84px, 13vh, 132px) 0 clamp(64px, 9vh, 100px);
+}
+
+.inner {
+    position: relative;
+}
+
+// ── Pinned: the stage holds still for 350vh of scrolling, only the track moves ──
+.pinned {
+    height: 350vh;
+
+    .stage {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100svh;
+        padding: 0;
         overflow: hidden;
-        pointer-events: none;
-        background:
-            radial-gradient(120% 70% at 50% 120%, #07102e 0%, transparent 60%),
-            linear-gradient(180deg, #02030a 0%, #030716 30%, #050b22 68%, #03050f 100%);
-
-        // :where keeps this generic rule weak, so each layer below can set its own box
-        > :where(i) {
-            position: absolute;
-            inset: 0;
-            display: block;
-        }
     }
 
-    // Farthest: volumetric haze. Wide, low-alpha pools of blue that diffuse into each other,
-    // so the light sources in front sit in air rather than on a flat colour.
-    .haze {
-        inset: -60px;
-        transform: translate3d(calc(var(--mx) * -6px), calc(var(--my) * -4px), 0);
-        will-change: transform;
-
-        &::before,
-        &::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-        }
-
-        // Blue diffusion around the device, fading up into the dark
-        &::before {
-            background:
-                radial-gradient(48% 55% at 70% 62%, rgba(29, 78, 216, 0.26), rgba(30, 58, 138, 0.1) 45%, transparent 72%),
-                radial-gradient(70% 40% at 60% 100%, rgba(30, 64, 175, 0.22), transparent 70%),
-                radial-gradient(30% 28% at 88% 18%, rgba(37, 99, 235, 0.12), transparent 70%);
-            animation: orbDriftA 30s ease-in-out infinite alternate;
-        }
-
-        // Indigo along the left edge and the floor
-        &::after {
-            background:
-                radial-gradient(40% 60% at -2% 62%, rgba(67, 56, 202, 0.24), transparent 72%),
-                radial-gradient(60% 34% at 18% 104%, rgba(55, 48, 163, 0.28), transparent 70%),
-                radial-gradient(40% 30% at 50% 110%, rgba(49, 46, 129, 0.2), transparent 70%);
-            animation: orbDriftB 36s ease-in-out infinite alternate;
-        }
-    }
-
-    // Aurora: two long, thin, tilted ribbons of blue light that flow slowly sideways.
-    // They run below the heading, through the cards and behind the device.
-    .aurora {
-        inset: -20% -30%;
-        transform: translate3d(calc(var(--mx) * -10px), calc(var(--my) * -6px), 0);
-        will-change: transform;
-        mask-image: linear-gradient(180deg, transparent 22%, #000 48%, #000 82%, transparent 100%);
-
-        &::before,
-        &::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            transform-origin: 50% 50%;
-        }
-
-        &::before {
-            background:
-                radial-gradient(46% 7% at 52% 58%, rgba(96, 165, 250, 0.16), rgba(59, 130, 246, 0.06) 55%, transparent 100%),
-                radial-gradient(40% 12% at 56% 60%, rgba(37, 99, 235, 0.12), transparent 100%);
-            animation: auroraFlowA 26s ease-in-out infinite alternate;
-        }
-
-        &::after {
-            background:
-                radial-gradient(38% 5% at 46% 66%, rgba(129, 140, 248, 0.11), transparent 100%),
-                radial-gradient(34% 10% at 60% 64%, rgba(59, 130, 246, 0.08), transparent 100%);
-            animation: auroraFlowB 34s ease-in-out infinite alternate;
-        }
-    }
-
-    // Large soft light sources; the gradient sits on ::before so it can drift slowly
-    // on its own while the element itself follows the mouse.
-    .glow {
-        inset: auto;
-        left: var(--x);
-        top: var(--y);
-        width: var(--w);
-        height: var(--h);
-        transform: translate3d(calc(var(--mx) * var(--px)), calc(var(--my) * var(--px) * 0.6), 0);
-        will-change: transform;
-
-        &::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            background: var(--paint);
-            animation: glowDrift var(--dur) ease-in-out infinite alternate;
-        }
-    }
-
-    // Main: electric blue with a soft pale core, centred behind the device
-    .glowA {
-        --x: 40%;
-        --y: 26%;
-        --w: 60vw;
-        --h: 52vw;
-        --px: -14px;
-        --dur: 24s;
-        --paint:
-            radial-gradient(closest-side at 55% 48%, rgba(147, 197, 253, 0.2), transparent 42%),
-            radial-gradient(closest-side, rgba(37, 99, 235, 0.46), rgba(29, 78, 216, 0.18) 48%, rgba(30, 58, 138, 0.06) 72%, transparent 100%);
-    }
-
-    // Secondary: deeper blue, high on the right, kept away from the heading
-    .glowB {
-        --x: 66%;
-        --y: -18%;
-        --w: 44vw;
-        --h: 40vw;
-        --px: -10px;
-        --dur: 30s;
-        --paint: radial-gradient(closest-side, rgba(37, 99, 235, 0.26), rgba(30, 64, 175, 0.08) 55%, transparent 100%);
-    }
-
-    // Indigo, low on the left, under the steps
-    .glowC {
-        --x: -18%;
-        --y: 46%;
-        --w: 56vw;
-        --h: 52vw;
-        --px: -8px;
-        --dur: 36s;
-        --paint: radial-gradient(closest-side, rgba(67, 56, 202, 0.34), rgba(55, 48, 163, 0.1) 55%, transparent 100%);
-    }
-
-    // Volumetric light: faint diagonal shafts falling from the top right onto the device
-    .shaft {
-        inset: -10% -5% 0 28%;
-        transform: translate3d(calc(var(--mx) * -12px), calc(var(--my) * -6px), 0);
-        background:
-            linear-gradient(112deg, transparent 34%, rgba(96, 165, 250, 0.06) 44%, transparent 56%),
-            linear-gradient(122deg, transparent 44%, rgba(59, 130, 246, 0.05) 52%, transparent 62%),
-            linear-gradient(104deg, transparent 54%, rgba(147, 197, 253, 0.035) 60%, transparent 68%);
-        mask-image: radial-gradient(70% 75% at 62% 30%, #000 15%, transparent 72%);
-        mix-blend-mode: screen;
-        animation: shaftBreath 14s ease-in-out infinite;
-    }
-
-    // Fine floating particles in two depths. The tile drifts up by exactly one tile and
-    // loops; the element itself follows the mouse. Masked so they thin out at the edges
-    // and stay sparse behind the heading.
-    .dust {
-        transform: translate3d(calc(var(--mx) * var(--px)), calc(var(--my) * var(--px)), 0);
-        mask-image:
-            radial-gradient(90% 80% at 50% 60%, #000 35%, transparent 85%);
-
-        &::before {
-            content: '';
-            position: absolute;
-            inset: 0 0 calc(var(--tile) * -1) 0;
-            background-size: var(--tile) var(--tile);
-            animation: dustRise var(--dur) linear infinite;
-            will-change: transform;
-        }
-    }
-
-    .dustFar {
-        --tile: 220px;
-        --px: -4px;
-        --dur: 70s;
-        opacity: 0.55;
-
-        &::before {
-            background-image:
-                radial-gradient(circle at 18px 34px, rgba(191, 219, 254, 0.7) 0 0.6px, transparent 1.2px),
-                radial-gradient(circle at 96px 12px, rgba(191, 219, 254, 0.5) 0 0.5px, transparent 1.1px),
-                radial-gradient(circle at 160px 88px, rgba(147, 197, 253, 0.6) 0 0.6px, transparent 1.2px),
-                radial-gradient(circle at 54px 140px, rgba(191, 219, 254, 0.45) 0 0.5px, transparent 1.1px),
-                radial-gradient(circle at 128px 176px, rgba(165, 180, 252, 0.5) 0 0.6px, transparent 1.2px),
-                radial-gradient(circle at 200px 204px, rgba(191, 219, 254, 0.4) 0 0.5px, transparent 1.1px);
-        }
-    }
-
-    .dustNear {
-        --tile: 340px;
-        --px: -12px;
-        --dur: 48s;
-        opacity: 0.5;
-
-        &::before {
-            background-image:
-                radial-gradient(circle at 40px 70px, rgba(219, 234, 254, 0.75) 0 0.9px, transparent 1.8px),
-                radial-gradient(circle at 250px 30px, rgba(147, 197, 253, 0.6) 0 0.8px, transparent 1.7px),
-                radial-gradient(circle at 180px 230px, rgba(191, 219, 254, 0.65) 0 1px, transparent 2px),
-                radial-gradient(circle at 300px 300px, rgba(165, 180, 252, 0.5) 0 0.8px, transparent 1.7px);
-        }
-    }
-
-    // Keeps the frame cinematic: dark top under the navbar, a dim pool behind the
-    // heading so the text never sits on bright light, and soft dark corners
-    .vignette {
-        background:
-            radial-gradient(42% 26% at 50% 24%, rgba(2, 4, 12, 0.5), transparent 80%),
-            linear-gradient(180deg, rgba(2, 3, 10, 0.75) 0%, rgba(2, 3, 10, 0) 20%),
-            radial-gradient(130% 100% at 50% 50%, transparent 58%, rgba(1, 2, 8, 0.65) 100%);
-    }
-
-    // Fine grain so the gradients never band
-    .grain {
-        opacity: 0.16;
-        mix-blend-mode: overlay;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
-    }
-
-    // Tablet / mobile: the content stacks and the device sits below the steps, so the
-    // light sources grow and move down to follow it; the shaft and near particles calm down.
-    @include respond-to('md') {
-        .glowA {
-            --x: -10%;
-            --y: 48%;
-            --w: 120vw;
-            --h: 110vw;
-        }
-
-        .glowB {
-            --x: 40%;
-            --y: -6%;
-            --w: 90vw;
-            --h: 80vw;
-        }
-
-        .glowC {
-            --x: -40%;
-            --y: 20%;
-            --w: 100vw;
-            --h: 100vw;
-        }
-
-        .aurora {
-            inset: -10% -60%;
-        }
-
-        .shaft {
-            inset: 0;
-            opacity: 0.6;
-            animation: none;
-        }
-
-        .dustNear {
-            opacity: 0.35;
-        }
+    .photo::after {
+        background: linear-gradient(180deg, #000 0, rgba(0, 0, 0, 0.72) 90px, rgba(0, 0, 0, 0) 340px);
     }
 
     .inner {
-        position: relative;
-        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding-top: clamp(84px, 12vh, 116px);
     }
 
-    // ── Section Header ─────────────────────────────────────────
-    // Shared SectionHeader; the pinned stage only needs it a little tighter on short screens
     .header {
-        margin-bottom: clamp(20px, 4.5svh, 48px);
+        flex: none;
+        margin-bottom: clamp(12px, 2.2vh, 26px);
 
-        @include respond-to('md') {
-            margin-bottom: var(--sh-gap);
+        // short screens and phones: a smaller heading, so a whole step fits under it
+        @media (max-height: 820px), (max-width: $stack) {
+            :is(h1, h2, h3) {
+                font-size: clamp(26px, 3.4vw, 40px);
+                margin-bottom: 6px;
+            }
+
+            p {
+                font-size: 14px;
+                line-height: 1.45;
+            }
+
+            > * {
+                margin-top: 0;
+            }
+
+            > * + * {
+                margin-top: 8px;
+            }
         }
     }
 
-    .headerTitle {
-        font-size: clamp(30px, min(3.8vw, 5.8svh), 54px);
-
-        @include respond-to('md') {
-            font-size: var(--sh-title);
-        }
-
-        @include landscape-phone {
-            font-size: var(--sh-title);
+    .cta {
+        @media (max-height: 820px), (max-width: $stack) {
+            padding: 11px 22px;
+            font-size: 14.5px;
         }
     }
 
-    // ── Ultra-Modern Dark Glass Card ───────────────────────────
-    .glassCard {
+    // sideways stays open so the card shadows are not cut; only top and bottom are clipped
+    .window {
         position: relative;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.045) 0%, rgba(13, 20, 36, 0.75) 100%);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-top: 1px solid rgba(255, 255, 255, 0.2);
-        backdrop-filter: blur(20px);
-        border-radius: 22px;
-        padding: 24px 22px;
-        box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
-        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                    border-color 0.3s ease,
-                    box-shadow 0.3s ease,
-                    background 0.3s ease;
+        flex: 1;
+        min-height: 0;
         overflow: hidden;
-
-        @include respond-to('sm') {
-            padding: 18px 16px;
-            border-radius: 18px;
-        }
-
-        &::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.12) 0%, transparent 60%);
-            opacity: 0;
-            transition: opacity 0.35s ease;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        &:hover {
-            transform: translateY(-5px);
-            border-color: rgba(59, 130, 246, 0.5);
-            border-top-color: #60a5fa;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(17, 28, 54, 0.85) 100%);
-            box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.75), 0 0 25px rgba(59, 130, 246, 0.18);
-
-            &::before {
-                opacity: 1;
-            }
-        }
-
-        .cardHeader {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            margin-bottom: 14px;
-            gap: 12px;
-
-            @include respond-to('sm') {
-                flex-wrap: wrap;
-                gap: 8px;
-            }
-
-            .cardHeaderLeft {
-                display: flex;
-                flex-direction: column;
-                gap: 3px;
-
-                .widgetTag {
-                    font-family: monospace;
-                    font-size: 10.5px;
-                    font-weight: 700;
-                    color: #60a5fa;
-                    letter-spacing: 0.8px;
-                    text-transform: uppercase;
-                }
-
-                .cardTitle {
-                    font-size: 18px;
-                    font-weight: 750;
-                    color: #FFFFFF;
-                    margin: 0;
-                    letter-spacing: -0.3px;
-                }
-            }
-
-            .activePlanBadge,
-            .liveTradeBadge {
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-                font-size: 11px;
-                font-weight: 700;
-                color: #22c55e;
-                background: rgba(34, 197, 94, 0.1);
-                border: 1px solid rgba(34, 197, 94, 0.28);
-                border-radius: 99px;
-                padding: 4px 10px;
-                white-space: nowrap;
-
-                .greenPulse {
-                    width: 6px;
-                    height: 6px;
-                    border-radius: 50%;
-                    background-color: #22c55e;
-                    @include beacon;
-                }
-            }
-
-            .secureBadge {
-                display: inline-flex;
-                align-items: center;
-                gap: 5px;
-                font-size: 11px;
-                font-weight: 600;
-                color: #60a5fa;
-                background: rgba(59, 130, 246, 0.1);
-                border: 1px solid rgba(59, 130, 246, 0.25);
-                border-radius: 99px;
-                padding: 4px 10px;
-                white-space: nowrap;
-            }
-        }
+        overflow-x: visible;
+        overflow-y: clip;
     }
 
-    // ── Widget 1: Plans Grid ───────────────────────────────────
-    .plansGrid {
-        position: relative;
-        z-index: 1;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-        margin-bottom: 14px;
-
-        @include respond-to('sm') {
-            grid-template-columns: 1fr;
-            gap: 10px;
-        }
-
-        .planCol {
-            position: relative;
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 12px 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            transition: all 0.25s ease;
-
-            &.activePlan {
-                background: rgba(59, 130, 246, 0.1);
-                border: 1px solid #3b82f6;
-                box-shadow: 0 0 18px rgba(59, 130, 246, 0.25);
-
-                .popularBadge {
-                    position: absolute;
-                    top: -9px;
-                    right: 8px;
-                    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-                    color: #FFFFFF;
-                    font-size: 9px;
-                    font-weight: 800;
-                    letter-spacing: 0.5px;
-                    padding: 2px 7px;
-                    border-radius: 99px;
-                    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
-                }
-
-                .planTag {
-                    color: #60a5fa;
-                }
-            }
-
-            .planTop {
-                display: flex;
-                flex-direction: column;
-                gap: 2px;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-                padding-bottom: 8px;
-
-                .planTag {
-                    font-size: 10px;
-                    font-weight: 750;
-                    color: rgba(255, 255, 255, 0.6);
-                    letter-spacing: 0.5px;
-                }
-
-                .planPrice {
-                    font-family: monospace;
-                    font-size: 18px;
-                    font-weight: 800;
-                    color: #FFFFFF;
-                }
-            }
-
-            .planFeatures {
-                list-style: none;
-                padding: 0;
-                margin: 0;
-                display: flex;
-                flex-direction: column;
-                gap: 5px;
-
-                li {
-                    font-size: 11px;
-                    color: rgba(255, 255, 255, 0.65);
-                    line-height: 1.35;
-                }
-            }
-        }
+    .track {
+        will-change: transform;
     }
 
-    .cardFooter {
-        position: relative;
-        z-index: 1;
-        padding-top: 12px;
-        border-top: 1px solid rgba(255, 255, 255, 0.06);
-
-        .footerNote {
-            font-size: 11px;
-            color: rgba(255, 255, 255, 0.5);
-        }
+    .steps {
+        gap: clamp(40px, 8vh, 84px);
     }
 
-    // ── Widget 2: Deposit Terminal ─────────────────────────────
-    .depositContent {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-
-        .networkSelector {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-
-            .networkLabel {
-                font-size: 11.5px;
-                color: rgba(255, 255, 255, 0.55);
-            }
-
-            .networkPills {
-                display: flex;
-                gap: 6px;
-
-                .netPill {
-                    font-size: 10.5px;
-                    font-weight: 600;
-                    color: rgba(255, 255, 255, 0.6);
-                    background: rgba(255, 255, 255, 0.04);
-                    border: 1px solid rgba(255, 255, 255, 0.08);
-                    border-radius: 6px;
-                    padding: 3px 8px;
-
-                    &.activeNet {
-                        color: #60a5fa;
-                        background: rgba(59, 130, 246, 0.12);
-                        border-color: rgba(59, 130, 246, 0.35);
-                    }
-                }
-            }
-        }
-
-        .amountInputRow {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(0, 0, 0, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 10px 14px;
-
-            .inputLeft {
-                display: flex;
-                flex-direction: column;
-                gap: 2px;
-
-                .inputLabel {
-                    font-size: 10px;
-                    color: rgba(255, 255, 255, 0.45);
-                    text-transform: uppercase;
-                    letter-spacing: 0.5px;
-                }
-
-                .amountVal {
-                    font-family: monospace;
-                    font-size: 18px;
-                    font-weight: 750;
-                    color: #FFFFFF;
-                }
-            }
-
-            .currencyBadge {
-                display: flex;
-                align-items: center;
-                gap: 6px;
-                background: rgba(38, 161, 123, 0.15);
-                border: 1px solid rgba(38, 161, 123, 0.3);
-                border-radius: 8px;
-                padding: 5px 10px;
-                font-size: 12px;
-                font-weight: 750;
-                color: #26a17b;
-
-                .usdtIcon {
-                    font-weight: 800;
-                    font-size: 14px;
-                }
-            }
-        }
-
-        .depositDetailsRow {
-            display: flex;
-            justify-content: space-between;
-            font-size: 11px;
-            color: rgba(255, 255, 255, 0.55);
-
-            strong {
-                color: #60a5fa;
-                font-weight: 600;
-            }
-        }
-
-        .confirmBtn {
-            width: 100%;
-            height: 44px;
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-            border: 1px solid #3b82f6;
-            color: #FFFFFF;
-            border-radius: 12px;
-            font-size: 13.5px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
-            margin-top: 4px;
-
-            &:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 8px 24px rgba(37, 99, 235, 0.55), 0 0 15px rgba(96, 165, 250, 0.4);
-                border-color: #60a5fa;
-            }
-
-            &:active {
-                transform: translateY(0);
-            }
-        }
+    .text,
+    .glass {
+        will-change: transform, opacity;
     }
 
-    // ── Widget 3: Earnings Real-Time Dashboard ─────────────────
-    .earningsContent {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
+    @media (max-width: $stack) {
+        .text h3 {
+            font-size: 20px;
+            margin: 4px 0 6px;
+        }
 
-        .statRow {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
+        .text p {
+            font-size: 14px;
+            line-height: 1.45;
+        }
 
-            .amountBlock {
-                display: flex;
-                flex-direction: column;
-                gap: 2px;
+        .step {
+            gap: 10px 14px;
+        }
 
-                .amountValue {
-                    font-family: monospace;
-                    font-size: 24px;
-                    font-weight: 850;
-                    color: #FFFFFF;
-                    letter-spacing: -0.5px;
-                }
+        // phones: everything a little tighter, so text and card of one step fit on screen together
+        .inner {
+            padding-top: 76px;
+        }
 
-                .periodLabel {
-                    font-size: 11px;
-                    color: rgba(255, 255, 255, 0.5);
-                }
-            }
+        .header {
+            margin-bottom: 10px;
 
-            .growthBadge {
-                font-family: monospace;
+            p {
                 font-size: 13px;
-                font-weight: 750;
-                color: #22c55e;
-                background: rgba(34, 197, 94, 0.12);
-                border: 1px solid rgba(34, 197, 94, 0.3);
-                border-radius: 8px;
-                padding: 4px 10px;
             }
         }
 
-        .chartContainer {
-            width: 100%;
-            height: 95px;
-            position: relative;
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            overflow: hidden;
+        .glass {
+            padding: 6px;
+        }
 
-            svg {
-                width: 100%;
-                height: 100%;
-                display: block;
+        .tile {
+            padding: 12px;
+        }
+
+        .cardHead {
+            margin-bottom: 10px;
+        }
+
+        .plans {
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .plan {
+            padding: 8px 12px;
+
+            ul {
+                margin-top: 2px;
+            }
+
+            li {
+                font-size: 11.5px;
+                line-height: 1.45;
             }
         }
 
-        .telemetryRow {
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            background: rgba(59, 130, 246, 0.05);
-            border: 1px solid rgba(59, 130, 246, 0.18);
-            border-radius: 10px;
-            padding: 8px 10px;
+        .planPrice {
+            font-size: 18px;
+        }
 
-            .telemetryItem {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 1px;
+        .amountValue {
+            font-size: 26px;
+        }
 
-                .telemetryLabel {
-                    font-size: 10px;
-                    color: rgba(255, 255, 255, 0.5);
-                }
+        .pills,
+        .facts {
+            margin-top: 10px;
+        }
 
-                .telemetryVal {
-                    font-family: monospace;
-                    font-size: 13px;
-                    font-weight: 750;
-                    color: #60a5fa;
-                }
+        .cardBtn {
+            margin-top: 12px;
+            padding: 10px 16px;
+        }
+
+        .chart {
+            height: 48px;
+            margin: 8px 0 10px;
+        }
+
+        .telemetry {
+            gap: 6px;
+
+            > div {
+                padding: 7px 12px;
             }
 
-            .telemetryDivider {
-                width: 1px;
-                height: 20px;
-                background: rgba(255, 255, 255, 0.08);
+            span {
+                font-size: 12px;
             }
         }
     }
+}
 
-    // ── Stage: step list on the left, device on the right ─────
-    .stage {
-        display: grid;
-        grid-template-columns: minmax(280px, 380px) 1fr;
-        align-items: center;
-        gap: clamp(32px, 5vw, 80px);
+.header {
+    margin-bottom: clamp(34px, 5vh, 54px);
+}
 
-        @include respond-to('md') {
-            grid-template-columns: 1fr;
-            gap: 40px;
-        }
+// ── Zigzag ────────────────────────────────────────────────────────
+.track {
+    position: relative;
+}
+
+// the lit part of the spine: grows from the top as the steps scroll past
+.spineFill {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 4px;
+    margin-left: -2px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #fff, #9cc4ff);
+    box-shadow: 0 0 14px rgba(140, 190, 255, 0.95), 0 0 34px rgba(90, 150, 255, 0.7);
+    transform-origin: 50% 0;
+    will-change: transform;
+    pointer-events: none;
+
+    @media (max-width: $stack) {
+        left: 27px;
     }
+}
 
-    // Each step is its own card; a short line in the gap links one card to the next
-    .stepList {
-        --step-gap: 14px;
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        gap: var(--step-gap);
-        margin: 0;
-        padding: 0;
-        list-style: none;
+.steps {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(22px, 3.4vh, 36px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
 
-        > li {
-            position: relative;
-        }
-
-        // Connector under each card's number (number centre = 20px padding + 17px)
-        > li:not(:last-child)::after {
-            content: '';
-            position: absolute;
-            left: 37px;
-            top: 100%;
-            height: var(--step-gap);
-            width: 1px;
-            background: rgba(255, 255, 255, 0.1);
-            transition: background 0.4s ease;
-            pointer-events: none;
-        }
-
-        > li.done::after {
-            background: linear-gradient(180deg, #3b82f6, rgba(59, 130, 246, 0.4));
-        }
-
-        @include respond-to('md') {
-            max-width: 560px;
-            width: 100%;
-            margin: 0 auto;
-        }
-    }
-
-    .stepItem {
-        position: relative;
-        display: block;
-        width: 100%;
-        padding: 16px 20px;
-        border: 1px solid rgba(255, 255, 255, 0.07);
-        border-radius: 16px;
-        background: linear-gradient(180deg, rgba(12, 21, 40, 0.85), rgba(7, 12, 25, 0.9));
-        box-shadow: 0 16px 36px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-        backdrop-filter: blur(12px);
-        color: inherit;
-        font: inherit;
-        text-align: left;
-        cursor: pointer;
-        transition: border-color 0.3s ease, transform 0.3s ease;
-
-        &:focus-visible {
-            outline: 2px solid #60a5fa;
-            outline-offset: 2px;
-        }
-
-        &:not(.active):hover {
-            border-color: rgba(96, 165, 250, 0.25);
-            transform: translateX(4px);
-
-            .stepHead {
-                color: #fff;
-            }
-        }
-
-        &.active {
-            border-color: transparent;
-        }
-    }
-
-    // The highlight slides from step to step (framer layoutId)
-    .highlightBg {
-        position: absolute;
-        inset: -1px; // cover the card's own border
-        border-radius: inherit;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(20, 34, 64, 0.7));
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-top-color: rgba(255, 255, 255, 0.22);
-        box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.7), 0 0 30px rgba(59, 130, 246, 0.12);
-        backdrop-filter: blur(16px);
-    }
-
-    .stepHead {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        font-size: 16px;
-        font-weight: 650;
-        line-height: 1.3;
-        color: rgba(255, 255, 255, 0.62);
-        transition: color 0.3s ease;
-    }
-
-    .active .stepHead {
-        color: #fff;
-    }
-
-    .stepIndex {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
-        font-family: monospace;
-        font-size: 13px;
-        font-weight: 800;
-        color: #60a5fa;
-        // tint over an opaque fill so the connector line does not show through
-        background: linear-gradient(rgba(59, 130, 246, 0.08), rgba(59, 130, 246, 0.08)), #0a1226;
-        border: 1px solid rgba(59, 130, 246, 0.22);
-        transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .done .stepIndex {
-        color: #93c5fd;
-        border-color: rgba(59, 130, 246, 0.5);
-    }
-
-    .active .stepIndex {
-        box-shadow: 0 0 18px rgba(59, 130, 246, 0.45);
-        color: #fff;
-        background: #2563eb;
-        border-color: #3b82f6;
-    }
-
-    .stepBody {
-        position: relative;
-        overflow: hidden;
-
-        .stepDesc {
-            display: block;
-            margin: 0;
-            padding: 10px 0 0 48px;
-            font-size: 13.5px;
-            line-height: 1.55;
-            color: rgba(255, 255, 255, 0.66);
-        }
-    }
-
-    // How far through this step the scroll is
-    .stepProgress {
-        position: relative;
-        display: block;
-        height: 2px;
-        margin: 14px 0 0 48px;
-        border-radius: 2px;
-        background: rgba(255, 255, 255, 0.08);
-        overflow: hidden;
-
-        span {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, #2563eb, #60a5fa);
-            transform-origin: left;
-        }
-    }
-
-    // ── Device ─────────────────────────────────────────────────
-    .deviceArea {
-        position: relative;
-        display: flex;
-        justify-content: center;
-        align-items: flex-end;
-        height: clamp(360px, 54svh, 520px);
-
-        @include respond-to('md') {
-            height: auto;
-            min-height: 0;
-        }
-    }
-
-    .deviceSlot {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-    }
-
-    // light pooled on the floor under the device
-    .floorGlow {
+    // the glass spine
+    &::before {
+        content: '';
         position: absolute;
         left: 50%;
-        bottom: -26px;
-        width: 80%;
-        height: 60px;
-        translate: -50% 0;
-        background: radial-gradient(50% 50% at 50% 50%, rgba(96, 165, 250, 0.28), transparent 70%);
-        filter: blur(8px);
+        top: 0;
+        bottom: 0;
+        width: 10px;
+        margin-left: -5px;
+        border-radius: 99px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0.05));
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        box-shadow:
+            inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+            inset 2px 0 1px rgba(255, 255, 255, 0.55),
+            0 0 34px rgba(90, 150, 255, 0.55);
+
+        @media (max-width: $stack) {
+            left: 27px;
+            width: 8px;
+            margin-left: -4px;
+        }
+    }
+}
+
+.step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr);
+    gap: clamp(22px, 2.8vw, 38px);
+    align-items: center;
+
+    @media (max-width: $stack) {
+        grid-template-columns: 54px minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+    }
+}
+
+// every other row: card on the left, text on the right
+.flip {
+    @media (min-width: #{$stack + 1px}) {
+        .text {
+            order: 3;
+            text-align: left;
+        }
+
+        .glass {
+            order: 1;
+        }
+
+        .orb {
+            order: 2;
+        }
+    }
+}
+
+// ── Text ──────────────────────────────────────────────────────────
+.text {
+    position: relative;
+    isolation: isolate;
+    text-align: right;
+
+    // a soft pool of the logo blue behind the words, so the picture never fights them
+    &::before {
+        content: '';
+        position: absolute;
+        inset: -30px -44px;
+        z-index: -1;
+        background: radial-gradient(closest-side, rgba($shade, 0.86), rgba($shade, 0.56) 60%, transparent);
+        filter: blur(10px);
+    }
+
+    h3 {
+        margin: 8px 0 10px;
+        font-size: clamp(23px, 2.1vw, 31px);
+        font-weight: 800;
+        line-height: 1.16;
+        letter-spacing: -0.02em;
+        color: #fff;
+    }
+
+    p {
+        margin: 0;
+        font-size: clamp(16px, 1.15vw, 17px);
+        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.86);
+    }
+
+    @media (max-width: $stack) {
+        grid-column: 2;
+        text-align: left;
+    }
+}
+
+.stepLabel {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+// ── The numbered glass bead on the spine ──────────────────────────
+.orb {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba($shade, 0.7);
+    // solid, so the spine does not show through the number
+    background:
+        radial-gradient(
+            circle at 32% 22%,
+            rgba(255, 255, 255, 0.98) 0 6%,
+            rgba(255, 255, 255, 0.42) 15%,
+            rgba(255, 255, 255, 0.04) 44%,
+            rgba(120, 180, 255, 0.3) 76%,
+            rgba(255, 255, 255, 0.8) 100%
+        ),
+        linear-gradient(160deg, #2f5fd6, $navy-light 60%, $navy-mid);
+    box-shadow:
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.75),
+        inset 0 -10px 18px rgba(255, 255, 255, 0.45),
+        0 16px 30px -8px rgba($shade, 0.7);
+
+    // the glow that comes on when the bright line reaches the bead
+    &::after {
+        content: '';
+        position: absolute;
+        inset: -5px;
+        border-radius: 50%;
+        box-shadow:
+            0 0 0 2px rgba(200, 225, 255, 0.95),
+            0 0 26px 6px rgba(90, 150, 255, 0.9);
+        opacity: 0;
+        transition: opacity 0.35s ease;
         pointer-events: none;
     }
 
-    .monitor {
-        position: relative;
-        // never taller than the device area: frame (16:10) + stand
-        width: min(100%, 640px, calc((clamp(360px, 54svh, 520px) - 70px) * 1.6));
-
-        @include respond-to('md') {
-            width: min(100%, 640px);
-        }
+    &[data-lit='true']::after {
+        opacity: 1;
     }
 
-    .monitorFrame {
-        position: relative;
-        aspect-ratio: 16 / 10;
-        padding: 10px;
-        border-radius: 16px;
-        background: linear-gradient(160deg, #1c2333, #07090f 60%);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.6) inset;
-
-        @include respond-to('sm') {
-            padding: 6px;
-            border-radius: 10px;
-        }
-    }
-
-    .monitorNeck {
-        width: 16%;
+    @media (max-width: $stack) {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        width: 54px;
         height: 54px;
-        margin: 0 auto;
-        background: linear-gradient(90deg, #0d1220, #2a3346 50%, #0d1220);
-        clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
-
-        @include respond-to('sm') {
-            height: 30px;
-        }
+        font-size: 24px;
     }
+}
 
-    .monitorBase {
-        width: 34%;
-        height: 8px;
-        margin: 0 auto;
-        border-radius: 6px 6px 3px 3px;
-        background: linear-gradient(180deg, #2f394e, #0d1220);
-    }
+// ── Clear glass card ──────────────────────────────────────────────
+// Almost no tint and almost no blur: the city stays sharp behind it.
+// What makes it glass is the thick bright rim, and the lens set from the script.
+.glass {
+    position: relative;
+    padding: 14px;
+    border-radius: 30px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.13) 0%,
+        rgba(255, 255, 255, 0.02) 34%,
+        rgba(255, 255, 255, 0.01) 66%,
+        rgba(255, 255, 255, 0.09) 100%
+    );
+    -webkit-backdrop-filter: blur(3px) saturate(170%) brightness(1.12);
+    backdrop-filter: blur(3px) saturate(170%) brightness(1.12);
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, 0.98),
+        inset 2px 0 1px rgba(255, 255, 255, 0.62),
+        inset 0 -2px 1px rgba(255, 255, 255, 0.42),
+        inset -2px 0 1px rgba(255, 255, 255, 0.3),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.34),
+        inset 0 0 0 7px rgba(255, 255, 255, 0.05),
+        inset 0 16px 26px -16px rgba(255, 255, 255, 0.42),
+        inset 0 -22px 34px -24px rgba(150, 195, 255, 0.62),
+        inset 16px 0 26px -20px rgba(255, 255, 255, 0.2),
+        0 40px 70px -24px rgba($shade, 0.95),
+        0 12px 24px -10px rgba($shade, 0.6);
 
-    .screen {
-        position: relative;
-        height: 100%;
-        border-radius: 8px;
-        overflow: hidden;
-        background:
-            radial-gradient(70% 60% at 80% 0%, rgba(59, 130, 246, 0.16), transparent 70%),
-            #060b16;
-
-        @include respond-to('sm') {
-            border-radius: 5px;
-        }
-    }
-
-    // a browser bar on the portal "page"
-    .browserBar {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        height: 28px;
-        padding: 0 12px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        background: rgba(255, 255, 255, 0.02);
-
-        i {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.18);
-        }
-
-        span {
-            margin: 0 auto;
-            padding: 3px 14px;
-            border-radius: 99px;
-            font-size: 10px;
-            color: rgba(255, 255, 255, 0.5);
-            background: rgba(255, 255, 255, 0.05);
-        }
-    }
-
-    .screenBody {
+    // light sweeping across the pane
+    &::before {
+        content: '';
         position: absolute;
-        inset: 28px 0 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 14px 18px;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background: linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 24%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.12) 100%);
     }
 
-    // The step's card, shown on the screen at a reduced scale
-    .screenCard {
-        width: 100%;
-        max-width: 480px;
-        zoom: 0.9;
-
-        @include respond-to('sm') {
-            zoom: 0.56;
-        }
-
-        .glassCard:hover {
-            transform: none;
-        }
-
-        // keep the desktop layout of the card, however small the screen
-        .plansGrid {
-            grid-template-columns: repeat(3, 1fr);
-        }
-    }
-
-    // Cards that pop out over the device's edge, as in the reference
-    .popout {
+    // the bright streak on the top edge
+    &::after {
+        content: '';
         position: absolute;
-        z-index: 3;
-        padding: 14px;
-        border-radius: 16px;
-        background: linear-gradient(150deg, rgba(30, 44, 74, 0.92), rgba(10, 16, 30, 0.95));
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-top-color: rgba(255, 255, 255, 0.24);
-        box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.85), 0 0 30px rgba(59, 130, 246, 0.15);
-        backdrop-filter: blur(18px);
-
-        // too little room beside the device on phones
-        @include respond-to('sm') {
-            display: none;
-        }
-    }
-
-    .popoutTitle {
-        display: block;
-        margin-bottom: 10px;
-        font-family: monospace;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 0.8px;
-        color: #60a5fa;
-    }
-
-    // Step 1: account approved
-    .popApproved {
-        right: -4%;
-        top: -15%;
-        width: 220px;
-
-        @include respond-to('lg') {
-            right: 0;
-        }
-    }
-
-    .checkRow {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 7px 0;
-        font-size: 12.5px;
-        color: rgba(255, 255, 255, 0.82);
-
-        & + & {
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        b {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            font-size: 10px;
-            color: #05080e;
-            background: #22c55e;
-        }
-    }
-
-    // Step 2: funding methods, a column like the reference's integrations
-    .popMethods {
-        right: -5%;
-        top: -8%;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        width: 128px;
-
-        @include respond-to('lg') {
-            right: 0;
-        }
-    }
-
-    .method {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
-        padding: 10px 6px;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        font-size: 11px;
-        color: rgba(255, 255, 255, 0.75);
-
-        &.on {
-            background: rgba(59, 130, 246, 0.16);
-            border-color: rgba(96, 165, 250, 0.4);
-            color: #fff;
-        }
-    }
-
-    .methodIcon {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 30px;
-        height: 30px;
-        border-radius: 9px;
-        font-size: 13px;
-        font-weight: 800;
-        color: #fff;
-        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-    }
-
-    // Step 3: a phone in place of the monitor
-    .phone {
-        position: relative;
-        height: clamp(360px, 53svh, 500px);
-        aspect-ratio: 9 / 18.5;
-        padding: 9px;
-        border-radius: 42px;
-        background: linear-gradient(160deg, #262f42, #07090f 55%);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
-
-        @include respond-to('sm') {
-            height: 440px;
-        }
-    }
-
-    .phoneScreen {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-        border-radius: 34px;
-        overflow: hidden;
-        background:
-            radial-gradient(80% 50% at 50% 0%, rgba(59, 130, 246, 0.22), transparent 70%),
-            #060b16;
-    }
-
-    .statusBar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 12px 22px 0;
-        font-size: 11px;
-        font-weight: 700;
-
-        i {
-            width: 64px;
-            height: 18px;
-            border-radius: 99px;
-            background: #000;
-        }
-    }
-
-    .appHead {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 16px 16px 6px;
-
-        strong {
-            font-size: 15px;
-        }
-    }
-
-    .appLive {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 3px 10px;
+        left: 10%;
+        right: 42%;
+        top: 7px;
+        height: 10px;
         border-radius: 99px;
-        font-size: 11px;
-        font-weight: 700;
-        color: #22c55e;
-        background: rgba(34, 197, 94, 0.1);
-        border: 1px solid rgba(34, 197, 94, 0.28);
-
-        i {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #22c55e;
-            @include beacon;
-        }
+        pointer-events: none;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+        filter: blur(1.5px);
     }
 
-    .phoneBody {
-        flex: 1;
-        padding: 6px 12px 14px;
-        overflow: hidden;
-
-        .glassCard {
-            padding: 14px 12px;
-            border-radius: 18px;
-
-            &:hover {
-                transform: none;
-            }
-        }
-
-        .telemetryRow {
-            zoom: 0.74;
-            white-space: nowrap;
-        }
+    @media (max-width: $stack) {
+        grid-column: 2;
+        padding: 8px;
+        border-radius: 24px;
     }
 
-    .tradeBar {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        margin-top: 12px;
-
-        span {
-            padding: 11px 0;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 700;
-            text-align: center;
-        }
-
-        .sell {
-            background: rgba(239, 68, 68, 0.16);
-            color: #f87171;
-        }
-
-        .buy {
-            background: #2563eb;
-        }
+    @media (prefers-reduced-transparency: reduce) {
+        background: #12308a;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
     }
+}
 
-    // floating trade tickets either side of the phone
-    .popTicket {
-        width: 168px;
+// The frosted panel inside the glass: this is what keeps the words readable
+.tile {
+    position: relative;
+    z-index: 1;
+    padding: clamp(18px, 1.7vw, 24px);
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba($shade, 0.4), rgba($shade, 0.56));
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.16);
 
-        strong {
-            display: block;
-            font-size: 14px;
-        }
-
-        small {
-            display: block;
-            margin-top: 2px;
-            font-size: 11px;
-            color: rgba(255, 255, 255, 0.55);
-        }
+    @media (max-width: $stack) {
+        padding: 16px 14px;
+        border-radius: 18px;
     }
+}
 
-    .ticketLeft {
-        left: calc(50% - 300px);
-        top: 34%;
-
-        @include respond-to('sm') {
-            left: 0;
-        }
-    }
-
-    .ticketRight {
-        right: calc(50% - 300px);
-        top: 10%;
-
-        @include respond-to('sm') {
-            right: 0;
-        }
-    }
-
-    .ticketValue {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        margin-top: 10px;
-        font-size: 13px;
-        font-weight: 700;
-
-        em {
-            font-style: normal;
-            font-size: 12px;
-            color: #22c55e;
-        }
-    }
-    // ════════════════════════════════════════════════════════════
-    // Liquid glass on every element (mixins: src/scss/_glass.scss).
-    // The section's own background stays as it is.
-    // ════════════════════════════════════════════════════════════
-
-    // ── Step list ──
-    .stepItem {
-        @include glass-dark(rgba(148, 178, 255, 0.045), 0 16px 36px -20px rgba(0, 0, 0, 0.8));
-
-        &:not(.active):hover {
-            border-color: rgba(147, 197, 253, 0.3);
-        }
-
-        // the sliding highlight below is the glass of the active step
-        &.active {
-            border-color: transparent;
-            background: none;
-            box-shadow: none;
-            -webkit-backdrop-filter: none;
-            backdrop-filter: none;
-        }
-    }
-
-    .highlightBg {
-        @include glass-dark(rgba(96, 140, 255, 0.13), (0 20px 44px -18px rgba(0, 0, 0, 0.75), 0 0 34px rgba(59, 130, 246, 0.18)));
-        border-color: rgba(147, 197, 253, 0.28);
-    }
-
-    .stepIndex {
-        // opaque underneath, so the connector line does not show through
-        border: 1px solid rgba(147, 197, 253, 0.28);
-        background:
-            $glass-sheen-dark,
-            linear-gradient(rgba(59, 130, 246, 0.12), rgba(59, 130, 246, 0.12)),
-            #0a1226;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-
-    .active .stepIndex {
-        @include glass-tinted(rgba(37, 99, 235, 0.85), rgba(59, 130, 246, 0.7));
-        background:
-            linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 52%),
-            #2563eb;
-    }
-
-    // ── Devices: glass bezels, smoked-glass screens ──
-    .monitorFrame,
-    .phone {
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        background:
-            $glass-sheen-dark,
-            linear-gradient(160deg, rgba(190, 210, 255, 0.14) 0%, rgba(120, 150, 220, 0.04) 55%, rgba(190, 210, 255, 0.08) 100%);
-        box-shadow: $glass-rim-dark, 0 40px 80px -30px rgba(0, 0, 0, 0.9);
-    }
-
-    .screen,
-    .phoneScreen {
-        background:
-            radial-gradient(70% 60% at 80% 0%, rgba(59, 130, 246, 0.18), transparent 70%),
-            rgba(4, 9, 20, 0.62);
-        -webkit-backdrop-filter: blur(18px) saturate(160%);
-        backdrop-filter: blur(18px) saturate(160%);
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-    }
-
-    .monitorNeck {
-        background: linear-gradient(90deg, rgba(190, 210, 255, 0.05), rgba(190, 210, 255, 0.2) 50%, rgba(190, 210, 255, 0.05));
-    }
-
-    .monitorBase {
-        background: linear-gradient(180deg, rgba(190, 210, 255, 0.28), rgba(190, 210, 255, 0.06));
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    }
-
-    // ── Cards on the screens ──
-    .glassCard {
-        @include glass-dark(rgba(148, 178, 255, 0.06), 0 18px 40px -14px rgba(0, 0, 0, 0.6));
-
-        &:hover {
-            border-color: rgba(147, 197, 253, 0.4);
-            background:
-                $glass-sheen-dark,
-                linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 60%),
-                rgba(96, 140, 255, 0.1);
-            box-shadow: $glass-rim-dark, 0 24px 50px -14px rgba(0, 0, 0, 0.7), 0 0 26px rgba(59, 130, 246, 0.18);
-        }
-
-        .cardHeader {
-            .activePlanBadge,
-            .liveTradeBadge,
-            .secureBadge {
-                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-            }
-        }
-    }
-
-    .plansGrid .planCol {
-        @include glass-chip-dark(rgba(255, 255, 255, 0.035));
-
-        &.activePlan {
-            border-color: rgba(147, 197, 253, 0.6);
-            background: $glass-sheen-dark, rgba(59, 130, 246, 0.16);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 20px rgba(59, 130, 246, 0.28);
-        }
-    }
-
-    .depositContent {
-        .networkSelector .networkPills .netPill {
-            @include glass-chip-dark(rgba(255, 255, 255, 0.04));
-
-            &.activeNet {
-                border-color: rgba(147, 197, 253, 0.45);
-                background: $glass-sheen-dark, rgba(59, 130, 246, 0.16);
-            }
-        }
-
-        .amountInputRow {
-            @include glass-chip-dark(rgba(255, 255, 255, 0.035));
-        }
-
-        .confirmBtn {
-            @include glass-tinted;
-
-            &:hover {
-                background:
-                    linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 52%),
-                    rgba(59, 130, 246, 0.85);
-            }
-        }
-    }
-
-    .earningsContent {
-        .chartContainer {
-            @include glass-chip-dark(rgba(0, 0, 0, 0.18));
-        }
-
-        .telemetryRow {
-            @include glass-chip-dark(rgba(59, 130, 246, 0.07));
-            border-color: rgba(147, 197, 253, 0.2);
-        }
-    }
-
-    // ── Phone app ──
-    .appLive {
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    }
-
-    .tradeBar {
-        .sell {
-            border: 1px solid rgba(248, 113, 113, 0.3);
-            background: $glass-sheen-dark, rgba(239, 68, 68, 0.14);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        }
-
-        .buy {
-            @include glass-tinted(rgba(37, 99, 235, 0.88));
-        }
-    }
-
-    // ── Pop-out cards ──
-    .popout {
-        @include glass-dark(rgba(120, 150, 230, 0.1), (0 30px 60px -20px rgba(0, 0, 0, 0.85), 0 0 30px rgba(59, 130, 246, 0.14)));
-        border-color: rgba(255, 255, 255, 0.14);
-    }
-
-    .method {
-        @include glass-chip-dark(rgba(255, 255, 255, 0.04));
-
-        &.on {
-            border-color: rgba(147, 197, 253, 0.45);
-            background: $glass-sheen-dark, rgba(59, 130, 246, 0.18);
-        }
-    }
-
-    .methodIcon {
-        @include glass-tinted(rgba(37, 99, 235, 0.85), rgba(37, 99, 235, 0.4));
-    }
-    // ── Step list: bigger and glossier ──
-    // curved highlight across the top, and a diagonal reflection
-    $step-gloss:
-        radial-gradient(120% 70% at 50% -25%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 60%),
-        linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.07) 42%, rgba(255, 255, 255, 0) 54%);
-
-    .stage {
-        grid-template-columns: minmax(300px, 460px) 1fr;
-
-        @include respond-to('md') { grid-template-columns: 1fr; }
-    }
-
-    .stepList {
-        --step-gap: 16px;
-
-        // connector under each number (24px padding + half of the 44px number)
-        > li:not(:last-child)::after { left: 46px; }
-
-        @include respond-to('md') { max-width: 600px; }
-    }
-
-    .stepItem {
-        padding: 22px 24px;
-        border-radius: 22px;
-        background:
-            $step-gloss,
-            $glass-sheen-dark,
-            linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.015) 60%),
-            rgba(148, 178, 255, 0.05);
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.3),
-            inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-            inset 1px 0 0 rgba(255, 255, 255, 0.08),
-            0 18px 40px -20px rgba(0, 0, 0, 0.85);
-
-        &:not(.active):hover {
-            background:
-                $step-gloss,
-                $glass-sheen-dark,
-                linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 60%),
-                rgba(148, 178, 255, 0.08);
-        }
-
-        @include respond-to('sm') {
-            padding: 18px;
-            border-radius: 18px;
-        }
-    }
-
-    .highlightBg {
-        border-color: rgba(147, 197, 253, 0.45);
-        background:
-            radial-gradient(120% 70% at 50% -25%, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 60%),
-            linear-gradient(115deg, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0) 52%),
-            linear-gradient(160deg, rgba(59, 130, 246, 0.32) 0%, rgba(37, 99, 235, 0.12) 55%, rgba(96, 140, 255, 0.16) 100%);
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.45),
-            inset 0 -1px 0 rgba(147, 197, 253, 0.2),
-            inset 1px 0 0 rgba(255, 255, 255, 0.12),
-            0 24px 50px -20px rgba(0, 0, 0, 0.8),
-            0 0 44px rgba(59, 130, 246, 0.28);
-    }
-
-    .stepHead {
-        gap: 16px;
-        font-size: 19px;
-        letter-spacing: -0.01em;
-
-        @include respond-to('sm') { font-size: 16.5px; gap: 12px; }
-    }
-
-    .stepIndex {
-        width: 44px;
-        height: 44px;
-        border-radius: 13px;
-        font-size: 15px;
-
-        @include respond-to('sm') { width: 38px; height: 38px; font-size: 13.5px; }
-    }
-
-    .stepBody .stepDesc {
-        padding: 12px 0 0 60px;
-        font-size: 16px;
-        line-height: 1.5;
-        color: rgba(255, 255, 255, 0.72);
-
-        @include respond-to('sm') { padding-left: 54px; font-size: 14px; }
-    }
-
-    .stepProgress {
-        margin-left: 60px;
-
-        @include respond-to('sm') { margin-left: 54px; }
-    }
-
-    // ════════════════════════════════════════════════════════════
-    // Frosted glass in soft blues and whites (the last word on the look).
-    // Milky white-blue panes with heavy blur, so the aurora behind turns into
-    // soft ambient light. One glossy highlight along the top edge, a bright
-    // top rim and a faint lower one; shadows are wide and soft, never harsh.
-    // Small chips are lighter frost; the main action is glossy blue.
-    // ════════════════════════════════════════════════════════════
-    $clear-rim:
+// ── Inside the cards ──────────────────────────────────────────────
+@mixin soft-chip {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.55),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.14),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.05),
-        inset 0 -18px 30px -24px rgba(147, 197, 253, 0.5);
+        inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
 
-    // frost: white over a hint of blue, nearly even top to bottom, with a glossy band at the top
-    $clear-fill:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 34%, rgba(255, 255, 255, 0) 35%),
-        linear-gradient(180deg, rgba(219, 234, 254, 0.13) 0%, rgba(191, 219, 254, 0.07) 100%);
+@mixin white-chip {
+    background: linear-gradient(180deg, #fff, #dcecff);
+    color: $ink;
+    box-shadow: 0 12px 26px -8px rgba($shade, 0.8);
+}
 
-    $soft-shadow: 0 24px 60px -28px rgba(2, 8, 30, 0.6);
+.cardHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
 
-    @mixin clear-glass($shadow: $soft-shadow) {
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        background: $clear-fill;
-        -webkit-backdrop-filter: blur(30px) saturate(140%);
-        backdrop-filter: blur(30px) saturate(140%);
-        box-shadow: $clear-rim, $shadow;
-
-        @media (prefers-reduced-transparency: reduce) {
-            background: #1c2c52;
-            -webkit-backdrop-filter: none;
-            backdrop-filter: none;
-        }
-    }
-
-    // a small frosted chip inside a pane: lighter frost, bright top rim
-    @mixin smoked {
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        background:
-            linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    }
-
-    // glossy blue: a bright cap over the top half, a lit rim and a soft glow
-    @mixin glossy-blue($glow: rgba(96, 165, 250, 0.5)) {
-        border: 1px solid rgba(255, 255, 255, 0.45);
-        background:
-            linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.1) 48%, rgba(255, 255, 255, 0) 52%),
-            linear-gradient(180deg, #4f8ff7 0%, #2563eb 100%);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 10px 28px -10px $glow;
-    }
-
-    // ── Step list ──
-    .stepItem {
-        @include clear-glass;
-        border-radius: 22px;
-
-        &:not(.active):hover {
-            border-color: rgba(255, 255, 255, 0.34);
-            background:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.07) 34%, rgba(255, 255, 255, 0) 35%),
-                linear-gradient(180deg, rgba(219, 234, 254, 0.17) 0%, rgba(191, 219, 254, 0.09) 100%);
-        }
-
-        // the sliding highlight below is the glass of the active step
-        &.active {
-            border-color: transparent;
-            background: none;
-            box-shadow: none;
-            -webkit-backdrop-filter: none;
-            backdrop-filter: none;
-        }
-    }
-
-    // the open step: brighter frost with a soft blue glow
-    .highlightBg {
-        @include clear-glass(($soft-shadow, 0 0 50px -14px rgba(96, 165, 250, 0.45)));
-        border-color: rgba(255, 255, 255, 0.34);
-        background:
-            linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 34%, rgba(255, 255, 255, 0) 35%),
-            linear-gradient(180deg, rgba(219, 234, 254, 0.2) 0%, rgba(147, 197, 253, 0.12) 100%);
-    }
-
-    .stepIndex {
-        @include smoked;
-    }
-
-    .active .stepIndex {
-        @include glossy-blue;
-    }
-
-    // ── Devices: the monitor ("TV") and phone in frosted glass ──
-    // the bezel is thick frost with a glossy top edge
-    .monitorFrame,
-    .phone {
-        @include clear-glass(0 40px 90px -36px rgba(2, 8, 30, 0.75));
-        border-color: rgba(255, 255, 255, 0.3);
-        background:
-            linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 18%, rgba(255, 255, 255, 0) 19%),
-            linear-gradient(180deg, rgba(226, 238, 255, 0.2) 0%, rgba(191, 219, 254, 0.1) 100%);
-    }
-
-    // the screen: a softer, deeper blue frost so the cards on it stand out
-    .screen,
-    .phoneScreen {
-        background: linear-gradient(180deg, rgba(30, 58, 138, 0.34) 0%, rgba(15, 30, 80, 0.42) 100%);
-        -webkit-backdrop-filter: blur(26px) saturate(140%);
-        backdrop-filter: blur(26px) saturate(140%);
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }
-
-    .browserBar {
-        background: rgba(255, 255, 255, 0.08);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .monitorNeck {
-        background: linear-gradient(90deg, rgba(219, 234, 254, 0.1), rgba(255, 255, 255, 0.32) 50%, rgba(219, 234, 254, 0.1));
-    }
-
-    .monitorBase {
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(219, 234, 254, 0.12));
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 14px 30px -14px rgba(2, 8, 30, 0.6);
-    }
-
-    // ── Cards on the screens ──
-    .glassCard {
-        @include clear-glass(0 18px 44px -24px rgba(2, 8, 30, 0.55));
-
-        &:hover {
-            border-color: rgba(255, 255, 255, 0.36);
-            box-shadow: $clear-rim, 0 22px 50px -24px rgba(2, 8, 30, 0.6), 0 0 36px -10px rgba(147, 197, 253, 0.45);
-        }
-    }
-
-    .plansGrid .planCol {
-        @include smoked;
-
-        &.activePlan {
-            border-color: rgba(147, 197, 253, 0.5);
-            background:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 50%),
-                rgba(37, 99, 235, 0.22);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 24px -4px rgba(59, 130, 246, 0.45);
-        }
-    }
-
-    .depositContent {
-        .networkSelector .networkPills .netPill {
-            @include smoked;
-
-            &.activeNet {
-                @include glossy-blue(rgba(59, 130, 246, 0.4));
-            }
-        }
-
-        .amountInputRow {
-            @include smoked;
-        }
-
-        .confirmBtn {
-            @include glossy-blue;
-
-            &:hover {
-                background:
-                    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.1) 48%, rgba(255, 255, 255, 0) 52%),
-                    linear-gradient(165deg, #60a5fa 0%, #2563eb 100%);
-            }
-        }
-    }
-
-    .earningsContent {
-        .chartContainer,
-        .telemetryRow {
-            @include smoked;
-        }
-    }
-
-    // ── Phone app ──
-    .appLive {
-        @include smoked;
-    }
-
-    .tradeBar {
-        .sell {
-            @include smoked;
-            color: #fca5a5;
-        }
-
-        .buy {
-            @include glossy-blue;
-            color: #ffffff;
-        }
-    }
-
-    // ── Pop-out cards ──
-    .popout {
-        @include clear-glass(($soft-shadow, 0 0 40px -14px rgba(147, 197, 253, 0.4)));
-        border-radius: 20px;
-    }
-
-    .method {
-        @include smoked;
-
-        &.on {
-            border-color: rgba(147, 197, 253, 0.5);
-            background:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 50%),
-                rgba(37, 99, 235, 0.24);
-        }
-    }
-
-    .methodIcon {
-        @include glossy-blue(rgba(59, 130, 246, 0.35));
+    h4 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: #fff;
     }
 }
 
-// Reduced motion: the background holds still (the pointer script is off too)
-@media (prefers-reduced-motion: reduce) {
-    .stepsSection .haze::before,
-    .stepsSection .haze::after,
-    .stepsSection .glow::before,
-    .stepsSection .aurora::before,
-    .stepsSection .aurora::after,
-    .stepsSection .shaft,
-    .stepsSection .dust::before {
-        animation: none;
+.chip {
+    @include soft-chip;
+    flex-shrink: 0;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.check {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #fff;
+    color: $ink;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.note {
+    display: flex;
+    align-items: center;
+    margin: 16px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #fff;
+}
+
+// Step 1: the three accounts
+.plans {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+
+    @media (max-width: 1180px) {
+        grid-template-columns: 1fr;
+        gap: 8px;
     }
 }
 
-// ── Phones, tablets and low windows: tabs instead of the pinned scroll ──
-.stepsSection.static {
-    .stage {
-        grid-template-columns: minmax(0, 1fr);
-        gap: clamp(12px, 2svh, 28px);
-        touch-action: pan-y;
+.plan {
+    @include soft-chip;
+    position: relative;
+    padding: 18px 12px 16px;
+    border-radius: 14px;
+    text-align: center;
+    color: #fff;
+
+    ul {
+        margin: 12px 0 0;
+        padding: 0;
+        list-style: none;
     }
 
-    .stepPanel {
-        width: 100%;
-        max-width: 600px;
-        margin: 0 auto;
+    li {
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.7;
     }
 
-    .stepTabs {
+    // one account per row: name and price on the left, what it includes on the right
+    @media (max-width: 1180px) {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 92px minmax(0, 1fr);
+        gap: 12px;
+        align-items: center;
+        padding: 12px 14px;
+        text-align: left;
+
+        ul {
+            margin: 0;
+        }
+    }
+}
+
+.planOn {
+    @include white-chip;
+}
+
+.planTag {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.planPrice {
+    display: block;
+    margin-top: 6px;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.1;
+
+    @media (max-width: 1180px) {
+        font-size: 21px;
+    }
+}
+
+.popular {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: $ink;
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+
+    @media (max-width: 1180px) {
+        left: auto;
+        right: 12px;
+        transform: none;
+    }
+}
+
+// Step 2: the deposit
+.amount {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.amountLabel {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.amountValue {
+    font-size: clamp(28px, 2.4vw, 34px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #fff;
+
+    small {
+        margin-left: 4px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0;
+    }
+}
+
+.pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.pill {
+    @include soft-chip;
+    padding: 7px 14px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.pillOn {
+    @include white-chip;
+}
+
+.facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin-top: 16px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.86);
+
+    strong {
+        font-weight: 700;
+        color: #fff;
+    }
+}
+
+.cardBtn {
+    @include white-chip;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.25s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+}
+
+// Step 3: execution
+.latency {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.latencyValue {
+    font-size: clamp(26px, 2.2vw, 32px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #fff;
+}
+
+.latencyLabel {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.chart {
+    display: block;
+    width: 100%;
+    height: 70px;
+    margin: 14px 0 18px;
+}
+
+.telemetry {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+
+    > div {
+        @include soft-chip;
+        display: flex;
+        flex-direction: column;
         gap: 4px;
-        padding: 4px;
-        border: 1px solid rgba(147, 197, 253, 0.28);
-        border-radius: 99px;
-        background: rgba(59, 130, 246, 0.12);
+        padding: 12px 8px;
+        border-radius: 14px;
+        text-align: center;
+    }
 
-        button {
-            min-height: 44px;
-            border: 0;
-            border-radius: 99px;
-            background: none;
-            color: #cfe0ff;
-            font: inherit;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s ease, color 0.3s ease;
+    span {
+        font-size: 11.5px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.86);
+    }
 
-            &:focus-visible {
-                outline: 2px solid #60a5fa;
-                outline-offset: 2px;
-            }
+    strong {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #fff;
 
-            &.current {
-                background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-                color: #ffffff;
-            }
+        @media (max-width: 420px) {
+            font-size: 13px;
+        }
+    }
+}
+
+// ── Call to action ────────────────────────────────────────────────
+.cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 30px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #fff, #d6e8ff);
+    color: $ink;
+    font-size: 17px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow:
+        0 18px 36px -8px rgba($shade, 0.9),
+        inset 0 -3px 0 rgba(37, 99, 235, 0.2);
+    transition: transform 0.25s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cta,
+    .cardBtn {
+        transition: none;
+    }
+}
+
+// ── Phones: each account and each figure gets a full-width row ─────
+@media (max-width: 520px) {
+    .plan {
+        display: block;
+
+        ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 14px;
+            margin-top: 6px;
         }
     }
 
-    .stepTexts {
-        display: grid;
-        margin-top: clamp(8px, 1.6svh, 18px);
+    .planTop {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+    }
+
+    .telemetry {
+        grid-template-columns: 1fr;
 
         > div {
-            grid-area: 1 / 1;
-            visibility: hidden;
-            opacity: 0;
-            transition: opacity 0.35s ease;
-        }
-
-        > .current {
-            visibility: visible;
-            opacity: 1;
-        }
-
-        h3 {
-            margin: 0 0 4px;
-            font-size: clamp(18px, 2.4vw, 22px);
-            font-weight: 650;
-            line-height: 1.25;
-        }
-
-        p {
-            margin: 0;
-            color: rgba(255, 255, 255, 0.72);
-            font-size: 16px;
-            line-height: 1.42;
-        }
-    }
-
-    // the monitor and the phone share one height, so nothing jumps between steps
-    .deviceArea {
-        height: 400px;
-        zoom: 0.9;
-    }
-
-    .phone {
-        height: 390px;
-    }
-
-    .monitor {
-        width: min(100%, 520px);
-    }
-
-    .popout {
-        zoom: 0.9;
-    }
-
-    // inside the monitor's outline: right above it is the step's text
-    .popApproved,
-    .popMethods {
-        top: 6%;
-    }
-
-    @media (max-width: 1024px) and (min-width: 569px) {
-        .deviceArea {
-            zoom: 1.12;
-        }
-    }
-
-    @media (max-width: 568px) and (max-height: 780px) {
-        .deviceArea {
-            zoom: 0.6;
-        }
-    }
-
-    @media (max-width: 568px) and (max-height: 680px) {
-        .deviceArea {
-            zoom: 0.42;
-        }
-    }
-
-    @include landscape-phone {
-        .stage {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            flex-direction: row;
             align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
         }
 
-        .popout {
-            display: none;
-        }
-
-        .stepTexts p {
-            line-height: 1.32;
-        }
-
-        .deviceArea {
-            zoom: 0.5;
-        }
-    }
-
-    // a wide window that is too low to pin
-    @media (min-width: 1025px) and (min-height: 501px) {
-        .stage {
-            grid-template-columns: minmax(280px, 420px) 1fr;
-        }
-
-        .deviceArea {
-            zoom: 0.95;
+        span {
+            font-size: 15px;
         }
     }
 }

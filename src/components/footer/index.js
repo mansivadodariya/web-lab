@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import styles from './footer.module.scss';
 
@@ -73,15 +73,6 @@ const SUPPORT_LINKS = [
 ];
 
 export default function Footer() {
-    const [email, setEmail] = useState('');
-    const [agree, setAgree] = useState(false);
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        if (!email) return;
-        // submit action
-    };
-
     return (
         <footer className={styles.footer} data-nav-tone="dark">
             <div className={styles.footerContainer}>
@@ -167,45 +158,6 @@ export default function Footer() {
                             <li className={styles.linkItem}><a className={styles.linkItem} href="/assets/pdf/FIFO-Complaint_Policy.pdf" target="_blank" rel="noopener noreferrer">Funding Policy</a></li>
                         </ul>
                     </div>
-
-                    {/* Column 5: Subscribe */}
-                    <div className={styles.subscribeCol}>
-                        <div className={styles.titleWrap}>
-                            <h4 className={styles.colTitle}>Subscribe to Newsletter</h4>
-                            <span className={styles.accentBar} />
-                        </div>
-                        <p className={styles.subscribeDesc}>
-                            Get market insights and platform updates,
-                            monthly. No spam.
-                        </p>
-                        <form onSubmit={handleSubmit} className={styles.subscribeForm}>
-                            <div className={styles.inputWrap}>
-                                <input
-                                    type="email"
-                                    placeholder="Enter your Email"
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    className={styles.emailInput}
-                                    required
-                                />
-                                <button type="submit" className={styles.submitBtn}>
-                                    Submit
-                                </button>
-                            </div>
-                            <label className={styles.checkboxLabel}>
-                                <input
-                                    type="checkbox"
-                                    checked={agree}
-                                    onChange={(e) => setAgree(e.target.checked)}
-                                    className={styles.checkbox}
-                                />
-                                <span className={styles.checkboxCustom} />
-                                <span className={styles.checkboxText}>
-                                    I agree to the <a href="/assets/pdf/FIFO-Privacy_Policy.pdf" target="_blank" rel="noopener noreferrer" className={styles.inlineLink}>Privacy Policy</a>
-                                </span>
-                            </label>
-                        </form>
-                    </div>
                 </div>
 
                 {/* ── Divider ────────────────────────────────────── */}
@@ -213,7 +165,8 @@ export default function Footer() {
 
                 {/* ── Legal & Compliance Section ──────────────────── */}
                 <div className={styles.legalSection}>
-                    <div className={styles.legalBlock}>
+                    <div className={styles.legalSide}>
+                    <div className={`${styles.legalBlock} ${styles.legalWarn}`}>
                         <span className={styles.legalHeading}>Risk Warning:</span>
                         <p className={styles.legalText}>
                             CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. Ensure you understand the risks before trading.
@@ -231,7 +184,9 @@ export default function Footer() {
                             Unit 1, La Place Creole Building, Rodney Village, Rodney Bay, Gros-Islet, Saint Lucia
                         </p>
                     </div>
+                    </div>
 
+                    <div className={styles.legalMain}>
                     <div className={styles.legalBlock}>
                         <span className={styles.legalHeading}>Risk Statement:</span>
                         <p className={styles.legalText}>
@@ -250,6 +205,7 @@ export default function Footer() {
                         <p className={styles.legalText}>
                             Information on this site is not directed at residents in any country or jurisdiction where such distribution or use would be contrary to local law or regulation.
                         </p>
+                    </div>
                     </div>
                 </div>
             </div>

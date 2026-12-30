@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import { createLogoParticles } from './logoParticles';
 import styles from './logoShowcase.module.scss';
 
@@ -24,16 +23,15 @@ const LOGO = {
     ],
 };
 
-// The logo drawn in small triangles that the pointer scatters. As the section comes up the whole
-// screen fades to black, then the logo holds the full screen for a while before the next section.
+// The logo drawn in small triangles that the pointer scatters, with one line below it
 export default function LogoShowcase() {
-    const trackRef = useRef(null);
     const canvasRef = useRef(null);
-    const curtainRef = useRef(null);
+    const copyRef = useRef(null);
 
     useEffect(() => {
         const logo = createLogoParticles({
             canvas: canvasRef.current,
+            above: copyRef.current,
             src: LOGO.src,
             parts: LOGO.parts,
             reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -41,23 +39,13 @@ export default function LogoShowcase() {
         return () => logo.destroy();
     }, []);
 
-    // While the section rises into view, a black curtain covers the section above it,
-    // so no half-white screen is ever left showing
-    const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start end', 'start start'] });
-    const curtain = useTransform(scrollYProgress, [0, 0.35], [0, 1]);
-    useMotionValueEvent(scrollYProgress, 'change', (p) => {
-        // only while rising: once the section fills the screen the curtain must not cover what follows
-        if (curtainRef.current) curtainRef.current.style.visibility = p > 0 && p < 1 ? 'visible' : 'hidden';
-    });
-
     return (
-        <section ref={trackRef} className={styles.logoShowcase} data-nav-tone="dark" aria-labelledby="logo-showcase-title">
-            <motion.div ref={curtainRef} className={styles.curtain} style={{ opacity: curtain }} data-nav-tone="dark" aria-hidden="true" />
-            <h2 id="logo-showcase-title" className={styles.srOnly}>
-                FIFO Markets
-            </h2>
-            <div className={styles.pin}>
-                <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
+        <section className={styles.logoShowcase} data-nav-tone="dark" aria-labelledby="logo-showcase-title">
+            <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
+            <div ref={copyRef} className={styles.copy}>
+                <h2 id="logo-showcase-title" className={styles.title}>
+                    One broker. <span>Every major market.</span>
+                </h2>
             </div>
         </section>
     );

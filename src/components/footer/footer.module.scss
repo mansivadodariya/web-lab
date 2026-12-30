@@ -49,25 +49,25 @@
         }
     }
 
-    // ── Top 5-Column Grid ──────────────────────────────────
+    // ── Top 4-Column Grid ──────────────────────────────────
     .topGrid {
         display: grid;
-        grid-template-columns: 1.35fr 1.25fr 0.85fr 0.85fr 1.4fr;
-        gap: 36px;
+        grid-template-columns: 1.6fr 1.3fr 1fr 1fr;
+        gap: 48px;
         align-items: start;
 
         @include respond-to('xl') {
-            grid-template-columns: 1.3fr 1.2fr 0.85fr 0.85fr 1.35fr;
+            grid-template-columns: 1.5fr 1.3fr 1fr 1fr;
             gap: 30px;
         }
 
         @include respond-to('lg') {
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: 1.4fr 1.3fr 1fr 1fr;
             gap: 28px;
         }
 
         @include respond-to('md') {
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: 1.4fr 1.3fr 1fr 1fr;
             gap: 24px;
         }
 
@@ -465,53 +465,133 @@
     }
 
     // ── Legal & Compliance Section ─────────────────────────
+    // gold-tinted side column (risk warning, registration, address) beside the long statements
     .legalSection {
         @include glass-chip-dark(rgba(255, 255, 255, 0.025));
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-        padding: 26px 28px;
+        display: grid;
+        grid-template-columns: 330px minmax(0, 1fr);
+        padding: 0;
         margin-bottom: 40px;
-        border-radius: 18px;
+        border-radius: 28px;
+        overflow: hidden;
 
         @include respond-to('md') {
-            gap: 14px;
-            padding: 22px;
+            grid-template-columns: 280px minmax(0, 1fr);
             margin-bottom: 30px;
+            border-radius: 22px;
+        }
+
+        @include respond-to('tab') {
+            grid-template-columns: 1fr;
         }
 
         @include respond-to('sm') {
-            gap: 12px;
-            padding: 16px;
             margin-bottom: 24px;
-            border-radius: 14px;
+            border-radius: 16px;
+        }
+
+        .legalSide {
+            padding: 34px 32px;
+            background: linear-gradient(180deg, rgba(246, 197, 107, 0.13), rgba(246, 197, 107, 0.02));
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+
+            @include respond-to('md') {
+                padding: 26px 24px;
+            }
+
+            @include respond-to('tab') {
+                border-right: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            @include respond-to('sm') {
+                padding: 20px 18px;
+            }
+
+            .legalBlock {
+                padding-bottom: 22px;
+                margin-bottom: 22px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+                &:last-child {
+                    padding-bottom: 0;
+                    margin-bottom: 0;
+                    border-bottom: 0;
+                }
+
+                @include respond-to('sm') {
+                    padding-bottom: 16px;
+                    margin-bottom: 16px;
+                }
+            }
+        }
+
+        .legalMain {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+            padding: 34px 40px;
+
+            @include respond-to('md') {
+                gap: 20px;
+                padding: 26px 24px;
+            }
+
+            @include respond-to('sm') {
+                gap: 16px;
+                padding: 20px 18px;
+            }
         }
 
         .legalBlock {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 6px;
 
             .legalHeading {
-                font-size: 12px;
+                font-size: 14px;
                 font-weight: 700;
-                color: rgba(255, 255, 255, 0.82);
+                color: #fff;
                 letter-spacing: 0.2px;
 
                 @include respond-to('sm') {
-                    font-size: 11.5px;
+                    font-size: 13px;
                 }
             }
 
             .legalText {
-                font-size: 11.5px;
-                line-height: 1.7;
-                color: rgba(255, 255, 255, 0.5);
+                font-size: 12.8px;
+                line-height: 1.65;
+                color: rgba(255, 255, 255, 0.58);
                 margin: 0;
 
+                & + .legalText {
+                    margin-top: 4px;
+                }
+
                 @include respond-to('sm') {
-                    font-size: 11px;
-                    line-height: 1.55;
+                    font-size: 12px;
+                    line-height: 1.6;
+                }
+            }
+        }
+
+        .legalWarn {
+            .legalHeading {
+                font-size: 16px;
+                color: #f6c56b;
+
+                @include respond-to('sm') {
+                    font-size: 14.5px;
+                }
+            }
+
+            .legalText {
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.82);
+
+                @include respond-to('sm') {
+                    font-size: 13px;
                 }
             }
         }

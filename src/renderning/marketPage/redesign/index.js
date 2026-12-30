@@ -6,7 +6,7 @@ import WhyTrade from './whyTrade';
 import Platforms from './platforms';
 import Pricing from './pricing';
 import HowToStart from './howToStart';
-import Closing from './closing';
+import VisionSection from '@/renderning/company/visionSection';
 
 // What makes each market page its own: the 3D object, accent colour and two section layouts.
 export const MARKET_LOOKS = {
@@ -31,7 +31,7 @@ export default function MarketRedesign({ data }) {
             <Platforms name={name} text={data.platformText} checklist={data.platformChecklist} />
             <Pricing layout={look.pricing} columns={data.pricingColumns} rows={data.pricing} tradingHours={data.tradingHours} />
             <HowToStart steps={data.howToStart} image={`${images}-object.webp`} />
-            <Closing image={`${images}-object.webp`} />
+            <VisionSection image={{ src: `${images}-object.webp`, width: 1500, height: 1000, zoom: 1.3 }} />
         </main>
     );
 }

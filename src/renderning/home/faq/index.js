@@ -334,85 +334,59 @@ export default function Faq() {
 
             <div className={styles.container}>
                 <div className={styles.layout}>
-                    {/* ── Left: header, topics, quick help ── */}
-                    <aside className={styles.side}>
-                        <SectionHeader
-                            align="left"
-                            className={styles.header}
-                            badge="FAQ & Knowledge Base"
-                            title="Frequently Asked"
-                            highlight="Questions"
-                            breakTitle
-                            subtitle="Everything you need to know about FIFO Markets, multi-asset trading, algorithmic execution tools, and platform security."
+                    <SectionHeader
+                        className={styles.header}
+                        badge="FAQ & Knowledge Base"
+                        title="Frequently Asked"
+                        highlight="Questions"
+                        subtitle="Everything you need to know about FIFO Markets, multi-asset trading, algorithmic execution tools, and platform security."
+                    />
+
+                    <label className={styles.search}>
+                        <SearchIcon />
+                        <span className={styles.srOnly}>Search questions</span>
+                        <input
+                            type="search"
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                            placeholder="Search questions, e.g. withdrawals"
                         />
-
-                        <nav className={styles.topics} aria-label="FAQ topics">
-                            {TOPICS.map((t) => (
-                                <button
-                                    key={t.id}
-                                    type="button"
-                                    className={`${styles.topic} ${topic === t.id ? styles.topicActive : ''}`}
-                                    aria-pressed={topic === t.id}
-                                    onClick={() => setTopic(t.id)}
-                                >
-                                    <span>{t.label}</span>
-                                    <em>{counts[t.id] || 0}</em>
-                                </button>
-                            ))}
-                        </nav>
-
-                        <Link href="/contact" className={styles.quickHelp}>
-                            <span className={styles.quickIcon} aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                                    <path d="M8 9h8M8 13h5" />
-                                </svg>
-                            </span>
-                            <span className={styles.quickText}>
-                                <b>Can&apos;t find your answer?</b>
-                                <small>Ask our team, we reply 24/7</small>
-                            </span>
-                            <span className={styles.quickArrow} aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M5 12h14M13 6l6 6-6 6" />
-                                </svg>
-                            </span>
-                        </Link>
-                    </aside>
-
-                    {/* ── Right: search and questions ── */}
-                    <div className={styles.main}>
-                        <label className={styles.search}>
-                            <SearchIcon />
-                            <span className={styles.srOnly}>Search questions</span>
-                            <input
-                                type="search"
-                                value={query}
-                                onChange={(e) => setQuery(e.target.value)}
-                                placeholder="Search questions, e.g. withdrawals"
-                            />
-                            {query && (
-                                <button type="button" className={styles.clear} onClick={() => setQuery('')} aria-label="Clear search">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-                                </button>
-                            )}
-                        </label>
-
-                        {pages.length > 1 ? (
-                            <SwipeDeck
-                                key={`${topic} ${query}`} // a new search starts on the first page
-                                name="Questions"
-                                until="always"
-                                labels={pages.map((_, i) => `questions, page ${i + 1}`)}
-                            >
-                                {pages.map((page, i) => (
-                                    <div key={i}>{list(page, i * perPage)}</div>
-                                ))}
-                            </SwipeDeck>
-                        ) : (
-                            list(visible, 0)
+                        {query && (
+                            <button type="button" className={styles.clear} onClick={() => setQuery('')} aria-label="Clear search">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                            </button>
                         )}
-                    </div>
+                    </label>
+
+                    <nav className={styles.topics} aria-label="FAQ topics">
+                        {TOPICS.map((t) => (
+                            <button
+                                key={t.id}
+                                type="button"
+                                className={`${styles.topic} ${topic === t.id ? styles.topicActive : ''}`}
+                                aria-pressed={topic === t.id}
+                                onClick={() => setTopic(t.id)}
+                            >
+                                <span>{t.label}</span>
+                                <em>{counts[t.id] || 0}</em>
+                            </button>
+                        ))}
+                    </nav>
+
+                    {pages.length > 1 ? (
+                        <SwipeDeck
+                            key={`${topic} ${query}`} // a new search starts on the first page
+                            name="Questions"
+                            until="always"
+                            labels={pages.map((_, i) => `questions, page ${i + 1}`)}
+                        >
+                            {pages.map((page, i) => (
+                                <div key={i}>{list(page, i * perPage)}</div>
+                            ))}
+                        </SwipeDeck>
+                    ) : (
+                        list(visible, 0)
+                    )}
                 </div>
 
                 {support}

@@ -27,7 +27,9 @@
         position: absolute;
         inset: 0;
         pointer-events: none;
-        background: radial-gradient(50% 22% at 50% 0%, rgba(59, 130, 246, 0.16), transparent),
+        // first layer: the top fades in from the hero above (#02040b), so there is no hard line between them
+        background: linear-gradient(180deg, #02040b 0, rgba(2, 4, 11, 0.7) 90px, rgba(2, 4, 11, 0) 260px),
+            radial-gradient(50% 22% at 50% 0%, rgba(59, 130, 246, 0.16), transparent),
             radial-gradient(70% 50% at 50% 62%, rgba(96, 130, 190, 0.1), transparent);
     }
 
