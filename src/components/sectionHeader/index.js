@@ -68,7 +68,8 @@ export default function SectionHeader({
                 {title}
                 {highlight && (
                     <>
-                        {breakTitle ? <br /> : ' '}
+                        {' '}
+                        {breakTitle && <br />}
                         <span className={styles.highlight}>{highlight}</span>
                     </>
                 )}

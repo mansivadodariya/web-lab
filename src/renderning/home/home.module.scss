@@ -1,0 +1,69 @@
+@use '../../scss/fit' as *;
+
+// Sizes shared by the home sections, so that each one fits the screen.
+// --nav-clear: where a heading may start; the navbar ends just above it when it slides back in.
+.home {
+    --nav-clear: 112px;
+    --foot: 36px;
+
+    header p {
+        text-wrap: balance; // no single word left on the last line
+    }
+
+    // the shared SectionHeader
+    --sh-width: 900px;
+    --sh-text-width: 860px;
+    --sh-gap: 30px;
+    --sh-badge-gap: 14px;
+    --sh-title: clamp(38px, 4.8svh, 54px);
+    --sh-title-gap: 12px;
+    --sh-text: 17.5px;
+    --sh-leading: 1.5;
+    --sh-extra-gap: 18px;
+
+    @include laptop {
+        --nav-clear: 98px;
+        --foot: 22px;
+        --sh-gap: clamp(12px, 2.4svh, 22px);
+        --sh-badge-gap: 8px;
+        --sh-title: clamp(28px, 5svh, 42px);
+        --sh-title-gap: 6px;
+        --sh-text: 16px;
+        --sh-extra-gap: 12px;
+    }
+
+    @media (max-width: 1024px) {
+        --nav-clear: 88px;
+        --foot: 28px;
+        --sh-gap: 26px;
+        --sh-badge-gap: 12px;
+        --sh-title: clamp(32px, 5vw, 44px);
+        --sh-title-gap: 10px;
+        --sh-text: 17px;
+        --sh-extra-gap: 18px;
+    }
+
+    @media (max-width: 568px) {
+        --nav-clear: 74px;
+        --foot: 12px;
+        --sh-gap: 14px;
+        --sh-badge-gap: 8px;
+        --sh-title: clamp(24px, 7.2vw, 30px);
+        --sh-title-gap: 6px;
+        --sh-text: 16px;
+        --sh-leading: 1.4;
+        --sh-extra-gap: 12px;
+    }
+
+    @include landscape-phone {
+        --nav-clear: 66px;
+        --foot: 8px;
+        --sh-gap: 10px;
+        --sh-badge-gap: 6px;
+        --sh-title: clamp(22px, 3.2vw, 28px);
+        --sh-title-gap: 5px;
+        --sh-text: 16px;
+        --sh-leading: 1.35;
+        --sh-extra-gap: 10px;
+    }
+}

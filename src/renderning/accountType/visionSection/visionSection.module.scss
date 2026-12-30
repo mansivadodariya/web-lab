@@ -1,184 +1,72 @@
-@use '../../../scss/main.scss' as *;
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 
-@keyframes coinFloat {
-
-    0%,
-    100% {
-        transform: translateY(0px) rotate(0deg);
-    }
-
-    50% {
-        transform: translateY(-14px) rotate(2deg);
-    }
-}
-
 .visionSection {
-    position: relative;
-    padding: 20px 0 100px 0;
-    background-color: #FFFFFF;
-    color: #111307;
+    padding-top: 64px;
     overflow: hidden;
+    background: #ffffff;
+    color: #0b1220;
+    text-align: center;
 
-    @include respond-to('xl') {
-        padding: 20px 0 90px 0;
-    }
-
-    @include respond-to('lg') {
-        padding: 20px 0 80px 0;
-    }
-
-    @include respond-to('md') {
-        padding: 15px 0 70px 0;
-    }
-
-    @include respond-to('tab') {
-        padding: 10px 0 60px 0;
-    }
-
-    @include respond-to('sm') {
-        padding: 10px 0 50px 0;
-    }
-
-    .container {
-        position: relative;
-        z-index: 2;
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 0 32px;
-        text-align: center;
-
-        @include respond-to('sm') {
-            padding: 0 20px;
-        }
-    }
+    @include respond-to('sm') { padding-top: 36px; }
 
     h2 {
-        color: #111307;
-        text-align: center;
-        margin: 0 0 24px 0;
-        font-size: clamp(48px, 6.5vw, 96px);
+        font-size: clamp(42px, 6vw, 84px);
         font-weight: 800;
-        line-height: 0.95;
-        letter-spacing: -2px;
-
-        @include respond-to('md') {
-            font-size: 58px;
-            letter-spacing: -1.5px;
-        }
-
-        @include respond-to('tab') {
-            font-size: 46px;
-            margin-bottom: 20px;
-            letter-spacing: -1px;
-        }
-
-        @include respond-to('sm') {
-            font-size: 30px;
-            line-height: 1.1;
-            margin-bottom: 14px;
-            letter-spacing: -0.6px;
-        }
-
-        .highlight {
-            color: inherit;
-            display: inline-block;
-        }
+        line-height: 0.99;
+        letter-spacing: -0.045em;
     }
 
     p {
-        color: #525252;
-        text-align: center;
-        max-width: 520px;
-        margin: 0 auto 36px auto;
-        font-size: 19px;
-        font-weight: 500;
-        line-height: 1.5;
+        margin: 20px 0 30px;
+        font-size: 17.5px;
+        line-height: 1.6;
+        color: #566176;
 
-        @include respond-to('md') {
-            font-size: 17px;
-            margin-bottom: 30px;
-        }
-
-        @include respond-to('sm') {
-            font-size: 14.5px;
-            line-height: 1.45;
-            margin-bottom: 24px;
-        }
+        @include respond-to('sm') { margin: 14px 0 24px; font-size: 16px; }
     }
 
     .btnAlignment {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
-        align-items: center;
-        gap: 16px;
+        gap: 14px;
+    }
 
-        @include respond-to('sm') {
-            flex-direction: column;
-            gap: 10px;
-            width: 100%;
+    .outline button {
+        border-color: #c9d3e3;
+        background: #ffffff;
+        box-shadow: none;
+        color: #0b1220;
 
-            a,
-            button,
-            > div {
-                width: 100%;
-            }
+        &:hover {
+            border-color: #2563eb;
+            color: #ffffff;
         }
     }
 
-    .imageAlignment {
+    .pillars {
         display: flex;
         justify-content: center;
-        position: relative;
+        max-width: 1180px;
+        aspect-ratio: 1180 / 400;
+        margin: 34px auto 0;
+        overflow: hidden;
+        mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 
-        @include respond-to('sm') {
-            margin-top: 10px;
-        }
-
-        .ambientCoinGlow {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 480px;
-            height: 380px;
-            background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, rgba(37, 99, 235, 0.1) 45%, transparent 70%);
-            filter: blur(80px);
-            pointer-events: none;
-            z-index: 1;
-
-            @include respond-to('sm') {
-                width: 320px;
-                height: 260px;
-            }
-        }
-
-        .imgWrap {
-            position: relative;
-            z-index: 2;
+        img {
             width: 100%;
-            max-width: 650px;
-            animation: coinFloat 6s ease-in-out infinite;
+            height: auto;
+            align-self: flex-start;
+            flex-shrink: 0;
+            max-width: none;
+        }
 
-            @include respond-to('md') {
-                max-width: 520px;
-            }
+        @include respond-to('tab') {
+            aspect-ratio: 1.9;
+            margin-inline: -20px;
+            mask-image: none;
 
-            @include respond-to('tab') {
-                max-width: 440px;
-            }
-
-            @include respond-to('sm') {
-                max-width: 300px;
-            }
-
-            img {
-                width: 100%;
-                height: auto;
-                object-fit: contain;
-                display: block;
-                filter: drop-shadow(0 25px 45px rgba(11, 22, 56, 0.18));
-            }
+            img { width: 134%; }
         }
     }
 }

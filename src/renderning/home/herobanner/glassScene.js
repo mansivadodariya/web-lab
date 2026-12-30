@@ -21,6 +21,7 @@ const PACE = 1.1; // the camera's top speed, in journeys per second
 // About 60 frames a second at most: 120/144 Hz screens would otherwise draw twice as often for
 // no visible gain. 75 Hz screens still get every frame.
 const MIN_FRAME = 12.5; // ms
+const EAGLE_WAIT = 1500; // ms the opening waits for the bird's picture, so both appear together
 const BACKDROP_PIXELS = 2.4e6; // most CSS-px-sized pixels the frosted backdrop is drawn at
 const BACKDROP_DPR = 1.5; // the frost hides anything finer
 const MAX_FLUTES = 10; // glass strips on the left
@@ -445,6 +446,7 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     let scenePass, glassPass, eyePass, rigPass;
     let started = false;
     let waiting = 0; // animation frame while the shaders compile
+    let opening = 0; // timer: opens without the bird when its picture is slow
     const hero = canvas.parentElement;
     let eagle = null;
     let shadow = [0, 0, 1, 0];
@@ -482,11 +484,14 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     let raf = 0;
     let width = 1;
     let height = 1;
+    let heroHeight = 1; // the canvas may reach below the hero, for when a phone's address bar goes away
     let dpr = 1; // of the canvas, and so of the bird
     let soft = 1; // of the backdrop
     let backdrop = [1, 1];
     let box = [0, 0, 1];
     let floor = 0;
+    let roof = 0; // top of the space the bird has when it flies below the copy
+    let copy = 0; // right edge of the headline, which the wing must not cross
     let quality = 1;
     let sampled = 0;
     let samples = 0;
@@ -553,7 +558,7 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     // ── The journey into the eye ──
     const journey = parseFloat(getComputedStyle(track).getPropertyValue('--journey')) || 300;
     const scrolled = () => {
-        const pinnedAt = Math.min(0, window.innerHeight - height);
+        const pinnedAt = Math.min(0, window.innerHeight - heroHeight);
         return Math.min(1, Math.max(0, (pinnedAt - track.getBoundingClientRect().top) / journey));
     };
 
@@ -590,14 +595,14 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     const moveEagle = (dt) => {
         moveCamera(dt);
         const view = Math.min(height, window.innerHeight);
-        const centre = [width / 2, height - view / 2];
+        const centre = [width / 2, Math.max(0, heroHeight - view) + view / 2];
         const reach = Math.hypot(width, view) / 2;
         if (!eagle) {
             camera = { ...camera, to: centre, reach, eye: { ...camera.eye, x: centre[0], y: centre[1] } };
             return;
         }
         arrived = reducedMotion ? 1 : Math.min(1, arrived + dt / 2.2);
-        const now = eagle.update({ calm: smooth(0, 0.3, progress), time, dt, width, height, box, floor, clear: GLASS_SPLIT * width, arrived, still: reducedMotion });
+        const now = eagle.update({ calm: smooth(0, 0.3, progress), time, dt, width, height, box, floor, roof, clear: GLASS_SPLIT * width, copy, arrived, still: reducedMotion });
         shadow = now.shadow;
         // Equal scroll steps magnify by equal factors, which feels like steady travel
         const t = Math.min(progress / FILLED, 1.2);
@@ -710,11 +715,12 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         const dt = Math.min(elapsed, 0.05);
         last = now;
         // Weaker GPUs: trade a little resolution for smooth motion
-        if (elapsed < 0.2 && intro === 1) {
+        if (elapsed < (intro < 1 ? 0.06 : 0.2)) { // one long hiccup while the page loads says nothing about the GPU
             sampled += elapsed;
             samples += 1;
         }
-        if (samples === 40) {
+        // judged sooner during the opening, where a stutter shows most
+        if (samples >= (intro < 1 ? 15 : 40)) {
             const average = sampled / samples;
             sampled = 0;
             samples = 0;
@@ -747,12 +753,20 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         if (!c.width || !c.height) return;
         width = c.width;
         height = c.height;
-        track.style.setProperty('--hero-height', `${height}px`);
+        // all measuring before the first style change, or the page is laid out twice
+        const words = document.createRange();
+        words.selectNodeContents(hero.querySelector('h1') ?? hero);
+        copy = words.getBoundingClientRect().right - c.left;
+        heroHeight = hero.offsetHeight;
+        track.style.setProperty('--hero-height', `${heroHeight}px`);
         dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(8.3e6 / (width * height)));
         // the backdrop is frosted and soft: retina and 4K screens draw it at a lower resolution
         soft = Math.min(dpr, BACKDROP_DPR, Math.sqrt(BACKDROP_PIXELS / (width * height))) * quality;
-        box = [s.left - c.left + s.width / 2, s.top - c.top + s.height / 2, s.width];
-        floor = s.top - c.top + s.height * 0.9;
+        roof = s.top - c.top;
+        // below the copy the stage is wide and low: its height sets the size of the globe
+        const wide = s.width > s.height * 1.01;
+        box = [s.left - c.left + s.width / 2, roof + s.height / 2, wide ? Math.min(s.width * 0.92, s.height * 1.15) : s.width];
+        floor = roof + s.height * (wide ? 0.96 : 0.9);
         const cw = Math.round(width * dpr);
         const ch = Math.round(height * dpr);
         const bw = Math.round(width * soft);
@@ -855,6 +869,7 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     };
 
     const sizes = new ResizeObserver(resize);
+    document.fonts.ready.then(() => !dead && resize()); // the headline's width depends on its font
     sizes.observe(canvas);
     sizes.observe(stage);
     const views = new IntersectionObserver(([entry]) => {
@@ -890,10 +905,13 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     };
 
     // Fetched and decoded away from the main thread, so the bird keeps flying smoothly
-    const fetchTexture = async (url) => {
+    const fetchPicture = async (url) => {
         const response = await fetch(url);
         if (!response.ok) throw new Error(`${response.status} for ${url}`);
-        const picture = await createImageBitmap(await response.blob(), { premultiplyAlpha: 'premultiply' });
+        return createImageBitmap(await response.blob(), { premultiplyAlpha: 'premultiply' });
+    };
+    const fetchTexture = async (url, loading = fetchPicture(url)) => {
+        const picture = await loading;
         const texture = !dead && picture.width <= gl.getParameter(gl.MAX_TEXTURE_SIZE) ? upload(picture) : null;
         picture.close();
         return texture;
@@ -925,7 +943,13 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         refine();
     };
     let idle = 0;
+    let settling = 0;
     const whenIdle = () => {
+        // uploading them takes a moment: not while the bird is still flying in
+        if (arrived < 1 && visible) {
+            settling = window.setTimeout(whenIdle, 300);
+            return;
+        }
         idle = window.requestIdleCallback
             ? window.requestIdleCallback(refineSoon, { timeout: 4000 })
             : window.setTimeout(refineSoon, 2000);
@@ -935,11 +959,13 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         else window.addEventListener('load', whenIdle, { once: true });
     };
 
-    // The bird's picture, decoded off the main thread
+    // The bird's picture downloads while the shaders compile
+    const firstPicture = fetchPicture(art.layers);
+    firstPicture.catch(() => {}); // reported by loadEagle
     const loadEagle = async () => {
         let texture = null;
         try {
-            texture = await fetchTexture(art.layers);
+            texture = await fetchTexture(art.layers, firstPicture);
             if (!texture || dead) return;
             eagle = createEagle(gl, rigPass, texture);
         } catch (error) {
@@ -967,6 +993,13 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
             onFail();
             return;
         }
+        // The studio and the bird open together; a slow or missing picture does not hold the studio back
+        opening = window.setTimeout(open, EAGLE_WAIT);
+        loadEagle().then(open);
+    };
+    const open = () => {
+        window.clearTimeout(opening);
+        if (dead || started) return;
         started = true;
         progress = reducedMotion ? 0 : scrolled(); // the page may open part-way down
         last = performance.now();
@@ -974,7 +1007,6 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         draw();
         onReady(); // fades the canvas in with its first picture already drawn
         wake();
-        loadEagle();
     };
     start();
 
@@ -990,6 +1022,8 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
             dead = true;
             cancelAnimationFrame(raf);
             cancelAnimationFrame(waiting);
+            window.clearTimeout(opening);
+            window.clearTimeout(settling);
             window.removeEventListener('load', whenIdle);
             if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
             else window.clearTimeout(idle);

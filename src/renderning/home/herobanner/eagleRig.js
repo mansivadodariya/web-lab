@@ -5,6 +5,7 @@ const ATLAS = [1360, 1066]; // in artwork pixels; the files hold two and three t
 const CENTRE = [672, 378]; // artwork pixel that sits at the rig's origin
 const SPAN = 1250; // wing tip to wing tip
 const FEET = -337; // height of the claws
+const REACH = 1050; // from the floor to the tips of the raised wings
 const EYE = [258.5, 11.3]; // the eye, in rig space
 const IRIS = 7.3; // its radius
 // Close-ups of the same artwork, many times finer: artwork x, y, width, height
@@ -392,12 +393,13 @@ export function createEagle(gl, program, texture) {
 
     return {
         /** Works out this frame; call before draw. calm: 0..1, stills the wings. Returns the shadow for the floor and the eye. */
-        update({ calm, time, dt, width, height, box, floor, clear, arrived, still }) {
+        update({ calm, time, dt, width, height, box, floor, roof, clear, copy, arrived, still }) {
             // Next to the copy the bird fills the clear side and its wing reaches over the glass;
-            // upright tablets have no space for that. Below the copy, the full width
+            // small screens have no space for that, and it never crosses the headline (copy). Below the copy it gets the full width, or as
+            // much as lets its raised wings stay under the copy
             const beside = box[0] > width * 0.51;
-            const room = beside ? (width - clear) * (width < 1000 ? 0.85 : 1.02) : Math.min(box[2] * 1.28, width * 0.97);
-            const k = Math.min(room / SPAN, (floor * 0.86) / 700);
+            const room = beside ? (width - clear) * (width < 1000 ? 0.85 : 1.02) : width * 0.9;
+            const k = Math.min((beside ? Math.min(room, width - 70 - copy) : room) / SPAN, beside ? (floor * 0.86) / 700 : (floor - roof) / REACH);
             const x = beside ? width - 628 * k - 70 : width * 0.5;
             const fade = smooth(0, 0.35, arrived);
             const entry = Math.pow(1 - arrived, 3);

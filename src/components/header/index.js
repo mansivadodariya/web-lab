@@ -108,8 +108,7 @@ const lightAt = (x, y, header) => {
 };
 
 const isLightBehind = (header) => {
-    const bar = header.getBoundingClientRect();
-    const y = bar.top + bar.height / 2;
+    const y = header.offsetTop + header.offsetHeight / 2; // where it rests, also while it is hidden
     // the last match wins: when two overlap (a black curtain over a light section), the later one is on top
     let tone = null;
     for (const el of document.querySelectorAll('[data-nav-tone]')) {
@@ -123,6 +122,47 @@ const isLightBehind = (header) => {
     return spots.filter(Boolean).length > 2;
 };
 
+const HIDE_AFTER = 8; // px of scrolling one way before the bar reacts, so a small wobble does nothing
+const PAGE_TOP = 10; // px from the top within which the bar always shows
+
+// Scrolling down hides the bar, scrolling up brings it back. A keyboard user who tabs into it gets it back too.
+const useTuckedAway = (headerRef, pathname) => {
+    const [tucked, setTucked] = useState(false);
+
+    useEffect(() => {
+        const header = headerRef.current;
+        let turn = window.scrollY; // where the bar last reacted
+
+        const keyboardInside = () => header.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+
+        const onScroll = () => {
+            // Safari bounces past both ends of the page
+            const y = Math.min(Math.max(0, window.scrollY), document.documentElement.scrollHeight - window.innerHeight);
+            if (y <= PAGE_TOP) {
+                turn = y;
+                setTucked(false);
+                return;
+            }
+            if (Math.abs(y - turn) < HIDE_AFTER) return;
+            setTucked(y > turn && !keyboardInside());
+            turn = y;
+        };
+        const onFocus = () => {
+            if (keyboardInside()) setTucked(false);
+        };
+
+        setTucked(false);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        header.addEventListener('focusin', onFocus);
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            header.removeEventListener('focusin', onFocus);
+        };
+    }, [headerRef, pathname]);
+
+    return tucked;
+};
+
 export default function Header() {
     const pathname = usePathname();
     const [isMarketsOpen, setIsMarketsOpen] = useState(false);
@@ -134,6 +174,7 @@ export default function Header() {
 
     const headerRef = useRef(null);
     const timeoutRef = useRef(null);
+    const isTucked = useTuckedAway(headerRef, pathname) && !isMobileMenuOpen && !isMarketsOpen;
 
     // ── Persistent Fixed Header on Scroll ────
     useEffect(() => {
@@ -215,7 +256,7 @@ export default function Header() {
     return (
         <motion.header
             ref={headerRef}
-            className={`${styles.header} ${onLight ? styles.onLight : ''} ${isLightPage ? styles.darkCapsule : ''} ${pathname === '/' && !isScrolled ? styles.bare : ''}`}
+            className={`${styles.header} ${onLight ? styles.onLight : ''} ${isLightPage ? styles.darkCapsule : ''} ${pathname === '/' && !isScrolled ? styles.bare : ''} ${isTucked ? styles.tucked : ''}`}
             initial={{ y: -20, opacity: 0 }}
             animate={{
                 y: 0,

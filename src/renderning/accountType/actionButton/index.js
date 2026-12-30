@@ -1,0 +1,15 @@
+import styles from './actionButton.module.scss';
+
+// Full-width pill button used by the plans and the comparison. tone: blue, gold, light or ghost.
+export default function ActionButton({ text, tone = 'blue', arrow = false, onClick, label }) {
+    return (
+        <button type="button" className={`${styles.actionButton} ${styles[tone]}`} onClick={onClick} aria-label={label}>
+            <span>{text}</span>
+            {arrow && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+            )}
+        </button>
+    );
+}

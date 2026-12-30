@@ -1,0 +1,71 @@
+// Fitting sections to the screen. Every landing-page section uses these.
+
+// The visible height with a phone's address bar showing; 100vh for browsers without svh
+@mixin screen($property: min-height) {
+    #{$property}: 100vh;
+
+    // in @supports, or the CSS compiler drops the line above as a duplicate
+    @supports (height: 100svh) {
+        #{$property}: 100svh;
+    }
+}
+
+// Phones and tablets held upright
+@mixin upright {
+    @media (max-width: 1024px) and (orientation: portrait) {
+        @content;
+    }
+}
+
+// Phones held sideways: very little height
+@mixin landscape-phone {
+    @media (orientation: landscape) and (max-height: 500px) {
+        @content;
+    }
+}
+
+// Laptops: wide, but not tall enough for the full layouts
+@mixin laptop {
+    @media (min-width: 1025px) and (max-height: 999px) {
+        @content;
+    }
+}
+
+// Screens with room for everything at once
+@mixin roomy {
+    @media (min-width: 1025px) and (min-height: 1000px) {
+        @content;
+    }
+}
+
+// Everything else: long rows of cards become a swipe deck (see components/swipeDeck)
+@mixin not-roomy {
+    @media (max-width: 1024px), (max-height: 999px) {
+        @content;
+    }
+}
+
+// Phones, either way up
+@mixin phone {
+    @media (max-width: 700px), (orientation: landscape) and (max-height: 500px) {
+        @content;
+    }
+}
+
+// Fills the screen, grows when it must, and starts its heading below the navbar.
+// --nav-clear and --foot are set in renderning/home/home.module.scss.
+@mixin section-fit {
+    @include screen;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: var(--nav-clear);
+    padding-bottom: var(--foot);
+}
+
+// For sections below the first screens: not painted until the visitor gets near, so they leave the
+// graphics chip to the hero. Until then the section is as tall as its min-height, one screen.
+@mixin paint-late {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 0;
+}

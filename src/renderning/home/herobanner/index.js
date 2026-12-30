@@ -1,5 +1,6 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
+import { preload } from 'react-dom';
 import { animate, motion } from 'framer-motion';
 import styles from './herobanner.module.scss';
 import { createGlassScene } from './glassScene';
@@ -140,6 +141,9 @@ const statItemVariants = {
 
 // ─────────────────────────────────────────────────────────
 export default function HeroBanner() {
+    // The bird's picture starts downloading with the page, before the scripts run
+    preload(EAGLE.layers, { as: 'fetch', crossOrigin: 'anonymous' });
+
     const licenseCardSlotRef = useRef(null);
     const trackRef = useRef(null);
     const canvasRef = useRef(null);
@@ -232,7 +236,7 @@ export default function HeroBanner() {
                     animate="visible"
                 >
                     <motion.h1 className={styles.headline} variants={fadeUpVariants}>
-                        Your Dream,<br />
+                        Your Dream, <br className={styles.wideBreak} />
                         Executed with<br />
                         <span className={styles.highlight}>Prime Precision.</span>
                     </motion.h1>
@@ -257,15 +261,17 @@ export default function HeroBanner() {
                         </a>
                     </motion.div>
 
-                    <div className={styles.licenseCardSlot} ref={licenseCardSlotRef} />
+                    <div className={styles.trustRow}>
+                        <div className={styles.licenseCardSlot} ref={licenseCardSlotRef} />
+                        {/* on upright screens the right rail is hidden, so the socials sit here */}
+                        <Socials className={`${styles.socials} ${styles.socialsInline}`} />
+                    </div>
                 </motion.div>
 
                 {/* The scene centres its light on this box */}
                 <div className={styles.stage} ref={stageRef} aria-hidden="true" />
 
                 <div className={styles.bottomLeft}>
-                    {/* on small screens the right rail is hidden, so the socials sit here */}
-                    <Socials className={`${styles.socials} ${styles.socialsInline}`} />
                     <div className={styles.statsRow}>
                         {STATS.map((stat, i) => (
                             <motion.div

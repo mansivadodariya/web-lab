@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useId, useMemo, useState } from 'react';
+import React, { useEffect, useId, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import SectionHeader from '@/components/sectionHeader';
+import SwipeDeck from '@/components/swipeDeck';
 import styles from './faq.module.scss';
 import Link from 'next/link';
 
@@ -199,8 +200,33 @@ function FaqItem({ faq, index, isOpen, onToggle }) {
     );
 }
 
+// How many questions to show at once
+const LAYOUTS = [
+    { query: '(orientation: landscape) and (max-height: 500px)', perPage: 3 },
+    { query: '(max-width: 700px) and (max-height: 700px)', perPage: 3 },
+    { query: '(max-width: 700px)', perPage: 5 },
+    { query: '(max-width: 1024px)', perPage: 5 },
+    { query: '(max-height: 819px)', perPage: 4 },
+    { query: '(max-height: 999px)', perPage: Infinity },
+];
+const FULL = { perPage: Infinity, firstOpen: true };
+
+const useLayout = () => {
+    const [layout, setLayout] = useState(FULL);
+    useEffect(() => {
+        const queries = LAYOUTS.map(({ query }) => window.matchMedia(query));
+        const read = () => setLayout(LAYOUTS[queries.findIndex((query) => query.matches)] ?? FULL);
+        read();
+        queries.forEach((query) => query.addEventListener('change', read));
+        return () => queries.forEach((query) => query.removeEventListener('change', read));
+    }, []);
+    return layout;
+};
+
 export default function Faq() {
-    const [openId, setOpenId] = useState('faq-1'); // First question open by default
+    const { perPage, firstOpen } = useLayout();
+    const [picked, setPicked] = useState(undefined); // undefined until a question is opened or closed
+    const openId = picked === undefined ? (firstOpen ? 'faq-1' : null) : picked;
     const [topic, setTopic] = useState('all');
     const [query, setQuery] = useState('');
 
@@ -218,7 +244,87 @@ export default function Faq() {
         );
     }, [topic, query]);
 
-    const toggleFaq = (id) => setOpenId((prev) => (prev === id ? null : id));
+    const toggleFaq = (id) => setPicked(openId === id ? null : id);
+
+    const pages = [];
+    for (let i = 0; i < visible.length; i += perPage) pages.push(visible.slice(i, i + perPage));
+
+    const list = (faqs, start) => (
+        <div className={styles.list} aria-live="polite">
+            <AnimatePresence mode="popLayout" initial={false}>
+                {faqs.map((faq, index) => (
+                    <FaqItem
+                        key={faq.id}
+                        faq={faq}
+                        index={start + index}
+                        isOpen={openId === faq.id}
+                        onToggle={() => toggleFaq(faq.id)}
+                    />
+                ))}
+            </AnimatePresence>
+
+            {visible.length === 0 && (
+                <div className={styles.empty}>
+                    <b>No questions match &ldquo;{query}&rdquo;</b>
+                    <p>Try another word, or <Link href="/contact">ask our support team</Link> directly.</p>
+                </div>
+            )}
+        </div>
+    );
+
+    // ── Support & Helpdesk CTA ──
+    const support = (
+            <motion.div
+                className={styles.supportCard}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            >
+                <div className={styles.supportGlow} aria-hidden="true" />
+                <div className={styles.supportGrid} aria-hidden="true" />
+
+                <div className={styles.supportLeft}>
+                    <span className={styles.supportBadge}>
+                        <span className={styles.supportDot} aria-hidden="true" />
+                        Support online · 24/7
+                    </span>
+                    <h3 className={styles.supportTitle}>
+                        Still have questions?
+                        <span> We&apos;re here to help.</span>
+                    </h3>
+                    <p className={styles.supportDesc}>
+                        Can&apos;t find the answer you&apos;re looking for? Our 24/7 support desk and global
+                        community of traders usually reply within minutes.
+                    </p>
+                </div>
+
+                <div className={styles.supportOptions}>
+                    {SUPPORT_OPTIONS.map((option) => {
+                        const inner = (
+                            <>
+                                <span className={styles.optionIcon}>{option.icon}</span>
+                                <span className={styles.optionText}>
+                                    <b>{option.title}</b>
+                                    <small>{option.detail}</small>
+                                </span>
+                                <span className={styles.optionArrow} aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M5 12h14M13 6l6 6-6 6" />
+                                    </svg>
+                                </span>
+                            </>
+                        );
+                        const className = `${styles.option} ${option.primary ? styles.optionPrimary : ''}`;
+                        return option.href.startsWith('/') ? (
+                            <Link key={option.title} href={option.href} className={className}>{inner}</Link>
+                        ) : (
+                            <a key={option.title} href={option.href} className={className}>{inner}</a>
+                        );
+                    })}
+                </div>
+            </motion.div>
+    );
 
     return (
         <section className={styles.faqSection} data-nav-tone="light" id="faq">
@@ -292,80 +398,24 @@ export default function Faq() {
                             )}
                         </label>
 
-                        <div className={styles.list} aria-live="polite">
-                            <AnimatePresence mode="popLayout" initial={false}>
-                                {visible.map((faq, index) => (
-                                    <FaqItem
-                                        key={faq.id}
-                                        faq={faq}
-                                        index={index}
-                                        isOpen={openId === faq.id}
-                                        onToggle={() => toggleFaq(faq.id)}
-                                    />
+                        {pages.length > 1 ? (
+                            <SwipeDeck
+                                key={`${topic} ${query}`} // a new search starts on the first page
+                                name="Questions"
+                                until="always"
+                                labels={pages.map((_, i) => `questions, page ${i + 1}`)}
+                            >
+                                {pages.map((page, i) => (
+                                    <div key={i}>{list(page, i * perPage)}</div>
                                 ))}
-                            </AnimatePresence>
-
-                            {visible.length === 0 && (
-                                <div className={styles.empty}>
-                                    <b>No questions match &ldquo;{query}&rdquo;</b>
-                                    <p>Try another word, or <Link href="/contact">ask our support team</Link> directly.</p>
-                                </div>
-                            )}
-                        </div>
+                            </SwipeDeck>
+                        ) : (
+                            list(visible, 0)
+                        )}
                     </div>
                 </div>
 
-                {/* ── Support & Helpdesk CTA ─────────────────────────────── */}
-                <motion.div
-                    className={styles.supportCard}
-                    initial={{ opacity: 0, y: 25 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                >
-                    <div className={styles.supportGlow} aria-hidden="true" />
-                    <div className={styles.supportGrid} aria-hidden="true" />
-
-                    <div className={styles.supportLeft}>
-                        <span className={styles.supportBadge}>
-                            <span className={styles.supportDot} aria-hidden="true" />
-                            Support online · 24/7
-                        </span>
-                        <h3 className={styles.supportTitle}>
-                            Still have questions?
-                            <span> We&apos;re here to help.</span>
-                        </h3>
-                        <p className={styles.supportDesc}>
-                            Can&apos;t find the answer you&apos;re looking for? Our 24/7 support desk and global
-                            community of traders usually reply within minutes.
-                        </p>
-                    </div>
-
-                    <div className={styles.supportOptions}>
-                        {SUPPORT_OPTIONS.map((option) => {
-                            const inner = (
-                                <>
-                                    <span className={styles.optionIcon}>{option.icon}</span>
-                                    <span className={styles.optionText}>
-                                        <b>{option.title}</b>
-                                        <small>{option.detail}</small>
-                                    </span>
-                                    <span className={styles.optionArrow} aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                            <path d="M5 12h14M13 6l6 6-6 6" />
-                                        </svg>
-                                    </span>
-                                </>
-                            );
-                            const className = `${styles.option} ${option.primary ? styles.optionPrimary : ''}`;
-                            return option.href.startsWith('/') ? (
-                                <Link key={option.title} href={option.href} className={className}>{inner}</Link>
-                            ) : (
-                                <a key={option.title} href={option.href} className={className}>{inner}</a>
-                            );
-                        })}
-                    </div>
-                </motion.div>
+                {support}
             </div>
         </section>
     );

@@ -1,6 +1,7 @@
 @use '../../scss/main.scss' as *;
 @use '../../scss/breakpoints/breakpoints.scss' as *;
 @use '../../scss/glass' as *;
+@use '../../scss/fit' as *;
 
 .header {
     position: fixed;
@@ -8,8 +9,19 @@
     left: 0;
     width: 100%;
     z-index: 999;
-    transition: top 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    // `translate` is a transform of its own, so it does not clash with the one framer-motion
+    // writes on this element. No will-change: it would trap the fixed mobile menu inside the bar.
+    transition: translate 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     pointer-events: auto;
+
+    &.tucked {
+        translate: 0 calc(-100% - 40px); // its own height, the gap above it and its glow
+        pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
 
     @include respond-to('lg') {
         top: 16px;
@@ -25,6 +37,14 @@
 
     @include respond-to('sm') {
         top: 10px;
+    }
+
+    @include landscape-phone {
+        top: 6px;
+
+        .headerAlignment {
+            padding-block: 4px;
+        }
     }
 
     // ── Clear glass over a light section: navy logo and links ──
@@ -339,6 +359,10 @@
             @include respond-to('sm') {
                 height: 26px;
             }
+
+            @media (max-width: 340px) {
+                height: 21px;
+            }
         }
 
         .logoImg {
@@ -352,6 +376,10 @@
 
             @include respond-to('sm') {
                 height: 26px;
+            }
+
+            @media (max-width: 340px) {
+                height: 21px;
             }
         }
 
@@ -718,6 +746,17 @@
                 display: inline-flex;
             }
 
+            // 44px tall to tap; the outline stays as it was
+            position: relative;
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 50% -4px auto;
+                height: 44px;
+                translate: 0 -50%;
+            }
+
             @include respond-to('sm') {
                 padding: 7px 14px;
                 font-size: 12.5px;
@@ -741,8 +780,8 @@
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 99px;
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             align-items: center;
             justify-content: center;
             cursor: pointer;
@@ -754,8 +793,8 @@
             }
 
             @include respond-to('sm') {
-                width: 38px;
-                height: 38px;
+                width: 44px;
+                height: 44px;
             }
 
             &:hover,
@@ -806,7 +845,7 @@
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(59, 130, 246, 0.15);
             backdrop-filter: blur(20px);
             z-index: 999;
-            max-height: calc(100vh - 100px);
+            max-height: calc(100dvh - 100px);
             overflow-y: auto;
         }
 
@@ -816,7 +855,7 @@
             right: 12px;
             padding: 18px 14px;
             border-radius: 20px;
-            max-height: calc(100vh - 84px);
+            max-height: calc(100dvh - 84px);
         }
 
         .mobileNavList {

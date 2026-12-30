@@ -97,12 +97,6 @@ export default function PoweredTrading() {
                     viewport={{ once: true, amount: 0.15 }}
                 >
                     <div className={styles.panel}>
-                        {/* Top-right status pill */}
-                        <div className={styles.statusPill}>
-                            <span className={styles.liveDot} aria-hidden="true" />
-                            AI engine live · 24/7
-                        </div>
-
                         <div className={styles.grid}>
                             {/* ── Left: copy ── */}
                             <div className={styles.copy}>
@@ -122,12 +116,18 @@ export default function PoweredTrading() {
                                     subtitle="FIFO Markets AI engine continuously analyzes forex markets using machine learning, predictive analytics, and real-time market intelligence."
                                 />
 
-                                <Link href="/account-type" className={styles.cta}>
-                                    Start AI trading
-                                    <span className={styles.ctaArrow} aria-hidden="true">
-                                        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                                <div className={styles.ctaRow}>
+                                    <Link href="/account-type" className={styles.cta}>
+                                        Start AI trading
+                                        <span className={styles.ctaArrow} aria-hidden="true">
+                                            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                                        </span>
+                                    </Link>
+                                    <span className={styles.statusPill}>
+                                        <span className={styles.liveDot} aria-hidden="true" />
+                                        AI engine live · 24/7
                                     </span>
-                                </Link>
+                                </div>
 
                                 <div className={styles.markets}>
                                     <div className={styles.marketDots} aria-hidden="true">

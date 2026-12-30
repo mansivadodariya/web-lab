@@ -1,5 +1,6 @@
 @use '../../../scss/main.scss' as *;
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../../scss/fit' as *;
 
 $ink: #0b1230;
 $ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -7,22 +8,19 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
 .marketOverview {
     position: relative;
     overflow: hidden;
-    padding: 110px 0 100px;
+    @include section-fit;
+    @include paint-late;
     background: radial-gradient(28% 40% at 4% 8%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0)),
         radial-gradient(36% 60% at 34% 30%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0)),
         linear-gradient(180deg, #dde6f8 0%, #c9d6ee 45%, #d3dff5 75%, #e3ebfa 100%);
     color: $ink;
 
-    @include respond-to('lg') {
-        padding: 90px 0 80px;
-    }
-
-    @include respond-to('tab') {
-        padding: 70px 0 56px;
-    }
-
-    @include respond-to('sm') {
-        padding: 56px 0 44px;
+    // heading on the left, cards on the right
+    @include landscape-phone {
+        display: grid;
+        grid-template-columns: 46% minmax(0, 1fr);
+        align-content: center;
+        align-items: center;
     }
 }
 
@@ -55,15 +53,16 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
 // ── Heading ────────────────────────────────────────────────────
 // The header is the shared SectionHeader component; this only places it
 .marketOverview .intro {
-    margin-bottom: 48px;
     padding-inline: 20px;
-
-    @include respond-to('tab') {
-        margin-bottom: 32px;
-    }
+    margin-bottom: calc(var(--sh-gap) + 12px); // the lit card rises 12px
 
     @include respond-to('sm') {
         padding-inline: 16px;
+    }
+
+    @include landscape-phone {
+        margin-bottom: 0;
+        padding-inline: 16px 8px;
     }
 }
 
@@ -113,6 +112,7 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
 // ── Cards ──────────────────────────────────────────────────────
 .loop {
     position: relative;
+    width: 100%;
     max-width: 1300px;
     margin: 0 auto;
 }
@@ -155,14 +155,24 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
     li {
         display: flex;
         flex: 0 0 296px;
+        // as tall as the screen allows; the picture takes what the words leave
+        min-height: clamp(300px, calc(100vh - 378px), 470px);
         perspective: 1100px;
+
+        @supports (height: 100svh) {
+            min-height: clamp(300px, calc(100svh - 378px), 470px);
+        }
+
+        @media (max-width: 568px) and (max-height: 700px), (orientation: landscape) and (max-height: 500px) {
+            min-height: 0;
+        }
     }
 
     @include respond-to('sm') {
         --gap: 14px;
 
         li {
-            flex-basis: 262px;
+            flex-basis: 270px;
         }
     }
 }
@@ -175,7 +185,7 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
     align-items: flex-start;
     min-width: 0;
     overflow: hidden;
-    padding: 20px 24px 22px;
+    padding: 18px 22px 18px;
     border: 2px solid rgba(255, 255, 255, 0.9);
     border-radius: 26px;
     background: linear-gradient(180deg, #e9f0fd 0%, #cdd9f1 50%, #cdd9f1 80%, #d6e1f6 100%);
@@ -220,7 +230,7 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     h3 {
-        margin: 14px 0 8px;
+        margin: 12px 0 6px;
         color: #05070f;
         font-size: 23px;
         font-weight: 700;
@@ -232,9 +242,9 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
     p {
         margin: 0;
         color: #263056;
-        font-size: 14.5px;
+        font-size: 16px;
         font-weight: 450;
-        line-height: 1.42;
+        line-height: 1.38;
     }
 
     &:focus-visible {
@@ -259,11 +269,16 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
 .art {
     display: block;
     align-self: stretch;
-    width: calc(100% + 48px);
+    flex: 1 1 0;
+    width: calc(100% + 44px);
     max-width: none;
-    height: auto;
+    height: 0;
+    min-height: 0;
+    max-height: 210px;
+    object-fit: contain;
+    object-position: 50% 100%;
     // to the card's edges, and down behind the link
-    margin: auto -24px -26px;
+    margin: auto -22px -24px;
     transform-origin: 50% 70%;
     transition: transform 0.7s $ease;
     pointer-events: none;
@@ -279,6 +294,50 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
 
     svg {
         transition: transform 0.4s $ease;
+    }
+}
+
+// Little height: the icon beside the name, the picture small in the corner
+@media (max-width: 568px) and (max-height: 700px), (orientation: landscape) and (max-height: 500px) {
+    .card {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-content: start;
+        align-items: center;
+        gap: 8px 12px;
+        padding: 14px 16px;
+
+        h3 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        p,
+        .explore {
+            grid-column: 1 / -1;
+        }
+    }
+
+    .icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+
+        svg {
+            width: 22px;
+            height: 22px;
+        }
+    }
+
+    .card .art {
+        position: absolute;
+        right: -6px;
+        bottom: -4px;
+        width: 96px;
+        height: 64px;
+        margin: 0;
+        object-position: 100% 100%;
+        mask-image: radial-gradient(farthest-side at 60% 60%, #000 55%, transparent);
     }
 }
 

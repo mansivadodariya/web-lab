@@ -1,5 +1,6 @@
 @use '../../../scss/main.scss' as *;
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../../scss/fit' as *;
 
 @keyframes cue {
     50% {
@@ -11,9 +12,13 @@
     // The next section waits underneath and is in place when the darkness dissolves
     --journey: 300px; // scroll length of the journey into the eye: three clicks of a mouse wheel
     --linger: 100vh; // the hero stays this much longer, so one big scroll still shows the journey to its end
-    margin-bottom: calc(-100dvh - var(--linger));
+    margin-bottom: calc(-100vh - var(--linger));
     background: #05080e; // that section's own colour, so its top edge does not show
     pointer-events: none;
+
+    @supports (height: 100svh) {
+        margin-bottom: calc(-100svh - var(--linger));
+    }
 
     &::after {
         content: '';
@@ -35,11 +40,10 @@
     --gutter: max(50px, calc((100vw - 1300px) / 2 + 50px));
     position: sticky;
     z-index: 5;
-    // a hero taller than the screen (phones) pins by its bottom edge
-    top: min(0px, calc(100dvh - var(--hero-height, 100dvh)));
-    height: 100dvh;
-    min-height: 700px;
-    overflow: hidden;
+    // normally 0; a hero that had to grow taller than the screen pins by its bottom edge
+    top: min(0px, calc(100svh - var(--hero-height, 100svh)));
+    // the small viewport: what is left when a phone's address bar is showing
+    @include screen(height);
     color: #fff;
     background: #02040c;
     pointer-events: auto;
@@ -48,11 +52,18 @@
         --gutter: 38px;
     }
 
-    @include respond-to('tab') {
-        --gutter: 24px;
+    // Upright phones and tablets: copy, then the eagle in whatever space is left, then the figures
+    @include upright {
+        --gutter: clamp(16px, 5vw, 40px);
+        display: flex;
+        flex-direction: column;
         height: auto;
-        min-height: 0;
-        padding: 120px 0 32px;
+        @include screen;
+        padding: clamp(66px, 10.5svh, 116px) 0 max(12px, env(safe-area-inset-bottom));
+    }
+
+    @include landscape-phone {
+        --gutter: max(24px, env(safe-area-inset-left));
     }
 
     a,
@@ -71,6 +82,16 @@
     position: absolute;
     inset: 0;
     width: 100%;
+    // Down to the bottom of the large viewport: when the address bar slides away there is no gap
+    // under the hero, and the canvas keeps its size instead of being rebuilt
+    height: max(100%, 100vh);
+
+    @supports (height: 100lvh) {
+        height: max(100%, 100lvh);
+    }
+}
+
+.still .fallback {
     height: 100%;
 }
 
@@ -109,12 +130,27 @@
     top: 47%;
     translate: 0 -50%;
 
-    @include respond-to('tab') {
+    // low laptop windows: centred between the navbar and the figures
+    @media (max-height: 700px) {
+        top: calc(50% + 4px);
+    }
+
+    @include upright {
         position: relative;
         left: auto;
         top: auto;
         translate: none;
         padding: 0 var(--gutter);
+    }
+
+    @include landscape-phone {
+        top: 56px;
+        bottom: 56px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: calc(48.4% - var(--gutter) - 8px); // the glass
+        translate: none;
     }
 }
 
@@ -122,13 +158,22 @@
 // a tight one for the edge of the letters, a wide one to calm what is behind them
 .headline {
     text-shadow: 0 2px 3px rgba(2, 8, 28, 0.55), 0 6px 20px rgba(2, 8, 28, 0.6), 0 0 46px rgba(2, 8, 28, 0.5);
-    font-size: clamp(34px, min(4.4vw, 8.2dvh), 72px);
+    font-size: clamp(34px, min(4.4vw, 8.2svh), 72px);
     font-weight: 700;
     line-height: 1.06;
     letter-spacing: -0.5px;
 
-    @include respond-to('tab') {
-        font-size: clamp(38px, 10vw, 56px);
+    @include upright {
+        font-size: clamp(27px, min(10vw, 5.8svh), 68px);
+    }
+
+    // two lines instead of three
+    @include landscape-phone {
+        font-size: clamp(21px, min(3.5vw, 8.4svh), 34px);
+
+        .wideBreak {
+            display: none;
+        }
     }
 }
 
@@ -147,13 +192,24 @@
 }
 
 .subtext {
-    margin: 22px 0 30px;
-    font-size: clamp(15px, 1.22vw, 19px);
+    margin: clamp(8px, 2.9svh, 22px) 0 clamp(12px, 3.9svh, 30px);
+    font-size: clamp(16px, 1.22vw, 19px);
     font-weight: 500;
     line-height: 1.45;
     color: #e8f0fc;
 
-    @include respond-to('sm') {
+    @include upright {
+        margin: clamp(7px, 1.6svh, 20px) 0 clamp(10px, 2.2svh, 28px);
+        font-size: clamp(16px, 2.2vw, 19px);
+        line-height: 1.38;
+    }
+
+    @include landscape-phone {
+        margin: 6px 0 10px;
+        line-height: 1.35;
+    }
+
+    @media (max-width: 568px), (orientation: landscape) and (max-height: 500px) {
         br {
             display: none;
         }
@@ -170,7 +226,8 @@
     font-weight: 500;
 
     @include respond-to('sm') {
-        column-gap: 12px;
+        flex-wrap: nowrap;
+        column-gap: clamp(8px, 3vw, 12px);
     }
 
     // proper pill buttons; the text shadow is for loose text, not for text on a button
@@ -183,7 +240,13 @@
         text-shadow: none;
         transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
 
+        white-space: nowrap;
+
         @include respond-to('sm') {
+            height: clamp(44px, 6svh, 48px);
+        }
+
+        @include landscape-phone {
             height: 44px;
         }
 
@@ -216,8 +279,8 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 28px -8px rgba(37, 99, 235, 0.7), 0 0 20px rgba(59, 130, 246, 0.35);
 
     @include respond-to('sm') {
-        gap: 10px;
-        padding: 0 18px;
+        gap: clamp(7px, 2.5vw, 10px);
+        padding: 0 clamp(13px, 4.6vw, 20px);
     }
 
     &:hover {
@@ -237,7 +300,7 @@
     backdrop-filter: blur(10px);
 
     @include respond-to('sm') {
-        padding: 0 18px;
+        padding: 0 clamp(13px, 4.6vw, 20px);
     }
 
     &:hover {
@@ -247,14 +310,46 @@
     }
 }
 
+// The licence badge; on upright screens the socials share its row
+.trustRow {
+    margin-top: clamp(12px, 3.6svh, 28px);
+
+    @include upright {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 44px; // held from the start: the badge arrives late and must not push the eagle down
+        margin-top: clamp(8px, 1.6svh, 22px);
+    }
+
+    @include landscape-phone {
+        height: 44px;
+        margin-top: 10px;
+    }
+}
+
 .licenseCardSlot {
     width: fit-content;
     max-width: 100%;
-    margin-top: 28px;
+
+    // the badge comes from another site at a fixed 279 x 86 px
+    @media (max-height: 700px) {
+        zoom: 0.72;
+    }
+
+    @include upright {
+        max-width: none;
+        zoom: 0.515; // 44px tall, to tap
+    }
+
+    @include landscape-phone {
+        max-width: none;
+        zoom: 0.515;
+    }
 }
 
 .stage {
-    --size: min(100dvh, 70vw);
+    --size: min(100svh, 70vw);
     position: absolute;
     // the eagle sits right of the stage's centre, so these place its body, not the box
     left: calc(57.5% - var(--size) * 0.557);
@@ -263,12 +358,15 @@
     height: var(--size);
     pointer-events: none;
 
-    @include respond-to('tab') {
-        --size: min(88vw, 540px);
+    // all the space between the copy and the figures; glassScene.js fits the eagle into it
+    @include upright {
         position: relative;
         left: auto;
         top: auto;
-        margin: 0 auto;
+        flex: 1 1 0;
+        width: 100%;
+        height: auto;
+        min-height: 120px;
     }
 }
 
@@ -276,19 +374,17 @@
     position: absolute;
     z-index: 2;
     left: var(--gutter);
-    bottom: 34px;
-    display: flex;
-    align-items: center;
-    gap: clamp(18px, 2vw, 26px);
+    bottom: clamp(14px, 4.4svh, 34px);
 
-    @include respond-to('tab') {
+    @include upright {
         position: relative;
         left: auto;
         bottom: auto;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 24px;
         padding: 0 var(--gutter);
+    }
+
+    @include landscape-phone {
+        bottom: 10px;
     }
 }
 
@@ -296,8 +392,14 @@
     display: flex;
     gap: clamp(12px, 1.2vw, 18px);
 
+    // 44px to tap, without moving the icons apart
     a {
         display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin: -10px;
         transition: color 0.25s ease;
 
         &:hover {
@@ -315,8 +417,9 @@
 .socialsInline {
     display: none;
 
-    @include respond-to('tab') {
+    @include upright {
         display: flex;
+        gap: 20px;
     }
 }
 
@@ -338,14 +441,28 @@
         gap: 18px;
         filter: drop-shadow(0 1px 3px rgba(2, 8, 28, 0.75));
 
+        a {
+            margin: -12px;
+        }
+
         svg {
             width: 20px;
             height: 20px;
         }
     }
 
-    @include respond-to('tab') {
+    @include upright {
         display: none;
+    }
+
+    // no height for the scroll cue: the icons alone
+    @include landscape-phone {
+        right: max(18px, env(safe-area-inset-right));
+
+        .railLine,
+        .scrollCue {
+            display: none;
+        }
     }
 }
 
@@ -358,10 +475,11 @@
 .statsRow {
     display: flex;
 
-    @include respond-to('md') {
+    @include upright {
         display: grid;
-        grid-template-columns: auto auto;
-        gap: 12px 28px;
+        grid-template-columns: repeat(4, auto);
+        justify-content: space-between;
+        gap: 0 8px;
     }
 }
 
@@ -403,13 +521,19 @@
         transform: scaleX(1);
     }
 
-    // the 2×2 grid on smaller screens has no rules
-    @include respond-to('md') {
+    // no room for the rules on upright screens
+    @include upright {
         padding: 0;
+        white-space: normal;
 
         &::before {
             display: none;
         }
+    }
+
+    @include landscape-phone {
+        gap: 0;
+        padding-inline: 10px;
     }
 }
 
@@ -419,6 +543,7 @@
     display: grid;
     font-size: 22px;
     font-weight: 700;
+    white-space: nowrap;
     letter-spacing: -0.3px;
     font-variant-numeric: tabular-nums;
     background: linear-gradient(180deg, #ffffff 35%, #b4d3ff);
@@ -427,6 +552,14 @@
     -webkit-text-fill-color: transparent;
     text-shadow: none;
     filter: drop-shadow(0 1px 1.5px rgba(2, 8, 28, 0.9)) drop-shadow(0 3px 12px rgba(2, 8, 28, 0.75));
+
+    @include respond-to('sm') {
+        font-size: clamp(16px, 4.8vw, 20px);
+    }
+
+    @include landscape-phone {
+        font-size: 17px;
+    }
 
     // the final value, invisible, keeps the width steady while the number counts
     > span {
@@ -447,6 +580,18 @@
     font-size: 13px;
     color: #dbe7f8;
 
+    // "Execution / Speed": the longest word sets the column
+    @include respond-to('sm') {
+        max-width: min-content;
+        font-size: 12px;
+        line-height: 1.2;
+    }
+
+    @include landscape-phone {
+        max-width: none;
+        font-size: 12px;
+    }
+
     &::after {
         content: '';
         position: absolute;
@@ -465,6 +610,7 @@
 // a server-status light beside Execution Speed
 .liveDot {
     position: relative;
+    flex-shrink: 0;
     width: 7px;
     height: 7px;
     border-radius: 50%;

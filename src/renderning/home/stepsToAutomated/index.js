@@ -9,7 +9,7 @@ const LOGIN_URL = 'https://app.fifomarkets.com/login';
 const EASE = [0.16, 1, 0.3, 1];
 
 // Desktop pins the section and scrolling moves through the steps; smaller screens tap instead
-const PIN_QUERY = '(min-width: 1025px) and (min-height: 640px)';
+const PIN_QUERY = '(min-width: 1025px) and (min-height: 700px)';
 
 // What is on a screen comes in a little low and blurred, and leaves upward
 const screenSwap = {
@@ -469,8 +469,42 @@ export default function StepsToAutomated() {
                         subtitle="Choose your account type, fund securely, and access institutional platforms and advanced trading tools."
                     />
 
-                    <div className={styles.stage}>
-                        <ol className={styles.stepList}>
+                    <motion.div
+                        className={styles.stage}
+                        onPanEnd={(event, { offset }) => {
+                            // swipe to the next or the previous step
+                            if (pinned || event.pointerType === 'mouse' || Math.abs(offset.x) < 50 || Math.abs(offset.x) < Math.abs(offset.y)) return;
+                            setActive((now) => Math.min(STEPS.length - 1, Math.max(0, now + (offset.x < 0 ? 1 : -1))));
+                        }}
+                    >
+                        {!pinned && (
+                            <div className={styles.stepPanel}>
+                                <div className={styles.stepTabs}>
+                                    {STEPS.map((item, index) => (
+                                        <button
+                                            key={item.id}
+                                            type="button"
+                                            className={index === active ? styles.current : undefined}
+                                            aria-current={index === active ? 'step' : undefined}
+                                            aria-label={`Step ${index + 1}: ${item.title}`}
+                                            onClick={() => goTo(index)}
+                                        >
+                                            Step {index + 1}
+                                        </button>
+                                    ))}
+                                </div>
+                                {/* all three share one cell, so the height does not change with the step */}
+                                <div className={styles.stepTexts}>
+                                    {STEPS.map((item, index) => (
+                                        <div key={item.id} className={index === active ? styles.current : undefined} aria-hidden={index !== active || undefined}>
+                                            <h3>{item.title}</h3>
+                                            <p>{item.description}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                        {pinned && <ol className={styles.stepList}>
                             {STEPS.map((item, index) => {
                                 const isActive = index === active;
                                 return (
@@ -511,7 +545,7 @@ export default function StepsToAutomated() {
                                     </li>
                                 );
                             })}
-                        </ol>
+                        </ol>}
 
                         <div className={styles.deviceArea}>
                             <AnimatePresence mode="wait" initial={false}>
@@ -521,7 +555,7 @@ export default function StepsToAutomated() {
                             </AnimatePresence>
                             <span className={styles.floorGlow} aria-hidden="true" />
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
             </div>
         </section>

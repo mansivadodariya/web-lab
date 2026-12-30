@@ -1,352 +1,220 @@
-@use '../../../scss/main.scss' as *;
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../shared' as *;
 
 .accountTypePlan {
-    position: relative;
-    padding: 110px 0 120px 0;
-    background-color: #FFFFFF;
-    color: #111307;
+    @include section-space;
+    background: #ffffff;
+    color: #0b1220;
     overflow: hidden;
-
-    @include respond-to('lg') {
-        padding: 90px 0 100px 0;
-    }
-
-    @include respond-to('tab') {
-        padding: 70px 0 80px 0;
-    }
-
-    @include respond-to('sm') {
-        padding: 55px 0 65px 0;
-    }
-
-    .container {
-        position: relative;
-        z-index: 2;
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 0 32px;
-
-        @include respond-to('sm') {
-            padding: 0 20px;
-        }
-    }
+    scroll-margin-top: 0;
 
     .sectionHeader {
         text-align: center;
-        max-width: 760px;
-        margin: 0 auto 64px auto;
 
-        @include respond-to('md') {
-            margin-bottom: 50px;
+        h2 { @include section-title; }
+        p { @include section-text; }
+    }
+
+    .eyebrow { @include eyebrow; }
+
+    .shelf {
+        margin: 26px 0 -14px;
+        // Fades the floor shadow so the picture has no visible edge on the white page
+        mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(#000 82%, transparent 99%);
+        mask-composite: intersect;
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
         }
 
-        @include respond-to('tab') {
-            margin-bottom: 44px;
-        }
-
-        @include respond-to('sm') {
-            margin-bottom: 36px;
-        }
-
-        .tagBadge {
-            display: inline-block;
-            background: rgba(59, 130, 246, 0.12);
-            color: #2563eb;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 6px 16px;
-            border-radius: 99px;
-            margin-bottom: 16px;
-            border: 1px solid rgba(59, 130, 246, 0.35);
-        }
-
-        h2 {
-            font-size: clamp(34px, 4.4vw, 56px);
-            font-weight: 800;
-            line-height: 1.05;
-            letter-spacing: -1.2px;
-            color: #111307;
-            margin-bottom: 16px;
-
-            @include respond-to('md') {
-                font-size: 38px;
-            }
-
-            @include respond-to('sm') {
-                font-size: 28px;
-            }
-        }
-
-        p {
-            font-size: 18px;
-            color: #525252;
-            line-height: 1.55;
-
-            @include respond-to('md') {
-                font-size: 16px;
-            }
-
-            @include respond-to('sm') {
-                font-size: 15px;
-            }
-        }
+        @include respond-to('md') { display: none; }
     }
 
     .grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
-        align-items: stretch;
-
-        @include respond-to('lg') {
-            gap: 18px;
-        }
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
 
         @include respond-to('md') {
-            grid-template-columns: 1fr;
-            max-width: 600px;
-            margin: 0 auto;
-            gap: 32px;
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 620px;
+            margin: 44px auto 0;
+        }
+    }
+
+    .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: 34px 32px 30px;
+        border: 1px solid #e2e8f1;
+        border-radius: 26px;
+        background: #ffffff;
+        box-shadow: 0 26px 50px -38px rgba(13, 39, 111, 0.45);
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+        &:hover {
+            border-color: #b9c7dd;
+            box-shadow: 0 34px 60px -34px rgba(13, 39, 111, 0.55);
         }
 
-        .items {
-            background: #F7F7F7;
-            border: 1px solid #ECEEF3;
-            border-radius: 24px;
-            padding: 48px 32px 36px;
-            position: relative;
+        @include respond-to('lg') { padding: 28px 22px 24px; }
+        @include respond-to('sm') { padding: 24px 20px 20px; border-radius: 22px; }
+    }
+
+    .pillar {
+        display: none;
+
+        @include respond-to('md') {
+            display: block;
+            width: 84px;
+            height: auto;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 14px 14px rgba(13, 39, 111, 0.22));
+        }
+    }
+
+    .cardTop {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+
+        // the ECN badge takes its own line on narrow columns; keep the three cards level
+        @media (min-width: 1025px) and (max-width: 1330px) { min-height: 80px; align-content: flex-start; }
+
+        h3 {
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+    }
+
+    .tag {
+        font-size: 14px;
+        font-weight: 600;
+        color: #566176;
+    }
+
+    .badge {
+        padding: 7px 10px;
+        border-radius: 99px;
+        background: #fdf3da;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.012em;
+        color: #7a5406;
+    }
+
+    .desc {
+        min-height: 98px;
+        margin: 12px 0 24px;
+        font-size: 15.5px;
+        line-height: 1.58;
+        color: #566176;
+
+        @include respond-to('lg') { min-height: 122px; }
+        @include respond-to('md') { min-height: 0; }
+    }
+
+    .headline {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 22px;
+
+        span {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        > div:last-child { text-align: right; }
+    }
+
+    .spread {
+        display: block;
+        font-size: 60px;
+        font-weight: 800;
+        line-height: 0.88;
+        letter-spacing: -0.05em;
+        white-space: nowrap;
+
+        small {
+            margin-left: 6px;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        @include respond-to('lg') { font-size: 48px; small { font-size: 15px; } }
+    }
+
+    .deposit {
+        display: block;
+        font-size: 34px;
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.035em;
+
+        @include respond-to('lg') { font-size: 28px; }
+    }
+
+    .specs {
+        margin: 0;
+        padding-bottom: 26px;
+
+        div {
             display: flex;
-            flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
-                        border-color 0.3s ease, 
-                        box-shadow 0.35s ease,
-                        background-color 0.3s ease;
+            gap: 18px;
+            padding: 14px 0;
+            border-top: 1px solid #e8edf4;
+            font-size: 15px;
+            line-height: 1.4;
+        }
 
-            @include respond-to('lg') {
-                padding: 40px 24px 28px;
-            }
+        dt { color: #64748b; }
 
-            @include respond-to('sm') {
-                padding: 36px 20px 24px;
-                border-radius: 20px;
-            }
+        dd {
+            margin: 0;
+            font-weight: 650;
+            text-align: right;
+        }
 
-            &:hover {
-                transform: translateY(-8px);
-                border-color: #111307;
-                background: #FFFFFF;
-                box-shadow: 0 24px 50px -12px rgba(17, 19, 7, 0.12);
+        .bestFor {
+            display: block;
+            padding-bottom: 0;
 
-                .cardAction button {
-                    background: #111307;
-                    color: #FFFFFF;
-                    border-color: #111307;
-                }
-            }
-
-            &.featured {
-                background: #FFFFFF;
-                border: 2px solid #3b82f6;
-                box-shadow: 0 20px 45px -10px rgba(59, 130, 246, 0.25);
-
-                &:hover {
-                    border-color: #2563eb;
-                    box-shadow: 0 28px 60px -10px rgba(59, 130, 246, 0.35);
-
-                    .cardAction button {
-                        background: var(--Gradient-Primary, linear-gradient(135deg, #3b82f6 0%, #2563eb 100%));
-                        color: #FFFFFF;
-                        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
-                    }
-                }
-
-                .cardAction button {
-                    background: var(--Gradient-Button, linear-gradient(to right, #d9ab20, #d9ab20e6));
-                    border: none;
-                    color: #111307;
-                    box-shadow: 0 4px 14px rgba(217, 171, 32, 0.35);
-                }
-            }
-
-            // Top Floating Badge on Pro
-            .floatingBadge {
-                position: absolute;
-                top: -16px;
-                left: 28px;
-                background: var(--Gradient-Button, linear-gradient(to right, #d9ab20, #d9ab20e6));
-                color: #FFFFFF;
-                border: 1px solid rgba(255, 255, 255, 0.2);
-                border-radius: 99px;
-                padding: 8px 18px;
-                font-size: 13px;
-                font-weight: 700;
-                letter-spacing: 0.4px;
-                box-shadow: 0 8px 20px rgba(217, 171, 32, 0.35);
-                display: flex;
-                align-items: center;
-                gap: 6px;
-
-                svg {
-                    width: 14px;
-                    height: 14px;
-                }
-
-                @include respond-to('sm') {
-                    top: -14px;
-                    left: 20px;
-                    padding: 6px 14px;
-                    font-size: 11.5px;
-                }
-            }
-
-            .header {
-                border-bottom: 1px solid rgba(37, 40, 49, 0.1);
-                padding-bottom: 28px;
-                margin-bottom: 28px;
-
-                @include respond-to('sm') {
-                    padding-bottom: 22px;
-                    margin-bottom: 22px;
-                }
-
-                .planTag {
-                    font-size: 12px;
-                    font-weight: 700;
-                    letter-spacing: 1.2px;
-                    text-transform: uppercase;
-                    color: #64748B;
-                    margin-bottom: 8px;
-                }
-
-                h2 {
-                    color: #111307;
-                    margin: 0 0 14px 0;
-                    font-size: 38px;
-                    font-weight: 800;
-                    letter-spacing: -0.8px;
-
-                    @include respond-to('lg') {
-                        font-size: 32px;
-                    }
-
-                    @include respond-to('sm') {
-                        font-size: 28px;
-                    }
-                }
-
-                p {
-                    color: #525252;
-                    min-height: 72px;
-                    font-size: 15.5px;
-                    line-height: 1.55;
-                    margin: 0;
-
-                    @include respond-to('md') {
-                        min-height: auto;
-                    }
-
-                    @include respond-to('sm') {
-                        font-size: 14px;
-                    }
-                }
-            }
-
-            .body {
-                flex-grow: 1;
-
-                .text {
-                    padding-bottom: 24px;
-
-                    @include respond-to('sm') {
-                        padding-bottom: 18px;
-                    }
-
-                    span {
-                        color: #64748B;
-                        letter-spacing: 1.4px;
-                        text-transform: uppercase;
-                        padding-bottom: 6px;
-                        font-size: 12px;
-                        font-weight: 700;
-                        display: block;
-                    }
-
-                    p {
-                        color: #111307;
-                        font-size: 19px;
-                        font-weight: 700;
-                        letter-spacing: -0.3px;
-                        margin: 0;
-
-                        .valPill {
-                            color: #111307;
-                        }
-
-                        @include respond-to('sm') {
-                            font-size: 17px;
-                        }
-                    }
-
-                    &.bestFor {
-                        margin-top: 24px;
-                        padding-bottom: 0;
-
-                        @include respond-to('sm') {
-                            margin-top: 18px;
-                        }
-
-                        p {
-                            font-size: 15px;
-                            font-weight: 500;
-                            color: #334155;
-                            line-height: 1.5;
-                        }
-                    }
-                }
-
-                .line {
-                    border-top: 1px solid rgba(37, 40, 49, 0.1);
-                    margin: 12px 0 20px 0;
-                }
-            }
-
-            .cardAction {
-                margin-top: 32px;
-
-                @include respond-to('sm') {
-                    margin-top: 24px;
-                }
-
-                button {
-                    width: 100%;
-                    border: 1px solid #111307;
-                    background: transparent;
-                    color: #111307;
-                    padding: 13px 20px;
-                    border-radius: 99px;
-                    font-size: 15px;
-                    font-weight: 700;
-                    letter-spacing: 0.3px;
-                    cursor: pointer;
-                    transition: all 0.25s ease;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 8px;
-
-                    svg {
-                        transition: transform 0.2s ease;
-                    }
-
-                    &:hover svg {
-                        transform: translateX(4px);
-                    }
-                }
+            dd {
+                margin-top: 3px;
+                font-weight: 500;
+                text-align: left;
             }
         }
+    }
+
+    .cardAction { margin-top: auto; }
+
+    .pro .spread { color: #1d4ed8; }
+
+    .ecn {
+        border-color: #dcae45;
+        box-shadow: 0 36px 64px -36px rgba(176, 127, 22, 0.55);
+
+        &:hover {
+            border-color: #c8962a;
+            box-shadow: 0 42px 70px -34px rgba(176, 127, 22, 0.7);
+        }
+
+        .spread { color: #a37210; }
     }
 }

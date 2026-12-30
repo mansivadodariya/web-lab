@@ -13,8 +13,7 @@ const FUNDING_METHODS = [
         fee: 'None (0%)',
         icon: (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="5" width="20" height="14" rx="2" />
-                <line x1="2" y1="10" x2="22" y2="10" />
+                <path d="M3 10 12 4l9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18" />
             </svg>
         ),
     },
@@ -62,106 +61,57 @@ const FUNDING_METHODS = [
     },
 ];
 
+const rise = (delay = 0) => ({
+    initial: { opacity: 0, y: 26 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true },
+    transition: { duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] },
+});
+
 export default function FlexibleFunding() {
     return (
-        <section className={styles.flexibleFunding}>
-            <div className={styles.container}>
-                {/* Title */}
-                <div className={styles.sectionTitle}>
-                    <motion.div
-                        className={styles.badge}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5 }}
-                    >
-                        Frictionless Capital
-                    </motion.div>
-                    <motion.h2
-                        initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
-                        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.75, delay: 0.1 }}
-                    >
-                        Fast, flexible funding.
-                    </motion.h2>
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.65, delay: 0.2 }}
-                    >
+        <section className={styles.flexibleFunding} data-nav-tone="light">
+            <div className={`container-md ${styles.layout}`}>
+                <motion.div {...rise()}>
+                    <div className={styles.eyebrow}>Frictionless Capital</div>
+                    <h2>Fast, flexible funding.</h2>
+                    <p className={styles.intro}>
                         Fund your trading account instantaneously with zero transaction fees and multi-currency support.
-                    </motion.p>
-                </div>
-
-                {/* Table Card */}
-                <motion.div
-                    className={styles.tableCard}
-                    initial={{ opacity: 0, y: 35 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
-                >
-                    <div className={styles.tableWrapper}>
-                        <table className={styles.table}>
-                            <thead>
-                                <tr>
-                                    <th>Method</th>
-                                    <th>Processing Time</th>
-                                    <th>Fee</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {FUNDING_METHODS.map((method, index) => (
-                                    <tr key={index}>
-                                        <td>
-                                            <div className={styles.methodCol}>
-                                                <div className={styles.methodIcon}>{method.icon}</div>
-                                                <div className={styles.methodInfo}>
-                                                    <span className={styles.methodName}>{method.name}</span>
-                                                    <span className={styles.methodSub}>{method.sub}</span>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            {method.isInstant ? (
-                                                <span className={styles.instantBadge}>
-                                                    <span className={styles.dot} />
-                                                    {method.time}
-                                                </span>
-                                            ) : (
-                                                <span>{method.time}</span>
-                                            )}
-                                        </td>
-                                        <td>
-                                            <span className={styles.noneBadge}>{method.fee}</span>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-
-                    {/* Withdrawal Guarantee Note */}
-                    <motion.div
-                        className={styles.withdrawalNote}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.3 }}
-                    >
-                        <div className={styles.iconWrap}>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <circle cx="12" cy="12" r="10" />
-                                <polyline points="12 6 12 12 16 14" />
-                            </svg>
-                        </div>
+                    </p>
+                    <div className={styles.withdrawal}>
+                        <span aria-hidden="true">24</span>
                         <p>
                             Withdrawals are processed within <strong>24 business hours</strong> back to the original funding source.
                         </p>
-                    </motion.div>
+                    </div>
                 </motion.div>
+
+                <motion.table className={styles.table} {...rise(0.1)}>
+                    <thead>
+                        <tr>
+                            <th scope="col">Method</th>
+                            <th scope="col">Processing time</th>
+                            <th scope="col">Fee</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {FUNDING_METHODS.map((method) => (
+                            <tr key={method.name}>
+                                <th scope="row">
+                                    <div className={styles.method}>
+                                        <span className={styles.icon} aria-hidden="true">{method.icon}</span>
+                                        <span>
+                                            {method.name}
+                                            <small>{method.sub}</small>
+                                        </span>
+                                    </div>
+                                </th>
+                                <td data-label="Processing time" className={method.isInstant ? styles.instant : ''}>{method.time}</td>
+                                <td data-label="Fee">{method.fee}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </motion.table>
             </div>
         </section>
     );

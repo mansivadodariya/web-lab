@@ -1,0 +1,162 @@
+@use '../../scss/fit' as *;
+
+$ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+.deck {
+    --deck-gap: 14px;
+    --deck-ink: #1d4ed8;
+    --deck-line: rgba(59, 130, 246, 0.28);
+    --deck-fill: rgba(255, 255, 255, 0.8);
+    min-width: 0;
+
+    &.dark {
+        --deck-ink: #cfe0ff;
+        --deck-line: rgba(147, 197, 253, 0.28);
+        --deck-fill: rgba(59, 130, 246, 0.12);
+    }
+}
+
+.tabs,
+.controls {
+    display: none;
+}
+
+@mixin on {
+    // clip, not hidden: a hidden box can still be scrolled sideways by the browser.
+    // Sideways only, so the cards keep their shadows
+    .view {
+        overflow-x: clip;
+        touch-action: pan-y;
+    }
+
+    .track {
+        display: flex;
+        gap: var(--deck-gap);
+        transform: translateX(calc(var(--deck-at) * (100% + var(--deck-gap)) / var(--deck-per, 1) * -1 + var(--deck-drag, 0px)));
+        transition: transform 0.55s $ease;
+
+        > * {
+            flex: 0 0 calc((100% - (var(--deck-per, 1) - 1) * var(--deck-gap)) / var(--deck-per, 1));
+            min-width: 0;
+        }
+
+        &.dragging {
+            transition: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    .tabs {
+        display: flex;
+        gap: 4px;
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto 10px;
+        padding: 4px;
+        border: 1px solid var(--deck-line);
+        border-radius: 99px;
+        background: var(--deck-fill);
+    }
+
+    .controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+}
+
+.roomy {
+    @include not-roomy {
+        @include on;
+    }
+}
+
+.tablet {
+    @include phone {
+        @include on;
+    }
+}
+
+.always {
+    @include on;
+}
+
+.tab,
+.dot,
+.arrow {
+    border: 0;
+    background: none;
+    color: var(--deck-ink);
+    font: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid #3b82f6;
+        outline-offset: 2px;
+    }
+}
+
+.tab {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 0 clamp(4px, 1.6vw, 18px);
+    border-radius: 99px;
+    font-size: clamp(13px, 3.7vw, 15px);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.3s ease, color 0.3s ease;
+
+    &.current {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        color: #ffffff;
+    }
+}
+
+// a small dot in a target big enough for a thumb
+.dot {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 44px;
+    padding: 0;
+
+    span {
+        width: 8px;
+        height: 8px;
+        border-radius: 99px;
+        background: currentColor;
+        opacity: 0.35;
+        transition: width 0.4s $ease, opacity 0.3s ease;
+    }
+
+    &.current span {
+        width: 24px;
+        background: #3b82f6;
+        opacity: 1;
+    }
+}
+
+.arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--deck-line);
+    border-radius: 50%;
+    background: var(--deck-fill);
+    transition: opacity 0.3s ease;
+
+    svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    &:disabled {
+        opacity: 0.35;
+        cursor: default;
+    }
+}

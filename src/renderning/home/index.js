@@ -8,11 +8,12 @@ import StepsToAutomated from './stepsToAutomated'
 import PoweredTrading from './poweredTrading'
 import TerminalSection from './terminalSection'
 import Faq from './faq'
+import styles from './home.module.scss'
 
 export default function Homepage() {
 
     return (
-        <div>
+        <div className={styles.home}>
             <HeroBanner />
             <WhyFifoMarkets />
             <MarketOverview />

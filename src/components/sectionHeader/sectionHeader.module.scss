@@ -1,6 +1,8 @@
 @use '../../scss/breakpoints/breakpoints.scss' as *;
 
 // The shared landing-page section header. Change the look here and every section follows.
+// The --sh-* sizes are set by the home page to fit its sections to the screen; elsewhere the
+// values given here apply.
 
 @keyframes headerPulse {
     // a ring on ::after, not a box-shadow: transform and opacity skip repainting
@@ -13,11 +15,11 @@
     z-index: 2;
     display: flex;
     flex-direction: column;
-    max-width: 780px;
-    margin-bottom: 56px;
+    max-width: var(--sh-width, 780px);
+    margin-bottom: var(--sh-gap, 56px);
 
-    @include respond-to('md') { margin-bottom: 44px; }
-    @include respond-to('sm') { margin-bottom: 32px; }
+    @include respond-to('md') { margin-bottom: var(--sh-gap, 44px); }
+    @include respond-to('sm') { margin-bottom: var(--sh-gap, 32px); }
 
     &.center {
         align-items: center;
@@ -38,7 +40,7 @@
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    margin-bottom: 20px;
+    margin-bottom: var(--sh-badge-gap, 20px);
     padding: 7px 16px 7px 12px;
     border-radius: 999px;
     font-size: 12.5px;
@@ -48,7 +50,7 @@
     text-transform: uppercase;
 
     @include respond-to('sm') {
-        margin-bottom: 14px;
+        margin-bottom: var(--sh-badge-gap, 14px);
         padding: 6px 13px 6px 10px;
         font-size: 11.5px;
     }
@@ -84,15 +86,15 @@
 
 // ── Title ───────────────────────────────────────────────────────
 .title {
-    margin: 0 0 18px;
-    font-size: clamp(32px, 4.2vw, 54px);
+    margin: 0 0 var(--sh-title-gap, 18px);
+    font-size: var(--sh-title, clamp(32px, 4.2vw, 54px));
     font-weight: 800;
     line-height: 1.08;
     letter-spacing: -0.035em;
 
     @include respond-to('sm') {
-        margin-bottom: 12px;
-        font-size: 30px;
+        margin-bottom: var(--sh-title-gap, 12px);
+        font-size: var(--sh-title, 30px);
         line-height: 1.14;
     }
 }
@@ -106,19 +108,19 @@
 
 // ── Subtitle ────────────────────────────────────────────────────
 .subtitle {
-    max-width: 640px;
+    max-width: var(--sh-text-width, 640px);
     margin: 0;
-    font-size: clamp(15px, 1.3vw, 17.5px);
+    font-size: var(--sh-text, clamp(15px, 1.3vw, 17.5px));
     font-weight: 450;
-    line-height: 1.65;
+    line-height: var(--sh-leading, 1.65);
 
-    @include respond-to('sm') { font-size: 14.5px; }
+    @include respond-to('sm') { font-size: var(--sh-text, 14.5px); }
 }
 
 .extra {
-    margin-top: 28px;
+    margin-top: var(--sh-extra-gap, 28px);
 
-    @include respond-to('sm') { margin-top: 22px; }
+    @include respond-to('sm') { margin-top: var(--sh-extra-gap, 22px); }
 }
 
 // ── Tones ───────────────────────────────────────────────────────

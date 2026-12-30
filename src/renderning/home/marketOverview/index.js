@@ -176,7 +176,7 @@ const Arrow = () => (
     </svg>
 );
 
-const Card = ({ market, copy, lit }) => (
+const Card = ({ market, copy, lit, near }) => (
     <li>
         <Link
             href={market.href}
@@ -189,7 +189,7 @@ const Card = ({ market, copy, lit }) => (
             <span className={styles.icon}>{market.icon}</span>
             <h3>{market.title}</h3>
             <p>{market.description}</p>
-            <img src={`${ART}/${market.id}.webp`} alt="" width="860" height="582" loading="lazy" draggable={false} className={styles.art} />
+            <img src={near ? `${ART}/${market.id}.webp` : undefined} alt="" width="860" height="582" loading="lazy" fetchPriority="low" draggable={false} className={styles.art} />
             <span className={styles.explore}>
                 Explore <Arrow />
             </span>
@@ -213,6 +213,8 @@ const CardLoop = () => {
     const [active, setActive] = useState(-1);
     const [hovered, setHovered] = useState(false);
     const inView = useInView(viewRef);
+    // the pictures wait for the first scroll, or they would compete with the hero for the network
+    const near = useInView(viewRef, { margin: '250px 0px', once: true });
     const reducedMotion = useReducedMotion();
 
     const measure = () => {
@@ -304,7 +306,7 @@ const CardLoop = () => {
                 {['before', 'real', 'after'].map((group) => (
                     <ul key={group} ref={group === 'real' ? groupRef : undefined} className={styles.cards} aria-hidden={group !== 'real' || undefined}>
                         {MARKETS.map((market, index) => (
-                            <Card key={market.id} market={market} copy={group !== 'real'} lit={!hovered && index === active} />
+                            <Card key={market.id} market={market} near={near} copy={group !== 'real'} lit={!hovered && index === active} />
                         ))}
                     </ul>
                 ))}

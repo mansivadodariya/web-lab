@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './howToStart.module.scss';
 import Button from '@/components/button';
@@ -67,124 +68,119 @@ const STEPS = [
 export default function HowToStart() {
     const [activeStepIndex, setActiveStepIndex] = useState(0);
     const activeStep = STEPS[activeStepIndex];
+    const panelRef = useRef(null);
+
+    // Below 1025px the panel sits under the list, so bring it into view when a step is tapped
+    const selectStep = (index) => {
+        setActiveStepIndex(index);
+        if (window.matchMedia('(max-width: 1024px)').matches) {
+            panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    };
 
     const handleSignup = () => {
         window.open('https://app.fifomarkets.com/login', '_blank');
     };
 
     return (
-        <section className={styles.cardSection}>
-            <div className={styles.container}>
-                {/* Header */}
+        <section className={styles.howToStart} data-nav-tone="light">
+            <div className="container-md">
                 <div className={styles.sectionHeader}>
                     <motion.h2
-                        initial={{ opacity: 0, y: 35 }}
+                        initial={{ opacity: 0, y: 28 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
+                        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
                     >
                         How to <br />
-                        <span className={styles.highlight}>get started</span>
+                        get started
                     </motion.h2>
-
-                    <motion.div
-                        initial={{ opacity: 0, y: 25 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.7 }}
-                    >
-                        <Button text="Open a Live Account" onClick={handleSignup} />
-                    </motion.div>
+                    <Button text="Open a Live Account" onClick={handleSignup} />
                 </div>
 
-                {/* Main Interactive Screen Box */}
-                <motion.div
-                    className={styles.mainBox}
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.85 }}
-                >
-                    <div className={styles.ambientBackdrop} />
-
-                    <AnimatePresence mode="wait">
-                        <motion.div
-                            key={activeStep.step}
-                            className={styles.screenContent}
-                            initial={{ opacity: 0, y: 15 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -15 }}
-                            transition={{ duration: 0.4 }}
-                        >
-                            <div className={styles.screenText}>
-                                <span className={styles.stepCounter}>STEP 0{activeStep.step}</span>
-                                <h3>
-                                    {activeStep.title}: <span>{activeStep.headline}</span>
-                                </h3>
-                                <p>{activeStep.subtext}</p>
-                                <div className={styles.stepBadges}>
-                                    {activeStep.badges.map((badge) => (
-                                        <div key={badge} className={styles.badgeItem}>
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                                <polyline points="20 6 9 17 4 12" />
-                                            </svg>
-                                            <span>{badge}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <div className={styles.screenVisual}>
-                                <div className={styles.mockupWindow}>
-                                    <div className={styles.windowTop}>
-                                        <span className={`${styles.dot} ${styles.red}`} />
-                                        <span className={`${styles.dot} ${styles.yellow}`} />
-                                        <span className={`${styles.dot} ${styles.green}`} />
-                                        <span className={styles.windowTitle}>FIFO Markets Terminal • {activeStep.mockupData.title}</span>
-                                    </div>
-                                    <div className={styles.mockupCard}>
-                                        <div className={styles.mockupRow}>
-                                            <span>{activeStep.mockupData.field1}</span>
-                                            <span className={styles.mockupHighlight}>Active</span>
-                                        </div>
-                                        <div className={styles.mockupRow}>
-                                            <span>{activeStep.mockupData.field2}</span>
-                                            <span className={styles.mockupHighlight}>Verified</span>
-                                        </div>
-                                        <div className={styles.mockupRow}>
-                                            <span>{activeStep.mockupData.field3}</span>
-                                            <span className={styles.mockupHighlight}>Live</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </motion.div>
-                    </AnimatePresence>
-                </motion.div>
-
-                {/* 4 Step Selector Buttons */}
-                <div className={styles.stepGrid}>
-                    {STEPS.map((s, index) => {
-                        const isActive = index === activeStepIndex;
-
-                        return (
-                            <motion.div
+                <div className={styles.layout}>
+                    <ol className={styles.steps}>
+                        {STEPS.map((s, index) => (
+                            <motion.li
                                 key={s.step}
-                                className={`${styles.stepItem} ${isActive ? styles.activeStep : ''}`}
-                                onClick={() => setActiveStepIndex(index)}
-                                initial={{ opacity: 0, y: 30 }}
+                                initial={{ opacity: 0, y: 22 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: index * 0.1 }}
+                                transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
                             >
-                                <button type="button" className={styles.stepBtn}>
-                                    STEP {s.step}
+                                <button
+                                    type="button"
+                                    className={index === activeStepIndex ? styles.active : ''}
+                                    aria-pressed={index === activeStepIndex}
+                                    aria-controls="start-step-panel"
+                                    onClick={() => selectStep(index)}
+                                >
+                                    <span className={styles.number}>{s.step}</span>
+                                    <span className={styles.stepText}>
+                                        <strong>{s.title}</strong>
+                                        <span>{s.desc}</span>
+                                    </span>
                                 </button>
-                                <h3>{s.title}</h3>
-                                <p>{s.desc}</p>
+                            </motion.li>
+                        ))}
+                    </ol>
+
+                    <motion.div
+                        id="start-step-panel"
+                        ref={panelRef}
+                        className={styles.stage}
+                        aria-live="polite"
+                        initial={{ opacity: 0, y: 34 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                        <Image
+                            className={styles.pillar}
+                            src="/assets/images/accountTypes/pillar-close.webp"
+                            alt=""
+                            width={540}
+                            height={760}
+                            sizes="330px"
+                        />
+
+                        <AnimatePresence mode="wait" initial={false}>
+                            <motion.div
+                                key={activeStep.step}
+                                className={styles.stageContent}
+                                initial={{ opacity: 0, y: 14 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -10 }}
+                                transition={{ duration: 0.3 }}
+                            >
+                                <div>
+                                    <h3>{activeStep.headline}</h3>
+                                    <p>{activeStep.subtext}</p>
+                                </div>
+
+                                <div className={styles.lower}>
+                                    <div className={styles.window}>
+                                        <div className={styles.windowTitle}>FIFO Markets Terminal • {activeStep.mockupData.title}</div>
+                                        {[
+                                            [activeStep.mockupData.field1, 'Active'],
+                                            [activeStep.mockupData.field2, 'Verified'],
+                                            [activeStep.mockupData.field3, 'Live'],
+                                        ].map(([field, status]) => (
+                                            <div key={field} className={styles.windowRow}>
+                                                <span>{field}</span>
+                                                <b>{status}</b>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <ul className={styles.badges}>
+                                        {activeStep.badges.map((badge) => (
+                                            <li key={badge}>{badge}</li>
+                                        ))}
+                                    </ul>
+                                </div>
                             </motion.div>
-                        );
-                    })}
+                        </AnimatePresence>
+                    </motion.div>
                 </div>
             </div>
         </section>

@@ -1,517 +1,321 @@
-@use '../../../scss/main.scss' as *;
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../shared' as *;
+
+$gold-line: rgba(230, 184, 84, 0.55);
 
 .fullComparison {
+    @include section-space;
     background: #05080e;
-    padding: 110px 0 120px 0;
-    color: #FFFFFF;
-    position: relative;
-    overflow: hidden;
+    color: #ffffff;
 
-    @include respond-to('lg') {
-        padding: 90px 0 100px 0;
-    }
-
-    @include respond-to('tab') {
-        padding: 70px 0 80px 0;
-    }
-
-    @include respond-to('sm') {
-        padding: 55px 0 65px 0;
-    }
-
-    // Ambient Lighting
-    .ambientGlowTop {
-        position: absolute;
-        top: -10%;
-        left: 30%;
-        width: 600px;
-        height: 400px;
-        background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
-        filter: blur(120px);
-        pointer-events: none;
-        z-index: 1;
-    }
-
-    .container {
-        position: relative;
-        z-index: 2;
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 0 32px;
-
-        @include respond-to('sm') {
-            padding: 0 20px;
-        }
-    }
+    .eyebrow { @include eyebrow(#9cc0ff); }
 
     .titleSection {
         display: flex;
-        justify-content: space-between;
         align-items: flex-end;
-        padding-bottom: 64px;
+        justify-content: space-between;
+        gap: 28px;
+        margin-bottom: 44px;
 
-        @include respond-to('md') {
-            padding-bottom: 48px;
+        h2 { @include section-title(#ffffff); }
+
+        p {
+            @include section-text(rgba(255, 255, 255, 0.7));
+            max-width: 600px;
         }
 
         @include respond-to('tab') {
             flex-direction: column;
             align-items: flex-start;
-            gap: 24px;
-            padding-bottom: 40px;
+            margin-bottom: 32px;
         }
+    }
 
-        @include respond-to('sm') {
-            gap: 20px;
-            padding-bottom: 30px;
-        }
+    .viewToggle {
+        display: flex;
+        flex-shrink: 0;
+        padding: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 99px;
 
-        .titleLeft {
-            max-width: 620px;
-
-            .badge {
-                display: inline-block;
-                background: rgba(255, 255, 255, 0.06);
-                color: #3b82f6;
-                border: 1px solid rgba(59, 130, 246, 0.4);
-                font-size: 13px;
-                font-weight: 700;
-                letter-spacing: 1px;
-                text-transform: uppercase;
-                padding: 6px 14px;
-                border-radius: 99px;
-                margin-bottom: 16px;
-
-                @include respond-to('sm') {
-                    font-size: 11.5px;
-                    padding: 5px 12px;
-                    margin-bottom: 12px;
-                }
-            }
-
-            h2 {
-                color: #FFFFFF;
-                font-size: clamp(36px, 4.8vw, 64px);
-                font-weight: 800;
-                line-height: 1.05;
-                letter-spacing: -1.5px;
-                margin: 0 0 12px 0;
-
-                @include respond-to('md') {
-                    font-size: 44px;
-                }
-
-                @include respond-to('sm') {
-                    font-size: 28px;
-                    letter-spacing: -0.5px;
-                }
-            }
-
-            p {
-                color: rgba(255, 255, 255, 0.7);
-                font-size: 17px;
-                line-height: 1.5;
-                margin: 0;
-
-                @include respond-to('md') {
-                    font-size: 15.5px;
-                }
-
-                @include respond-to('sm') {
-                    font-size: 14px;
-                }
-            }
-        }
-
-        // View Mode Switcher
-        .viewToggle {
-            display: flex;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        button {
+            min-height: 40px;
+            padding: 0 22px;
+            border: 0;
             border-radius: 99px;
-            padding: 4px;
-            gap: 4px;
+            background: transparent;
+            font-size: 15px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.72);
+            cursor: pointer;
+            transition: background-color 0.25s ease, color 0.25s ease;
 
-            button {
-                border: none;
-                background: transparent;
-                color: rgba(255, 255, 255, 0.7);
-                padding: 8px 18px;
-                border-radius: 99px;
-                font-size: 13.5px;
-                font-weight: 600;
-                cursor: pointer;
-                transition: all 0.2s ease;
-                display: flex;
-                align-items: center;
-                gap: 6px;
+            &:hover { color: #ffffff; }
 
-                @include respond-to('sm') {
-                    padding: 7px 14px;
-                    font-size: 12.5px;
-                }
+            &:focus-visible {
+                outline: 3px solid rgba(96, 165, 250, 0.7);
+                outline-offset: 2px;
+            }
 
-                svg {
-                    width: 14px;
-                    height: 14px;
-                }
-
-                &.activeToggle {
-                    background: var(--Gradient-Button, linear-gradient(to right, #d9ab20, #d9ab20e6));
-                    color: #FFFFFF;
-                    box-shadow: 0 2px 10px rgba(217, 171, 32, 0.4);
-                }
+            &.activeToggle {
+                background: #ffffff;
+                color: #0b1220;
             }
         }
     }
 
-    // ── 3 Column Comparison Cards ─────────────────────────
+    .srOnly {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .check {
+        margin-right: 8px;
+        color: #5fe0a0;
+    }
+
+    .plan {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 26px;
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+
+        small {
+            display: block;
+            margin-top: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0;
+            color: rgba(255, 255, 255, 0.68);
+        }
+    }
+
+    .pillar {
+        width: 46px;
+        height: auto;
+        flex-shrink: 0;
+    }
+
+    // ── Matrix ──────────────────────────────────────────────
+    .matrixTable {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        table-layout: fixed;
+        text-align: left;
+
+        th,
+        td {
+            padding: 18px 26px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 15.5px;
+            font-weight: 600;
+            line-height: 1.42;
+            vertical-align: middle;
+
+            @include respond-to('md') { padding: 16px 14px; font-size: 14.5px; }
+        }
+
+        tbody th {
+            padding-left: 0;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.66);
+        }
+
+        thead th {
+            padding-top: 28px;
+            padding-bottom: 26px;
+            border-top: 0;
+        }
+
+        tbody tr {
+            transition: background-color 0.2s ease;
+
+            &:hover { background: rgba(255, 255, 255, 0.035); }
+        }
+
+        tfoot td {
+            padding-top: 26px;
+            padding-bottom: 28px;
+        }
+
+        .ecnCol {
+            border-top-color: rgba(230, 184, 84, 0.2);
+            border-right: 1px solid $gold-line;
+            border-left: 1px solid $gold-line;
+            background: #1a1815;
+            color: #ffe3a6;
+        }
+
+        thead .ecnCol {
+            border-top: 1px solid $gold-line;
+            border-radius: 24px 24px 0 0;
+            background: linear-gradient(180deg, #2b2416, #1a1815);
+            color: #ffffff;
+        }
+
+        tfoot .ecnCol {
+            border-bottom: 1px solid $gold-line;
+            border-radius: 0 0 24px 24px;
+        }
+
+        // Phones: each specification becomes a line of its own above its three values
+        @include respond-to('tab') {
+            &,
+            thead,
+            tbody,
+            tfoot { display: block; }
+
+            tr {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            thead th:first-child,
+            .blank { display: none; }
+
+            thead th,
+            tfoot td { padding: 16px 8px; }
+
+            tbody th {
+                grid-column: 1 / -1;
+                padding: 14px 0 0;
+                font-size: 14px;
+            }
+
+            tbody td {
+                padding: 6px 8px 14px;
+                border-top: 0;
+                font-size: 14px;
+                overflow-wrap: break-word;
+            }
+
+            tbody .ecnCol,
+            tfoot .ecnCol,
+            thead .ecnCol {
+                border-width: 1px 0 0;
+                border-color: rgba(255, 255, 255, 0.1);
+                border-radius: 0;
+                background: none;
+            }
+
+            tbody .ecnCol,
+            thead .ecnCol { border: 0; }
+
+            thead .ecnCol,
+            tbody .ecnCol { color: #ffe3a6; }
+
+            .plan {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                font-size: 19px;
+
+                small { font-size: 13px; }
+            }
+
+            tbody td:first-of-type,
+            thead th:nth-child(2) { padding-left: 0; }
+
+            .check { margin-right: 4px; }
+        }
+    }
+
+    // ── Cards ───────────────────────────────────────────────
     .grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
-        align-items: stretch;
-
-        @include respond-to('lg') {
-            gap: 18px;
-        }
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
 
         @include respond-to('md') {
-            grid-template-columns: 1fr;
-            max-width: 600px;
-            margin: 0 auto;
-            gap: 28px;
-        }
-
-        .items {
-            background: #0d121d;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 24px;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.3s ease,
-                box-shadow 0.35s ease,
-                background-color 0.3s ease;
-
-            &:hover {
-                transform: translateY(-8px);
-                background: #0f1524;
-                border-color: rgba(59, 130, 246, 0.5);
-                box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(59, 130, 246, 0.2);
-
-                .header .getStartedBtn {
-                    border-color: #3b82f6;
-                    color: #3b82f6;
-                }
-            }
-
-            @include respond-to('sm') {
-                border-radius: 20px;
-            }
-
-            // Top Badge (Most Popular)
-            .btnAlignement {
-                position: absolute;
-                top: 26px;
-                right: 26px;
-                z-index: 3;
-
-                @include respond-to('sm') {
-                    top: 18px;
-                    right: 18px;
-                }
-
-                button {
-                    color: #FFFFFF;
-                    letter-spacing: 0.6px;
-                    background: var(--Gradient-Button, linear-gradient(to right, #d9ab20, #d9ab20e6));
-                    text-transform: uppercase;
-                    border: none;
-                    border-radius: 99px;
-                    padding: 8px 14px;
-                    font-size: 11px;
-                    font-weight: 800;
-                    cursor: pointer;
-                    box-shadow: 0 4px 14px rgba(217, 171, 32, 0.4);
-                }
-            }
-
-            // Featured Light Card (The 3rd / Pro Account)
-            &.highlightedCard {
-                background: #FFFFFF;
-                border: 2px solid #3b82f6;
-                box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 35px rgba(59, 130, 246, 0.25);
-
-                &:hover {
-                    transform: translateY(-8px);
-                    border-color: #2563eb;
-                    box-shadow: 0 34px 85px rgba(0, 0, 0, 0.7), 0 0 45px rgba(59, 130, 246, 0.35);
-
-                    .header .getStartedBtn {
-                        background: #111307;
-                        color: #FFFFFF;
-                        border-color: #111307;
-                    }
-                }
-
-                .header {
-                    background: #F8FAFC;
-                    border-bottom: 1px solid rgba(17, 19, 7, 0.08);
-
-                    h3,
-                    p,
-                    h4 {
-                        color: #111307;
-                    }
-
-                    h4 span {
-                        color: rgba(17, 19, 7, 0.55);
-                    }
-
-                    .getStartedBtn {
-                        background: var(--Gradient-Button, linear-gradient(to right, #d9ab20, #d9ab20e6));
-                        color: #FFFFFF;
-                        border: none;
-                        box-shadow: 0 4px 16px rgba(217, 171, 32, 0.4);
-
-                        &:hover {
-                            background: #111307;
-                            color: #FFFFFF;
-                            border-color: #111307;
-                        }
-                    }
-                }
-
-                .body {
-                    background: #FFFFFF;
-
-                    .featureHeading {
-                        color: #64748B;
-                    }
-
-                    .icontext {
-                        border-bottom: 1px solid rgba(17, 19, 7, 0.07);
-
-                        .checkIcon {
-                            background: rgba(17, 19, 7, 0.08);
-
-                            svg path {
-                                fill: #111307;
-                            }
-                        }
-
-                        span {
-                            color: #111307;
-                            font-weight: 600;
-                        }
-                    }
-                }
-            }
-
-            .header {
-                background: #111827;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-                border-radius: 24px 24px 0 0;
-                padding: 34px 30px;
-                position: relative;
-
-                @include respond-to('lg') {
-                    padding: 28px 24px;
-                }
-
-                @include respond-to('sm') {
-                    border-radius: 20px 20px 0 0;
-                    padding: 24px 20px;
-                }
-
-                h3 {
-                    color: #FFFFFF;
-                    margin: 0 0 24px 0;
-                    font-size: 24px;
-                    font-weight: 800;
-                    letter-spacing: -0.5px;
-
-                    @include respond-to('sm') {
-                        margin-bottom: 16px;
-                        font-size: 20px;
-                    }
-                }
-
-                h4 {
-                    color: #FFFFFF;
-                    margin: 0 0 16px 0;
-                    font-size: 38px;
-                    font-weight: 800;
-                    line-height: 1;
-                    letter-spacing: -1px;
-
-                    @include respond-to('sm') {
-                        font-size: 30px;
-                    }
-
-                    span {
-                        color: rgba(255, 255, 255, 0.5);
-                        font-size: 15px;
-                        font-weight: 500;
-                        margin-left: 6px;
-                        letter-spacing: 0;
-                    }
-                }
-
-                p {
-                    color: rgba(255, 255, 255, 0.7);
-                    margin: 0 0 28px 0;
-                    font-size: 15px;
-                    line-height: 1.5;
-                    min-height: 46px;
-
-                    @include respond-to('md') {
-                        min-height: auto;
-                    }
-                }
-
-                .getStartedBtn {
-                    width: 100%;
-                    background: transparent;
-                    border: 1px solid rgba(255, 255, 255, 0.25);
-                    color: #FFFFFF;
-                    padding: 13px 20px;
-                    border-radius: 99px;
-                    font-size: 15px;
-                    font-weight: 700;
-                    cursor: pointer;
-                    transition: all 0.25s ease;
-                    display: block;
-                    text-align: center;
-
-                    &:hover {
-                        background: var(--Gradient-Button, linear-gradient(to right, #d9ab20, #d9ab20e6));
-                        border-color: #d9ab20;
-                        color: #FFFFFF;
-                        box-shadow: 0 6px 20px rgba(217, 171, 32, 0.4);
-                    }
-                }
-            }
-
-            .body {
-                padding: 30px;
-                flex-grow: 1;
-
-                @include respond-to('lg') {
-                    padding: 24px;
-                }
-
-                @include respond-to('sm') {
-                    padding: 20px;
-                }
-
-                .featureHeading {
-                    color: rgba(255, 255, 255, 0.5);
-                    letter-spacing: 1.4px;
-                    text-transform: uppercase;
-                    margin: 0 0 20px 0;
-                    font-size: 12px;
-                    font-weight: 700;
-                }
-
-                .icontext {
-                    display: flex;
-                    align-items: flex-start;
-                    gap: 12px;
-                    padding: 11px 0;
-                    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-
-                    &:last-child {
-                        border-bottom: none;
-                        padding-bottom: 0;
-                    }
-
-                    .checkIcon {
-                        width: 18px;
-                        height: 18px;
-                        border-radius: 50%;
-                        background: rgba(59, 130, 246, 0.15);
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        flex-shrink: 0;
-                        margin-top: 2px;
-
-                        svg {
-                            width: 10px;
-                            height: 10px;
-
-                            path {
-                                fill: #3b82f6;
-                            }
-                        }
-                    }
-
-                    span {
-                        color: rgba(255, 255, 255, 0.88);
-                        font-size: 14.5px;
-                        font-weight: 500;
-                        line-height: 1.4;
-                    }
-                }
-            }
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 620px;
+            margin-inline: auto;
         }
     }
 
-    // ── Table View Matrix (Desktop Power User) ─────────────
-    .tableContainer {
-        overflow-x: auto;
-        background: #0d121d;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 20px;
-        padding: 16px;
-        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    .card {
+        display: flex;
+        flex-direction: column;
+        padding: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 24px;
+        background: #0c111b;
 
-        .matrixTable {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 720px;
+        .pillar { width: 54px; }
 
-            th {
-                text-align: left;
-                padding: 18px 24px;
-                color: #FFFFFF;
-                font-size: 17px;
-                font-weight: 700;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-
-                &.proCol {
-                    color: #3b82f6;
-                }
-            }
-
-            td {
-                padding: 16px 24px;
-                color: rgba(255, 255, 255, 0.8);
-                font-size: 15px;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-
-                &.labelCol {
-                    color: #FFFFFF;
-                    font-weight: 600;
-                    width: 28%;
-                }
-
-                &.proCol {
-                    color: #FFFFFF;
-                    font-weight: 700;
-                    background: rgba(59, 130, 246, 0.08);
-                }
-            }
-
-            tr:last-child td {
-                border-bottom: none;
-            }
+        h3 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: rgba(255, 255, 255, 0.86);
         }
+
+        strong {
+            display: block;
+            margin-top: 6px;
+            font-size: 40px;
+            line-height: 1;
+        }
+
+        strong small {
+            display: inline;
+            font-size: 15px;
+        }
+
+        .desc {
+            flex: 0 0 auto;
+            margin: 20px 0 24px;
+            font-size: 15.5px;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        h4 {
+            margin: 30px 0 6px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            display: flex;
+            padding: 12px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.09);
+            font-size: 15px;
+            line-height: 1.42;
+            color: rgba(255, 255, 255, 0.88);
+
+            &:first-child { border-top: 0; }
+        }
+
+        @include respond-to('sm') { padding: 24px 20px; }
+    }
+
+    .cardBadge {
+        align-self: flex-start;
+        margin-top: 18px;
+        padding: 7px 13px;
+        border-radius: 99px;
+        background: rgba(230, 184, 84, 0.16);
+        font-size: 13px;
+        font-weight: 700;
+        color: #ffe3a6;
+    }
+
+    .ecnCard {
+        border-color: $gold-line;
+        background: linear-gradient(180deg, #2b2416, #1a1815 38%);
     }
 }
