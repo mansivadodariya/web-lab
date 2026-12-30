@@ -220,6 +220,8 @@ export function createLogoParticles({ canvas, src, parts, above, reducedMotion =
         const groups = new Map();
         const gloss = new Path2D();
         const fast = (220 * unit) ** 2;
+        // small logos (phones): solid specks read as letters; panes and highlights that small are only noise
+        const small = tri < 1;
         for (const p of particles) {
             // in place, unless the pointer has moved it: nothing else moves the logo
             const x = box.x + p.x * box.w + p.ox;
@@ -244,16 +246,18 @@ export function createLogoParticles({ canvas, src, parts, above, reducedMotion =
         for (const [colour, path] of groups) {
             ctx.fillStyle = colour;
             ctx.strokeStyle = colour;
-            ctx.globalAlpha = 0.34; // the tinted pane
+            ctx.globalAlpha = small ? 0.9 : 0.34; // the tinted pane
             ctx.fill(path);
             ctx.globalAlpha = 1; // crisp outline
-            ctx.lineWidth = 1;
+            ctx.lineWidth = small ? 0.6 : 1;
             ctx.stroke(path);
         }
-        ctx.strokeStyle = '#ffffff'; // the highlight
-        ctx.globalAlpha = 0.8;
-        ctx.lineWidth = 1.1;
-        ctx.stroke(gloss);
+        if (!small) {
+            ctx.strokeStyle = '#ffffff'; // the highlight
+            ctx.globalAlpha = 0.8;
+            ctx.lineWidth = 1.1;
+            ctx.stroke(gloss);
+        }
         ctx.globalAlpha = 1;
     };
 
@@ -307,7 +311,7 @@ export function createLogoParticles({ canvas, src, parts, above, reducedMotion =
     loadImage(src)
         .then((img) => {
             if (dead) return;
-            // smaller screens get fewer, slightly larger triangles
+            // phones get them closer together: the letters are small, and need the density to read
             // the bigger the logo, the closer together the triangles, so they keep their size and spacing
             const across = canvas.getBoundingClientRect().width;
             const narrow = across < 640;
@@ -315,7 +319,7 @@ export function createLogoParticles({ canvas, src, parts, above, reducedMotion =
             const { points, aspect: a } = sample(
                 img,
                 parts ?? [{ crop: { x: 0, y: 0, w: img.width, h: img.height }, x: 0, y: 0, w: img.width, h: img.height }],
-                narrow ? 6.5 : 4.6 * dense,
+                narrow ? 4.2 : 4.6 * dense,
             );
             aspect = a;
             build(points);

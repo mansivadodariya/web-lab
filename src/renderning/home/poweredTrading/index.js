@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import SectionHeader from '@/components/sectionHeader';
 import styles from './poweredTrading.module.scss';
 
@@ -20,6 +20,13 @@ const FEATURES = [
     'Risk management systems',
     'Real-time AI monitoring',
     'Institutional-grade infrastructure',
+];
+
+// Oversized backdrop type; each row loops sideways forever
+const GHOST_ROWS = [
+    'Track every income stream in one place',
+    'Invite friends and earn together',
+    'across forex, metals, indices & crypto',
 ];
 
 const MARKETS = ['Forex', 'Metals', 'Indices', 'Crypto'];
@@ -70,10 +77,6 @@ function LiveClock() {
 
 export default function PoweredTrading() {
     const sectionRef = useRef(null);
-    const reduce = useReducedMotion();
-
-    const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
-    const ghostX = useTransform(scrollYProgress, [0, 1], ['4%', '-14%']);
 
     return (
         <section ref={sectionRef} className={styles.poweredTrading} data-nav-tone="light" aria-labelledby="powered-trading-title">
@@ -81,11 +84,16 @@ export default function PoweredTrading() {
             <div className={styles.backdrop} aria-hidden="true">
                 <span className={styles.ring} />
                 <span className={`${styles.ring} ${styles.ringTwo}`} />
-                <motion.div className={styles.ghostText} style={reduce ? undefined : { x: ghostX }}>
-                    <span>FIFO Markets runs institutional-level</span>
-                    <span>AI trading algorithms around the clock</span>
-                    <span>across forex, metals, indices &amp; crypto</span>
-                </motion.div>
+                <div className={styles.ghostText}>
+                    {GHOST_ROWS.map((text, row) => (
+                        <div key={text} className={`${styles.ghostRow} ${row % 2 ? styles.ghostRowReverse : ''}`}>
+                            {/* four copies: the track slides by half its width, so the loop has no seam */}
+                            {[0, 1, 2, 3].map((copy) => (
+                                <span key={copy}>{text}</span>
+                            ))}
+                        </div>
+                    ))}
+                </div>
             </div>
 
             <div className="container-md">
@@ -104,28 +112,28 @@ export default function PoweredTrading() {
                                     id="powered-trading-title"
                                     align="left"
                                     className={styles.header}
-                                    badge="AI Trading Algorithms"
+                                    badge="Your Client Dashboard"
                                     icon={
                                         <svg viewBox="0 0 24 24" fill="currentColor">
                                             <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z" />
                                             <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
                                         </svg>
                                     }
-                                    title="24/7 AI-Powered Trading Across"
-                                    highlight="Global Markets"
-                                    subtitle="FIFO Markets AI engine continuously analyzes forex markets using machine learning, predictive analytics, and real-time market intelligence."
+                                    title="Track Every Income Stream, Invite &"
+                                    highlight="Earn Together"
+                                    subtitle="One dashboard for your income, deposits and business volume, updated live, with a personal link to invite friends and grow your team."
                                 />
 
                                 <div className={styles.ctaRow}>
                                     <Link href="/account-type" className={styles.cta}>
-                                        Start AI trading
+                                        Open your dashboard
                                         <span className={styles.ctaArrow} aria-hidden="true">
                                             <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                                         </span>
                                     </Link>
                                     <span className={styles.statusPill}>
                                         <span className={styles.liveDot} aria-hidden="true" />
-                                        AI engine live · 24/7
+                                        Updated live · 24/7
                                     </span>
                                 </div>
 
@@ -136,7 +144,7 @@ export default function PoweredTrading() {
                                         ))}
                                     </div>
                                     <p>
-                                        One engine trading
+                                        One account for
                                         <br />
                                         {MARKETS.join(', ')}
                                     </p>

@@ -278,12 +278,11 @@
     font-weight: 500;
 
     @include respond-to('sm') {
-        flex-wrap: nowrap;
-        column-gap: clamp(8px, 3vw, 12px);
+        gap: clamp(8px, 1.6svh, 12px) clamp(8px, 3vw, 12px);
     }
 
     // proper pill buttons; the text shadow is for loose text, not for text on a button
-    a {
+    > a {
         display: inline-flex;
         align-items: center;
         height: 56px;
@@ -360,47 +359,23 @@
     }
 }
 
-// Login: white outline over frosted glass
-.secondary {
-    gap: 10px;
-    padding: 0 22px;
-    color: #FFFFFF;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1.5px solid rgba(255, 255, 255, 0.85);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+// WikiLicense's own badge and link (279 x 86 px), shrunk and dressed as a glass button beside
+// Open Live Account. Sizes in here are before the zoom: about two thirds of them reach the screen.
+.licenseCardSlot {
+    width: fit-content;
+    zoom: 0.651; // 56px tall, like the button
 
+    // phones: a row of its own under the button. Its height is held from the start, because
+    // the badge arrives late and must not push the eagle down
     @include respond-to('sm') {
-        padding: 0 clamp(13px, 4.6vw, 20px);
-    }
-
-    &:hover {
-        background: rgba(255, 255, 255, 0.18);
-        border-color: #FFFFFF;
-        box-shadow: 0 10px 26px -10px rgba(2, 8, 28, 0.6), 0 0 18px rgba(147, 197, 253, 0.35);
-    }
-}
-
-// The licence badge
-.trustRow {
-    margin-top: clamp(12px, 3.6svh, 28px);
-
-    @include upright {
-        height: 44px; // held from the start: the badge arrives late and must not push the eagle down
-        margin-top: clamp(8px, 1.6svh, 22px);
+        flex-basis: 100%;
+        min-height: 86px;
+        zoom: 0.515; // 44px tall, to tap
     }
 
     @include landscape-phone {
-        height: 44px;
-        margin-top: 10px;
+        zoom: 0.515;
     }
-}
-
-// WikiLicense's own badge and link (279 x 86 px), shrunk and dressed as a glass button.
-// Sizes in here are before the zoom: about half of them reaches the screen.
-.licenseCardSlot {
-    width: fit-content;
-    zoom: 0.515; // 44px tall, to tap
 
     :global(.wl2-card__surface) {
         border: 2px solid rgba(190, 214, 255, 0.4);
@@ -502,7 +477,9 @@
     position: absolute;
     z-index: 2;
     left: var(--gutter);
-    bottom: clamp(14px, 4.4svh, 34px);
+    bottom: clamp(12px, 3svh, 26px);
+    display: grid;
+    gap: clamp(12px, 2.2svh, 20px);
 
     @include upright {
         position: relative;
@@ -512,23 +489,22 @@
     }
 
     @include landscape-phone {
-        bottom: 10px;
+        bottom: 8px;
+        gap: 6px;
     }
 }
 
+// Plain text under the figures. It stays on the dark glass: the lit floor beside it is nearly white
 .risk {
-    padding-top: clamp(8px, 1.6svh, 14px); // the global styles take the margin off a last paragraph
-    font-size: 13px;
+    max-width: calc(48.4vw - var(--gutter) - 14px);
+    font-size: 12px;
     line-height: 1.35;
-    color: #b9c9e6;
+    color: #dbe7f8;
+    text-wrap: balance;
+    text-shadow: 0 1px 2px rgba(2, 8, 28, 0.95), 0 0 10px rgba(2, 8, 28, 0.8);
 
-    @include respond-to('sm') {
-        font-size: 12px;
-    }
-
-    @include landscape-phone {
-        padding-top: 4px;
-        font-size: 12px;
+    @include upright {
+        max-width: none;
     }
 }
 

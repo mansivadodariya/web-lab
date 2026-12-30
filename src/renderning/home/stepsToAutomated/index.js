@@ -274,6 +274,8 @@ function usePinnedSteps(sectionRef, windowRef, trackRef, fillRef) {
 
             const middle = lerp(now.steps[from].middle, now.steps[from + 1].middle, t);
             trackRef.current.style.transform = `translate3d(0, ${(now.windowHeight / 2 - middle).toFixed(1)}px, 0)`;
+            // where the window's top edge now sits on the track; the stylesheet fades everything out towards it
+            trackRef.current.style.setProperty('--win-top', `${(middle - now.windowHeight / 2).toFixed(1)}px`);
 
             // the bright line reaches each bead as its step reaches the middle
             const reach = lerp(now.steps[from].bead, now.steps[from + 1].bead, t);
@@ -342,6 +344,17 @@ function usePinnedSteps(sectionRef, windowRef, trackRef, fillRef) {
             // a whole step has to fit under the heading, or pinning would cut it off
             if (steps.some((step) => step.height > windowHeight - 4)) return showPlain();
 
+            // each piece learns how far down the track it sits, so its fade lines up with the window's edges
+            const offsetInTrack = (el) => {
+                let y = 0;
+                for (let node = el; node && node !== track; node = node.offsetParent) y += node.offsetTop;
+                return y;
+            };
+            parts.current.forEach((part) => {
+                Object.values(part).forEach((el) => el.style.setProperty('--own-top', `${offsetInTrack(el)}px`));
+            });
+            track.style.setProperty('--win-h', `${windowHeight}px`);
+
             const stacked = window.matchMedia('(max-width: 900px)').matches;
             layout.current = {
                 windowHeight,
@@ -405,7 +418,9 @@ export default function StepsToAutomated() {
                     {/* the window under the heading; only the track inside it travels */}
                     <div className={styles.window} ref={windowRef}>
                         <div className={styles.track} ref={trackRef}>
-                            <span className={styles.spineFill} ref={fillRef} aria-hidden="true" />
+                            <span className={styles.spineLit} aria-hidden="true">
+                                <span className={styles.spineFill} ref={fillRef} />
+                            </span>
                             <ol className={styles.steps}>
                                 {STEPS.map((step, index) => (
                                     <li key={step.id} className={`${styles.step} ${index % 2 ? styles.flip : ''}`} data-step={index}>

@@ -67,6 +67,27 @@ $stack: 900px; // below this the zigzag becomes one column with the spine on the
     }
 }
 
+// Fades an element out towards the top and bottom edges of the steps window.
+// --win-top / --win-h (set on the track by the script) say where the window sits on the track,
+// --own-top how far down the track this element is. The mask is $pad larger than the box on every side,
+// so glows and shadows outside the box stay.
+@mixin edge-fade {
+    $pad: 90px;
+    $top: calc(var(--win-top) - var(--own-top, 0px) + #{$pad});
+    $bottom: calc(var(--win-top) + var(--win-h) - var(--own-top, 0px) + #{$pad});
+    mask-image: linear-gradient(
+        180deg,
+        transparent #{$top},
+        #000 calc(#{$top} + var(--fade)),
+        #000 calc(#{$bottom} - var(--fade)),
+        transparent #{$bottom}
+    );
+    mask-size: calc(100% + #{$pad * 2}) calc(100% + #{$pad * 2});
+    mask-position: #{-$pad} #{-$pad};
+    mask-repeat: no-repeat;
+    mask-clip: no-clip;
+}
+
 // Everything the section shows. Plain layout by default; .pinned (below) makes it stick to the screen
 .stage {
     position: relative;
@@ -146,6 +167,20 @@ $stack: 900px; // below this the zigzag becomes one column with the spine on the
 
     .track {
         will-change: transform;
+    }
+
+    // Steps melt away at the window's top and bottom edges instead of being cut in a straight line.
+    // Each piece carries its own mask (a mask on the window itself would stop the glass seeing the city).
+    .window {
+        --fade: clamp(48px, 10vh, 110px);
+    }
+
+    .text,
+    .glass,
+    .orb,
+    .spineLit,
+    .steps::before {
+        @include edge-fade;
     }
 
     .steps {
@@ -261,8 +296,8 @@ $stack: 900px; // below this the zigzag becomes one column with the spine on the
     position: relative;
 }
 
-// the lit part of the spine: grows from the top as the steps scroll past
-.spineFill {
+// holds the lit part of the spine in place (and takes the edge fade, which a scaled element cannot)
+.spineLit {
     position: absolute;
     left: 50%;
     top: 0;
@@ -270,16 +305,22 @@ $stack: 900px; // below this the zigzag becomes one column with the spine on the
     z-index: 1;
     width: 4px;
     margin-left: -2px;
-    border-radius: 99px;
-    background: linear-gradient(180deg, #fff, #9cc4ff);
-    box-shadow: 0 0 14px rgba(140, 190, 255, 0.95), 0 0 34px rgba(90, 150, 255, 0.7);
-    transform-origin: 50% 0;
-    will-change: transform;
     pointer-events: none;
 
     @media (max-width: $stack) {
         left: 27px;
     }
+}
+
+// the lit part of the spine: grows from the top as the steps scroll past
+.spineFill {
+    position: absolute;
+    inset: 0;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #fff, #9cc4ff);
+    box-shadow: 0 0 14px rgba(140, 190, 255, 0.95), 0 0 34px rgba(90, 150, 255, 0.7);
+    transform-origin: 50% 0;
+    will-change: transform;
 }
 
 .steps {

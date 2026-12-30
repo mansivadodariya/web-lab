@@ -16,6 +16,11 @@ $muted: #64748b;
     70%, 100% { transform: scale(2.7); opacity: 0; }
 }
 
+@keyframes ghostLoop {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
 @keyframes floatSoft {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-6px); }
@@ -91,9 +96,27 @@ $muted: #64748b;
     line-height: 1.02;
     letter-spacing: -0.04em;
     color: rgba(255, 255, 255, 0.2);
+}
 
-    span:nth-child(2) { padding-left: 8%; }
-    span:nth-child(3) { padding-left: 3%; }
+// One endless row: four copies of the phrase, slid by half the track width
+.ghostRow {
+    display: flex;
+    width: max-content;
+    animation: ghostLoop 70s linear infinite;
+    will-change: transform;
+
+    span {
+        flex: none;
+        padding-right: 0.6em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+.ghostRowReverse {
+    animation-direction: reverse;
 }
 
 // ── Frame (outer translucent ring) ──────────────────────────────

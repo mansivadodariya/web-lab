@@ -58,155 +58,11 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
         margin: 0 auto;
     }
 
-    .srOnly {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
-    }
-
     // ── One centered column ────────────────────────────────────
     .layout {
         width: 100%;
         max-width: 860px;
         margin-inline: auto;
-    }
-
-    // ── Topics ─────────────────────────────────────────────────
-    .topics {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        margin-bottom: 18px;
-
-        // one row to swipe on phones, where the pills would take three
-        @include respond-to('sm') {
-            flex-wrap: nowrap;
-            justify-content: flex-start;
-            margin-bottom: 10px;
-            overflow-x: auto;
-            scrollbar-width: none;
-
-            &::-webkit-scrollbar { display: none; }
-        }
-    }
-
-    .topic {
-        display: flex;
-        flex-shrink: 0;
-        align-items: center;
-        gap: 10px;
-        min-height: 44px;
-        padding: 6px 10px 6px 16px;
-        border: 1px solid $line;
-        border-radius: 999px;
-        background: #ffffff;
-        font: inherit;
-        font-size: 15px;
-        font-weight: 500;
-        color: #475569;
-        white-space: nowrap;
-        cursor: pointer;
-        transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
-
-        em {
-            min-width: 26px;
-            padding: 2px 8px;
-            border-radius: 999px;
-            background: #eef2f8;
-            font-size: 12px;
-            font-style: normal;
-            font-weight: 600;
-            text-align: center;
-            color: $muted;
-            transition: background 0.25s ease, color 0.25s ease;
-        }
-
-        &:hover { border-color: #cfdaeb; color: $navy; }
-
-        &:focus-visible {
-            outline: 2px solid $blue;
-            outline-offset: -2px;
-        }
-    }
-
-    .topicActive,
-    .topicActive:hover {
-        border-color: rgba(59, 130, 246, 0.45);
-        color: $navy;
-        font-weight: 600;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 20px -12px rgba(37, 99, 235, 0.35);
-
-        em {
-            background: $blue-dark;
-            color: #ffffff;
-        }
-    }
-
-    // ── Search ─────────────────────────────────────────────────
-    .search {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        height: 58px;
-        margin-bottom: 18px;
-        padding: 0 10px 0 20px;
-        border: 1px solid $line;
-        border-radius: 18px;
-        background: #ffffff;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-        cursor: text;
-        transition: border-color 0.25s ease, box-shadow 0.25s ease;
-
-        > svg {
-            width: 19px;
-            height: 19px;
-            flex-shrink: 0;
-            color: #94a3b8;
-        }
-
-        input {
-            flex: 1;
-            min-width: 0;
-            height: 100%;
-            border: 0;
-            background: transparent;
-            font: inherit;
-            font-size: 15px;
-            color: $navy;
-            outline: none;
-
-            &::placeholder { color: #94a3b8; }
-            &::-webkit-search-cancel-button { display: none; }
-        }
-
-        &:focus-within {
-            border-color: rgba(59, 130, 246, 0.55);
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
-
-            > svg { color: $blue-dark; }
-        }
-
-        @include respond-to('sm') { height: 52px; padding-left: 16px; }
-    }
-
-    .clear {
-        display: grid;
-        place-items: center;
-        width: 32px;
-        height: 32px;
-        border: 0;
-        border-radius: 50%;
-        background: #f1f5f9;
-        color: $muted;
-        cursor: pointer;
-
-        svg { width: 13px; height: 13px; }
-
-        &:hover { background: #e2e8f0; color: $navy; }
     }
 
     // ── Questions ──────────────────────────────────────────────
@@ -373,28 +229,6 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
             font-weight: 600;
             color: $blue-deep;
         }
-    }
-
-    .empty {
-        padding: 40px 24px;
-        border: 1px dashed #cfdaeb;
-        border-radius: 20px;
-        text-align: center;
-
-        b {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 16px;
-            color: $navy;
-        }
-
-        p {
-            margin: 0;
-            font-size: 14.5px;
-            color: $muted;
-        }
-
-        a { color: $blue-dark; font-weight: 600; }
     }
 
     // ── Support CTA Card ───────────────────────────────────────
@@ -616,15 +450,6 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
 // ── Fit the screen ──────────────────────────────────────────────
 .faqSection {
     .header { margin-bottom: var(--sh-gap); }
-
-    .search {
-        height: 48px;
-        margin-bottom: 10px;
-        border-radius: 16px;
-
-        input { font-size: 16px; } // below 16px iPhones zoom in on focus
-        @include respond-to('sm') { height: 46px; margin-bottom: 8px; }
-    }
 
     .list {
         gap: 8px;

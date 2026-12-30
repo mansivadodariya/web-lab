@@ -188,12 +188,12 @@ const FEATURES = [
                     <div className={`${styles.panel} ${styles.lit} ${styles.server}`}>
                         <div className={styles.serverHead}>
                             <span>London Equinix LD4</span>
-                            <span className={styles.ghostPill}>&lt; 20ms Execution</span>
+                            <span className={styles.ghostPill}>&lt; 12ms Execution</span>
                         </div>
                         <dl className={styles.metrics}>
                             <div>
                                 <dt>Avg. Execution</dt>
-                                <dd>&lt; 20ms</dd>
+                                <dd>&lt; 12ms</dd>
                             </div>
                             <div>
                                 <dt>Order Fill Rate</dt>
@@ -256,10 +256,10 @@ const FEATURES = [
         ),
     },
     {
-        id: 'support-24-7',
-        title: '24/7 Dedicated Support',
+        id: 'support-24-5',
+        title: '24/5 Dedicated Support',
         description:
-            'Receive round-the-clock assistance from licensed trading specialists. Whether by live chat, phone, or email, priority support is always at your fingertips.',
+            'Get help from trading specialists around the clock, Monday to Friday. Whether by live chat, phone, or email, priority support is always at your fingertips.',
         icon: <SupportIcon />,
         actionText: 'Contact Support',
         visual: (
@@ -306,8 +306,8 @@ const FEATURES = [
                     </div>
                     <div className={styles.rating}>
                         <span className={styles.ratingTop}>
-                            <span className={styles.stars} aria-hidden="true">★★★★★</span>
-                            <strong>4.9/5</strong>
+                            <span className={styles.ratingLabel}>Multilingual desk</span>
+                            <strong>12 languages</strong>
                         </span>
                         <span className={styles.languages}>
                             {['EN', 'AR', 'ES', 'HI', '+8 More'].map((language) => (

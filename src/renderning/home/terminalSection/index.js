@@ -86,7 +86,7 @@ const PLATFORMS = [
             'Full MQL5 Expert Advisor (EA) automation',
             'Level II market depth (DOM)',
             '21 timeframes & 6 pending order types',
-            'Sub-20ms Equinix NY4 cross-connect',
+            'Sub-12ms Equinix NY4 cross-connect',
         ],
         cta: { label: 'Windows Desktop', sub: 'Download for', icon: <WindowsIcon />, note: '64-bit installer (.exe) · Free' },
         href: 'https://download.terminal.free/cdn/web/fifo.markets.ltd/mt5/fifomarkets5setup.exe',
@@ -220,7 +220,7 @@ export default function TerminalSection() {
                     title="Trade Anywhere with"
                     highlight="MetaTrader 5."
                     breakTitle
-                    subtitle="Access institutional liquidity, spreads from 0.0 pips and sub-20ms execution across 1,000+ instruments. Download FIFO Markets MetaTrader 5 on PC, iPhone and Android."
+                    subtitle="Access institutional liquidity, spreads from 0.0 pips and sub-12ms execution across 1,000+ instruments. Download FIFO Markets MetaTrader 5 on PC, iPhone and Android."
                 />
 
                 <div className={styles.grid}>
@@ -272,7 +272,7 @@ export default function TerminalSection() {
                         </span>
                         <div>
                             <small>Latency</small>
-                            <b>&lt; 20ms · Equinix NY4 / LD4</b>
+                            <b>&lt; 12ms · Equinix NY4 / LD4</b>
                         </div>
                     </div>
                     <div className={styles.infoItem}>

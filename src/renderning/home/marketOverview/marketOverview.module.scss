@@ -156,11 +156,11 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
         display: flex;
         flex: 0 0 296px;
         // as tall as the screen allows; the picture takes what the words leave
-        min-height: clamp(300px, calc(100vh - 378px), 470px);
+        min-height: clamp(300px, calc(100vh - 424px), 470px);
         perspective: 1100px;
 
         @supports (height: 100svh) {
-            min-height: clamp(300px, calc(100svh - 378px), 470px);
+            min-height: clamp(300px, calc(100svh - 424px), 470px);
         }
 
         @media (max-width: 568px) and (max-height: 700px), (orientation: landscape) and (max-height: 500px) {

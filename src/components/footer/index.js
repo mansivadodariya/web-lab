@@ -5,7 +5,7 @@ import styles from './footer.module.scss';
 
 const Logo = '/assets/logo/logo-white.png';
 
-// Each icon wears its brand's own colours: `brand` fills the button, `glow` lights it on hover
+// Quiet glass buttons; on hover each takes its brand's colours: `brand` fills it, `glow` lights it
 const SOCIAL_LINKS = [
     {
         name: 'Facebook',
@@ -118,7 +118,7 @@ export default function Footer() {
                             <div className={styles.infoBlock}>
                                 <span className={styles.infoLabel}>Phone:</span>
                                 <a href='tel:+447735831152' className={styles.infoValue}>
-                                    +447735831152</a>
+                                    +44 7735 831152</a>
                             </div>
                             <div className={styles.infoBlock}>
                                 <span className={styles.infoLabel}>Email:</span>

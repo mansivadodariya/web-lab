@@ -1,9 +1,8 @@
 'use client';
 
-import React, { useEffect, useId, useMemo, useState } from 'react';
+import React, { useId, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import SectionHeader from '@/components/sectionHeader';
-import SwipeDeck from '@/components/swipeDeck';
 import styles from './faq.module.scss';
 import Link from 'next/link';
 
@@ -45,21 +44,10 @@ const SUPPORT_OPTIONS = [
     },
 ];
 
-// ── Topics ────────────────────────────────────────────────────────────
-const TOPICS = [
-    { id: 'all', label: 'All questions' },
-    { id: 'general', label: 'General' },
-    { id: 'funding', label: 'Account & funding' },
-    { id: 'security', label: 'Security' },
-    { id: 'partners', label: 'Partners' },
-    { id: 'support', label: 'Support' },
-];
-
 // ── Complete FAQ Questions List ───────────────────────────────────────
 const FAQ_ITEMS = [
     {
         id: 'faq-1',
-        topic: 'general',
         question: 'What is FIFO Markets?',
         answer:
             'FIFO Markets is a next-generation multi-asset trading and fintech ecosystem designed for retail and institutional traders worldwide. We provide seamless access to global financial markets—including Forex, commodities, indices, and digital assets—with institutional-grade liquidity, ultra-tight spreads starting from 0.0 pips, and lightning-fast execution (<12ms). Built on high transparency, segregated fund security, and advanced trading infrastructure, FIFO Markets empowers you to trade with prime precision and confidence.',
@@ -67,7 +55,6 @@ const FAQ_ITEMS = [
     },
     {
         id: 'faq-2',
-        topic: 'partners',
         question: 'Does FIFO Markets offer an Introducing Broker (IB) or partner program?',
         answer:
             'Yes. FIFO Markets offers a transparent Introducing Broker (IB) and partner program. Qualified partners receive competitive, volume-based rebate commissions tied strictly to client trading activity and execution turnover, with full reporting transparency and no multi-level recruitment schemes.',
@@ -75,7 +62,6 @@ const FAQ_ITEMS = [
     },
     {
         id: 'faq-3',
-        topic: 'funding',
         question: 'What is the minimum deposit required to start trading?',
         answer:
             'You can begin trading with as little as $50 on our Standard account. FIFO Markets offers flexible account tiers designed to accommodate retail traders, algorithmic strategy developers, and high-volume professional traders alike. Every tier provides institutional-grade execution speeds and transparent pricing.',
@@ -83,7 +69,6 @@ const FAQ_ITEMS = [
     },
     {
         id: 'faq-4',
-        topic: 'security',
         question: 'How are my capital and private account data secured?',
         answer:
             'Security is our foundational priority. Platform funds are held across institutional cold-storage reserves and audited multi-signature smart contract vaults. Our infrastructure is secured with 256-bit SSL encryption, decentralized EVM custody mechanisms, and rigorous automated risk buffers preventing drawdown beyond calibrated limits.',
@@ -91,7 +76,6 @@ const FAQ_ITEMS = [
     },
     {
         id: 'faq-5',
-        topic: 'funding',
         question: 'How do withdrawals work and what is the processing time?',
         answer:
             'Withdrawals on FIFO Markets are automated and accessible 24/7. You can withdraw your trading capital, profits, and partner commissions securely via bank transfer, cards, or supported payment options. Requests are processed with high efficiency and zero arbitrary holding periods.',
@@ -99,7 +83,6 @@ const FAQ_ITEMS = [
     },
     {
         id: 'faq-6',
-        topic: 'general',
         question: 'Do I need prior trading experience or technical knowledge?',
         answer:
             'No prior financial knowledge, technical analysis skills, or programming experience is required. FIFO Markets is engineered for complete ease of use: once you select a plan and connect your account, our autonomous AI algorithms handle market surveillance, trend analysis, order sizing, and portfolio optimization automatically.',
@@ -108,22 +91,12 @@ const FAQ_ITEMS = [
 
     {
         id: 'faq-7',
-        topic: 'support',
         question: 'How can I contact customer support if I need assistance?',
         answer:
-            'Our international support team is on standby 24/7. You can connect with us directly via our official Telegram support channel, open a high-priority ticket in your account dashboard, or email our support specialists at support@fifomarkets.com. We typically respond within minutes.',
-        tags: ['24/7 Live Support', 'Telegram Community', 'Dedicated Desk'],
+            'Our international support team is on standby 24 hours a day, Monday to Friday. You can connect with us directly via our official Telegram support channel, open a high-priority ticket in your account dashboard, or email our support specialists at support@fifomarkets.com. We typically respond within minutes.',
+        tags: ['24/5 Live Support', 'Telegram Community', 'Dedicated Desk'],
     },
 ];
-
-function SearchIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-3.5-3.5" />
-        </svg>
-    );
-}
 
 function FaqItem({ faq, index, isOpen, onToggle }) {
     const uid = useId();
@@ -200,77 +173,9 @@ function FaqItem({ faq, index, isOpen, onToggle }) {
     );
 }
 
-// How many questions to show at once
-const LAYOUTS = [
-    { query: '(orientation: landscape) and (max-height: 500px)', perPage: 3 },
-    { query: '(max-width: 700px) and (max-height: 700px)', perPage: 3 },
-    { query: '(max-width: 700px)', perPage: 5 },
-    { query: '(max-width: 1024px)', perPage: 5 },
-    { query: '(max-height: 819px)', perPage: 4 },
-    { query: '(max-height: 999px)', perPage: Infinity },
-];
-const FULL = { perPage: Infinity, firstOpen: true };
-
-const useLayout = () => {
-    const [layout, setLayout] = useState(FULL);
-    useEffect(() => {
-        const queries = LAYOUTS.map(({ query }) => window.matchMedia(query));
-        const read = () => setLayout(LAYOUTS[queries.findIndex((query) => query.matches)] ?? FULL);
-        read();
-        queries.forEach((query) => query.addEventListener('change', read));
-        return () => queries.forEach((query) => query.removeEventListener('change', read));
-    }, []);
-    return layout;
-};
-
 export default function Faq() {
-    const { perPage, firstOpen } = useLayout();
-    const [picked, setPicked] = useState(undefined); // undefined until a question is opened or closed
-    const openId = picked === undefined ? (firstOpen ? 'faq-1' : null) : picked;
-    const [topic, setTopic] = useState('all');
-    const [query, setQuery] = useState('');
-
-    const counts = useMemo(() => {
-        const c = { all: FAQ_ITEMS.length };
-        FAQ_ITEMS.forEach((f) => { c[f.topic] = (c[f.topic] || 0) + 1; });
-        return c;
-    }, []);
-
-    const visible = useMemo(() => {
-        const q = query.trim().toLowerCase();
-        return FAQ_ITEMS.filter((f) =>
-            (topic === 'all' || f.topic === topic) &&
-            (!q || `${f.question} ${f.answer} ${f.tags.join(' ')}`.toLowerCase().includes(q)),
-        );
-    }, [topic, query]);
-
-    const toggleFaq = (id) => setPicked(openId === id ? null : id);
-
-    const pages = [];
-    for (let i = 0; i < visible.length; i += perPage) pages.push(visible.slice(i, i + perPage));
-
-    const list = (faqs, start) => (
-        <div className={styles.list} aria-live="polite">
-            <AnimatePresence mode="popLayout" initial={false}>
-                {faqs.map((faq, index) => (
-                    <FaqItem
-                        key={faq.id}
-                        faq={faq}
-                        index={start + index}
-                        isOpen={openId === faq.id}
-                        onToggle={() => toggleFaq(faq.id)}
-                    />
-                ))}
-            </AnimatePresence>
-
-            {visible.length === 0 && (
-                <div className={styles.empty}>
-                    <b>No questions match &ldquo;{query}&rdquo;</b>
-                    <p>Try another word, or <Link href="/contact">ask our support team</Link> directly.</p>
-                </div>
-            )}
-        </div>
-    );
+    const [openId, setOpenId] = useState(null);
+    const toggleFaq = (id) => setOpenId(openId === id ? null : id);
 
     // ── Support & Helpdesk CTA ──
     const support = (
@@ -287,14 +192,14 @@ export default function Faq() {
                 <div className={styles.supportLeft}>
                     <span className={styles.supportBadge}>
                         <span className={styles.supportDot} aria-hidden="true" />
-                        Support online · 24/7
+                        Support online · 24/5
                     </span>
                     <h3 className={styles.supportTitle}>
                         Still have questions?
                         <span> We&apos;re here to help.</span>
                     </h3>
                     <p className={styles.supportDesc}>
-                        Can&apos;t find the answer you&apos;re looking for? Our 24/7 support desk and global
+                        Can&apos;t find the answer you&apos;re looking for? Our 24/5 support desk and global
                         community of traders usually reply within minutes.
                     </p>
                 </div>
@@ -342,51 +247,17 @@ export default function Faq() {
                         subtitle="Everything you need to know about FIFO Markets, multi-asset trading, algorithmic execution tools, and platform security."
                     />
 
-                    <label className={styles.search}>
-                        <SearchIcon />
-                        <span className={styles.srOnly}>Search questions</span>
-                        <input
-                            type="search"
-                            value={query}
-                            onChange={(e) => setQuery(e.target.value)}
-                            placeholder="Search questions, e.g. withdrawals"
-                        />
-                        {query && (
-                            <button type="button" className={styles.clear} onClick={() => setQuery('')} aria-label="Clear search">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-                            </button>
-                        )}
-                    </label>
-
-                    <nav className={styles.topics} aria-label="FAQ topics">
-                        {TOPICS.map((t) => (
-                            <button
-                                key={t.id}
-                                type="button"
-                                className={`${styles.topic} ${topic === t.id ? styles.topicActive : ''}`}
-                                aria-pressed={topic === t.id}
-                                onClick={() => setTopic(t.id)}
-                            >
-                                <span>{t.label}</span>
-                                <em>{counts[t.id] || 0}</em>
-                            </button>
+                    <div className={styles.list}>
+                        {FAQ_ITEMS.map((faq, index) => (
+                            <FaqItem
+                                key={faq.id}
+                                faq={faq}
+                                index={index}
+                                isOpen={openId === faq.id}
+                                onToggle={() => toggleFaq(faq.id)}
+                            />
                         ))}
-                    </nav>
-
-                    {pages.length > 1 ? (
-                        <SwipeDeck
-                            key={`${topic} ${query}`} // a new search starts on the first page
-                            name="Questions"
-                            until="always"
-                            labels={pages.map((_, i) => `questions, page ${i + 1}`)}
-                        >
-                            {pages.map((page, i) => (
-                                <div key={i}>{list(page, i * perPage)}</div>
-                            ))}
-                        </SwipeDeck>
-                    ) : (
-                        list(visible, 0)
-                    )}
+                    </div>
                 </div>
 
                 {support}

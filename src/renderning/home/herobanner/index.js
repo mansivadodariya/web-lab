@@ -43,7 +43,6 @@ const OPENING = [
 ];
 const opening = (name) => `${HERO}/opening-${name}.webp`;
 
-const LOGIN_URL = 'https://app.fifomarkets.com/login';
 const REGISTER_URL = 'https://app.fifomarkets.com/register';
 
 // Runs fn after the next paint, once the browser can make a WebGL context without a wait.
@@ -271,7 +270,7 @@ export default function HeroBanner() {
                     </motion.h1>
 
                     <motion.p className={styles.subtext} variants={fadeUpVariants}>
-                        Trade forex, stocks, commodities with{' '}<br />
+                        Trade forex, stocks and commodities with{' '}<br />
                         industry-leading spreads and lightning-fast execution.
                     </motion.p>
 
@@ -284,17 +283,9 @@ export default function HeroBanner() {
                                 </svg>
                             </span>
                         </a>
-                        <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer" className={styles.secondary}>
-                            Login
-                            <svg width="8" height="13" viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                                <path d="M1 1l7 7-7 7" />
-                            </svg>
-                        </a>
-                    </motion.div>
-
-                    <div className={styles.trustRow}>
+                        {/* The licence badge, beside the button; Login is in the header */}
                         <div className={styles.licenseCardSlot} ref={licenseCardSlotRef} />
-                    </div>
+                    </motion.div>
                 </motion.div>
 
                 {/* The scene centres its light on this box */}

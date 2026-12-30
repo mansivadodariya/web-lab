@@ -71,9 +71,9 @@ export const FOREX_DATA = {
         {
             title: 'Tier-1 Deep Market Liquidity',
             category: 'EXECUTION SPEED',
-            desc: 'Direct STP/ECN market execution with fiber cross-connects to Equinix LD4 and NY4 centers ensures sub-20ms speed with zero requotes.',
-            stat: '< 20ms Execution Speed',
-            chips: ['Latency < 20ms', 'Fill Rate 99.98%', 'Requotes 0.0%'],
+            desc: 'Direct STP/ECN market execution with fiber cross-connects to Equinix LD4 and NY4 centers ensures sub-12ms speed with zero requotes.',
+            stat: '< 12ms Execution Speed',
+            chips: ['Latency < 12ms', 'Fill Rate 99.98%', 'Requotes 0.0%'],
         },
         {
             title: 'Flexible High Leverage up to 1:500',

@@ -171,14 +171,14 @@ const CARDS = [
         id: 'unmatched-liquidity',
         category: 'EXECUTION SPEED',
         title: 'Tier-1 Deep Market Liquidity',
-        desc: 'Direct STP/ECN market execution with fiber cross-connects to Equinix LD4 and NY4 centers ensures sub-20ms speed with zero requotes.',
-        stat: '< 20ms Execution Speed',
+        desc: 'Direct STP/ECN market execution with fiber cross-connects to Equinix LD4 and NY4 centers ensures sub-12ms speed with zero requotes.',
+        stat: '< 12ms Execution Speed',
         icon: <LiquidityIcon />,
         widget: (
             <div className={styles.widgetLiquidity}>
                 <div className={styles.liqMetricsRow}>
                     <div className={styles.liqMetric}>
-                        <span className={styles.liqVal}>&lt; 20ms</span>
+                        <span className={styles.liqVal}>&lt; 12ms</span>
                         <span className={styles.liqLabel}>Latency</span>
                     </div>
                     <div className={styles.liqDivider} />

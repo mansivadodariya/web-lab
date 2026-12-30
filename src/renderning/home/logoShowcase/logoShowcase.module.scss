@@ -8,15 +8,15 @@
     // black at the foot, like the top of the next section, so no line shows between them
     background:
         linear-gradient(180deg, transparent 62%, #000 100%),
-        radial-gradient(62% 58% at 50% 44%, #0f3180 0%, #071538 48%, #02040c 100%);
+        radial-gradient(62% 58% at 50% 44%, #04143a 0%, #020a1e 48%, #01030a 100%);
 
     // a wide logo leaves most of an upright screen empty: the section is only as tall as it needs
     @media (max-width: 1024px) and (orientation: portrait) {
-        height: clamp(420px, 70vw + 130px, 700px);
+        height: clamp(440px, 70vw + 170px, 740px);
     }
 }
 
-// The whole section, so triangles thrown towards the edges are never cut off
+// The whole section, so pieces thrown towards the edges are never cut off
 .canvas {
     position: absolute;
     inset: 0;
@@ -31,14 +31,14 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: clamp(24px, 11svh, 120px);
+    bottom: clamp(24px, 9svh, 96px);
     padding: 0 20px;
     text-align: center;
     color: #fff;
-    pointer-events: none; // the pointer scatters the triangles behind it too
+    pointer-events: none; // the pointer scatters the pieces behind it too
 
     @media (max-width: 1024px) and (orientation: portrait) {
-        bottom: 60px;
+        bottom: 48px;
     }
 }
 
