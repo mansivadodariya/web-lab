@@ -131,25 +131,6 @@ function CountUp({ stat, delay }) {
 }
 
 // ── Variants ──────────────────────────────────────────────
-const containerVariants = {
-    hidden: {},
-    visible: {
-        transition: {
-            staggerChildren: 0.14,
-            delayChildren: 0.3,
-        },
-    },
-};
-
-const fadeUpVariants = {
-    hidden: { opacity: 0, y: 32 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] },
-    },
-};
-
 const statItemVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: (i) => ({
@@ -253,28 +234,24 @@ export default function HeroBanner() {
                 {/* Calms the bright streaks in the glass behind the copy */}
                 <div className={styles.shade} aria-hidden="true" />
 
-                <motion.div
-                    className={styles.content}
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
-                >
-                    <motion.p className={styles.eyebrow} variants={fadeUpVariants}>
+                {/* The copy rises in with CSS alone: it is on screen with the first paint, not after the scripts */}
+                <div className={styles.content}>
+                    <p className={styles.eyebrow}>
                         Forex, stocks and commodities in one account
-                    </motion.p>
+                    </p>
 
-                    <motion.h1 className={styles.headline} variants={fadeUpVariants}>
+                    <h1 className={styles.headline}>
                         Your Dream, <br className={styles.wideBreak} />
                         Executed with<br />
                         <span className={styles.highlight}>Prime Precision.</span>
-                    </motion.h1>
+                    </h1>
 
-                    <motion.p className={styles.subtext} variants={fadeUpVariants}>
+                    <p className={styles.subtext}>
                         Trade forex, stocks and commodities with{' '}<br />
                         industry-leading spreads and lightning-fast execution.
-                    </motion.p>
+                    </p>
 
-                    <motion.div className={styles.actions} variants={fadeUpVariants}>
+                    <div className={styles.actions}>
                         <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className={styles.primary}>
                             Open Live Account
                             <span className={styles.primaryArrow} aria-hidden="true">
@@ -285,8 +262,8 @@ export default function HeroBanner() {
                         </a>
                         {/* The licence badge, beside the button; Login is in the header */}
                         <div className={styles.licenseCardSlot} ref={licenseCardSlotRef} />
-                    </motion.div>
-                </motion.div>
+                    </div>
+                </div>
 
                 {/* The scene centres its light on this box */}
                 <div className={styles.stage} ref={stageRef} aria-hidden="true">

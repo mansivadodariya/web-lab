@@ -2,6 +2,7 @@ import { Geist, Geist_Mono, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import PauseOffscreen from "@/components/pauseOffscreen";
 
 const intertight = Inter_Tight({
   variable: "--font-intertight-sans",
@@ -31,6 +32,7 @@ export default function RootLayout({ children }) {
         <Header />
         {children}
         <Footer />
+        <PauseOffscreen />
       </body>
     </html>
   );

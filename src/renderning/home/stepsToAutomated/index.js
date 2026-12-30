@@ -146,86 +146,49 @@ const STEPS = [
     },
 ];
 
-// ── Lens: the background bends near the rim of each glass card, like thick glass ──
-// Chromium only (the one engine that takes an SVG filter in backdrop-filter);
-// everywhere else the glass is simply clear, from the stylesheet.
-const SVG_NS = 'http://www.w3.org/2000/svg';
-const GLASS_LOOK = 'saturate(170%) brightness(1.12)';
+// ── The city picture ──────────────────────────────────────────────
+// 150 kB, and far down the page: it is fetched when the section comes within two screens.
+// Until then (and while it downloads) the stylesheet shows a tiny blurred copy of it, never an empty box.
+const CITY = '/assets/images/home/steps-city.webp';
 
-// A picture whose red (x) or green (y) channel says how far to push each pixel: nothing in the middle, most at the rim
-function displacementMap(axis, w, h, band, radius) {
-    const stops =
-        axis === 'x'
-            ? [`rgb(255,128,128)`, band / w, `rgb(0,128,128)`]
-            : [`rgb(128,255,128)`, band / h, `rgb(128,0,128)`];
-    const direction = axis === 'x' ? '' : ' x2="0" y2="1"';
-    const svg =
-        `<svg xmlns="${SVG_NS}" width="${w}" height="${h}"><defs><linearGradient id="a"${direction}>` +
-        `<stop offset="0" stop-color="${stops[0]}"/><stop offset="${stops[1]}" stop-color="rgb(128,128,128)"/>` +
-        `<stop offset="${1 - stops[1]}" stop-color="rgb(128,128,128)"/><stop offset="1" stop-color="${stops[2]}"/>` +
-        `</linearGradient></defs><rect width="${w}" height="${h}" fill="rgb(128,128,128)"/>` +
-        `<rect width="${w}" height="${h}" rx="${radius}" fill="url(#a)"/></svg>`;
-    return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
-
-function useGlassLens(ref) {
+function useCityPicture(sectionRef, photoRef) {
     useEffect(() => {
-        const root = ref.current;
-        if (!root) return;
-        const isChromium = Boolean(window.chrome) || Boolean(navigator.userAgentData);
-        if (!isChromium || window.matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
+        const section = sectionRef.current;
+        const photo = photoRef.current;
+        if (!section || !photo) return;
 
-        const panes = [...root.querySelectorAll('[data-glass]')];
-        const svg = document.createElementNS(SVG_NS, 'svg');
-        svg.setAttribute('width', '0');
-        svg.setAttribute('height', '0');
-        svg.setAttribute('aria-hidden', 'true');
-        svg.style.position = 'absolute';
-        root.appendChild(svg);
-
-        let sizes = '';
-        const build = () => {
-            const next = panes.map((el) => `${el.offsetWidth}x${el.offsetHeight}`).join(',');
-            if (next === sizes) return;
-            sizes = next;
-
-            svg.innerHTML = panes
-                .map((el, i) => {
-                    const w = el.offsetWidth;
-                    const h = el.offsetHeight;
-                    if (!w || !h) return '';
-                    const band = Math.min(46, h * 0.24);
-                    const radius = parseFloat(getComputedStyle(el).borderRadius) || 30;
-                    const scale = 54;
-                    const area = `x="0" y="0" width="${w}" height="${h}"`;
-                    return (
-                        `<filter id="stepsLens${i}" ${area} filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">` +
-                        `<feImage href="${displacementMap('x', w, h, band, radius)}" ${area} result="mx"/>` +
-                        `<feImage href="${displacementMap('y', w, h, band, radius)}" ${area} result="my"/>` +
-                        `<feDisplacementMap in="SourceGraphic" in2="mx" scale="${scale}" xChannelSelector="R" yChannelSelector="B" result="d1"/>` +
-                        `<feDisplacementMap in="d1" in2="my" scale="${scale}" xChannelSelector="B" yChannelSelector="G" result="d2"/>` +
-                        `<feGaussianBlur in="d2" stdDeviation="1.6"/></filter>`
-                    );
-                })
-                .join('');
-
-            panes.forEach((el, i) => {
-                el.style.backdropFilter = `url(#stepsLens${i}) ${GLASS_LOOK}`;
-            });
+        let cancelled = false;
+        const show = () => {
+            if (!cancelled) photo.classList.add(styles.photoLoaded);
+        };
+        const load = () => {
+            const picture = new Image();
+            picture.src = CITY;
+            // decoded before it is shown, so it does not arrive in the middle of a scroll frame
+            if (picture.decode) picture.decode().then(show, show);
+            else picture.onload = picture.onerror = show;
         };
 
-        build();
-        const observer = new ResizeObserver(build);
-        panes.forEach((el) => observer.observe(el));
-
+        if (!('IntersectionObserver' in window)) {
+            load();
+            return () => {
+                cancelled = true;
+            };
+        }
+        const near = new IntersectionObserver(
+            (entries) => {
+                if (!entries.some((entry) => entry.isIntersecting)) return;
+                near.disconnect();
+                load();
+            },
+            { rootMargin: '200% 0px' },
+        );
+        near.observe(section);
         return () => {
-            observer.disconnect();
-            panes.forEach((el) => {
-                el.style.backdropFilter = '';
-            });
-            svg.remove();
+            cancelled = true;
+            near.disconnect();
         };
-    }, [ref]);
+    }, [sectionRef, photoRef]);
 }
 
 // ── Pinned scroll ─────────────────────────────────────────────────
@@ -390,7 +353,8 @@ export default function StepsToAutomated() {
     const windowRef = useRef(null);
     const trackRef = useRef(null);
     const fillRef = useRef(null);
-    useGlassLens(sectionRef);
+    const photoRef = useRef(null);
+    useCityPicture(sectionRef, photoRef);
     usePinnedSteps(sectionRef, windowRef, trackRef, fillRef);
 
     return (
@@ -398,7 +362,7 @@ export default function StepsToAutomated() {
             <div className={styles.stage}>
                 {/* The city in the logo's blue; it stands still, and the glass cards show it through */}
                 <div className={styles.photo} aria-hidden="true">
-                    <div className={styles.photoPin} />
+                    <div className={styles.photoPin} ref={photoRef} />
                 </div>
 
                 <div className={`container-md ${styles.inner}`}>
@@ -432,7 +396,7 @@ export default function StepsToAutomated() {
                                         <span className={styles.orb} data-part="bead" data-lit={index === 0 ? 'true' : 'false'} aria-hidden="true">
                                             {index + 1}
                                         </span>
-                                        <div className={styles.glass} data-glass="card" data-part="card">
+                                        <div className={styles.glass} data-part="card">
                                             <div className={styles.tile}>{step.card}</div>
                                         </div>
                                     </li>

@@ -1,4 +1,4 @@
-// The FIFO logo built from small solid pyramids, lit from the upper left, standing over a glossy floor.
+// The FIFO logo built from small glass pyramids, lit from the upper left, standing over a glossy floor.
 // Its shape is sampled from the logo image itself. The pointer scatters the pyramids near it; when it
 // leaves they drift back. Raw WebGL2: the backdrop is drawn once per size, the pyramids are one
 // instanced draw call, and nothing runs unless something is moving on screen.
@@ -216,36 +216,46 @@ in vec4 pos;               // where it is: x, y, depth, spin
 in vec4 look;              // turn, tilt, size, level
 in vec4 tint;              // colour, flash
 uniform vec2 res;
-out vec3 col; out vec3 ed; out float up;
+out vec3 nrm; out vec3 ed; out vec4 hue; out float up; out float lvl;
 mat3 rx(float a){ float c=cos(a),s=sin(a); return mat3(1.,0.,0., 0.,c,s, 0.,-s,c); }
 mat3 ry(float a){ float c=cos(a),s=sin(a); return mat3(c,0.,-s, 0.,1.,0., s,0.,c); }
 mat3 rz(float a){ float c=cos(a),s=sin(a); return mat3(c,s,0., -s,c,0., 0.,0.,1.); }
 void main(){
   mat3 m = rz(pos.w)*rx(look.y)*ry(look.x);
-  vec3 q = m*v*look.z, N = m*n;
-  vec3 key = normalize(vec3(-.55,-.62,.56)), side = normalize(vec3(.85,.1,.35));
-  float d = max(dot(N,key),0.), s = max(dot(N,side),0.);
-  float spec = pow(max(dot(N,normalize(key+vec3(0.,0.,1.))),0.),14.);
-  vec3 c = tint.rgb*(.10+1.16*d+.22*s) + vec3(.55,.8,1.)*spec*.40;
-  c = mix(c, vec3(.8,.92,1.), tint.a*.5);
-  col = c*mix(.2,1.12,look.w);
+  vec3 q = m*v*look.z;
+  nrm = m*n;
+  hue = tint;
+  lvl = look.w;
   up = v.y < -.2 ? 1. : 0.;
   ed = e;
   vec2 xy = pos.xy+q.xy;
   gl_Position = vec4(xy.x/res.x*2.-1., 1.-xy.y/res.y*2., -(pos.z+q.z)/2000., 1.);
 }`;
 
+// Each face is a pane of glass: clear and dark where you look into it, light gathering along its
+// edges, and a hard glint off the panes that face the light
 const FS = `#version 300 es
 precision highp float;
-in vec3 col, ed; in float up; out vec4 o;
+in vec3 nrm, ed; in vec4 hue; in float up, lvl; out vec4 o;
 void main(){
+  vec3 N = normalize(nrm);
+  vec3 key = normalize(vec3(-.55,-.62,.56)), side = normalize(vec3(.85,.1,.35));
+  float d = max(dot(N,key),0.), s = max(dot(N,side),0.);
+  float glance = pow(1.-abs(N.z), 3.);                                  // panes seen edge-on mirror the light
+  float glint = pow(max(dot(N,normalize(key+vec3(0.,0.,1.))),0.), 22.);
+  vec3 ice = mix(hue.rgb*1.25, vec3(.80,.93,1.), .34);
+
   vec3 w = fwidth(ed)*1.1;
   float room = clamp(.3/max(w.x,max(w.y,w.z)), .25, 1.); // small ones have no room for bright ridges
   vec3 l = 1.-smoothstep(vec3(0.), w, ed);
   float line = max(l.x,max(l.y,l.z));
-  vec3 c = col*(.62+.62*up);              // deep in the gaps, bright at the tips
-  c += (col*.55+vec3(.05,.08,.12))*line*room;  // the light catching each ridge
-  o = vec4(c,1.);
+  float rim = 1.-smoothstep(0., .30, min(ed.x,min(ed.y,ed.z)));          // 1 along the edges, 0 in the middle
+
+  vec3 c = hue.rgb*(.18+.78*d+.18*s)*(.50+.62*up)*(.62+.55*rim);        // the glass itself, clear in the middle
+  c += ice*(glint*1.15 + glance*.30 + d*rim*.22);                       // light on and inside the pane
+  c += ice*line*room*(.55+.5*d);                                        // its cut edges
+  c = mix(c, vec3(.8,.92,1.), hue.a*.5);
+  o = vec4(c*mix(.2,1.12,lvl),1.);
 }`;
 
 // a pyramid on a square foot, its point upwards (y runs down the screen)

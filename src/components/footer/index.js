@@ -1,5 +1,5 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import styles from './footer.module.scss';
 
@@ -73,6 +73,15 @@ const SUPPORT_LINKS = [
 ];
 
 export default function Footer() {
+    const [email, setEmail] = useState('');
+    const [agree, setAgree] = useState(false);
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!email) return;
+        // submit action
+    };
+
     return (
         <footer className={styles.footer} data-nav-tone="dark">
             <div className={styles.footerContainer}>
@@ -157,6 +166,44 @@ export default function Footer() {
                             <li className={styles.linkItem}><a className={styles.linkItem} href="/assets/pdf/FIFO-Risk_Disclaimer.pdf" target="_blank" rel="noopener noreferrer">Risk Disclosure</a></li>
                             <li className={styles.linkItem}><a className={styles.linkItem} href="/assets/pdf/FIFO-Complaint_Policy.pdf" target="_blank" rel="noopener noreferrer">Funding Policy</a></li>
                         </ul>
+                    </div>
+
+                    {/* Column 5: Subscribe */}
+                    <div className={styles.subscribeCol}>
+                        <div className={styles.titleWrap}>
+                            <h4 className={styles.colTitle}>Subscribe to Newsletter</h4>
+                            <span className={styles.accentBar} />
+                        </div>
+                        <p className={styles.subscribeDesc}>
+                            Get market insights and platform updates,
+                            monthly. No spam.
+                        </p>
+                        <form onSubmit={handleSubmit} className={styles.subscribeForm}>
+                            <div className={styles.inputWrap}>
+                                <input
+                                    type="email"
+                                    placeholder="Enter your Email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    className={styles.emailInput}
+                                    required
+                                />
+                                <button type="submit" className={styles.submitBtn}>
+                                    Submit
+                                </button>
+                            </div>
+                            <label className={styles.checkboxLabel}>
+                                <input
+                                    type="checkbox"
+                                    checked={agree}
+                                    onChange={(e) => setAgree(e.target.checked)}
+                                    className={styles.checkbox}
+                                />
+                                <span className={styles.checkboxText}>
+                                    I agree to the <a href="/assets/pdf/FIFO-Privacy_Policy.pdf" target="_blank" rel="noopener noreferrer" className={styles.inlineLink}>Privacy Policy</a>
+                                </span>
+                            </label>
+                        </form>
                     </div>
                 </div>
 

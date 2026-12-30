@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import HeroBanner from './herobanner'
 import WhyFifoMarkets from './whyFxlyf'
 import MarketOverview from './marketOverview'
@@ -15,14 +15,17 @@ export default function Homepage() {
     return (
         <div className={styles.home}>
             <HeroBanner />
-            <WhyFifoMarkets />
-            <MarketOverview />
-            <LogoShowcase />
-            {/* <OneEcosystem /> */}
-            <StepsToAutomated />
-            <PoweredTrading />
-            <TerminalSection />
-            <Faq />
+            {/* A boundary of their own: the hero becomes live first, the sections below it after */}
+            <Suspense>
+                <WhyFifoMarkets />
+                <MarketOverview />
+                <LogoShowcase />
+                {/* <OneEcosystem /> */}
+                <StepsToAutomated />
+                <PoweredTrading />
+                <TerminalSection />
+                <Faq />
+            </Suspense>
         </div>
     )
 }

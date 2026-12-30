@@ -49,25 +49,25 @@
         }
     }
 
-    // ── Top 4-Column Grid ──────────────────────────────────
+    // ── Top 5-Column Grid ──────────────────────────────────
     .topGrid {
         display: grid;
-        grid-template-columns: 1.6fr 1.3fr 1fr 1fr;
-        gap: 48px;
+        grid-template-columns: 1.35fr 1.25fr 0.85fr 0.85fr 1.4fr;
+        gap: 36px;
         align-items: start;
 
         @include respond-to('xl') {
-            grid-template-columns: 1.5fr 1.3fr 1fr 1fr;
+            grid-template-columns: 1.3fr 1.2fr 0.85fr 0.85fr 1.35fr;
             gap: 30px;
         }
 
         @include respond-to('lg') {
-            grid-template-columns: 1.4fr 1.3fr 1fr 1fr;
+            grid-template-columns: repeat(3, 1fr);
             gap: 28px;
         }
 
         @include respond-to('md') {
-            grid-template-columns: 1.4fr 1.3fr 1fr 1fr;
+            grid-template-columns: repeat(3, 1fr);
             gap: 24px;
         }
 
@@ -295,13 +295,11 @@
     }
 
     // ── Column 5: Subscribe to Newsletter ──────────────────
+    // no card behind it: sits bare on the footer like the other columns
     .subscribeCol {
-        @include glass-dark;
         display: flex;
         flex-direction: column;
         gap: 14px;
-        padding: 22px;
-        border-radius: 20px;
 
         @include respond-to('lg') {
             grid-column: span 2;
@@ -314,8 +312,6 @@
         @include respond-to('sm') {
             grid-column: auto;
             gap: 12px;
-            padding: 18px;
-            border-radius: 16px;
         }
 
         .subscribeDesc {
