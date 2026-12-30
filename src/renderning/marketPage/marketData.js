@@ -1,6 +1,8 @@
-import React from 'react';
+import { FOREX_DATA } from './forexData';
 
 export const MARKETS_DATA = {
+    forex: FOREX_DATA,
+
     metals: {
         slug: 'metals',
         badge: 'PRECIOUS METALS LIQUIDITY',

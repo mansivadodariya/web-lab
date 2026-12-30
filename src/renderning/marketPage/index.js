@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { MARKETS_DATA } from './marketData';
+import MarketRedesign, { MARKET_LOOKS } from './redesign';
 import MarketHeroBanner from './marketHeroBanner';
 import MarketContentSection from './contentSection';
 import MarketWhatIsTrading from './whatIsTrading';
@@ -21,6 +22,9 @@ export default function MarketPage({ marketKey }) {
             </div>
         );
     }
+
+    // Crypto has no new design yet and keeps the sections below
+    if (MARKET_LOOKS[marketKey]) return <MarketRedesign data={data} />;
 
     return (
         <main>

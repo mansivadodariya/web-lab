@@ -1,0 +1,283 @@
+@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../shared' as *;
+
+$line: rgba(255, 255, 255, 0.14);
+
+.whyTrade {
+    padding: 108px 0 90px;
+    background: #05080e;
+    color: #ffffff;
+
+    @include respond-to('md') { padding: 80px 0 64px; }
+    @include respond-to('sm') { padding: 60px 0 48px; }
+
+    .heading {
+        max-width: 1180px;
+        margin-bottom: 52px;
+
+        h2 { @include title(#ffffff); }
+        p { @include text(rgba(255, 255, 255, 0.74)); max-width: 860px; }
+
+        @include respond-to('sm') { margin-bottom: 32px; }
+    }
+
+    .eyebrow { @include eyebrow(#9cc0ff); }
+
+    article {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+
+        p {
+            margin: 0;
+            font-size: 15.5px;
+            line-height: 1.58;
+            color: rgba(255, 255, 255, 0.74);
+        }
+
+        ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            padding: 8px 13px;
+            border: 1px solid rgba(127, 176, 255, 0.24);
+            border-radius: 99px;
+            background: rgba(127, 176, 255, 0.11);
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #d5e4ff;
+        }
+    }
+
+    .cardTitle {
+        h3 { margin: 0; font-size: 23px; font-weight: 750; line-height: 1.2; letter-spacing: -0.022em; }
+
+        span {
+            display: block;
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.62);
+        }
+
+        @include respond-to('sm') { h3 { font-size: 21px; } }
+    }
+
+    .cardFoot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px 14px;
+        margin-top: auto;
+        padding-top: 6px;
+        font-size: 14.5px;
+
+        b { font-weight: 700; color: var(--accent); }
+
+        span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.66);
+        }
+
+        svg { width: 15px; color: #5fe0a0; }
+    }
+
+    .cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-top: 52px;
+        padding-top: 36px;
+        border-top: 1px solid $line;
+
+        strong { font-size: 22px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
+        p { margin: 6px 0 0; font-size: 15.5px; color: rgba(255, 255, 255, 0.72); }
+
+        @include respond-to('tab') {
+            flex-direction: column;
+            align-items: flex-start;
+            margin-top: 36px;
+            padding-top: 28px;
+        }
+    }
+
+    .buttons { display: flex; flex-wrap: wrap; gap: 14px; flex-shrink: 0; }
+}
+
+// Forex: large tiles at the first and last card
+.bento {
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+
+        @include respond-to('md') { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @include respond-to('tab') { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    }
+
+    article {
+        padding: 28px;
+        border: 1px solid rgba(127, 176, 255, 0.17);
+        border-radius: 24px;
+        background: linear-gradient(160deg, #101a33, #0a101f);
+
+        &:first-child, &:last-child {
+            background: linear-gradient(120deg, #16398f, #0b1838 70%);
+
+            h3 { font-size: clamp(22px, 2.3vw, 30px); }
+        }
+
+        &:first-child { grid-column: span 2; }
+        &:last-child { grid-column: 1 / -1; }
+
+        @include respond-to('md') {
+            &:first-child, &:last-child { grid-column: auto; }
+        }
+
+        @include respond-to('sm') { padding: 24px 20px; border-radius: 20px; }
+    }
+}
+
+// Metals: heading stays beside a ruled list
+.list {
+    .body {
+        display: grid;
+        grid-template-columns: minmax(0, 420fr) minmax(0, 760fr);
+        gap: 80px;
+
+        @include respond-to('lg') { gap: 48px; }
+        @include respond-to('md') { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    }
+
+    .heading {
+        @media (min-width: 1025px) {
+            position: sticky;
+            top: 130px;
+            align-self: start;
+            margin-bottom: 0;
+
+            h2 { font-size: clamp(36px, 3.3vw, 46px); }
+        }
+    }
+
+    article {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 12px 36px;
+        padding: 26px 0;
+
+        & + article { border-top: 1px solid rgba(240, 199, 102, 0.24); }
+        .cardFoot { grid-column: 1 / -1; }
+
+        @media (min-width: 1025px) { &:first-child { padding-top: 4px; } }
+        @include respond-to('tab') { grid-template-columns: minmax(0, 1fr); padding: 22px 0; }
+    }
+}
+
+// Indices: cards rise like the index columns, the last one gold
+.steps {
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px 18px;
+        align-items: end;
+
+        @include respond-to('md') { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+        @include respond-to('tab') { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    }
+
+    article {
+        min-height: 260px;
+        padding: 28px;
+        border-radius: 22px 22px 6px 6px;
+        background: linear-gradient(180deg, #1a3f9e, #0b1838 75%);
+
+        &:nth-child(3n + 2) { min-height: 305px; }
+        &:nth-child(3n) { min-height: 350px; }
+
+        &:last-child {
+            background: linear-gradient(180deg, #8a6420, #241a0a 78%);
+
+            .cardFoot b { color: #f0c766; }
+        }
+
+        @include respond-to('md') {
+            &, &:nth-child(3n + 2), &:nth-child(3n) { min-height: 220px; border-radius: 20px; }
+        }
+
+        @include respond-to('sm') {
+            &, &:nth-child(3n + 2), &:nth-child(3n) { min-height: 0; padding: 24px 20px; }
+        }
+    }
+}
+
+// Commodities: two ruled columns
+.split {
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-top: 1px solid $line;
+
+        @include respond-to('tab') { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    article {
+        padding: 34px 44px 34px 0;
+        border-bottom: 1px solid $line;
+
+        h3 { font-size: 27px; }
+        &:nth-child(even) { padding: 34px 0 34px 44px; border-left: 1px solid $line; }
+
+        @include respond-to('md') {
+            padding-right: 28px;
+
+            h3 { font-size: 23px; }
+            &:nth-child(even) { padding-left: 28px; }
+        }
+
+        @include respond-to('tab') {
+            &, &:nth-child(even) { padding: 24px 0; border-left: 0; }
+        }
+    }
+
+    .cta { margin-top: 8px; border-top: 0; }
+}
+
+// Stock: one row per benefit, like a ledger
+.ledger {
+    .cards { border-top: 1px solid $line; }
+
+    article {
+        display: grid;
+        grid-template-columns: minmax(0, 360fr) minmax(0, 490fr) minmax(0, 330fr);
+        gap: 40px;
+        align-items: center;
+        padding: 25px 0;
+        border-bottom: 1px solid $line;
+
+        .cardFoot { margin: 0; padding: 0; }
+
+        @include respond-to('md') {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+            gap: 12px 32px;
+
+            .cardFoot { grid-column: 1 / -1; }
+        }
+
+        @include respond-to('tab') { grid-template-columns: minmax(0, 1fr); padding: 22px 0; }
+    }
+
+    .cta { margin-top: 0; border-top: 0; }
+}

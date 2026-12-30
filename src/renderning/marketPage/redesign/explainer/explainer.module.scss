@@ -1,0 +1,85 @@
+@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../shared' as *;
+
+.explainer {
+    padding: 70px 0 110px;
+    overflow: hidden;
+    background: #ffffff;
+    color: #0b1220;
+
+    @include respond-to('md') { padding: 30px 0 80px; }
+    @include respond-to('sm') { padding: 16px 0 60px; }
+
+    .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
+        gap: 48px;
+        align-items: center;
+
+        @include respond-to('lg') { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; }
+        @include respond-to('md') { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    }
+
+    .picture {
+        margin-left: -90px;
+
+        img {
+            display: block;
+            width: 112%;
+            max-width: none;
+            height: auto;
+            @include fade-edges;
+        }
+
+        @include respond-to('md') {
+            width: min(100%, 680px);
+            margin: 0 auto;
+
+            img { width: 100%; }
+        }
+
+        @include respond-to('sm') { width: auto; margin: 0 -16px; }
+    }
+
+    h2 { @include title; }
+    .text { @include text; font-size: 16.5px; }
+
+    .pair {
+        display: grid;
+        grid-template-columns: 1fr 26px 1fr auto;
+        gap: 22px;
+        align-items: center;
+        margin-top: 32px;
+        padding: 22px 26px;
+        border: 1px solid #dfe8f5;
+        border-radius: 20px;
+        background: #f3f7fd;
+
+        b { display: block; font-size: 25px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+        span { font-size: 14px; color: #566176; }
+        svg { width: 26px; color: #2563eb; }
+        em { font-size: 13.5px; font-style: normal; font-weight: 700; color: #1d4ed8; }
+
+        @include respond-to('sm') {
+            grid-template-columns: 1fr 24px 1fr;
+            gap: 14px;
+            padding: 20px 18px;
+
+            b { font-size: 22px; }
+            em { grid-column: 1 / -1; padding-top: 12px; border-top: 1px solid #dfe8f5; }
+        }
+    }
+
+    .specs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin: 22px 0 0;
+        padding: 0 26px;
+
+        dt { font-size: 14px; color: #64748b; margin-bottom: 4px; }
+        dd { margin: 0; font-size: 15.5px; font-weight: 650; }
+
+        @include respond-to('sm') { gap: 14px; padding: 0 18px; }
+    }
+}

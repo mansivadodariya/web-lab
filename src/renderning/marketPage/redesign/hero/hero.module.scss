@@ -1,0 +1,189 @@
+@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+
+.hero {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    // Follows the width too, so the object never slides under the headline on narrower laptops
+    min-height: clamp(640px, min(100svh, 62vw), 1200px);
+    background: #020817;
+    color: #ffffff;
+
+    @include respond-to('md') {
+        display: block;
+        min-height: 0;
+    }
+
+    .scene {
+        position: absolute;
+        inset: 0;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: auto 0 0;
+            height: 32%;
+            background: linear-gradient(transparent, #020713 82%);
+        }
+
+        img {
+            object-fit: cover;
+            object-position: right center;
+        }
+
+        // Tablets and phones: the object gets its own space above the text
+        @include respond-to('md') {
+            position: relative;
+            inset: auto;
+            height: min(80vw, 560px);
+            margin-top: 70px;
+
+            &::after {
+                height: 34%;
+                background: linear-gradient(transparent, #020817);
+            }
+
+        }
+
+        // Tablets show more of the empty left side, so zoom towards the object
+        @media (min-width: 569px) and (max-width: 1024px) {
+            overflow: hidden;
+
+            img { transform: scale(1.18); transform-origin: 100% 38%; }
+        }
+    }
+
+    .inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        padding-top: 116px;
+        padding-bottom: 40px;
+
+        @include respond-to('md') {
+            padding-top: 12px;
+            padding-bottom: 52px;
+        }
+    }
+
+    .content {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        max-width: min(580px, 42vw);
+
+        @include respond-to('md') { max-width: 640px; }
+    }
+
+    .eyebrow {
+        margin-bottom: 18px;
+        font-size: 14.5px;
+        font-weight: 650;
+        color: var(--accent);
+    }
+
+    h1 {
+        margin: 0 0 22px;
+        font-size: clamp(40px, 4.2vw, 64px);
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.04em;
+
+        @include respond-to('sm') { font-size: clamp(32px, 9.6vw, 44px); }
+    }
+
+    .content p {
+        max-width: min(430px, 31vw);
+        margin: 0 0 30px;
+        font-size: 17px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.8);
+
+        @include respond-to('md') { max-width: none; }
+        @include respond-to('sm') { font-size: 16px; }
+    }
+
+    .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .facts {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px 28px;
+        margin: 26px 0 30px;
+        padding: 0;
+        list-style: none;
+        font-size: 14.5px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.76);
+
+        b { font-weight: 700; color: #ffffff; }
+
+        em {
+            font-style: normal;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        @include respond-to('md') {
+            justify-content: flex-start;
+            margin: 34px 0 28px;
+        }
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 0;
+
+        div {
+            display: flex;
+            flex-direction: column-reverse;
+            justify-content: flex-end;
+            padding: 0 12px 0 28px;
+            border-left: 1px solid rgba(255, 255, 255, 0.18);
+
+            &:first-child { padding-left: 0; border-left: 0; }
+
+            @include respond-to('sm') { padding: 0 6px 0 13px; }
+        }
+
+        dd {
+            margin: 0;
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.035em;
+            white-space: nowrap;
+
+            span {
+                margin-left: 6px;
+                font-size: 0.48em;
+                letter-spacing: 0;
+                color: var(--accent);
+            }
+
+            @include respond-to('sm') {
+                font-size: clamp(22px, 7vw, 30px);
+
+                span { margin-left: 3px; }
+            }
+        }
+
+        dt {
+            margin-top: 9px;
+            font-size: 15px;
+            line-height: 1.35;
+            color: rgba(255, 255, 255, 0.74);
+
+            @include respond-to('sm') { font-size: 13px; }
+        }
+    }
+}

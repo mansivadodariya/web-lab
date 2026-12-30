@@ -1,0 +1,55 @@
+@use '../../../../scss/breakpoints/breakpoints.scss' as *;
+@use '../shared' as *;
+
+.closing {
+    padding-top: 84px;
+    overflow: hidden;
+    background: #ffffff;
+    color: #0b1220;
+    text-align: center;
+
+    @include respond-to('sm') { padding-top: 44px; }
+
+    h2 {
+        margin: 0;
+        font-size: clamp(42px, 6vw, 84px);
+        font-weight: 800;
+        line-height: 0.99;
+        letter-spacing: -0.045em;
+    }
+
+    p { @include text; margin: 20px 0 30px; }
+
+    .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .outline button {
+        border-color: #c9d3e3;
+        background: #ffffff;
+        box-shadow: none;
+        color: #0b1220;
+
+        &:hover { border-color: #2563eb; color: #ffffff; }
+    }
+
+    .object {
+        max-width: 900px;
+        margin: 6px auto 0;
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 900 / 520;
+            object-fit: cover;
+            object-position: 50% 42%;
+            @include fade-edges(12%, 88%);
+        }
+
+        @include respond-to('sm') { margin-inline: -16px; }
+    }
+}

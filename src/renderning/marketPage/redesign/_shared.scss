@@ -1,0 +1,43 @@
+@use '../../../scss/breakpoints/breakpoints.scss' as *;
+
+// Type and spacing shared by the redesigned market pages.
+// --accent is set per market in redesign/index.js and is only used on dark sections.
+@mixin title($color: #0b1220, $max: 54px) {
+    margin: 0;
+    font-size: clamp(32px, 3.9vw, #{$max});
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.034em;
+    color: $color;
+    text-wrap: balance;
+}
+
+@mixin text($color: #566176) {
+    margin: 18px 0 0;
+    font-size: 17.5px;
+    line-height: 1.62;
+    color: $color;
+
+    @include respond-to('sm') { font-size: 16px; }
+}
+
+@mixin eyebrow($color: #2563eb) {
+    margin-bottom: 14px;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.3;
+    color: $color;
+}
+
+@mixin label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+// Blends the renders' studio floor into the page around them
+@mixin fade-edges($side: 14%, $bottom: 84%) {
+    mask-image: linear-gradient(90deg, transparent, #000 $side, #000 (100% - $side), transparent), linear-gradient(transparent, #000 7%, #000 $bottom, transparent);
+    mask-composite: intersect;
+}
