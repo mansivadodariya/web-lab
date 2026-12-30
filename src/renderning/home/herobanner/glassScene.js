@@ -24,6 +24,8 @@ const MIN_FRAME = 12.5; // ms
 const EAGLE_WAIT = 1500; // ms the opening waits for the bird's picture, so both appear together
 const BACKDROP_PIXELS = 2.4e6; // most CSS-px-sized pixels the frosted backdrop is drawn at
 const BACKDROP_DPR = 1.5; // the frost hides anything finer
+const WEAK_SCALE = 0.75; // of the resolution, on weak graphics chips
+const WEAK_CHIP = /swiftshader|llvmpipe|basic render|intel.*\bu?hd graphics|mali-(4|t|g3|g5)|adreno\D*[3-5]\d\d\b|powervr/i;
 const MAX_FLUTES = 10; // glass strips on the left
 const MIN_FLUTE = 45; // CSS px, roughly; narrow screens get fewer strips instead of thinner ones
 
@@ -403,6 +405,11 @@ function compile(gl, fragment, vertex = VERT) {
     return prog;
 }
 
+function isWeak(gl) {
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    return WEAK_CHIP.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+}
+
 function program(gl, prog) {
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
         const log = [gl.getProgramInfoLog(prog), ...gl.getAttachedShaders(prog).map((s) => gl.getShaderInfoLog(s))].join('\n');
@@ -492,7 +499,8 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     let floor = 0;
     let roof = 0; // top of the space the bird has when it flies below the copy
     let copy = 0; // right edge of the headline, which the wing must not cross
-    let quality = 1;
+    const weak = isWeak(gl);
+    let quality = weak && !reducedMotion ? WEAK_SCALE : 1;
     let sampled = 0;
     let samples = 0;
     let tooSlow = false;
@@ -728,7 +736,7 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         }
         if (tooSlow) {
             tooSlow = false;
-            quality = Math.max(0.5, quality * 0.85);
+            quality = quality > WEAK_SCALE ? WEAK_SCALE : Math.max(0.5, quality * 0.85);
             resize();
         }
         if (!reducedMotion) time += dt;
@@ -760,6 +768,8 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         heroHeight = hero.offsetHeight;
         track.style.setProperty('--hero-height', `${heroHeight}px`);
         dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(8.3e6 / (width * height)));
+        // the bird on a weak chip too, but never below one pixel per CSS pixel, where it would blur
+        if (weak) dpr = Math.max(Math.min(dpr, 1), dpr * WEAK_SCALE);
         // the backdrop is frosted and soft: retina and 4K screens draw it at a lower resolution
         soft = Math.min(dpr, BACKDROP_DPR, Math.sqrt(BACKDROP_PIXELS / (width * height))) * quality;
         roof = s.top - c.top;

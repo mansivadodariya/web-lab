@@ -79,11 +79,11 @@ const VIEWS = [
 const Pillar = ({ id }) => (
     <Image
         className={styles.pillar}
-        src={`/assets/images/accountTypes/pillar-${id}.webp`}
+        src={`/assets/images/accountTypes/podium-${id}.webp`}
         alt=""
-        width={235}
-        height={490}
-        sizes="60px"
+        width={420}
+        height={520}
+        sizes="80px"
     />
 );
 

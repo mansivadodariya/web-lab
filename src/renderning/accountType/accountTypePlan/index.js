@@ -49,7 +49,7 @@ const PLANS = [
         execution: 'ECN, direct market access',
         bestFor: 'Scalpers, algorithmic traders, high-volume professionals',
         cta: 'Open Ecn Account',
-        tone: 'gold',
+        tone: 'ink',
     },
 ];
 
@@ -79,10 +79,10 @@ export default function AccountTypePlan() {
                 {/* One shelf across all three columns; each card carries its own pillar once they stack */}
                 <motion.div className={styles.shelf} aria-hidden="true" {...rise(0.1, 40)}>
                     <Image
-                        src="/assets/images/accountTypes/pillars-row.webp"
+                        src="/assets/images/accountTypes/podium-row.webp"
                         alt=""
-                        width={1800}
-                        height={640}
+                        width={1890}
+                        height={760}
                         sizes="(max-width: 1024px) 1px, 1260px"
                     />
                 </motion.div>
@@ -96,11 +96,11 @@ export default function AccountTypePlan() {
                         >
                             <Image
                                 className={styles.pillar}
-                                src={`/assets/images/accountTypes/pillar-${plan.id}.webp`}
+                                src={`/assets/images/accountTypes/podium-${plan.id}.webp`}
                                 alt=""
-                                width={235}
-                                height={490}
-                                sizes="120px"
+                                width={420}
+                                height={520}
+                                sizes="150px"
                             />
 
                             <div className={styles.cardTop}>

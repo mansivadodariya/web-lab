@@ -34,7 +34,7 @@ export default function AccountTypeBanner() {
             >
                 <Image
                     className={styles.sceneWide}
-                    src="/assets/images/accountTypes/hero-pillars.webp"
+                    src="/assets/images/accountTypes/podium-hero.webp"
                     alt="Three metal pillars engraved Standard, PRO and ECN on one shared base"
                     fill
                     sizes="100vw"
@@ -42,7 +42,7 @@ export default function AccountTypeBanner() {
                 />
                 <Image
                     className={styles.sceneCompact}
-                    src="/assets/images/accountTypes/hero-pillars-compact.webp"
+                    src="/assets/images/accountTypes/podium-hero-compact.webp"
                     alt="Three metal pillars engraved Standard, PRO and ECN on one shared base"
                     fill
                     sizes="100vw"

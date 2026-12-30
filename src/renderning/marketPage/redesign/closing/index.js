@@ -21,7 +21,7 @@ export default function Closing({ image }) {
                     <Button text="Register Now" className={styles.outline} onClick={openApp('login')} />
                 </motion.div>
                 <motion.div className={styles.object} aria-hidden="true" {...rise(0.1, 80)}>
-                    <Image src={image} alt="" width={1500} height={1000} sizes="(max-width: 940px) 110vw, 900px" />
+                    <Image src={image} alt="" width={1500} height={1000} quality={90} sizes="(max-width: 940px) 110vw, 900px" />
                 </motion.div>
             </div>
         </section>

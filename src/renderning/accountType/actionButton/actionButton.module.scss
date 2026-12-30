@@ -49,6 +49,15 @@
     &:hover { box-shadow: 0 14px 26px -12px rgba(217, 169, 58, 0.85); }
 }
 
+// On the gold ECN card
+.ink {
+    border-color: #1c1503;
+    background: #1c1503;
+    color: #f6d98a;
+
+    &:hover { box-shadow: 0 14px 26px -12px rgba(28, 21, 3, 0.75); }
+}
+
 .light {
     border-color: #c9d3e3;
     background: #ffffff;

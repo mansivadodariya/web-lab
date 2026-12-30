@@ -66,6 +66,7 @@ export default function HowToStart({ steps = FOREX_DATA.howToStart, image }) {
                             alt=""
                             width={1500}
                             height={1000}
+                            quality={90}
                             sizes="560px"
                         />
 

@@ -8,13 +8,80 @@ import { createGlassScene } from './glassScene';
 const HERO = '/assets/images/hero';
 const EAGLE = {
     layers: `${HERO}/eagle-layers.webp`, // shown first
+    layersPhone: `${HERO}/eagle-layers-phone.webp`, // the same at half the size, all a phone can show
     layersHd: `${HERO}/eagle-layers-hd.webp`, // the same, finer, for large screens
     head: `${HERO}/eagle-head.webp`, // close-ups for the journey into the eye
     eye: `${HERO}/eagle-eye.webp`,
 };
 
+// Same phones as the phone mixin in _fit.scss
+const PHONE = '(max-width: 700px), (orientation: landscape) and (max-height: 500px)';
+const NOT_PHONE = '(min-width: 701px) and (min-height: 501px), (min-width: 701px) and (orientation: portrait)';
+
+// The scene's own first frame, shown until the live one is ready. One per screen shape, and each
+// visitor downloads one. The upright sizes are placed by the same queries in the .opening styles
+const UPRIGHT = '(max-width: 1024px) and (orientation: portrait)';
+const SIDEWAYS = '(orientation: landscape) and (max-height: 500px)'; // phones: larger dots on the globe
+const OPENING = [
+    ['p1', `${UPRIGHT} and (max-width: 500px) and (max-height: 650px)`],
+    ['p2', `${UPRIGHT} and (max-width: 500px) and (max-height: 690px)`],
+    ['p3', `${UPRIGHT} and (max-width: 500px) and (max-height: 760px)`],
+    ['p4', `${UPRIGHT} and (max-width: 500px) and (max-height: 820px)`],
+    ['p5', `${UPRIGHT} and (max-width: 500px)`],
+    ['tablet', UPRIGHT],
+    ['l250', `${SIDEWAYS} and (min-aspect-ratio: 232/100)`],
+    ['l216', `${SIDEWAYS} and (min-aspect-ratio: 196/100)`],
+    ['l178', SIDEWAYS],
+    ['w285', '(min-aspect-ratio: 267/100)'],
+    ['w250', '(min-aspect-ratio: 237/100)'],
+    ['w225', '(min-aspect-ratio: 216/100)'],
+    ['w208', '(min-aspect-ratio: 200/100)'],
+    ['w192', '(min-aspect-ratio: 185/100)'],
+    ['w178', '(min-aspect-ratio: 171/100)'],
+    ['w165', '(min-aspect-ratio: 157/100)'],
+    ['w150', '(min-aspect-ratio: 141/100)'],
+];
+const opening = (name) => `${HERO}/opening-${name}.webp`;
+
 const LOGIN_URL = 'https://app.fifomarkets.com/login';
 const REGISTER_URL = 'https://app.fifomarkets.com/register';
+
+// Runs fn after the next paint, once the browser can make a WebGL context without a wait.
+// On a first visit it is still preparing the page's own graphics, and asking for a context then
+// freezes the page for about half a second. A worker does that waiting instead.
+function whenGraphicsReady(fn) {
+    let timer = 0;
+    let worker = null;
+    let url = '';
+    const stop = () => {
+        window.clearTimeout(timer);
+        worker?.terminate();
+        if (url) URL.revokeObjectURL(url);
+        worker = null;
+        url = '';
+    };
+    const go = () => {
+        stop();
+        fn();
+    };
+    const frame = window.requestAnimationFrame(() => {
+        timer = window.setTimeout(go, 1500); // never wait longer than this
+        try {
+            url = URL.createObjectURL(new Blob(['try{new OffscreenCanvas(1,1).getContext("webgl2")}catch(e){}postMessage(0)'], { type: 'text/javascript' }));
+            worker = new Worker(url);
+            worker.onmessage = go;
+            worker.onerror = go;
+        } catch {
+            go(); // no workers here
+        }
+    });
+    return {
+        cancel: () => {
+            window.cancelAnimationFrame(frame);
+            stop();
+        },
+    };
+}
 
 // Runs fn when the browser is idle, or after `timeout` ms at the latest
 function whenIdle(fn, timeout) {
@@ -25,38 +92,6 @@ function whenIdle(fn, timeout) {
     const id = window.setTimeout(fn, Math.min(timeout, 200));
     return { cancel: () => window.clearTimeout(id) };
 }
-
-const SOCIALS = [
-    {
-        name: 'Instagram',
-        href: 'https://www.instagram.com/fifomarkets/',
-        icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <rect x="2" y="2" width="20" height="20" rx="6" />
-                <circle cx="12" cy="12" r="4.6" />
-                <circle cx="17.6" cy="6.4" r="0.6" />
-            </svg>
-        ),
-    },
-    {
-        name: 'Facebook',
-        href: 'https://www.facebook.com/fifomarkets',
-        icon: (
-            <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M14 8.5V6.8c0-.8.4-1.3 1.4-1.3H17V2h-2.7C11.3 2 10 3.7 10 6.3v2.2H7.5V12H10v10h4V12h2.7l.5-3.5z" />
-            </svg>
-        ),
-    },
-    {
-        name: 'X',
-        href: 'https://x.com/fifomarkets',
-        icon: (
-            <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.3l7.9-9.1L1 2h7l4.8 6.4zm-1.2 18h1.9L7 3.9H5z" />
-            </svg>
-        ),
-    },
-];
 
 // Each number counts to its value on load; spreads count down, to show them tightening
 const STATS = [
@@ -96,16 +131,6 @@ function CountUp({ stat, delay }) {
     );
 }
 
-const Socials = ({ className }) => (
-    <div className={className}>
-        {SOCIALS.map(({ name, href, icon }) => (
-            <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name}>
-                {icon}
-            </a>
-        ))}
-    </div>
-);
-
 // ── Variants ──────────────────────────────────────────────
 const containerVariants = {
     hidden: {},
@@ -142,52 +167,49 @@ const statItemVariants = {
 // ─────────────────────────────────────────────────────────
 export default function HeroBanner() {
     // The bird's picture starts downloading with the page, before the scripts run
-    preload(EAGLE.layers, { as: 'fetch', crossOrigin: 'anonymous' });
+    preload(EAGLE.layersPhone, { as: 'fetch', crossOrigin: 'anonymous', media: PHONE });
+    preload(EAGLE.layers, { as: 'fetch', crossOrigin: 'anonymous', media: NOT_PHONE });
 
     const licenseCardSlotRef = useRef(null);
     const trackRef = useRef(null);
     const canvasRef = useRef(null);
     const stageRef = useRef(null);
-    const sceneRef = useRef(null);
     const [sceneState, setSceneState] = useState('loading'); // loading | ready | failed
+    const [opened, setOpened] = useState(false); // the live scene covers the still
 
-    // The copy paints and the page hydrates first; the scene starts in the next idle moment
+    // The still must be gone before the journey: the end of it is see-through
+    useEffect(() => {
+        if (sceneState === 'loading') return;
+        const timer = window.setTimeout(() => setOpened(true), 1000); // the canvas fades in over 0.9s
+        return () => window.clearTimeout(timer);
+    }, [sceneState]);
+
+    // Starts right after the first paint. Waiting for an idle moment only costs time: the copy's
+    // animations keep the page busy, while shaders compile and pictures decode in the background
     useEffect(() => {
         let scene;
-        let cancelled = false;
         const begin = () => {
-            if (cancelled) return;
             try {
                 scene = createGlassScene({
                     canvas: canvasRef.current,
                     stage: stageRef.current,
                     track: trackRef.current,
-                    art: EAGLE,
+                    art: window.matchMedia(PHONE).matches ? { ...EAGLE, layers: EAGLE.layersPhone } : EAGLE,
                     reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
                     onReady: () => setSceneState('ready'),
                     onFail: () => setSceneState('failed'),
                 });
-                sceneRef.current = scene;
             } catch (error) {
                 console.warn(error);
                 setSceneState('failed');
             }
         };
-        const idle = whenIdle(begin, 400);
+        const starting = whenGraphicsReady(begin);
         return () => {
-            cancelled = true;
-            idle.cancel();
-            sceneRef.current = null;
+            starting.cancel();
             scene?.destroy();
         };
     }, []);
-
-    const scrollDown = () => {
-        if (sceneRef.current?.leave()) return;
-        // no journey (reduced motion, or no WebGL): straight to the next section
-        const bottom = trackRef.current.getBoundingClientRect().bottom + window.scrollY;
-        window.scrollTo({ top: bottom, behavior: 'smooth' });
-    };
 
     useEffect(() => {
         const licenseCardSlot = licenseCardSlotRef.current;
@@ -229,12 +251,19 @@ export default function HeroBanner() {
                     aria-hidden="true"
                 />
 
+                {/* Calms the bright streaks in the glass behind the copy */}
+                <div className={styles.shade} aria-hidden="true" />
+
                 <motion.div
                     className={styles.content}
                     variants={containerVariants}
                     initial="hidden"
                     animate="visible"
                 >
+                    <motion.p className={styles.eyebrow} variants={fadeUpVariants}>
+                        Forex, stocks and commodities in one account
+                    </motion.p>
+
                     <motion.h1 className={styles.headline} variants={fadeUpVariants}>
                         Your Dream, <br className={styles.wideBreak} />
                         Executed with<br />
@@ -249,9 +278,11 @@ export default function HeroBanner() {
                     <motion.div className={styles.actions} variants={fadeUpVariants}>
                         <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className={styles.primary}>
                             Open Live Account
-                            <svg width="26" height="11" viewBox="0 0 34 14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                                <path d="M0 7h32M26 1l6 6-6 6" />
-                            </svg>
+                            <span className={styles.primaryArrow} aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </span>
                         </a>
                         <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer" className={styles.secondary}>
                             Login
@@ -263,13 +294,20 @@ export default function HeroBanner() {
 
                     <div className={styles.trustRow}>
                         <div className={styles.licenseCardSlot} ref={licenseCardSlotRef} />
-                        {/* on upright screens the right rail is hidden, so the socials sit here */}
-                        <Socials className={`${styles.socials} ${styles.socialsInline}`} />
                     </div>
                 </motion.div>
 
                 {/* The scene centres its light on this box */}
-                <div className={styles.stage} ref={stageRef} aria-hidden="true" />
+                <div className={styles.stage} ref={stageRef} aria-hidden="true">
+                    {!opened && sceneState !== 'failed' && (
+                        <picture>
+                            {OPENING.map(([name, media]) => (
+                                <source key={name} media={media} srcSet={opening(name)} />
+                            ))}
+                            <img className={styles.opening} src={opening('w130')} alt="" fetchPriority="high" />
+                        </picture>
+                    )}
+                </div>
 
                 <div className={styles.bottomLeft}>
                     <div className={styles.statsRow}>
@@ -290,17 +328,9 @@ export default function HeroBanner() {
                             </motion.div>
                         ))}
                     </div>
-                </div>
-
-                <div className={styles.rightRail}>
-                    <Socials className={styles.socials} />
-                    <span className={styles.railLine} aria-hidden="true" />
-                    <button type="button" className={styles.scrollCue} onClick={scrollDown}>
-                        Scroll Down For More
-                        <svg width="9" height="62" viewBox="0 0 9 62" fill="none" stroke="currentColor" aria-hidden="true">
-                            <path d="M4.5 0v60M1.5 56l3 4 3-4" />
-                        </svg>
-                    </button>
+                    <p className={styles.risk}>
+                        Risk warning: trading leveraged products carries a high level of risk, and you may lose the money you invest.
+                    </p>
                 </div>
 
             </section>

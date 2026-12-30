@@ -34,7 +34,7 @@ export default function VisionSection() {
                 {/* Pillars standing on the footer */}
                 <motion.div className={styles.pillars} aria-hidden="true" {...rise(0.1, 90)}>
                     <Image
-                        src="/assets/images/accountTypes/pillars-close.webp"
+                        src="/assets/images/accountTypes/podium-close.webp"
                         alt=""
                         width={1800}
                         height={760}

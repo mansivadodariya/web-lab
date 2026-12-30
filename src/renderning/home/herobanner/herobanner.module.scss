@@ -107,20 +107,29 @@
 
 // The copy leaves as the camera sets off; --leave (0..1) comes from glassScene.js
 .content,
-.bottomLeft,
-.rightRail {
+.bottomLeft {
     opacity: calc(1 - var(--leave, 0));
     transform: translateX(calc(var(--leave, 0) * -70px));
-}
-
-.rightRail {
-    transform: none;
 }
 
 // Shown only when WebGL2 is unavailable
 .fallback {
     background: linear-gradient(90deg, rgba(2, 6, 18, 0.7), transparent 60%),
         url('/assets/images/hero/fallback.webp') 60% center / cover no-repeat;
+}
+
+.shade {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    opacity: calc(1 - var(--leave, 0));
+    background: linear-gradient(90deg, rgba(2, 5, 16, 0.84) 0%, rgba(2, 6, 20, 0.64) 27%, rgba(2, 6, 20, 0.12) 46%, transparent 54%);
+
+    // the copy is above the eagle here, not beside it
+    @include upright {
+        background: linear-gradient(180deg, rgba(2, 5, 16, 0.72) 0%, rgba(2, 6, 20, 0.56) 36%, transparent 56%);
+    }
 }
 
 .content {
@@ -154,14 +163,51 @@
     }
 }
 
+// A short gold line, then what can be traded
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 clamp(6px, 2svh, 18px);
+    font-size: clamp(14px, 1.1vw, 16px);
+    font-weight: 600;
+    line-height: 1.3;
+    color: #bcd4ff;
+    text-shadow: 0 1px 8px rgba(2, 8, 28, 0.8);
+
+    &::before {
+        content: '';
+        flex-shrink: 0;
+        width: 34px;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #f3b65c, #ffe0a8);
+    }
+
+    @include respond-to('sm') {
+        gap: 9px;
+        font-size: clamp(12.5px, 3.7vw, 14px);
+        white-space: nowrap;
+
+        &::before {
+            width: 22px;
+        }
+    }
+
+    @include landscape-phone {
+        margin-bottom: 4px;
+        font-size: 13px;
+    }
+}
+
 // Navy shadows lift the copy off the bright streaks in the glass:
 // a tight one for the edge of the letters, a wide one to calm what is behind them
 .headline {
     text-shadow: 0 2px 3px rgba(2, 8, 28, 0.55), 0 6px 20px rgba(2, 8, 28, 0.6), 0 0 46px rgba(2, 8, 28, 0.5);
-    font-size: clamp(34px, min(4.4vw, 8.2svh), 72px);
+    font-size: clamp(34px, min(4.8vw, 8.6svh), 80px);
     font-weight: 700;
-    line-height: 1.06;
-    letter-spacing: -0.5px;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
 
     @include upright {
         font-size: clamp(27px, min(10vw, 5.8svh), 68px);
@@ -178,7 +224,13 @@
 }
 
 .highlight {
-    color: #8fc0ff;
+    display: inline-block; // the gradient spans the words, not the whole line
+    padding-bottom: 0.06em;
+    background: linear-gradient(96deg, #ffffff 0%, #a9ccff 38%, #5b9bff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none; // it would be painted over the gradient
 }
 
 .subtext,
@@ -234,7 +286,7 @@
     a {
         display: inline-flex;
         align-items: center;
-        height: 48px;
+        height: 56px;
         border-radius: 99px;
         font-weight: 600;
         text-shadow: none;
@@ -243,7 +295,7 @@
         white-space: nowrap;
 
         @include respond-to('sm') {
-            height: clamp(44px, 6svh, 48px);
+            height: clamp(46px, 6svh, 50px);
         }
 
         @include landscape-phone {
@@ -259,7 +311,7 @@
             transform: translateY(-2px);
 
             svg {
-                transform: translateX(6px);
+                transform: translateX(3px);
             }
         }
 
@@ -269,23 +321,42 @@
     }
 }
 
-// Open Live Account: solid blue, glowing
+// Open Live Account: glossy blue, its arrow in a white disc
 .primary {
-    gap: 14px;
-    padding: 0 24px;
-    color: #FFFFFF;
-    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-    border: 1px solid #60a5fa;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 28px -8px rgba(37, 99, 235, 0.7), 0 0 20px rgba(59, 130, 246, 0.35);
+    gap: 16px;
+    padding: 0 7px 0 28px;
+    color: #ffffff;
+    background: linear-gradient(180deg, #5a9bff 0%, #2f6df6 48%, #1d50dc 100%);
+    box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 8px rgba(8, 28, 110, 0.5), 0 18px 40px -12px rgba(45, 108, 255, 0.85);
 
     @include respond-to('sm') {
-        gap: clamp(7px, 2.5vw, 10px);
-        padding: 0 clamp(13px, 4.6vw, 20px);
+        gap: clamp(8px, 2.6vw, 12px);
+        padding: 0 5px 0 clamp(15px, 5vw, 22px);
     }
 
     &:hover {
-        background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 14px 32px -8px rgba(37, 99, 235, 0.85), 0 0 28px rgba(96, 165, 250, 0.55);
+        background: linear-gradient(180deg, #74abff 0%, #3b78fa 48%, #2359e6 100%);
+        box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 8px rgba(8, 28, 110, 0.45), 0 22px 46px -12px rgba(70, 130, 255, 0.95);
+    }
+}
+
+.primaryArrow {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1d50dc;
+
+    @include respond-to('sm') {
+        width: 36px;
+        height: 36px;
+    }
+
+    @include landscape-phone {
+        width: 34px;
+        height: 34px;
     }
 }
 
@@ -310,14 +381,11 @@
     }
 }
 
-// The licence badge; on upright screens the socials share its row
+// The licence badge
 .trustRow {
     margin-top: clamp(12px, 3.6svh, 28px);
 
     @include upright {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
         height: 44px; // held from the start: the badge arrives late and must not push the eagle down
         margin-top: clamp(8px, 1.6svh, 22px);
     }
@@ -328,23 +396,31 @@
     }
 }
 
+// WikiLicense's own badge and link (279 x 86 px), shrunk and dressed as a glass button.
+// Sizes in here are before the zoom: about half of them reaches the screen.
 .licenseCardSlot {
     width: fit-content;
-    max-width: 100%;
+    zoom: 0.515; // 44px tall, to tap
 
-    // the badge comes from another site at a fixed 279 x 86 px
-    @media (max-height: 700px) {
-        zoom: 0.72;
+    :global(.wl2-card__surface) {
+        border: 2px solid rgba(190, 214, 255, 0.4);
+        border-radius: 99px;
+        background: rgba(120, 165, 255, 0.12);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.2);
+        transition: background 0.3s ease, border-color 0.3s ease;
     }
 
-    @include upright {
-        max-width: none;
-        zoom: 0.515; // 44px tall, to tap
+    // its own green box and white border
+    :global(.wl2-card__surface)::before,
+    :global(.wl2-card__surface)::after {
+        display: none;
     }
 
-    @include landscape-phone {
-        max-width: none;
-        zoom: 0.515;
+    a:hover :global(.wl2-card__surface) {
+        border-color: rgba(255, 255, 255, 0.85);
+        background: rgba(120, 165, 255, 0.24);
     }
 }
 
@@ -370,6 +446,58 @@
     }
 }
 
+// A still of the scene's first frame, under the canvas. It hangs from the stage because the scene
+// is laid out around it: globe and floor are then in the same place in both, on every screen
+.opening {
+    position: absolute;
+    z-index: -1;
+    // the stage's own position, undone: this fills the hero
+    left: calc(var(--size) * 0.557 - 57.5vw);
+    top: calc(var(--size) * 0.511 - 52.3svh);
+    width: 100vw;
+    max-width: none;
+    height: 100svh;
+
+    // a desktop monitor turned upright: no still fits
+    @media (min-width: 1025px) and (max-aspect-ratio: 11/10) {
+        display: none;
+    }
+
+    // top and height: where the stage was when the still was drawn, in shares of its height
+    @include upright {
+        left: 0;
+        top: -128.9%;
+        width: 100%;
+        height: 285.9%;
+        mask-image: linear-gradient(180deg, transparent, #000 5%);
+
+        @media (max-width: 500px) {
+            top: -145.6%;
+            height: 325.1%;
+        }
+
+        @media (max-width: 500px) and (max-height: 820px) {
+            top: -167.9%;
+            height: 358.7%;
+        }
+
+        @media (max-width: 500px) and (max-height: 760px) {
+            top: -198.8%;
+            height: 404.6%;
+        }
+
+        @media (max-width: 500px) and (max-height: 690px) {
+            top: -253.3%;
+            height: 485.4%;
+        }
+
+        @media (max-width: 500px) and (max-height: 650px) {
+            top: -326.7%;
+            height: 591.7%;
+        }
+    }
+}
+
 .bottomLeft {
     position: absolute;
     z-index: 2;
@@ -388,88 +516,20 @@
     }
 }
 
-.socials {
-    display: flex;
-    gap: clamp(12px, 1.2vw, 18px);
+.risk {
+    padding-top: clamp(8px, 1.6svh, 14px); // the global styles take the margin off a last paragraph
+    font-size: 13px;
+    line-height: 1.35;
+    color: #b9c9e6;
 
-    // 44px to tap, without moving the icons apart
-    a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 44px;
-        height: 44px;
-        margin: -10px;
-        transition: color 0.25s ease;
-
-        &:hover {
-            color: #8fc0ff;
-        }
+    @include respond-to('sm') {
+        font-size: 12px;
     }
 
-    svg {
-        width: 24px;
-        height: 24px;
-    }
-}
-
-// Desktop keeps the socials in the right rail; this copy is for small screens
-.socialsInline {
-    display: none;
-
-    @include upright {
-        display: flex;
-        gap: 20px;
-    }
-}
-
-// Socials, a hairline, then the scroll cue, down the right edge
-.rightRail {
-    position: absolute;
-    z-index: 2;
-    right: 40px;
-    top: 50%;
-    translate: 0 -50%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-
-    .socials {
-        flex-direction: column;
-        align-items: center;
-        gap: 18px;
-        filter: drop-shadow(0 1px 3px rgba(2, 8, 28, 0.75));
-
-        a {
-            margin: -12px;
-        }
-
-        svg {
-            width: 20px;
-            height: 20px;
-        }
-    }
-
-    @include upright {
-        display: none;
-    }
-
-    // no height for the scroll cue: the icons alone
     @include landscape-phone {
-        right: max(18px, env(safe-area-inset-right));
-
-        .railLine,
-        .scrollCue {
-            display: none;
-        }
+        padding-top: 4px;
+        font-size: 12px;
     }
-}
-
-.railLine {
-    width: 1px;
-    height: 44px;
-    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.6), transparent);
 }
 
 .statsRow {

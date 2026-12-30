@@ -137,9 +137,9 @@ export default function HowToStart() {
                     >
                         <Image
                             className={styles.pillar}
-                            src="/assets/images/accountTypes/pillar-close.webp"
+                            src="/assets/images/accountTypes/podium-solo.webp"
                             alt=""
-                            width={540}
+                            width={560}
                             height={760}
                             sizes="330px"
                         />

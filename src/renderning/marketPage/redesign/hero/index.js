@@ -23,7 +23,7 @@ export default function Hero({ data, image, alt }) {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
             >
-                <Image src={image} alt={alt} fill sizes="(max-width: 1024px) 160vw, 100vw" loading="eager" fetchPriority="high" />
+                <Image src={image} alt={alt} fill quality={90} sizes="(max-width: 1024px) 160vw, 100vw" loading="eager" fetchPriority="high" />
             </motion.div>
 
             <div className={`container-md ${styles.inner}`}>

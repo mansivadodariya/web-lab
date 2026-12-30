@@ -16,7 +16,7 @@ export default function Explainer({ data, image }) {
         <section className={styles.explainer} data-nav-tone="light">
             <div className={`container-md ${styles.grid}`}>
                 <motion.div className={styles.picture} aria-hidden="true" {...rise(0, 50)}>
-                    <Image src={image} alt="" width={1500} height={1000} sizes="(max-width: 1024px) 100vw, 820px" />
+                    <Image src={image} alt="" width={1500} height={1000} quality={90} sizes="(max-width: 1024px) 100vw, 820px" />
                 </motion.div>
 
                 <motion.div {...rise(0.1)}>

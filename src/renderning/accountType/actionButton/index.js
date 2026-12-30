@@ -1,6 +1,6 @@
 import styles from './actionButton.module.scss';
 
-// Full-width pill button used by the plans and the comparison. tone: blue, gold, light or ghost.
+// Full-width pill button used by the plans and the comparison. tone: blue, gold, ink, light or ghost.
 export default function ActionButton({ text, tone = 'blue', arrow = false, onClick, label }) {
     return (
         <button type="button" className={`${styles.actionButton} ${styles[tone]}`} onClick={onClick} aria-label={label}>
