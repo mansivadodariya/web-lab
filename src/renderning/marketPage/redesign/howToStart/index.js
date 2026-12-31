@@ -67,7 +67,7 @@ export default function HowToStart({ steps = FOREX_DATA.howToStart, image }) {
                             width={1500}
                             height={1000}
                             quality={90}
-                            sizes="560px"
+                            sizes="480px"
                         />
 
                         <AnimatePresence mode="wait" initial={false}>

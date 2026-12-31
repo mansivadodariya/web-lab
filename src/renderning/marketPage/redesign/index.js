@@ -26,12 +26,12 @@ export default function MarketRedesign({ data }) {
         <main style={{ '--accent': look.accent }}>
             <Hero data={data} image={`${images}-glass.webp`} alt={look.alt} />
             <Overview overview={data.overview} />
-            <Explainer data={data.whatIsTrading} image={`${images}-object.webp`} />
+            <Explainer data={data.whatIsTrading} image={`${images}-glass-object.webp`} />
             <WhyTrade name={name} layout={look.why} header={data.whyHeader} cards={data.whyTrade} cta={data.whyCta} />
             <Platforms name={name} text={data.platformText} checklist={data.platformChecklist} />
             <Pricing layout={look.pricing} columns={data.pricingColumns} rows={data.pricing} tradingHours={data.tradingHours} />
-            <HowToStart steps={data.howToStart} image={`${images}-object.webp`} />
-            <VisionSection image={{ src: `${images}-object.webp`, width: 1500, height: 1000, zoom: 1.3 }} />
+            <HowToStart steps={data.howToStart} image={`${images}-glass-object.webp`} />
+            <VisionSection image={{ src: `${images}-glass-object.webp`, width: 1500, height: 1000, zoom: 1.3 }} />
         </main>
     );
 }

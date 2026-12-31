@@ -122,11 +122,14 @@
 
     .object {
         position: absolute;
-        right: -90px;
-        bottom: 76px;
-        width: 560px;
+        right: -32px;
+        bottom: 150px;
+        width: 450px;
         height: auto;
-        @include fade-edges(14%, 80%);
+
+        @include respond-to('lg') { right: -24px; bottom: 232px; width: 330px; }
+        @include respond-to('md') { right: 10px; bottom: 84px; width: 480px; }
+        @include respond-to('tab') { right: -24px; bottom: 200px; width: 350px; }
 
         @include respond-to('sm') { display: none; }
     }
