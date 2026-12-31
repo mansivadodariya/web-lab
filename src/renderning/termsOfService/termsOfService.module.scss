@@ -199,6 +199,17 @@
         cursor: pointer;
         transition: all 0.2s ease;
 
+        // drawn at the height of the chips beside it, tapped over 44px
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 50% 0 auto;
+            height: 44px;
+            translate: 0 -50%;
+        }
+
         &:hover {
             background: rgba(59, 130, 246, 0.16);
             border-color: #3b82f6;
@@ -222,6 +233,7 @@
         justify-content: center;
 
         img {
+            width: auto; // not the width attribute: both sides follow the limits below
             max-width: 100%;
             height: auto;
             max-height: 380px;
@@ -457,6 +469,11 @@
         align-items: center;
         gap: 8px;
         transition: all 0.2s ease;
+
+        // phones and tablets: tall enough to tap
+        @include respond-to('md') {
+            min-height: 44px;
+        }
 
         span.num {
             font-size: 11px;

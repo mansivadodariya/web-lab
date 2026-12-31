@@ -24,7 +24,11 @@ const MIN_FRAME = 12.5; // ms
 const EAGLE_WAIT = 1500; // ms the opening waits for the bird's picture, so both appear together
 const BACKDROP_PIXELS = 2.4e6; // most CSS-px-sized pixels the frosted backdrop is drawn at
 const BACKDROP_DPR = 1.5; // the frost hides anything finer
-const WEAK_SCALE = 0.75; // of the resolution, on weak graphics chips
+const WEAK_SCALE = 0.75; // of the resolution, on weak graphics chips and until a chip has proved itself
+const STEADY_FRAMES = 40; // at full speed, before the backdrop goes up to full resolution
+const ARRIVAL = 0.8; // seconds the bird takes to fly in
+const GLASS_IN = 0.65; // seconds the glass takes to slide in
+const STRIP_PIXELS = 1e6; // most pixels sent to the GPU in one go
 const WEAK_CHIP = /swiftshader|llvmpipe|basic render|intel.*\bu?hd graphics|mali-(4|t|g3|g5)|adreno\D*[3-5]\d\d\b|powervr/i;
 const MAX_FLUTES = 10; // glass strips on the left
 const MIN_FLUTE = 45; // CSS px, roughly; narrow screens get fewer strips instead of thinner ones
@@ -500,7 +504,9 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     let roof = 0; // top of the space the bird has when it flies below the copy
     let copy = 0; // right edge of the headline, which the wing must not cross
     const weak = isWeak(gl);
-    let quality = weak && !reducedMotion ? WEAK_SCALE : 1;
+    let quality = reducedMotion ? 1 : WEAK_SCALE; // starts low; raised once if the frames are steady
+    let mayRaise = !weak && !reducedMotion;
+    let steady = 0; // frames in a row at full speed
     let sampled = 0;
     let samples = 0;
     let tooSlow = false;
@@ -609,7 +615,7 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
             camera = { ...camera, to: centre, reach, eye: { ...camera.eye, x: centre[0], y: centre[1] } };
             return;
         }
-        arrived = reducedMotion ? 1 : Math.min(1, arrived + dt / 2.2);
+        arrived = reducedMotion ? 1 : Math.min(1, arrived + dt / ARRIVAL);
         const now = eagle.update({ calm: smooth(0, 0.3, progress), time, dt, width, height, box, floor, roof, clear: GLASS_SPLIT * width, copy, arrived, still: reducedMotion });
         shadow = now.shadow;
         // Equal scroll steps magnify by equal factors, which feels like steady travel
@@ -730,17 +736,25 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         // judged sooner during the opening, where a stutter shows most
         if (samples >= (intro < 1 ? 15 : 40)) {
             const average = sampled / samples;
+            const count = samples;
             sampled = 0;
             samples = 0;
             tooSlow = average > 0.0195 && quality > 0.5 && !reducedMotion;
+            steady = average < 0.018 ? steady + count : 0;
         }
         if (tooSlow) {
             tooSlow = false;
+            if (intro === 1) mayRaise = false; // no going back and forth; a stutter while the page loads does not count
             quality = quality > WEAK_SCALE ? WEAK_SCALE : Math.max(0.5, quality * 0.85);
             resize();
+        } else if (mayRaise && steady >= STEADY_FRAMES) {
+            mayRaise = false;
+            quality = 1;
+            resize();
+            sharpen();
         }
         if (!reducedMotion) time += dt;
-        intro = Math.min(1, intro + dt / 1.8);
+        intro = Math.min(1, intro + dt / GLASS_IN);
         const follow = 1 - Math.exp(-dt * 4);
         mouse.x += (mouse.tx - mouse.x) * follow;
         mouse.y += (mouse.ty - mouse.y) * follow;
@@ -914,17 +928,76 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
         return texture;
     };
 
+    // The same for the large pictures, a strip per frame: in one go they freeze the page.
+    // Returns null when the scene is destroyed meanwhile
+    const uploadInStrips = async (picture) => {
+        const { width: w, height: h } = picture;
+        const rows = Math.max(1, Math.floor(STRIP_PIXELS / w));
+        const texture = gl.createTexture();
+        const bind = () => {
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, texture);
+        };
+        const nextFrame = () => new Promise(requestAnimationFrame);
+        try {
+            bind();
+            gl.texStorage2D(gl.TEXTURE_2D, Math.floor(Math.log2(Math.max(w, h))) + 1, gl.RGBA8, w, h);
+            clampParams();
+            for (let y = 0; y < h; y += rows) {
+                const strip = await createImageBitmap(picture, 0, y, w, Math.min(rows, h - y), { premultiplyAlpha: 'premultiply' });
+                await nextFrame();
+                if (!dead) {
+                    bind(); // the frames in between use this unit too
+                    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+                    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, gl.RGBA, gl.UNSIGNED_BYTE, strip);
+                }
+                strip.close();
+                if (dead) break;
+            }
+            await nextFrame();
+            if (!dead) {
+                bind();
+                gl.generateMipmap(gl.TEXTURE_2D);
+                return texture;
+            }
+        } catch (error) {
+            gl.deleteTexture(texture);
+            throw error;
+        }
+        gl.deleteTexture(texture);
+        return null;
+    };
+
     // Fetched and decoded away from the main thread, so the bird keeps flying smoothly
     const fetchPicture = async (url) => {
         const response = await fetch(url);
         if (!response.ok) throw new Error(`${response.status} for ${url}`);
         return createImageBitmap(await response.blob(), { premultiplyAlpha: 'premultiply' });
     };
-    const fetchTexture = async (url, loading = fetchPicture(url)) => {
+    const fetchTexture = async (url, { loading = fetchPicture(url), send = uploadInStrips } = {}) => {
         const picture = await loading;
-        const texture = !dead && picture.width <= gl.getParameter(gl.MAX_TEXTURE_SIZE) ? upload(picture) : null;
-        picture.close();
-        return texture;
+        try {
+            const fits = Math.max(picture.width, picture.height) <= gl.getParameter(gl.MAX_TEXTURE_SIZE);
+            return !dead && fits ? await send(picture) : null;
+        } finally {
+            picture.close();
+        }
+    };
+
+    // The finest picture of the bird takes about 70 MB of graphics memory: only for machines that
+    // run at full resolution with memory to spare. Browsers that do not tell their memory get it
+    let closeUpsDone = false;
+    let sharpened = false;
+    const sharpen = async () => {
+        if (sharpened || !closeUpsDone || dead || quality < 1) return;
+        if (width * dpr <= 1000 || (navigator.deviceMemory ?? 8) <= 4) return;
+        sharpened = true;
+        try {
+            const layers = await fetchTexture(art.layersHd);
+            if (layers) eagle.setTexture(layers);
+        } catch (error) {
+            console.warn(error); // the first picture stays
+        }
     };
 
     // Right after the first picture: the detail the journey into the eye needs
@@ -935,10 +1008,8 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
             const head = await fetchTexture(art.head);
             if (dead) return;
             if (head && eye) eagle.setCloseUps({ head, eye });
-            if (width * dpr > 1000) {
-                const layers = await fetchTexture(art.layersHd);
-                if (layers) eagle.setTexture(layers);
-            }
+            closeUpsDone = true;
+            sharpen();
         } catch (error) {
             console.warn(error); // the first picture stays
         }
@@ -975,7 +1046,7 @@ export function createGlassScene({ canvas, stage, track, art, reducedMotion, onR
     const loadEagle = async () => {
         let texture = null;
         try {
-            texture = await fetchTexture(art.layers, firstPicture);
+            texture = await fetchTexture(art.layers, { loading: firstPicture, send: upload });
             if (!texture || dead) return;
             eagle = createEagle(gl, rigPass, texture);
         } catch (error) {

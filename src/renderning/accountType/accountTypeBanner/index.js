@@ -5,10 +5,13 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import styles from './accountTypeBanner.module.scss';
 import Button from '@/components/button';
+import GlassEdge from '@/components/glassEdge';
+
+const ease = [0.16, 1, 0.3, 1];
 
 const fadeUpVariants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
 };
 
 const STATS = [
@@ -25,29 +28,23 @@ export default function AccountTypeBanner() {
 
     return (
         <section className={styles.accountTypeBanner} data-nav-tone="dark">
-            {/* The three accounts as metal pillars. Only the image for the current layout is downloaded. */}
+            {/* The whole hero is one picture: the three accounts as blocks of glass on one base */}
             <motion.div
-                className={styles.scene}
-                initial={{ opacity: 0, scale: 1.05 }}
+                className={styles.backdrop}
+                initial={{ opacity: 0, scale: 1.04 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 1.5, ease }}
             >
-                <Image
-                    className={styles.sceneWide}
-                    src="/assets/images/accountTypes/podium-hero.webp"
-                    alt="Three metal pillars engraved Standard, PRO and ECN on one shared base"
-                    fill
-                    sizes="100vw"
-                    fetchPriority="high"
-                />
-                <Image
-                    className={styles.sceneCompact}
-                    src="/assets/images/accountTypes/podium-hero-compact.webp"
-                    alt="Three metal pillars engraved Standard, PRO and ECN on one shared base"
-                    fill
-                    sizes="100vw"
-                    fetchPriority="high"
-                />
+                <div className={styles.picture}>
+                    <Image
+                        src="/assets/images/accountTypes/glass-trophies-4k.webp"
+                        alt="Three blocks of glass on one base: clear for Standard, blue for PRO and gold for ECN"
+                        fill
+                        sizes="(max-width: 1024px) 190vw, 100vw"
+                        loading="eager"
+                        fetchPriority="high"
+                    />
+                </div>
             </motion.div>
 
             <div className={`container-md ${styles.inner}`}>
@@ -63,8 +60,8 @@ export default function AccountTypeBanner() {
 
                     <motion.h1 variants={fadeUpVariants}>
                         One Standard of <br />
-                        Execution, Three <br />
-                        Ways to Trade it.
+                        Execution, <em>Three</em> <br />
+                        <em>Ways to Trade it.</em>
                     </motion.h1>
 
                     <motion.p variants={fadeUpVariants}>
@@ -78,6 +75,7 @@ export default function AccountTypeBanner() {
                         <Button
                             text="Open Live Account"
                             white
+                            className={styles.glassBtn}
                             onClick={() => window.open('https://app.fifomarkets.com/register', '_blank')}
                         />
                     </motion.div>
@@ -87,15 +85,10 @@ export default function AccountTypeBanner() {
                     className={styles.numbers}
                     initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.8, delay: 0.55, ease }}
                 >
-                    <ul className={styles.facts}>
-                        <li>ECN Pricing <b>0.0 Pips</b> <em>RAW</em></li>
-                        <li>Execution Speed <b>&lt; 9.4ms</b> <em>NY4</em></li>
-                        <li><b>Tier-1 Multi-Asset Liquidity</b></li>
-                    </ul>
-
                     <div className={styles.statsStrip}>
+                        <GlassEdge />
                         {STATS.map((stat) => (
                             <div key={stat.label} className={styles.statItem}>
                                 <div className={styles.statValue}>
@@ -106,6 +99,12 @@ export default function AccountTypeBanner() {
                             </div>
                         ))}
                     </div>
+
+                    <ul className={styles.facts}>
+                        <li>ECN Pricing <b>0.0 Pips</b> <em>RAW</em></li>
+                        <li>Execution Speed <b>&lt; 9.4ms</b> <em>NY4</em></li>
+                        <li><b>Tier-1 Multi-Asset Liquidity</b></li>
+                    </ul>
                 </motion.div>
             </div>
         </section>

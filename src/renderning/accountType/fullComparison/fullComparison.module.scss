@@ -1,17 +1,85 @@
 @use '../../../scss/breakpoints/breakpoints.scss' as *;
 @use '../shared' as *;
 
-$gold: linear-gradient(165deg, #ffe8b0, #efc363 38%, #dca840 78%, #e6b856);
+$ribbons: '/assets/images/accountTypes/glass-ribbons.webp';
+$label: 23.8%; // widths of the table's columns
+$ecn: 26.7%;
+$pro-price: #62b0ff;
 $ink: #1d1503; // text on gold
-$label: 23%; // widths of the table's columns
-$ecn: 26.5%;
+
+// Keeps only a band of the element's own padding: a frame that follows its rounded corners
+@mixin frame($width) {
+    padding: $width;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+@mixin glass {
+    --rim: 191, 219, 254; // light along the edge
+    --glint: 255, 255, 255; // and where it is brightest
+    background: linear-gradient(180deg, rgba(16, 31, 66, 0.52), rgba(7, 14, 31, 0.6));
+    -webkit-backdrop-filter: blur(22px) saturate(1.35);
+    backdrop-filter: blur(22px) saturate(1.35);
+    box-shadow: 0 0 60px -8px rgba(59, 130, 246, 0.2), 0 50px 90px -40px rgba(0, 0, 0, 0.85);
+}
+
+@mixin gold-glass {
+    --rim: 255, 246, 218;
+    --glint: 255, 255, 255;
+    background: linear-gradient(165deg, #ffe8b0, #efc363 38%, #dca840 78%, #e6b856);
+    box-shadow: 0 0 50px -10px rgba(230, 176, 80, 0.22), 0 50px 90px -40px rgba(0, 0, 0, 0.9);
+}
+
+// Small controls: lit from above, with a fainter line all round
+@mixin glass-line($top: 0.38) {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, $top),
+        inset 0 -1px 0 rgba(191, 219, 254, 0.22),
+        inset 1px 0 0 rgba(191, 219, 254, 0.16),
+        inset -1px 0 0 rgba(191, 219, 254, 0.16);
+}
 
 .fullComparison {
     @include section-space;
-    background: #05080e;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(760px 460px at 0% 80%, rgba(37, 99, 235, 0.2), transparent),
+        radial-gradient(760px 520px at 100% 70%, rgba(37, 99, 235, 0.22), transparent),
+        radial-gradient(900px 520px at 50% 0, #0b1630, transparent),
+        #050b18;
     color: #ffffff;
 
-    .eyebrow { @include eyebrow(#9cc0ff); }
+    // Ribbons of light and glass triangles, for the panels to refract
+    &::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: url(#{$ribbons}) center / max(100%, 1620px) auto no-repeat;
+        opacity: 0.66;
+    }
+
+    .eyebrow {
+        @include eyebrow(#dcebff);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        padding: 8px 16px 8px 13px;
+        border-radius: 99px;
+        background: rgba(191, 219, 254, 0.07);
+        font-size: 14.5px;
+        @include glass-line;
+
+        &::before {
+            content: '';
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #5cc2ff;
+        }
+    }
 
     .titleSection {
         display: flex;
@@ -20,11 +88,19 @@ $ecn: 26.5%;
         gap: 28px;
         margin-bottom: 72px;
 
-        h2 { @include section-title(#ffffff); }
+        h2 {
+            @include section-title(transparent);
+            width: fit-content;
+            padding-bottom: 0.08em; // or the gradient cuts the p
+            background: linear-gradient(95deg, #ffffff 30%, #9cc8ff 62%, #3f8bff);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
 
         p {
-            @include section-text(rgba(255, 255, 255, 0.7));
+            @include section-text(#cfdcf2);
             max-width: 600px;
+            margin-top: 12px;
         }
 
         @include respond-to('tab') {
@@ -39,7 +115,8 @@ $ecn: 26.5%;
         flex-shrink: 0;
         padding: 5px;
         border-radius: 99px;
-        background: rgba(255, 255, 255, 0.08);
+        background: rgba(191, 219, 254, 0.07);
+        @include glass-line;
 
         button {
             min-height: 40px;
@@ -49,9 +126,9 @@ $ecn: 26.5%;
             background: transparent;
             font-size: 15px;
             font-weight: 700;
-            color: rgba(255, 255, 255, 0.72);
+            color: #d5e3fa;
             cursor: pointer;
-            transition: background-color 0.25s ease, color 0.25s ease;
+            transition: color 0.25s ease;
 
             &:hover { color: #ffffff; }
 
@@ -61,8 +138,9 @@ $ecn: 26.5%;
             }
 
             &.activeToggle {
-                background: #ffffff;
-                color: #0b1220;
+                background: linear-gradient(180deg, #3b82f6, #2563eb);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+                color: #ffffff;
             }
         }
     }
@@ -79,7 +157,7 @@ $ecn: 26.5%;
         width: 18px;
         height: 18px;
         flex-shrink: 0;
-        color: #8fb6ff;
+        color: #62b2ff;
     }
 
     .ecn .check { color: inherit; }
@@ -87,13 +165,14 @@ $ecn: 26.5%;
     .included {
         display: inline-flex;
         align-items: center;
+        vertical-align: middle;
         gap: 9px;
     }
 
     .plan {
         display: flex;
         align-items: center;
-        gap: 18px;
+        gap: 4px;
         font-size: 28px;
         font-weight: 800;
         line-height: 1.15;
@@ -102,42 +181,153 @@ $ecn: 26.5%;
         small {
             display: block;
             margin-top: 4px;
-            font-size: 14px;
-            font-weight: 500;
+            font-size: 15px;
+            font-weight: 550;
             letter-spacing: 0;
-            color: rgba(255, 255, 255, 0.68);
+            color: #cfdcf2;
         }
     }
 
+    .ecn .plan small { color: #4a3608; }
+
     .pillar {
-        width: 96px;
+        width: 142px;
         height: auto;
         flex-shrink: 0;
-        // The outline of pillar and pedestal: the picture's own soft shadow ends in a hard edge on a dark panel
-        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 418 520' preserveAspectRatio='none'%3E%3Cpath d='M74 0H336V430H74zM35 443H385V462H35zM0 474H418V485H0z'/%3E%3Cellipse cx='210' cy='443' rx='175' ry='32'/%3E%3Cellipse cx='209' cy='474' rx='209' ry='35'/%3E%3Cellipse cx='209' cy='485' rx='209' ry='35'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+        margin-left: -18px; // the picture has some air around the glass
+    }
+
+    // ── Edge of the glass ───────────────────────────────────
+    .edge {
+        --band: 8px;
+        // where the corners are, seen from the middle
+        --tl: 309deg;
+        --tr: 51deg;
+        --br: 129deg;
+        --bl: 231deg;
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+
+        // the sheet curves away inside the edge: lighter at the top, darker at the bottom
+        &::before {
+            content: '';
+            position: absolute;
+            inset: var(--band);
+            border-radius: 20px;
+            box-shadow:
+                inset 0 12px 26px -14px rgba(var(--rim), 0.3),
+                inset 14px 0 26px -18px rgba(var(--rim), 0.22),
+                inset 0 -20px 34px -20px rgba(0, 0, 0, 0.55);
+        }
+
+        > span {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+        }
+    }
+
+    // The ribbons again, larger and shifted, as thick glass would show them
+    .edge .lens {
+        @include frame(var(--band));
+        background: url(#{$ribbons}) 50% 62% / 1850px auto, rgba(var(--rim), 0.09);
+        filter: brightness(1.35);
+        opacity: 0.8;
+    }
+
+    .edge .outerLine {
+        @include frame(1.25px);
+        background: conic-gradient(
+            rgba(var(--rim), 0.55),
+            rgba(var(--rim), 0.2) calc(var(--tr) - 14deg),
+            rgba(var(--glint), 0.8) var(--tr),
+            rgba(var(--rim), 0.18) calc(var(--tr) + 16deg),
+            rgba(var(--rim), 0.22) calc(var(--br) - 12deg),
+            rgba(var(--glint), 0.95) var(--br),
+            rgba(var(--rim), 0.3) calc(var(--br) + 18deg),
+            rgba(var(--rim), 0.16) calc(var(--bl) - 18deg),
+            rgba(var(--glint), 0.62) var(--bl),
+            rgba(var(--rim), 0.16) calc(var(--bl) + 14deg),
+            rgba(var(--rim), 0.26) calc(var(--tl) - 14deg),
+            rgb(var(--glint)) var(--tl),
+            rgba(var(--rim), 0.62) calc(var(--tl) + 20deg),
+            rgba(var(--rim), 0.55)
+        );
+    }
+
+    .edge .innerLine {
+        @include frame(1px);
+        inset: var(--band);
+        border-radius: 20px;
+        background: conic-gradient(
+            rgba(var(--rim), 0.3),
+            rgba(var(--rim), 0.06) var(--tr),
+            rgba(var(--rim), 0.34) var(--br),
+            rgba(var(--rim), 0.08) calc(var(--br) + 40deg),
+            rgba(var(--rim), 0.26) var(--bl),
+            rgba(var(--rim), 0.05) calc(var(--bl) + 26deg),
+            rgba(var(--rim), 0.12) var(--tl),
+            rgba(var(--rim), 0.3)
+        );
+    }
+
+    .glintStart { mask: radial-gradient(210px 150px at 26px 14px, #000, transparent); }
+    .glintEnd { mask: radial-gradient(190px 130px at calc(100% - 26px) calc(100% - 14px), #000, transparent); }
+
+    .glintStart > span,
+    .glintEnd > span {
+        @include frame(2.5px);
+        position: absolute;
+        inset: 2.5px;
+        border-radius: 25.5px;
+        background: rgba(var(--glint), 0.9);
+        filter: blur(0.5px);
     }
 
     // ── Matrix ──────────────────────────────────────────────
     .matrix {
         position: relative;
-        margin: 20px 0; // the gold column reaches out this far
+        margin: 22px 0; // the gold pane reaches out this far
         border-radius: 28px;
-        background: linear-gradient(180deg, #111a2b, #0b111d 45%);
+        @include glass;
 
-        // the ECN column, in one piece behind its cells
-        &::before {
-            content: '';
-            position: absolute;
-            inset: -20px 0 -20px auto;
-            width: $ecn;
-            border-radius: 28px;
-            background: $gold;
-            box-shadow: inset 0 1px 0 #fff4d6;
+        // its right corners are under the gold pane: the light sits at the lower left instead
+        > .edge > .glintEnd { mask: radial-gradient(190px 120px at 30px calc(100% - 12px), rgba(0, 0, 0, 0.6), transparent); }
+    }
+
+    // the ECN column, in one piece behind its cells
+    .goldPane {
+        position: absolute;
+        z-index: 1;
+        inset: -22px 0 -22px auto;
+        width: $ecn;
+        border-radius: 28px;
+        @include gold-glass;
+    }
+
+    .goldPane,
+    .card {
+        .edge {
+            --tl: 340deg;
+            --tr: 20deg;
+            --br: 160deg;
+            --bl: 200deg;
         }
+    }
+
+    // a plain bevel: bright gold hides what is behind it
+    .goldPane,
+    .card.ecn {
+        .lens { display: none; }
+
+        .edge::before { box-shadow: inset 0 14px 28px -14px rgba(255, 255, 255, 0.55), inset 0 -18px 30px -20px rgba(120, 78, 8, 0.35); }
     }
 
     .matrixTable {
         position: relative;
+        z-index: 2;
         width: 100%;
         border-collapse: separate;
         border-spacing: 0;
@@ -150,15 +340,15 @@ $ecn: 26.5%;
         th,
         td {
             position: relative;
-            height: 58px;
-            padding: 12px 26px;
+            height: 52px;
+            padding: 9px 26px;
             font-size: 16px;
             font-weight: 600;
-            line-height: 1.38;
+            line-height: 1.35;
             vertical-align: middle;
             text-wrap: balance;
 
-            @include respond-to('md') { padding: 12px 14px; font-size: 14.5px; }
+            @include respond-to('md') { padding: 9px 14px; font-size: 14.5px; }
         }
 
         // the lines between the rows
@@ -168,13 +358,13 @@ $ecn: 26.5%;
             position: absolute;
             inset: 0 0 auto;
             height: 1px;
-            background: rgba(255, 255, 255, 0.09);
+            background: rgba(160, 195, 255, 0.13);
         }
 
         tbody th::before {
-            left: 32px;
+            left: 28px;
 
-            @include respond-to('md') { left: 24px; }
+            @include respond-to('md') { left: 20px; }
         }
 
         tbody .ecn::before {
@@ -185,33 +375,29 @@ $ecn: 26.5%;
         }
 
         tbody th {
-            padding-left: 32px;
-            font-weight: 500;
-            color: rgba(255, 255, 255, 0.7);
+            padding-right: 8px;
+            padding-left: 28px;
+            font-weight: 550;
+            color: #dbe6f8;
 
-            @include respond-to('md') { padding-left: 24px; }
-        }
-
-        .price th,
-        .metric th {
-            font-weight: 650;
-            color: #ffffff;
+            @include respond-to('md') { padding-left: 20px; }
         }
 
         .ecn { color: $ink; }
 
         thead th {
-            height: 128px;
-            padding-block: 0 18px;
+            height: 126px;
+            padding-block: 0 4px;
             vertical-align: bottom;
         }
 
         // the pillars stand a little above the panel
-        .plan { margin-top: -24px; }
+        .plan { margin-top: -46px; }
 
-        .ecn small { color: #4a3608; }
+        // the gold pane starts higher than the panel: its pillar rises as far out of the edge as the others
+        .ecn .pillar { translate: 0 -22px; }
 
-        tfoot td { padding-block: 22px 28px; }
+        tfoot td { padding-block: 18px 30px; }
 
         // Phones: each specification becomes a line of its own above its three values
         @include respond-to('tab') {
@@ -237,11 +423,11 @@ $ecn: 26.5%;
             }
 
             thead th,
-            tfoot td { padding: 16px 8px; }
+            tfoot td { padding: 14px 8px; }
 
             tbody th {
                 grid-column: 1 / -1;
-                padding: 14px 8px 0;
+                padding: 14px 8px 2px;
                 font-size: 14px;
 
                 &::before { inset-inline: 8px; }
@@ -255,30 +441,78 @@ $ecn: 26.5%;
                 &::before { display: none; }
             }
 
+            // no gold pane here: the column is told apart by its gold text
             thead .ecn,
-            tbody .ecn { color: #ffdd94; }
+            tbody .ecn { color: #ffe0a0; }
 
-            .ecn small { color: inherit; }
+            .ecn .plan small { color: inherit; }
 
             .plan {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 12px;
+                gap: 8px;
                 margin-top: 0;
                 font-size: 19px;
 
                 small { font-size: 13px; }
             }
 
-            .pillar { width: 72px; }
+            .ecn .pillar { translate: none; }
 
             .included { gap: 5px; }
+
+            tfoot button {
+                padding-inline: 4px;
+                font-size: 14px;
+                white-space: nowrap;
+            }
+
+            tfoot .ecn button {
+                border-color: #cf9d2c;
+                background: linear-gradient(180deg, #f0c766, #d9a93a);
+                color: $ink;
+            }
+        }
+    }
+
+    .label {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+
+        @include respond-to('md') { gap: 10px; }
+    }
+
+    .icon {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: rgba(191, 219, 254, 0.07);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 0 0 1px rgba(191, 219, 254, 0.13);
+        color: #9ccaff;
+
+        svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        @include respond-to('md') {
+            width: 26px;
+            height: 26px;
+
+            svg {
+                width: 14px;
+                height: 14px;
+            }
         }
     }
 
     // The figures compared first
     .figure strong {
-        font-size: 34px;
+        font-size: 29px;
         font-weight: 800;
         line-height: 1.05;
         letter-spacing: -0.035em;
@@ -287,39 +521,36 @@ $ecn: 26.5%;
 
     .figure small {
         font-size: 15.5px;
-        font-weight: 650;
+        font-weight: 600;
     }
 
     .figure small + strong,
     .figure strong + small { margin-left: 4px; }
 
     .matrixTable .metric td,
-    .matrixTable .price td { height: 100px; }
+    .matrixTable .price td { height: 80px; }
 
-    .matrixTable .ecn .figure small { color: inherit; }
-
-    // Prices: the largest type in the table, each in its account's metal
-    .price .figure strong { font-size: 44px; }
-    .price .standard strong { color: #ffffff; }
-    .price .pro strong { color: #7fb0ff; }
+    // Prices: the largest type in the table, each in its account's colour
+    .price .figure strong { font-size: 40px; }
+    .price .pro strong { color: $pro-price; }
 
     .bar {
         display: block;
-        height: 6px;
-        margin-top: 12px;
+        height: 5px;
+        margin-top: 10px;
         border-radius: 9px;
-        background: rgba(255, 255, 255, 0.1);
+        background: rgba(150, 190, 255, 0.16);
 
         > span {
             display: block;
-            min-width: 6px;
+            min-width: 5px;
             height: 100%;
             border-radius: inherit;
-            background: linear-gradient(90deg, #8d99ad, #dfe6f1);
+            background: linear-gradient(90deg, #8ea3c4, #f0f6ff);
         }
     }
 
-    .pro .bar > span { background: linear-gradient(90deg, #1f5df0, #6ba3ff); }
+    .pro .bar > span { background: linear-gradient(90deg, #1f63ff, #7cc0ff); }
 
     .ecn .bar {
         background: rgba(74, 48, 0, 0.2);
@@ -328,22 +559,37 @@ $ecn: 26.5%;
     }
 
     @include respond-to('md') {
-        .figure strong { font-size: 28px; }
-        .price .figure strong { font-size: 34px; }
+        .figure strong { font-size: 25px; }
+        .price .figure strong { font-size: 32px; }
         .figure small { font-size: 14px; }
-        .matrixTable .pillar { width: 72px; }
-        .matrixTable .plan { gap: 12px; margin-top: 0; font-size: 22px; }
+
+        .matrixTable .pillar {
+            width: 96px;
+            margin-left: -12px;
+        }
+
+        .matrixTable .plan {
+            margin-top: -10px;
+            font-size: 21px;
+        }
     }
 
-    // Phones have no gold panel: the column is told apart by its gold text
     @include respond-to('tab') {
         .matrix {
             margin: 0;
-            padding: 8px 10px;
-            border-radius: 22px;
-
-            &::before { display: none; }
+            padding: 14px 12px;
+            border-radius: 28px;
         }
+
+        .goldPane { display: none; }
+
+        .ecn .bar {
+            background: rgba(255, 214, 140, 0.18);
+
+            > span { background: linear-gradient(90deg, #e7a83a, #ffe9b8); }
+        }
+
+        .matrixTable .plan { font-size: 19px; }
 
         .matrixTable .metric td,
         .matrixTable .price td { height: auto; }
@@ -361,25 +607,6 @@ $ecn: 26.5%;
 
         // "Up to" stands above some of the prices: they line up from below
         .price td { align-self: end; }
-
-        .matrixTable tfoot button {
-            padding-inline: 4px;
-            font-size: 14px;
-            white-space: nowrap;
-        }
-
-        // no gold behind it here, so the button brings its own
-        .matrixTable tfoot .ecn button {
-            border-color: #cf9d2c;
-            background: linear-gradient(180deg, #f0c766, #d9a93a);
-            color: $ink;
-        }
-
-        .ecn .bar {
-            background: rgba(255, 255, 255, 0.1);
-
-            > span { background: linear-gradient(90deg, #dca840, #ffe8b0); }
-        }
     }
 
     // ── Cards ───────────────────────────────────────────────
@@ -396,25 +623,34 @@ $ecn: 26.5%;
     }
 
     .card {
+        position: relative;
         display: flex;
         flex-direction: column;
-        padding: 30px;
+        padding: 32px;
         border-radius: 28px;
-        background: linear-gradient(180deg, #111a2b, #0b111d 45%);
+        @include glass;
 
-        .pillar { width: 92px; }
+        .plan {
+            min-height: 145px;
+            margin-top: -8px;
+        }
+
+        .pillar {
+            width: 124px;
+            margin-left: -16px;
+        }
 
         h3 {
             font-size: 20px;
             font-weight: 700;
             letter-spacing: -0.015em;
-            color: rgba(255, 255, 255, 0.86);
+            color: rgba(255, 255, 255, 0.9);
         }
 
         strong {
             display: block;
             margin-top: 6px;
-            font-size: 48px;
+            font-size: 46px;
             line-height: 1;
             letter-spacing: -0.035em;
         }
@@ -426,10 +662,10 @@ $ecn: 26.5%;
 
         .desc {
             flex: 0 0 auto;
-            margin: 20px 0 24px;
+            margin: 16px 0 24px;
             font-size: 15.5px;
             line-height: 1.55;
-            color: rgba(255, 255, 255, 0.72);
+            color: #cfdcf2;
         }
 
         h4 {
@@ -448,20 +684,20 @@ $ecn: 26.5%;
             display: flex;
             gap: 9px;
             padding: 12px 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.09);
+            border-top: 1px solid rgba(160, 195, 255, 0.13);
             font-size: 15px;
             line-height: 1.42;
-            color: rgba(255, 255, 255, 0.88);
+            color: rgba(255, 255, 255, 0.9);
 
             &:first-child { border-top: 0; }
         }
 
-        @include respond-to('sm') { padding: 24px 20px; }
+        @include respond-to('sm') { padding: 28px 24px; }
     }
 
     .cardBadge {
         align-self: flex-start;
-        margin-top: 18px;
+        margin-top: 10px;
         padding: 7px 13px;
         border-radius: 99px;
         background: $ink;
@@ -470,17 +706,155 @@ $ecn: 26.5%;
         color: #ffe3a0;
     }
 
-    .card.pro strong { color: #7fb0ff; }
+    .card.pro strong { color: $pro-price; }
 
     .card.ecn {
-        background: $gold;
+        @include gold-glass;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+
         color: $ink;
 
         h3,
         .desc,
-        li,
-        small { color: inherit; }
+        li { color: inherit; }
 
         li { border-top-color: rgba(74, 48, 0, 0.2); }
+    }
+
+    .card strong small { color: #cfdcf2; }
+    .card.ecn strong small { color: inherit; }
+
+    // ── One screen ──────────────────────────────────────────
+    // On desktops everything from the title to the buttons is seen at once. --u is a pixel that
+    // shrinks with the height of the window; text stops shrinking where it would be hard to read.
+    @media (min-width: 1025px) {
+        --u: clamp(0.58px, min(100svh / 1110, 100vw / 1240), 1px);
+        --text: max(13.5px, 16 * var(--u));
+        --small: max(12.5px, 15 * var(--u));
+
+        // taller windows than the design needs: the rest goes above and below it
+        padding-block: calc(clamp(14px, 100svh / 11 - 42px, 40 * var(--u)) + clamp(0px, (100svh - 1110px) / 2, 72px));
+
+        .eyebrow {
+            margin-bottom: calc(12 * var(--u));
+            padding-block: calc(7 * var(--u));
+            font-size: var(--small);
+        }
+
+        .titleSection {
+            margin-bottom: calc(66 * var(--u));
+
+            h2 { font-size: calc(54 * var(--u)); }
+
+            p {
+                max-width: none;
+                margin-top: calc(8 * var(--u));
+                font-size: max(14px, 17.5 * var(--u));
+                line-height: 1.5;
+            }
+        }
+
+        .viewToggle button {
+            min-height: max(32px, 40 * var(--u));
+            font-size: var(--small);
+        }
+
+        .plan {
+            font-size: calc(28 * var(--u));
+
+            small { font-size: var(--small); }
+        }
+
+        .pillar { width: calc(142 * var(--u)); }
+
+        .matrix { margin-block: calc(22 * var(--u)); }
+        .goldPane { inset-block: calc(-22 * var(--u)); }
+
+        .matrixTable {
+            th,
+            td {
+                height: calc(44 * var(--u));
+                padding-block: calc(5 * var(--u));
+                font-size: var(--text);
+            }
+
+            thead th { height: calc(118 * var(--u)); }
+            .plan { margin-top: calc(-46 * var(--u)); }
+            .ecn .pillar { translate: 0 calc(-22 * var(--u)); }
+
+            .metric td,
+            .price td { height: calc(72 * var(--u)); }
+
+            tfoot td { padding-block: calc(14 * var(--u)) calc(26 * var(--u)); }
+
+            tfoot button {
+                min-height: max(36px, 48 * var(--u));
+                padding-block: 6px;
+                font-size: var(--text);
+            }
+        }
+
+        .icon {
+            width: max(20px, 32 * var(--u));
+            height: max(20px, 32 * var(--u));
+
+            svg {
+                width: max(12px, 17 * var(--u));
+                height: max(12px, 17 * var(--u));
+            }
+        }
+
+        .figure strong { font-size: calc(29 * var(--u)); }
+        .price .figure strong { font-size: calc(40 * var(--u)); }
+        .figure small { font-size: var(--small); }
+        .bar { margin-top: calc(9 * var(--u)); }
+
+        // no pillars stand above the cards: they need less room there
+        .grid { margin-top: calc(-34 * var(--u)); }
+
+        .card {
+            padding: calc(28 * var(--u)) calc(32 * var(--u));
+
+            .plan {
+                min-height: calc(132 * var(--u));
+                margin-top: calc(-8 * var(--u));
+            }
+
+            .pillar { width: calc(124 * var(--u)); }
+
+            h3 { font-size: calc(20 * var(--u)); }
+            strong { font-size: calc(46 * var(--u)); }
+            strong small { font-size: var(--small); }
+
+            .desc {
+                margin: calc(12 * var(--u)) 0 calc(18 * var(--u));
+                font-size: var(--text);
+                line-height: 1.45;
+            }
+
+            > button {
+                min-height: max(36px, 48 * var(--u));
+                padding-block: 6px;
+                font-size: var(--text);
+            }
+
+            h4 {
+                margin: calc(20 * var(--u)) 0 calc(2 * var(--u));
+                font-size: var(--text);
+            }
+
+            li {
+                padding-block: calc(14 * var(--u) - 5px);
+                font-size: var(--text);
+                line-height: 1.35;
+            }
+        }
+
+        .cardBadge {
+            margin-top: calc(6 * var(--u));
+            padding-block: calc(6 * var(--u));
+            font-size: var(--small);
+        }
     }
 }

@@ -15,8 +15,10 @@ export default function Homepage() {
     return (
         <div className={styles.home}>
             <HeroBanner />
-            {/* A boundary of their own: the hero becomes live first, the sections below it after */}
-            <Suspense>
+            {/* A boundary of their own: the hero becomes live first, the sections below it after.
+                The sections reach the page in a later piece of the HTML; until then the fallback
+                holds their place, or the footer would show right under the hero and jump down */}
+            <Suspense fallback={<div className={styles.pending} aria-hidden="true" />}>
                 <WhyFifoMarkets />
                 <MarketOverview />
                 <LogoShowcase />

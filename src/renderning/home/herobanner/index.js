@@ -110,7 +110,7 @@ function CountUp({ stat, delay }) {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         el.textContent = formatStat(stat, stat.from);
         const controls = animate(stat.from, stat.to, {
-            duration: 1.4,
+            duration: 0.6,
             delay,
             ease: [0.16, 1, 0.3, 1],
             onUpdate: (n) => {
@@ -138,7 +138,7 @@ const statItemVariants = {
         y: 0,
         transition: {
             duration: 0.55,
-            delay: i * 0.1,
+            delay: i * 0.05,
             ease: [0.25, 0.46, 0.45, 0.94],
         },
     }),
@@ -160,12 +160,12 @@ export default function HeroBanner() {
     // The still must be gone before the journey: the end of it is see-through
     useEffect(() => {
         if (sceneState === 'loading') return;
-        const timer = window.setTimeout(() => setOpened(true), 1000); // the canvas fades in over 0.9s
+        const timer = window.setTimeout(() => setOpened(true), 500); // the canvas fades in over 0.4s
         return () => window.clearTimeout(timer);
     }, [sceneState]);
 
-    // Starts right after the first paint. Waiting for an idle moment only costs time: the copy's
-    // animations keep the page busy, while shaders compile and pictures decode in the background
+    // Starts right after the first paint. Waiting for an idle moment only costs time:
+    // the figures' animations keep the page busy, while shaders compile and pictures decode in the background
     useEffect(() => {
         let scene;
         const begin = () => {
@@ -234,7 +234,7 @@ export default function HeroBanner() {
                 {/* Calms the bright streaks in the glass behind the copy */}
                 <div className={styles.shade} aria-hidden="true" />
 
-                {/* The copy rises in with CSS alone: it is on screen with the first paint, not after the scripts */}
+                {/* No entrance animation: the headline is the largest thing on the page and shows with the first paint */}
                 <div className={styles.content}>
                     <p className={styles.eyebrow}>
                         Forex, stocks and commodities in one account
@@ -288,7 +288,7 @@ export default function HeroBanner() {
                                 initial="hidden"
                                 animate="visible"
                             >
-                                <CountUp stat={stat} delay={0.7 + i * 0.12} />
+                                <CountUp stat={stat} delay={i * 0.05} />
                                 <span className={styles.statLabel}>
                                     {stat.live && <span className={styles.liveDot} aria-hidden="true" />}
                                     {stat.label}

@@ -152,7 +152,9 @@
             box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
         }
 
+        // phones and tablets: never shorter than a fingertip
         @include respond-to('md') {
+            min-height: 44px;
             padding: 10px 20px;
             font-size: 13.5px;
         }

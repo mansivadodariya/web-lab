@@ -815,6 +815,17 @@ $stack: 900px; // below this the zigzag becomes one column with the spine on the
     text-decoration: none;
     transition: transform 0.25s ease;
 
+    // shorter on phones, tapped over 44px
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 50% 0 auto;
+        height: 44px;
+        translate: 0 -50%;
+    }
+
     &:hover {
         transform: translateY(-2px);
     }

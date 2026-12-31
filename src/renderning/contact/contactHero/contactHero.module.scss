@@ -528,6 +528,11 @@
         font-size: 15px;
         letter-spacing: 0;
 
+        // iPhones zoom the page into any field set smaller than 16px
+        @include respond-to('md') {
+            font-size: 16px;
+        }
+
         &::placeholder {
             color: rgba(226, 232, 240, 0.38);
             text-transform: none;

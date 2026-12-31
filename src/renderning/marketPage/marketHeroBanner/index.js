@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import styles from './marketHeroBanner.module.scss';
 import Button from '@/components/button';
@@ -128,10 +129,16 @@ export default function MarketHeroBanner({
                             ease: 'easeInOut',
                         }}
                     >
-                        <img
+                        {/* every market render is 1024 x 1024 */}
+                        <Image
                             src={image3d}
                             alt={imageAlt || title}
                             className={styles.asset3dImg}
+                            width={1024}
+                            height={1024}
+                            sizes="(max-width: 640px) 90vw, 600px"
+                            loading="eager"
+                            fetchPriority="high"
                         />
                     </motion.div>
 

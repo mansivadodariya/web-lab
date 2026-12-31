@@ -146,6 +146,11 @@
                 cursor: pointer;
                 transition: all 0.22s ease;
 
+                // phones and tablets: tall enough to tap
+                @include respond-to('md') {
+                    min-height: 44px;
+                }
+
                 @include respond-to('sm') {
                     padding: 8px 14px;
                     font-size: 12px;

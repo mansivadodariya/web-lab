@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
 import styles from './accountTypePlan.module.scss';
 import ActionButton from '../actionButton';
@@ -76,17 +75,6 @@ export default function AccountTypePlan() {
                     </motion.p>
                 </div>
 
-                {/* One shelf across all three columns; each card carries its own pillar once they stack */}
-                <motion.div className={styles.shelf} aria-hidden="true" {...rise(0.1, 40)}>
-                    <Image
-                        src="/assets/images/accountTypes/podium-row.webp"
-                        alt=""
-                        width={1890}
-                        height={760}
-                        sizes="(max-width: 1024px) 1px, 1260px"
-                    />
-                </motion.div>
-
                 <div className={styles.grid}>
                     {PLANS.map((plan, index) => (
                         <motion.article
@@ -94,15 +82,6 @@ export default function AccountTypePlan() {
                             className={`${styles.card} ${styles[plan.id]}`}
                             {...rise(index * 0.1, 40)}
                         >
-                            <Image
-                                className={styles.pillar}
-                                src={`/assets/images/accountTypes/podium-${plan.id}.webp`}
-                                alt=""
-                                width={420}
-                                height={520}
-                                sizes="150px"
-                            />
-
                             <div className={styles.cardTop}>
                                 <h3>{plan.title}</h3>
                                 {plan.tag && <span className={styles.tag}>{plan.tag}</span>}

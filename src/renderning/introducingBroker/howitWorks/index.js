@@ -75,7 +75,7 @@ export default function HowItWorks() {
                             transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
                         >
                             <Image
-                                src="/assets/images/introducingBroker/rewards.png"
+                                src="/assets/images/introducingBroker/rewards.webp"
                                 alt="FIFO Markets Multi-tier Rewards & Rebates 3D"
                                 width={962}
                                 height={906}

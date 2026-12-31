@@ -24,10 +24,10 @@ export default function BlogHero() {
                 transition={{ duration: 1.6, ease: EASE }}
             >
                 <Image
-                    src="/assets/images/blog/insights-library.webp"
-                    alt="A stack of FIFO Markets volumes: Market Analysis, Forex Strategies, Risk Management, Platforms & Tools, Crypto & Metals"
+                    src="/assets/images/blog/glass-library-4k.webp"
+                    alt="A stack of glass FIFO Markets volumes: Market Analysis, Forex Strategies, Risk Management, Platforms & Tools, Crypto & Metals"
                     fill
-                    sizes="(max-width: 768px) 170vw, 90vw"
+                    sizes="(max-width: 1024px) 100vw, 60vw"
                     loading="eager"
                     fetchPriority="high"
                 />
@@ -41,7 +41,7 @@ export default function BlogHero() {
 
                     <motion.h1 {...rise(0.1)}>
                         FIFO Markets <br />
-                        Insights.
+                        <em>Insights.</em>
                     </motion.h1>
 
                     <motion.p {...rise(0.2)}>

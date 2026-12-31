@@ -401,6 +401,11 @@
                 display: inline-block;
                 margin-bottom: 20px;
 
+                // phones and tablets: tall enough to tap
+                @include respond-to('md') {
+                    min-height: 40px;
+                }
+
                 @include respond-to('sm') {
                     padding: 6px 14px;
                     font-size: 12px;

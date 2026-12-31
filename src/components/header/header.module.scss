@@ -283,6 +283,7 @@
         padding: 10px 30px;
         border-radius: 99px;
         position: relative;
+        z-index: 1000; // above the mobile menu's backdrop, so the close button stays clear and in reach
         transition: background 0.35s cubic-bezier(0.16, 1, 0.3, 1),
             border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
             padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
@@ -355,6 +356,15 @@
             position: relative;
             line-height: 0;
             height: 30px;
+
+            // 44px tall to tap; the logo stays as it was
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 50% 0 auto;
+                height: 44px;
+                translate: 0 -50%;
+            }
 
             @include respond-to('sm') {
                 height: 26px;
@@ -847,6 +857,7 @@
             z-index: 999;
             max-height: calc(100dvh - 100px);
             overflow-y: auto;
+            overscroll-behavior: contain; // reaching its end does not scroll the page behind
         }
 
         @include respond-to('sm') {

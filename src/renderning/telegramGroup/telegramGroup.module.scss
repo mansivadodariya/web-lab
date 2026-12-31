@@ -248,6 +248,7 @@
         justify-content: center;
 
         img {
+            width: auto; // not the width attribute: both sides follow the limits below
             max-width: 100%;
             height: auto;
             max-height: 400px;

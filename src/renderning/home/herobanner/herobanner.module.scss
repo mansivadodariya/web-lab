@@ -98,7 +98,7 @@
 .canvas {
     display: block;
     opacity: 0;
-    transition: opacity 0.9s ease;
+    transition: opacity 0.4s ease;
 
     &.ready {
         opacity: 1;
@@ -160,25 +160,6 @@
         justify-content: center;
         width: calc(48.4% - var(--gutter) - 8px); // the glass
         translate: none;
-    }
-}
-
-// The copy rises in line by line. Plain CSS, so it starts with the first paint and does not wait
-// for the scripts: the headline is the largest thing on the page
-@keyframes rise {
-    from {
-        opacity: 0;
-        transform: translateY(32px);
-    }
-}
-
-.content > * {
-    animation: rise 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
-
-    @for $i from 1 through 4 {
-        &:nth-child(#{$i}) {
-            animation-delay: #{0.05 + ($i - 1) * 0.1}s;
-        }
     }
 }
 
@@ -716,8 +697,7 @@
     }
 
     .scrollCue svg,
-    .liveDot::after,
-    .content > * {
+    .liveDot::after {
         animation: none;
     }
 }

@@ -4,6 +4,9 @@ import { useEffect, useRef } from 'react';
 
 // Draws the section's blue light and the clear glass card over it: the light really bends
 // through the card's bevel. The waves drift slowly, only while the section is on screen.
+// Another section can draw its own glass with the same engine: `fragment` is its shader, and
+// `measure(gl, uniform, section)` sets what that shader needs whenever the size changes. Both must
+// be constants outside the component. The footer does this.
 const FRAME_MS = 1000 / 30;
 
 const VERTEX = `#version 300 es
@@ -86,15 +89,15 @@ void main() {
     outColor = vec4(col, 1.0);
 }`;
 
-export default function GlassPanel({ cardRef, className }) {
+export default function GlassPanel({ cardRef, className, fragment = FRAGMENT, measure, maxDpr = 1.5 }) {
     const canvasRef = useRef(null);
 
     useEffect(() => {
         const canvas = canvasRef.current;
-        const card = cardRef.current;
+        const card = cardRef?.current;
         const section = canvas?.parentElement;
         const gl = canvas?.getContext('webgl2', { antialias: false, alpha: false });
-        if (!gl || !card) return undefined; // the CSS background and card styles stay visible
+        if (!gl || (!card && !measure)) return undefined; // the CSS background and card styles stay visible
 
         const stillMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         let program;
@@ -106,7 +109,7 @@ export default function GlassPanel({ cardRef, className }) {
 
         const build = () => {
             program = gl.createProgram();
-            for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+            for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, fragment]]) {
                 const shader = gl.createShader(type);
                 gl.shaderSource(shader, source);
                 gl.compileShader(shader);
@@ -129,18 +132,22 @@ export default function GlassPanel({ cardRef, className }) {
             const width = section.clientWidth;
             const height = section.clientHeight;
             if (!width || !height || gl.isContextLost()) return;
-            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
             const uniform = (name) => gl.getUniformLocation(program, name);
             canvas.width = Math.round(width * dpr);
             canvas.height = Math.round(height * dpr);
-            const a = section.getBoundingClientRect();
-            const b = card.getBoundingClientRect();
             gl.viewport(0, 0, canvas.width, canvas.height);
             gl.uniform2f(uniform('uSize'), width, height);
             gl.uniform1f(uniform('uDpr'), dpr);
-            gl.uniform4f(uniform('uCard'), b.left - a.left + b.width / 2, b.top - a.top + b.height / 2, b.width / 2, b.height / 2);
-            gl.uniform1f(uniform('uRadius'), parseFloat(getComputedStyle(card).borderTopLeftRadius) || 36);
-            gl.uniform1f(uniform('uStacked'), window.matchMedia('(max-width: 1024px)').matches ? 1 : 0);
+            if (measure) {
+                measure(gl, uniform, section);
+            } else {
+                const a = section.getBoundingClientRect();
+                const b = card.getBoundingClientRect();
+                gl.uniform4f(uniform('uCard'), b.left - a.left + b.width / 2, b.top - a.top + b.height / 2, b.width / 2, b.height / 2);
+                gl.uniform1f(uniform('uRadius'), parseFloat(getComputedStyle(card).borderTopLeftRadius) || 36);
+                gl.uniform1f(uniform('uStacked'), window.matchMedia('(max-width: 1024px)').matches ? 1 : 0);
+            }
             draw();
             section.dataset.glass = 'on';
         };
@@ -174,7 +181,7 @@ export default function GlassPanel({ cardRef, className }) {
         stillMotion.addEventListener('change', update);
         const sizeObserver = new ResizeObserver(resize);
         sizeObserver.observe(section);
-        sizeObserver.observe(card);
+        if (card) sizeObserver.observe(card);
         const viewObserver = new IntersectionObserver(([entry]) => {
             onScreen = entry.isIntersecting;
             update();
@@ -191,7 +198,7 @@ export default function GlassPanel({ cardRef, className }) {
             gl.deleteProgram(program);
             delete section.dataset.glass;
         };
-    }, [cardRef]);
+    }, [cardRef, fragment, measure, maxDpr]);
 
     return <canvas ref={canvasRef} className={className} aria-hidden="true" />;
 }

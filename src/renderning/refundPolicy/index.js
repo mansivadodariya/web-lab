@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import styles from './refundPolicy.module.scss';
 import Button from '@/components/button';
@@ -298,9 +299,14 @@ export default function RefundPolicy() {
                             transition={{ duration: 0.8, delay: 0.2 }}
                         >
                             <div className={styles.imgContainer}>
-                                <img
+                                <Image
                                     src={RegulatoryCoins}
                                     alt="FIFO Markets Refund Policy and Security 3D Vector"
+                                    width={1376}
+                                    height={768}
+                                    sizes="(max-width: 720px) 90vw, 680px"
+                                    loading="eager"
+                                    fetchPriority="high"
                                 />
                             </div>
 

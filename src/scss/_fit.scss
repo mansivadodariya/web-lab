@@ -52,6 +52,23 @@
     }
 }
 
+// A control drawn smaller than a fingertip still takes a tap over $size x $size. The look does
+// not change: an unseen ::after carries the extra area. Not for elements that use ::after already,
+// and it makes the element position: relative.
+@mixin tap-area($size: 44px) {
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: max(100%, #{$size});
+        height: max(100%, #{$size});
+        translate: -50% -50%;
+    }
+}
+
 // Fills the screen, grows when it must, and starts its heading below the navbar.
 // --nav-clear and --foot are set in renderning/home/home.module.scss.
 @mixin section-fit {

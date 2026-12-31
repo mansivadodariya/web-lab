@@ -226,6 +226,21 @@ export default function Header() {
         };
     }, []);
 
+    // ── The page behind the open mobile menu stays where it is ──
+    useEffect(() => {
+        if (!isMobileMenuOpen) return;
+        const root = document.documentElement;
+        const before = root.style.overflow;
+        root.style.overflow = 'hidden';
+        // the hero scrolls the page itself on a wheel turn; that must not reach it either
+        const keep = (e) => e.stopPropagation();
+        document.addEventListener('wheel', keep, { capture: true, passive: true });
+        return () => {
+            root.style.overflow = before;
+            document.removeEventListener('wheel', keep, { capture: true });
+        };
+    }, [isMobileMenuOpen]);
+
     const handleMouseEnter = () => {
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
         setIsMarketsOpen(true);
@@ -279,7 +294,8 @@ export default function Header() {
                             />
                             <img
                                 src={LogoBlue}
-                                alt="FIFO Markets Logo"
+                                alt=""
+                                fetchPriority="low" // hidden until the bar is over a light section
                                 className={`${styles.logoImg} ${styles.blueLogo} ${onLight ? '' : styles.hiddenLogo}`}
                             />
                         </Link>
@@ -370,14 +386,14 @@ export default function Header() {
                     {/* Actions: Desktop CTA + Mobile Login + Hamburger */}
                     <div className={styles.headerActions}>
                         <div className={styles.desktopCta}>
-                            <a href='https://app.fifomarkets.com/login' target='_blank' className={styles.loginLink}>
+                            <a href='https://app.fifomarkets.com/login' target='_blank' rel='noopener noreferrer' className={styles.loginLink}>
                                 <Button
                                     text="Login"
                                     white
                                     className={styles.loginBtn}
                                 />
                             </a>
-                            <a href='https://app.fifomarkets.com/register' target='_blank'>
+                            <a href='https://app.fifomarkets.com/register' target='_blank' rel='noopener noreferrer'>
                                 <Button text="Open Live Account" />
                             </a>
                         </div>
@@ -386,6 +402,7 @@ export default function Header() {
                         <a
                             href='https://app.fifomarkets.com/login'
                             target='_blank'
+                            rel='noopener noreferrer'
                             className={styles.mobileLoginBtn}
                         >
                             Login
@@ -510,10 +527,10 @@ export default function Header() {
                         {/* Mobile CTA */}
                         <div className={styles.mobileCtaBox}>
                             <div className={styles.mobileCtaGrid}>
-                                <a href='https://app.fifomarkets.com/login' target='_blank'>
+                                <a href='https://app.fifomarkets.com/login' target='_blank' rel='noopener noreferrer'>
                                     <Button text="Login" white onClick={closeAll} />
                                 </a>
-                                <a href='https://app.fifomarkets.com/register' target='_blank'>
+                                <a href='https://app.fifomarkets.com/register' target='_blank' rel='noopener noreferrer'>
                                     <Button text="Open Live Account" onClick={closeAll} />
                                 </a>
                             </div>

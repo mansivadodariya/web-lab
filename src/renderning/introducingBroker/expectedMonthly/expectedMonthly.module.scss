@@ -202,6 +202,8 @@
         position: absolute;
         left: calc(var(--thumb) / 2 + var(--mark) * (100% - var(--thumb)));
         padding: 8px 10px;
+        min-width: 44px; // to tap
+        min-height: 44px;
         border: 0;
         background: none;
         font-family: inherit;

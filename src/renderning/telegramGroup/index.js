@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './telegramGroup.module.scss';
 import Button from '@/components/button';
@@ -283,9 +284,14 @@ export default function TelegramGroup() {
                             transition={{ duration: 0.8, delay: 0.2 }}
                         >
                             <div className={styles.imgContainer}>
-                                <img
+                                <Image
                                     src={ForexGraphic}
                                     alt="FIFO Markets Forex and Telegram Signals 3D Vector"
+                                    width={1024}
+                                    height={1024}
+                                    sizes="(max-width: 480px) 90vw, 440px"
+                                    loading="eager"
+                                    fetchPriority="high"
                                 />
                             </div>
 

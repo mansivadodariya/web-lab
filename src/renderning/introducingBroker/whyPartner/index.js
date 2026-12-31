@@ -16,19 +16,19 @@ const WHY_PARTNER_DATA = [
     {
         name: 'dedicated',
         title: 'Dedicated partnerships support',
-        image: { src: '/assets/images/introducingBroker/Dedicated.png', width: 457, height: 447 },
+        image: { src: '/assets/images/introducingBroker/Dedicated.webp', width: 457, height: 447 },
         alt: 'FIFO Markets Dedicated IB Account Manager & Security Shield',
     },
     {
         name: 'materials',
         title: 'Marketing materials and banners provided',
-        image: { src: '/assets/images/introducingBroker/materials.png', width: 641, height: 339 },
+        image: { src: '/assets/images/introducingBroker/materials.webp', width: 641, height: 339 },
         alt: 'FIFO Markets High-Conversion Marketing Banners & 3D Materials',
     },
     {
         name: 'referred',
         title: 'No cap on referred clients or on total earnings',
-        image: { src: '/assets/images/introducingBroker/referred.png', width: 430, height: 341 },
+        image: { src: '/assets/images/introducingBroker/referred.webp', width: 430, height: 341 },
         alt: 'FIFO Markets Unlimited Referrals & Earnings 3D Coins',
     },
 ];

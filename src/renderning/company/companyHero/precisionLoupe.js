@@ -187,6 +187,10 @@ export default function PrecisionLoupe() {
                             <span className={styles.timeLine} />
                             <span className={styles.reticle} />
                         </div>
+                        {/* Light caught on the polished rim */}
+                        <span className={`${styles.glint} ${styles.glintA}`} />
+                        <span className={`${styles.glint} ${styles.glintB}`} />
+                        <span className={`${styles.glint} ${styles.glintC}`} />
                     </motion.div>
                     </div>
                 </motion.div>

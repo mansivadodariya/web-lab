@@ -10,6 +10,13 @@
         text-wrap: balance; // no single word left on the last line
     }
 
+    // Stands in for the sections under the hero until they arrive (see index.js):
+    // several screens of their own dark colour, so the footer starts well below the fold
+    .pending {
+        min-height: 400vh;
+        background: #05080e;
+    }
+
     // the shared SectionHeader
     --sh-width: 900px;
     --sh-text-width: 860px;

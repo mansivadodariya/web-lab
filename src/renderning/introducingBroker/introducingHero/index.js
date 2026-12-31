@@ -1,10 +1,10 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { motion, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import styles from './introducingHero.module.scss';
 import Button from '@/components/button';
-import GearMovement from './gearMovement';
 
 const PERKS = [
     { icon: '⚡', title: 'Instant Payouts', text: 'Real-time IB wallet credit' },
@@ -64,7 +64,17 @@ export default function IntroducingHero() {
             onPointerLeave={handlePointerLeave}
         >
             <motion.div className={styles.artwork} style={{ x, y }} aria-hidden="true">
-                <GearMovement />
+                {/* A movement of glass wheels: every partner turns the next */}
+                <div className={styles.movement}>
+                    <Image
+                        src="/assets/images/introducingBroker/glass-gears-4k.webp"
+                        alt=""
+                        fill
+                        sizes="100vw"
+                        loading="eager"
+                        fetchPriority="high"
+                    />
+                </div>
             </motion.div>
             <div className={styles.lightSweep} aria-hidden="true" />
             <div className={styles.veil} aria-hidden="true" />

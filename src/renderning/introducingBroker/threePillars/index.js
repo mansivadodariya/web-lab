@@ -9,20 +9,20 @@ const PILLARS_DATA = [
     {
         title: <>15$ <sub>Per Lot</sub> <br /> Rebate Sharing</>,
         desc: 'Earn up to 80% of the commission FIFO Markets generates from your referred clients’ trading activity, across all account types.',
-        image: { src: '/assets/images/introducingBroker/Sharing.png', width: 437, height: 376 },
+        image: { src: '/assets/images/introducingBroker/Sharing.webp', width: 437, height: 376 },
         alt: 'FIFO Markets 80% Rebate Sharing 3D Conveyor',
         softBase: true, // the artwork is cut off at its lower edge
     },
     {
         title: <>Instant IB Account <br /> Generation</>,
         desc: 'Your IB account and unique referral link are generated immediately upon approval no waiting period to start referring.',
-        image: { src: '/assets/images/introducingBroker/Instant.png', width: 420, height: 374 },
+        image: { src: '/assets/images/introducingBroker/Instant.webp', width: 420, height: 374 },
         alt: 'FIFO Markets Instant IB Account 3D Trading Platform',
     },
     {
         title: <>Instant <br /> Withdrawal</>,
         desc: 'Withdraw your rebate earnings the moment they’re credited, with no minimum holding period and no lock-in.',
-        image: { src: '/assets/images/introducingBroker/machine.png', width: 452, height: 421 },
+        image: { src: '/assets/images/introducingBroker/machine.webp', width: 452, height: 421 },
         alt: 'FIFO Markets Instant Withdrawal 3D Golden Safe Vault',
     },
 ];

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import styles from './termsOfService.module.scss';
 import Button from '@/components/button';
@@ -278,9 +279,14 @@ export default function TermsOfService() {
                             transition={{ duration: 0.8, delay: 0.2 }}
                         >
                             <div className={styles.imgContainer}>
-                                <img
+                                <Image
                                     src={SecurityGraphic}
                                     alt="FIFO Markets Security and Legal Terms 3D Vector"
+                                    width={1200}
+                                    height={896}
+                                    sizes="(max-width: 560px) 90vw, 510px"
+                                    loading="eager"
+                                    fetchPriority="high"
                                 />
                             </div>
 
