@@ -58,15 +58,35 @@ const COMPARISON_DATA = [
     },
 ];
 
+// The figures people compare first are split up, to set the number large: { before, number, unit }.
+// kind 'price' highlights it; bar is its share of the largest value in the row
 const MATRIX_ROWS = [
-    { label: 'Minimum Deposit', standard: '$50', pro: '$250', ecn: '$500' },
-    { label: 'Raw Spreads From', standard: '2.5 pips', pro: '2.0 pips', ecn: '0.0 pips (raw)' },
-    { label: 'Commission Per Lot', standard: 'Up to 15$ Per lot', pro: 'Up to 8$ Per lot', ecn: '$3.5 per lot per side' },
-    { label: 'Maximum Leverage', standard: 'Up to 1:500', pro: 'Up to 1:500', ecn: 'Up to 1:500' },
+    { label: 'Minimum Deposit', kind: 'price', standard: { number: '$50' }, pro: { number: '$250' }, ecn: { number: '$500' } },
+    {
+        label: 'Raw Spreads From',
+        kind: 'metric',
+        standard: { number: '2.5', unit: 'pips', bar: 100 },
+        pro: { number: '2.0', unit: 'pips', bar: 80 },
+        ecn: { number: '0.0', unit: 'pips (raw)', bar: 0 },
+    },
+    {
+        label: 'Commission Per Lot',
+        kind: 'price',
+        standard: { before: 'Up to', number: '15$', unit: 'Per lot' },
+        pro: { before: 'Up to', number: '8$', unit: 'Per lot' },
+        ecn: { number: '$3.5', unit: 'per lot per side' },
+    },
+    {
+        label: 'Order Execution Speed',
+        kind: 'metric',
+        standard: { number: '< 18', unit: 'ms', bar: 100 },
+        pro: { number: '< 14', unit: 'ms', bar: 78 },
+        ecn: { number: '< 9', unit: 'ms (Equinix NY4)', bar: 50 },
+    },
     { label: 'Execution Model', standard: 'Market execution', pro: 'STP, no dealing-desk intervention', ecn: 'ECN, direct market access' },
-    { label: 'Best For', standard: 'New traders, swing traders, position traders', pro: 'Active day traders, intermediate strategies', ecn: 'Scalpers, algorithmic traders, high-volume professionals' },
-    { label: 'Order Execution Speed', standard: '< 18ms', pro: '< 14ms', ecn: '< 9ms (Equinix NY4)' },
     { label: 'Order Book Depth (L2)', standard: 'Standard', pro: 'Enhanced', ecn: 'Full Institutional L2' },
+    { label: 'Maximum Leverage', standard: 'Up to 1:500', pro: 'Up to 1:500', ecn: 'Up to 1:500' },
+    { label: 'Best For', standard: 'New traders, swing traders, position traders', pro: 'Active day traders, intermediate strategies', ecn: 'Scalpers, algorithmic traders, high-volume professionals' },
     { label: 'Negative Balance Protection', standard: 'Included', pro: 'Included', ecn: 'Included' },
     { label: 'Dedicated Account Manager', standard: 'Ticket / Chat', pro: 'Priority Chat', ecn: 'Included (1-on-1)' },
 ];
@@ -83,9 +103,36 @@ const Pillar = ({ id }) => (
         alt=""
         width={420}
         height={520}
-        sizes="80px"
+        sizes="110px"
     />
 );
+
+const Check = () => (
+    <svg className={styles.check} viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3.5 9.6 7.4 13.4 14.6 5.2" />
+    </svg>
+);
+
+const Value = ({ value }) => {
+    if (typeof value === 'string') {
+        return value === 'Included' ? <span className={styles.included}><Check />{value}</span> : value;
+    }
+    const { before, number, unit, bar } = value;
+    return (
+        <>
+            <span className={styles.figure}>
+                {before && <small>{before} </small>}
+                <strong>{number}</strong>
+                {unit && <small> {unit}</small>}
+            </span>
+            {bar !== undefined && (
+                <span className={styles.bar} aria-hidden="true">
+                    <span style={{ width: `${bar}%` }} />
+                </span>
+            )}
+        </>
+    );
+};
 
 const viewMotion = {
     initial: { opacity: 0, y: 20 },
@@ -104,7 +151,7 @@ export default function FullComparison() {
     const cta = (item) => (
         <ActionButton
             text="Get started"
-            tone={item.id === 'ecn' ? 'gold' : 'ghost'}
+            tone={item.id === 'ecn' ? 'ink' : item.id === 'pro' ? 'blue' : 'ghost'}
             label={`Get started with ${item.name}`}
             onClick={handleSignup}
         />
@@ -145,12 +192,13 @@ export default function FullComparison() {
 
                 <AnimatePresence mode="wait" initial={false}>
                     {viewMode === 'matrix' ? (
-                        <motion.table key="matrix" className={styles.matrixTable} {...viewMotion}>
+                        <motion.div key="matrix" className={styles.matrix} {...viewMotion}>
+                            <table className={styles.matrixTable}>
                             <thead>
                                 <tr>
                                     <th scope="col"><span className={styles.srOnly}>Specification</span></th>
                                     {COMPARISON_DATA.map((item) => (
-                                        <th key={item.id} scope="col" className={item.id === 'ecn' ? styles.ecnCol : ''}>
+                                        <th key={item.id} scope="col" className={styles[item.id]}>
                                             <div className={styles.plan}>
                                                 <Pillar id={item.id} />
                                                 <div>
@@ -164,13 +212,10 @@ export default function FullComparison() {
                             </thead>
                             <tbody>
                                 {MATRIX_ROWS.map((row) => (
-                                    <tr key={row.label}>
+                                    <tr key={row.label} className={row.kind ? styles[row.kind] : ''}>
                                         <th scope="row">{row.label}</th>
-                                        {[row.standard, row.pro, row.ecn].map((value, idx) => (
-                                            <td key={idx} className={idx === 2 ? styles.ecnCol : ''}>
-                                                {value === 'Included' && <span className={styles.check} aria-hidden="true">✓</span>}
-                                                {value}
-                                            </td>
+                                        {COMPARISON_DATA.map(({ id }) => (
+                                            <td key={id} className={styles[id]}><Value value={row[id]} /></td>
                                         ))}
                                     </tr>
                                 ))}
@@ -179,15 +224,16 @@ export default function FullComparison() {
                                 <tr>
                                     <td className={styles.blank} />
                                     {COMPARISON_DATA.map((item) => (
-                                        <td key={item.id} className={item.id === 'ecn' ? styles.ecnCol : ''}>{cta(item)}</td>
+                                        <td key={item.id} className={styles[item.id]}>{cta(item)}</td>
                                     ))}
                                 </tr>
                             </tfoot>
-                        </motion.table>
+                        </table>
+                        </motion.div>
                     ) : (
                         <motion.div key="cards" className={styles.grid} {...viewMotion}>
                             {COMPARISON_DATA.map((item) => (
-                                <article key={item.id} className={`${styles.card} ${item.id === 'ecn' ? styles.ecnCard : ''}`}>
+                                <article key={item.id} className={`${styles.card} ${styles[item.id]}`}>
                                     <div className={styles.plan}>
                                         <Pillar id={item.id} />
                                         <div>
@@ -202,7 +248,7 @@ export default function FullComparison() {
                                     <ul>
                                         {item.features.map((feature) => (
                                             <li key={feature}>
-                                                <span className={styles.check} aria-hidden="true">✓</span>
+                                                <Check />
                                                 {feature}
                                             </li>
                                         ))}
